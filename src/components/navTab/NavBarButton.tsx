@@ -1,25 +1,49 @@
-import { Image, Text, TouchableOpacity, View } from "react-native";
-import Svg, { Path } from 'react-native-svg';
-import { TabItem } from "./NavBar";
-import { NavBarButtonStyles } from "./NavBarStyles";
+import React from "react";
+import { Image, ImageSourcePropType, Text, TouchableOpacity, View } from "react-native";
+import { NavBarButtonStyles, NavBarIconStyles } from "./NavBarStyles";
+export type TabNameType = 'Cycle' | 'Calendar' | 'Tracking' | 'Unfo' | 'Privacy';
 
 
 type NavBarButtonPropsType = {
-    tab: TabItem;
+    id: string;
+    name: TabNameType;
+    index: number;
     isActive: boolean;
-    handleTabPress: (tab: TabItem) => void 
+    isCenter: boolean;
+    handleTabPress: (name: string, key: string, index: number, isActive: boolean) => void 
 }
 
-export const NavBarButton = ({ tab, isActive, handleTabPress }: NavBarButtonPropsType) => {
-    // console.log("tab id", tab.id, typeof tab.id)
-    const isCenter = tab.id === "tracking";
 
+const iconSources = {
+  index: require('@/src/assets/images/cycle.png'),
+  calendar: require('@/src/assets/images/calendar.png'),
+  track: require('@/src/assets/images/track.png'),
+  info: require('@/src/assets/images/info.png'),
+  privacy: require('@/src/assets/images/privacy.png'),
+};
+
+const tabNames = {
+  index: 'Cycle',
+  track: 'Track',
+  calendar: 'Calendar',
+  info: 'Info',
+  privacy: 'Privacy',
+};
+
+
+// TODO: Update icons for Active Tab, get Info icon on normal inActive State
+export const NavBarButton = ({ isCenter, isActive, handleTabPress, name, id, index }: NavBarButtonPropsType) => {
+    const iconStyle = name && NavBarIconStyles[`${name}Icon` as keyof typeof NavBarIconStyles];
+    const iconSource:string = name && iconSources[name as keyof typeof iconSources];
+    const tabName = name && tabNames[name as keyof typeof tabNames];
+    console.log("active button ", name, isActive)
     if (isCenter) {
+      console.log('center button')
     return (
         <TouchableOpacity
-          key={tab.id}
+          key={id}
           style={NavBarButtonStyles.centerTabContainer}
-          onPress={() => handleTabPress(tab)}
+          onPress={() => handleTabPress(name, id,index, isActive)}
         >
           <View style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Image
@@ -28,18 +52,19 @@ export const NavBarButton = ({ tab, isActive, handleTabPress }: NavBarButtonProp
               resizeMode="contain"
             />
             <Text style={[NavBarButtonStyles.tabLabel, isActive && NavBarButtonStyles.activeTabLabel, { position: 'absolute', bottom: -6.8, alignSelf: 'center', paddingRight:1 }]}>
-              {tab.label}
+              {tabName}
             </Text>
           </View>
         </TouchableOpacity>
     )}
 
-    if (tab.id === 'info') {
+    if (name === 'Info' as TabNameType) {
+      console.log('info button')
         return (
           <TouchableOpacity
-            key={tab.id}
+            key={id}
             style={NavBarButtonStyles.tabItem}
-            onPress={() => handleTabPress(tab)}
+            onPress={() => handleTabPress(name, id, index, isActive)}
           >
             <View style={{ position: 'relative', width: '100%', height: '100%' }}>
               <Image
@@ -48,7 +73,7 @@ export const NavBarButton = ({ tab, isActive, handleTabPress }: NavBarButtonProp
                 resizeMode="contain"
               />
               <Text style={[NavBarButtonStyles.tabLabel, isActive && NavBarButtonStyles.activeTabLabel, { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight: 1 }]}>
-                {tab.label}
+                {tabName}
               </Text>
             </View>
           </TouchableOpacity>
@@ -57,52 +82,25 @@ export const NavBarButton = ({ tab, isActive, handleTabPress }: NavBarButtonProp
   
       return (
         <TouchableOpacity
-          key={tab.id}
+          key={id}
           style={NavBarButtonStyles.tabItem}
-          onPress={() => handleTabPress(tab)}
+          onPress={() => handleTabPress(name, id, index, isActive)}
         >
           <View style={{ position: 'relative', width: '100%', height: '100%' }}>
-            {tab.icon === 'cycle.png' ? (
-              <Image
-                source={require('@/src/assets/images/cycle.png')}
-                style={{ width: 20, height: 20, position: 'absolute', top: 3, alignSelf: 'center' }}
+          <Image
+                source={iconSource as ImageSourcePropType}
+                style={iconStyle}
                 resizeMode="contain"
-              />
-            ) : tab.icon === 'calendar.png' ? (
-              <Image
-                source={require('@/src/assets/images/calendar.png')}
-                style={{ width: 18, height: 18, position: 'absolute', top: 4, alignSelf: 'center' }}
-                resizeMode="contain"
-              />
-            ) : tab.icon === 'track.png' ? (
-              <Image
-                source={require('@/src/assets/images/track.png')}
-                style={[NavBarButtonStyles.tabIcon, isActive && NavBarButtonStyles.activeTabIcon, { position: 'absolute', top: 12, alignSelf: 'center' }]}
-                resizeMode="contain"
-              />
-            ) : tab.icon === 'privacy.png' ? (
-              <Image
-                source={require('@/src/assets/images/privacy.png')}
-                style={{ width: 24, height: 24, position: 'absolute', top: 1, alignSelf: 'center' }}
-                resizeMode="contain"
-              />
-            ) : (
-              <Svg width={24} height={24} viewBox="0 0 24 24" style={{ position: 'absolute', top: 12, alignSelf: 'center' }}>
-                <Path
-                  d={tab.icon}
-                  fill={isActive ? "#000000" : "#000000"}
-                />
-              </Svg>
-            )}
+              /> 
             <Text style={[
               NavBarButtonStyles.tabLabel, 
               isActive && NavBarButtonStyles.activeTabLabel, 
-              tab.id === 'cycle' ? { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight:1 } :
-              tab.id === 'calendar' ? { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight:1 } :
-              tab.id === 'privacy' ? { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight:1 } : 
+              name === 'Cycle' ? { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight:1 } :
+              name === 'Calendar' ? { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight:1 } :
+              name === 'Privacy' ? { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight:1 } : 
               { position: 'absolute', bottom: 5, alignSelf: 'center' }
             ]}>
-              {tab.label}
+              {tabName}
             </Text>
           </View>
         </TouchableOpacity>
