@@ -1,0 +1,106 @@
+// import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import 'react-native-reanimated';
+import {
+  SafeAreaProvider
+} from 'react-native-safe-area-context';
+//TODO: Add Localization provider
+import { copyDatabaseFile } from '@/src/data/dbConfig';
+import useLocalStorage from '@/src/hooks/useLocalStorage';
+import { getGestationalLimits, getPolicyMinors, getWaitingPeriods } from '@/src/services/policyService';
+import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
+
+
+
+// import { useColorScheme } from '@/hooks/use-color-scheme';
+
+export const unstable_settings = {
+  anchor: '(tabs)',
+};
+
+export default function RootLayout() {
+  // const { latestBleedingTracking = 0 } = props;
+  // const colorScheme = useColorScheme();
+  const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
+  // const [currentScreen, setCurrentScreen] = useState<string>('');
+
+
+  useEffect(() => {
+    (async () => {
+      if (dataStorage) {
+        const deleteDataOn = dataStorage?.userResponse?.deleteDataOn;
+        const todayDate = dayjs().format('YYYYMMDD');
+        if (deleteDataOn === todayDate) {
+          await removeStorage();
+        }
+      }
+    })();
+  }, [dataStorage, removeStorage]);
+
+  useEffect(() => {
+    const initializeDatabase = async () => {
+      await copyDatabaseFile();
+    };
+
+    initializeDatabase();
+  }, []);
+
+  useEffect(() => {
+    const loadInitialData = async () => {
+      try {
+        console.log("loading initial data")
+        // ✅ Perform all queries in parallel to reduce loading time
+        const [waitingPeriods, policyMinors, gestationalLimits] = await Promise.all([
+          getByKey('waitingPeriods'),
+          getByKey('policyMinors'),
+          getByKey('gestationalLimits')
+        ]);
+
+        // ✅ Only load missing data (getWaitingPeriods)
+        const loadPromises: Promise<void>[] = [];
+        console.log("waitingPeriods ", waitingPeriods, "policyMinors ", policyMinors, "gestationalLimits ", gestationalLimits)
+        if (waitingPeriods === undefined || waitingPeriods === null) {
+          loadPromises.push(
+            getWaitingPeriods().then(data => saveWithKey('waitingPeriods', data))
+          );
+        }
+
+        if (policyMinors === undefined || policyMinors === null) {
+          loadPromises.push(
+            getPolicyMinors().then(data => saveWithKey('policyMinors', data))
+          );
+        }
+
+        if (gestationalLimits === undefined || gestationalLimits === null) {
+          loadPromises.push(
+            getGestationalLimits().then(data => saveWithKey('gestationalLimits', data))
+          );
+        }
+
+        // ✅ Run all loads in parallel
+        if (loadPromises.length > 0) {
+          console.log('📡 [App] Loading initial data...');
+          await Promise.all(loadPromises);
+          console.log('✅ [App] Initial data loaded');
+        } else {
+          console.log('✅ [App] All initial data is already available');
+        }
+      } catch (error) {
+        console.error('❌ [App] Error loading initial data:', error);
+      }
+    };
+    
+    loadInitialData();
+  }, [getByKey, saveWithKey]);
+
+  return (
+    <SafeAreaProvider>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
+      <StatusBar style="auto" />
+    </SafeAreaProvider>
+  );
+}
