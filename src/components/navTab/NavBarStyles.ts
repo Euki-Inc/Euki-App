@@ -10,7 +10,7 @@ export const NavBarButtonStyles = StyleSheet.create({
       },
       activeTabLabel: {
         color: '#000000', // NavTextSelected: @android:color/black (mismo color)
-        fontWeight: 'normal', // NavTextSelected: normal
+        fontWeight: 600
       },
       centerTabContainer: {
         flex: 1,
@@ -28,10 +28,6 @@ export const NavBarButtonStyles = StyleSheet.create({
         width: 24, 
         height: 24,
       },
-      activeTabIcon: {
-        // El icono activo mantiene el mismo tamaño
-      },
-      
 })
 
 
@@ -39,6 +35,6 @@ export const NavBarIconStyles = StyleSheet.create({
     indexIcon: { width: 20, height: 20, position: 'absolute', top: 3, alignSelf: 'center' },
     calendarIcon: { width: 18, height: 18, position: 'absolute', top: 4, alignSelf: 'center' },
     trackIcon: { position: 'absolute', top: 12, alignSelf: 'center' },
-    infoIcon: { width: 72, height: 72, position: 'absolute', top: -23, alignSelf: 'center' },
+    infoIcon: { width: 24, height: 24, position: 'absolute', top: 1, alignSelf: 'center' },
     privacyIcon: { width: 24, height: 24, position: 'absolute', top: 1, alignSelf: 'center' }
 })

@@ -1,8 +1,10 @@
+import { CalendarIcon, CycleIcon, InfoIcon, PrivacyIcon } from "@/src/assets/images/svg/index";
 import React from "react";
-import { Image, ImageSourcePropType, Text, TouchableOpacity, View } from "react-native";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 import { NavBarButtonStyles, NavBarIconStyles } from "./NavBarStyles";
-export type TabNameType = 'Cycle' | 'Calendar' | 'Tracking' | 'Unfo' | 'Privacy';
 
+
+export type TabNameType = 'Cycle' | 'Calendar' | 'Tracking' | 'Unfo' | 'Privacy';
 
 type NavBarButtonPropsType = {
     id: string;
@@ -13,14 +15,18 @@ type NavBarButtonPropsType = {
     handleTabPress: (name: string, key: string, index: number, isActive: boolean) => void 
 }
 
+const NavIcon = ({isActive, iconName} :{isActive: boolean, iconName: string}) => {
 
-const iconSources = {
-  index: require('@/src/assets/images/cycle.png'),
-  calendar: require('@/src/assets/images/calendar.png'),
-  track: require('@/src/assets/images/track.png'),
-  info: require('@/src/assets/images/info.png'),
-  privacy: require('@/src/assets/images/privacy.png'),
-};
+  const icons = {
+    index: <CycleIcon isActive={isActive} />,
+    calendar: <CalendarIcon isActive={isActive} />,
+    info: <InfoIcon isActive={isActive} />,
+    privacy: <PrivacyIcon isActive={isActive} />,
+  }
+
+  return icons[iconName as keyof typeof icons];
+}
+
 
 const tabNames = {
   index: 'Cycle',
@@ -34,9 +40,8 @@ const tabNames = {
 // TODO: Update icons for Active Tab, get Info icon on normal inActive State
 export const NavBarButton = ({ isCenter, isActive, handleTabPress, name, id, index }: NavBarButtonPropsType) => {
     const iconStyle = name && NavBarIconStyles[`${name}Icon` as keyof typeof NavBarIconStyles];
-    const iconSource:string = name && iconSources[name as keyof typeof iconSources];
     const tabName = name && tabNames[name as keyof typeof tabNames];
-    console.log("active button ", name, isActive)
+
     if (isCenter) {
       console.log('center button')
     return (
@@ -57,28 +62,6 @@ export const NavBarButton = ({ isCenter, isActive, handleTabPress, name, id, ind
           </View>
         </TouchableOpacity>
     )}
-
-    if (name === 'Info' as TabNameType) {
-      console.log('info button')
-        return (
-          <TouchableOpacity
-            key={id}
-            style={NavBarButtonStyles.tabItem}
-            onPress={() => handleTabPress(name, id, index, isActive)}
-          >
-            <View style={{ position: 'relative', width: '100%', height: '100%' }}>
-              <Image
-                source={require('@/src/assets/images/info.png')}
-                style={{ width: 72, height: 72, position: 'absolute', top: -23, alignSelf: 'center' }}
-                resizeMode="contain"
-              />
-              <Text style={[NavBarButtonStyles.tabLabel, isActive && NavBarButtonStyles.activeTabLabel, { position: 'absolute', bottom: 9.2, alignSelf: 'center', paddingRight: 1 }]}>
-                {tabName}
-              </Text>
-            </View>
-          </TouchableOpacity>
-        );
-      }
   
       return (
         <TouchableOpacity
@@ -87,11 +70,10 @@ export const NavBarButton = ({ isCenter, isActive, handleTabPress, name, id, ind
           onPress={() => handleTabPress(name, id, index, isActive)}
         >
           <View style={{ position: 'relative', width: '100%', height: '100%' }}>
-          <Image
-                source={iconSource as ImageSourcePropType}
-                style={iconStyle}
-                resizeMode="contain"
-              /> 
+          {isActive && <Image source={require('@/src/assets/images/navBarActiveAccent.png')} style={{width: 68, height: 68, bottom: 15, flexShrink: 0, alignSelf: 'center'}} resizeMode="contain" />}
+            <View style={{ position: 'absolute', bottom: 25, alignSelf: 'center', paddingRight:1 }}>
+              <NavIcon isActive={isActive} iconName={name} />
+            </View>
             <Text style={[
               NavBarButtonStyles.tabLabel, 
               isActive && NavBarButtonStyles.activeTabLabel, 
