@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
-export default function InfoScreen() {
+export default function InfoSearchScreen() {
   return (
     <View>
-      <Text>InfoScreen</Text>
+      <Text>InfoSearchScreen</Text>
     </View>
   )
 }

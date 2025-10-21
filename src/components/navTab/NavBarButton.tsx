@@ -37,13 +37,11 @@ const tabNames = {
 };
 
 
-// TODO: Update icons for Active Tab, get Info icon on normal inActive State
 export const NavBarButton = ({ isCenter, isActive, handleTabPress, name, id, index }: NavBarButtonPropsType) => {
     const iconStyle = name && NavBarIconStyles[`${name}Icon` as keyof typeof NavBarIconStyles];
     const tabName = name && tabNames[name as keyof typeof tabNames];
 
     if (isCenter) {
-      console.log('center button')
     return (
         <TouchableOpacity
           key={id}
