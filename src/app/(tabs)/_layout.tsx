@@ -12,7 +12,7 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={{title: "Cycle"}} />
       <Tabs.Screen name="calendar"  options={{title: "Calendar"}} />
       <Tabs.Screen name="track" options={{title: "Track"}} />
-      <Tabs.Screen name="info"  options={{title: "Info"}} />
+      <Tabs.Screen name="info"  options={{title: "Info", headerShown: false}} />
       <Tabs.Screen name="privacy" options={{title: "Privacy"}}  />
     </Tabs>
   );

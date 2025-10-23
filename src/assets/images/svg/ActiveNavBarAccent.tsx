@@ -14,12 +14,3 @@ export const ActiveNavBarAccent = () => {
         </Svg>
     );
 }
-{/* <Filter id="filter0_f_18463_2873" x="0" y="-10" width="76" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_18463_2873"/>
-</Filter>
-</Defs>
-</Svg> */}
-//     )
-// }

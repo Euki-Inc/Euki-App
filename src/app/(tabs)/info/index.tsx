@@ -1,4 +1,10 @@
+import { ShapeIcon } from '@/src/assets/images/svg/ShapeIcon';
+import { Button } from '@/src/components/button';
+import { Icon } from '@/src/components/Icons';
+import Colors from '@/src/components/styles/colors';
+import { IconPaths } from '@/src/constants/iconPaths';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
@@ -18,11 +24,6 @@ import {
   UIManager,
   View
 } from 'react-native';
-// import ShapeIcon from '@/src/assets/svg/shapeIcon.svg';
-import { Button } from '@/src/components/button';
-import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
-import { IconPaths } from '@/src/constants/iconPaths';
 
 
 
@@ -106,8 +107,11 @@ interface Positions {
 //Main Info Screen - shows the list of categories
 export default function InfoScreen() {
   //TODO: Implement custom header with only search bar
+  //TODO: Replace console logs with actual Expo navigation to pages
   // const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   // const { translations } = useContext(LocalizationContext);
+  const router = useRouter();
+
   const [isEditMode, setIsEditMode] = useState(false);
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -675,7 +679,6 @@ export default function InfoScreen() {
     }
     setIsEditMode(!isEditMode);
   };
-
  
 
   useEffect(() => {
@@ -706,6 +709,7 @@ export default function InfoScreen() {
 
     if (itemId === 1) {
       console.log("Navigating to Menstruation");
+      router.push('/(tabs)/info/[categories]/menstruation');
       // navigation.navigate('Menstruation');
     } else if (itemId === 2) {
       console.log("Navigating to Abortion");
@@ -1703,7 +1707,7 @@ export default function InfoScreen() {
   };
 
   const handleFavoritesPress = () => {
-    console.log("Navigating to Favorites");
+    console.log("Navigating to BookMarks screen");
     // navigation.navigate('Bookmarks');
   };
 
@@ -1715,7 +1719,7 @@ export default function InfoScreen() {
         <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
           <View style={styles.logo}></View>
           <Pressable onPress={() =>console.log('Navigating to Info Section Search Page')} hitSlop={10}>
-            {/* <ShapeIcon width={24} height={24} color="#4A3880" /> */}
+            <ShapeIcon />
           </Pressable>
         </View>
         <ScrollView
@@ -1746,7 +1750,7 @@ export default function InfoScreen() {
                     ref={ref => {
                       gridRefs.current[index] = ref as View;
                     }}
-                                                                  style={[
+                    style={[
                           styles.gridItem,
                           {
                             backgroundColor: 'white',
@@ -1883,7 +1887,7 @@ export default function InfoScreen() {
               onPress={handleEditButtonPress}
               color="primaryInverse">
               <Text style={{color: Colors.light.primary}}>
-                {isEditMode ? "Done" : "Edit"}
+                {isEditMode ? "DONE" : "EDIT DISPLAY"}
               </Text>
             </Button>
           </View>
@@ -1971,6 +1975,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f0f6f5',
   },
   appBarIOS: {
+    marginTop: 60,
     paddingTop: 5,
     height: 35,
     flexDirection: 'row',
