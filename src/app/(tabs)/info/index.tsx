@@ -3,8 +3,11 @@ import { Button } from '@/src/components/button';
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
+import * as en from '@/src/lib/lang/en.json';
+import * as es from '@/src/lib/lang/es.json';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
+import { I18n } from 'i18n-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
@@ -152,6 +155,8 @@ export default function InfoScreen() {
   const [gestureStartTime, setGestureStartTime] = useState<number | null>(null);
   const [hasLongPressed, setHasLongPressed] = useState(false);
   const MIN_GESTURE_TIME = 50;  
+  const i18n = new I18n({ en, es });
+
 
   const validateAndCorrectPositions = useCallback(() => {
     setMenuItems(prevItems => {
@@ -505,7 +510,7 @@ export default function InfoScreen() {
           const defaultItems = [
             {
               id: 1,
-              title: "Menstruation",
+              title: i18n.t('menstruation'),
               imageUrl: require('@/src/assets/images/menstruacionIcon.png'),
               color: '#FF6347',
               isVisible: true,
@@ -513,7 +518,7 @@ export default function InfoScreen() {
             },
             {
               id: 2,
-              title: "Abortion",
+              title: i18n.t('abortion'),
               imageUrl: require('@/src/assets/images/abortionIcon.png'),
               color: '#90EE90',
               isVisible: true,
@@ -521,7 +526,7 @@ export default function InfoScreen() {
             },
             {
               id: 3,
-              title: "Contraception",
+              title: i18n.t('contraception'),
               imageUrl: require('@/src/assets/images/contraceptionIcon.png'),
               color: '#4682B4',
               isVisible: true,
@@ -529,7 +534,7 @@ export default function InfoScreen() {
             },
             {
               id: 4,
-              title: "STIs",
+              title: i18n.t('stis'),
               imageUrl: require('@/src/assets/images/stisIcon.png'),
               color: '#32CD32',
               isVisible: true,
@@ -537,7 +542,7 @@ export default function InfoScreen() {
             },
             {
               id: 5,
-              title: "Sexuality",
+              title: i18n.t('sexuality'),
               imageUrl: require('@/src/assets/images/sexualityIcon.png'),
               color: '#FFD700',
               isVisible: true,
@@ -545,7 +550,7 @@ export default function InfoScreen() {
             },
             {
               id: 6,
-              title: "Pregnancy Options",
+              title: i18n.t('pregnancy_options'),
               imageUrl: require('@/src/assets/images/pregnancyIcon.png'),
               color: '#1E90FF',
               isVisible: true,
@@ -553,9 +558,9 @@ export default function InfoScreen() {
             },
             {
               id: 7,
-              title: "Miscarriage",
+              title: i18n.t('miscarriage'),
               imageUrl: require('@/src/assets/images/miscarriageIcon.png'),
-              color: '#32CD32',
+              color: '#32CD32', 
               isVisible: true,
               order: 7,
             },

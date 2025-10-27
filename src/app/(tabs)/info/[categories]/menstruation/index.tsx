@@ -68,20 +68,11 @@ const deserializeImage = (img: any) => {
 };
 
 const MenstruationPage: React.FC = () => {
-//   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
-//   const { translations } = useContext(LocalizationContext);
-//   const route = useRoute();
-//   const routeParams = route.params as { backTitle?: string };
     const routeParams = useGlobalSearchParams()
     const routeParamss = useLocalSearchParams()
     console.log('routeParams', routeParams, routeParamss)
 
-    // const i18n = new I18n({ en: {menstruation_period: "Menstruation Testing"}, es: {menstruation_period: "Menstruación Testing"} });
-    // Set the locale once at the beginning of your app.
-    // i18n.locale = getLocales()[0].languageCode || 'en';
-
     const i18n = new I18n({ en, es });
-    console.log(i18n.t('menstruation_period'))
 
   const handleSectionPress = (sectionId: number) => {
     switch (sectionId) {
