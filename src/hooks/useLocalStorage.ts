@@ -10,27 +10,27 @@ import { SupportsFormatedList } from '@/src/types/supportTypes';
 type StorageKeys = 'euky-storage';
 
 export type FiltersSchema = {
-  abortionTypeOptions?: string[];
-  modelOfCareOptions?: string[];
-  supportOptions?: string[];
-  providerDistance?: any;//TODO: update to dropdown schema
-  providerState?: any; //TODO: update to dropdown schema
-  supportState?: any;//TODO: update to dropdown schema
-  notesValue?: string[];
+    abortionTypeOptions?: string[];
+    modelOfCareOptions?: string[];
+    supportOptions?: string[];
+    providerDistance?: any; //TODO: update to dropdown schema
+    providerState?: any; //TODO: update to dropdown schema
+    supportState?: any; //TODO: update to dropdown schema
+    notesValue?: string[];
 };
 
 export type StorageSchema = {
-  userResponse?: {
-    weeksPregnant?: string;
-    zipCode?: number;
-    areMinor?: boolean;
-    howFarCanTravel?: any; //TODO: update to dropdown schema
-    deleteDataOn?: string;
-  };
-  filters?: FiltersSchema;
-  providers?: ProvidersFormatedList;
-  supports?: SupportsFormatedList;
-  waitingPeriod?: string;
+    userResponse?: {
+        weeksPregnant?: string;
+        zipCode?: number;
+        areMinor?: boolean;
+        howFarCanTravel?: any; //TODO: update to dropdown schema
+        deleteDataOn?: string;
+    };
+    filters?: FiltersSchema;
+    providers?: ProvidersFormatedList;
+    supports?: SupportsFormatedList;
+    waitingPeriod?: string;
 };
 
 // ✅ Memory cache system
@@ -38,177 +38,187 @@ const storageCache = new Map<string, { data: any; timestamp: number }>();
 const CACHE_DURATION = 5000; // 5 seconds
 
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
-  const [dataStorage, setDataStorage] = useState<StorageSchema>();
-  const lastFetchRef = useRef<number>(0);
+    const [dataStorage, setDataStorage] = useState<StorageSchema>();
+    const lastFetchRef = useRef<number>(0);
 
-  // ✅ Function to check if cache is valid
-  const isCacheValid = useCallback((cacheKey: string): boolean => {
-    const cached = storageCache.get(cacheKey);
-    if (!cached) return false;
-    
-    const isValid = Date.now() - cached.timestamp < CACHE_DURATION;
-    if (!isValid) {
-      storageCache.delete(cacheKey);
-    }
-    return isValid;
-  }, []);
+    // ✅ Function to check if cache is valid
+    const isCacheValid = useCallback((cacheKey: string): boolean => {
+        const cached = storageCache.get(cacheKey);
+        if (!cached) return false;
 
-  // ✅ Function to get data from cache
-  const getFromCache = useCallback((cacheKey: string): any => {
-    const cached = storageCache.get(cacheKey);
-    return cached?.data;
-  }, []);
+        const isValid = Date.now() - cached.timestamp < CACHE_DURATION;
+        if (!isValid) {
+            storageCache.delete(cacheKey);
+        }
+        return isValid;
+    }, []);
 
-  // ✅ Function to save to cache
-  const saveToCache = useCallback((cacheKey: string, data: any): void => {
-    storageCache.set(cacheKey, {
-      data,
-      timestamp: Date.now()
-    });
-  }, []);
+    // ✅ Function to get data from cache
+    const getFromCache = useCallback((cacheKey: string): any => {
+        const cached = storageCache.get(cacheKey);
+        return cached?.data;
+    }, []);
 
-  const saveStorageData = useCallback(async (value: StorageSchema) => {
-    try {
-      console.log('💾 [saveStorageData] Guardando:', {
-        zipCode: value.userResponse?.zipCode,
-        howFarCanTravel: value.userResponse?.howFarCanTravel,
-        weeksPregnant: value.userResponse?.weeksPregnant
-      });
-      
-      const stringData = JSON.stringify(value);
-      await AsyncStorage.setItem(key, stringData);
-      setDataStorage(value);
-      
-      // ✅ Update cache
-      saveToCache(key, value);
-      
-      console.log('✅ [saveStorageData] Guardado exitoso');
-      
-      return { result: true };
-    } catch (e) {
-      console.error('❌ [saveStorageData] Error:', e);
-      return { result: false };
-    }
-  }, [key, saveToCache]);
-
-  const removeStorage = useCallback(async () => {
-    try {
-      await AsyncStorage.removeItem(key);
-      setDataStorage(undefined);
-      
-      // ✅ Clear cache
-      storageCache.delete(key);
-      
-      return { result: true };
-    } catch (e) {
-      console.error('Error removing data', e);
-      return { result: false };
-    }
-  }, [key]);
-
-  const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> => {
-    try {
-      // ✅ Check cache first
-      if (isCacheValid(key)) {
-        const cachedData = getFromCache(key);
-        console.log('🚀 [getStoredData] Datos desde caché:', {
-          zipCode: cachedData?.userResponse?.zipCode,
-          howFarCanTravel: cachedData?.userResponse?.howFarCanTravel,
-          weeksPregnant: cachedData?.userResponse?.weeksPregnant
+    // ✅ Function to save to cache
+    const saveToCache = useCallback((cacheKey: string, data: any): void => {
+        storageCache.set(cacheKey, {
+            data,
+            timestamp: Date.now(),
         });
-        setDataStorage(cachedData);
-        return cachedData;
-      }
+    }, []);
 
-      // ✅ Throttling - avoid frequent queries
-      const now = Date.now();
-      if (now - lastFetchRef.current < 1000) { // 1 segundo mínimo entre consultas
-        console.log('⏳ [getStoredData] Throttling - consulta muy frecuente');
-        return dataStorage;
-      }
-      lastFetchRef.current = now;
+    const saveStorageData = useCallback(
+        async (value: StorageSchema) => {
+            try {
+                console.log('💾 [saveStorageData] Guardando:', {
+                    zipCode: value.userResponse?.zipCode,
+                    howFarCanTravel: value.userResponse?.howFarCanTravel,
+                    weeksPregnant: value.userResponse?.weeksPregnant,
+                });
 
-      const value = await AsyncStorage.getItem(key);
-      if (!value) {
-        console.log('❌ [getStoredData] No hay datos en storage');
-        setDataStorage(undefined);
-        return undefined;
-      }
-      
-      const parsedValue = JSON.parse(value) as StorageSchema;
-      setDataStorage(parsedValue);
-      
-      // ✅ Save to cache
-      saveToCache(key, parsedValue);
-      
-      console.log('✅ [getStoredData] Datos obtenidos desde AsyncStorage:', {
-        zipCode: parsedValue.userResponse?.zipCode,
-        howFarCanTravel: parsedValue.userResponse?.howFarCanTravel,
-        weeksPregnant: parsedValue.userResponse?.weeksPregnant
-      });
-      return parsedValue;
-    } catch (error) {
-      console.error('❌ [getStoredData] Error:', error);
-      setDataStorage(undefined);
-      return undefined;
-    }
-  }, [key, isCacheValid, getFromCache, saveToCache, dataStorage]);
+                const stringData = JSON.stringify(value);
+                await AsyncStorage.setItem(key, stringData);
+                setDataStorage(value);
 
-  const removeAnswers = useCallback(async () => {
-    try {
-      const currentData = await getStoredData();
-      if (currentData) {
-        const { userResponse, ...rest } = currentData;
-        await saveStorageData(rest);
-      }
-      return { result: true };
-    } catch (e) {
-      console.error('❌ [removeAnswers] Error:', e);
-      return { result: false };
-    }
-  }, [getStoredData, saveStorageData]);
+                // ✅ Update cache
+                saveToCache(key, value);
 
-  const saveWithKey = useCallback(async (key: string, value: any) => {
-    try {
-      await AsyncStorage.setItem(key, JSON.stringify(value));
-      
-      // ✅ Update cache for specific keys
-      saveToCache(key, value);
-      
-      setDataStorage(value);
-    } catch (e) {
-      console.error('Error saving data', e);
-    }
-  }, [saveToCache]);
+                console.log('✅ [saveStorageData] Guardado exitoso');
 
-  const getByKey = useCallback(async (key: string) => {
-    try {
-      // ✅ Check cache first
-      if (isCacheValid(key)) {
-        return getFromCache(key);
-      }
+                return { result: true };
+            } catch (e) {
+                console.error('❌ [saveStorageData] Error:', e);
+                return { result: false };
+            }
+        },
+        [key, saveToCache]
+    );
 
-      const currentValue = await AsyncStorage.getItem(key);
-      const jsonValue = JSON.parse(currentValue as string);
-      
-      // ✅ Save to cache
-      saveToCache(key, jsonValue);
-      
-      return jsonValue;
-    } catch (e) {
-      console.error('Error retrieving data', e);
-    }
-  }, [isCacheValid, getFromCache, saveToCache]);
+    const removeStorage = useCallback(async () => {
+        try {
+            await AsyncStorage.removeItem(key);
+            setDataStorage(undefined);
 
-  return {
-    dataStorage,
-    saveStorageData,
-    removeStorage,
-    removeAnswers,
-    getStoredData,
-    saveWithKey,
-    getByKey,
-  };
+            // ✅ Clear cache
+            storageCache.delete(key);
+
+            return { result: true };
+        } catch (e) {
+            console.error('Error removing data', e);
+            return { result: false };
+        }
+    }, [key]);
+
+    const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> => {
+        try {
+            // ✅ Check cache first
+            if (isCacheValid(key)) {
+                const cachedData = getFromCache(key);
+                console.log('🚀 [getStoredData] Datos desde caché:', {
+                    zipCode: cachedData?.userResponse?.zipCode,
+                    howFarCanTravel: cachedData?.userResponse?.howFarCanTravel,
+                    weeksPregnant: cachedData?.userResponse?.weeksPregnant,
+                });
+                setDataStorage(cachedData);
+                return cachedData;
+            }
+
+            // ✅ Throttling - avoid frequent queries
+            const now = Date.now();
+            if (now - lastFetchRef.current < 1000) {
+                // 1 segundo mínimo entre consultas
+                console.log('⏳ [getStoredData] Throttling - consulta muy frecuente');
+                return dataStorage;
+            }
+            lastFetchRef.current = now;
+
+            const value = await AsyncStorage.getItem(key);
+            if (!value) {
+                console.log('❌ [getStoredData] No hay datos en storage');
+                setDataStorage(undefined);
+                return undefined;
+            }
+
+            const parsedValue = JSON.parse(value) as StorageSchema;
+            setDataStorage(parsedValue);
+
+            // ✅ Save to cache
+            saveToCache(key, parsedValue);
+
+            console.log('✅ [getStoredData] Datos obtenidos desde AsyncStorage:', {
+                zipCode: parsedValue.userResponse?.zipCode,
+                howFarCanTravel: parsedValue.userResponse?.howFarCanTravel,
+                weeksPregnant: parsedValue.userResponse?.weeksPregnant,
+            });
+            return parsedValue;
+        } catch (error) {
+            console.error('❌ [getStoredData] Error:', error);
+            setDataStorage(undefined);
+            return undefined;
+        }
+    }, [key, isCacheValid, getFromCache, saveToCache, dataStorage]);
+
+    const removeAnswers = useCallback(async () => {
+        try {
+            const currentData = await getStoredData();
+            if (currentData) {
+                const { userResponse, ...rest } = currentData;
+                await saveStorageData(rest);
+            }
+            return { result: true };
+        } catch (e) {
+            console.error('❌ [removeAnswers] Error:', e);
+            return { result: false };
+        }
+    }, [getStoredData, saveStorageData]);
+
+    const saveWithKey = useCallback(
+        async (key: string, value: any) => {
+            try {
+                await AsyncStorage.setItem(key, JSON.stringify(value));
+
+                // ✅ Update cache for specific keys
+                saveToCache(key, value);
+
+                setDataStorage(value);
+            } catch (e) {
+                console.error('Error saving data', e);
+            }
+        },
+        [saveToCache]
+    );
+
+    const getByKey = useCallback(
+        async (key: string) => {
+            try {
+                // ✅ Check cache first
+                if (isCacheValid(key)) {
+                    return getFromCache(key);
+                }
+
+                const currentValue = await AsyncStorage.getItem(key);
+                const jsonValue = JSON.parse(currentValue as string);
+
+                // ✅ Save to cache
+                saveToCache(key, jsonValue);
+
+                return jsonValue;
+            } catch (e) {
+                console.error('Error retrieving data', e);
+            }
+        },
+        [isCacheValid, getFromCache, saveToCache]
+    );
+
+    return {
+        dataStorage,
+        saveStorageData,
+        removeStorage,
+        removeAnswers,
+        getStoredData,
+        saveWithKey,
+        getByKey,
+    };
 };
 
 export default useLocalStorage;

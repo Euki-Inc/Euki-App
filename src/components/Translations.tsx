@@ -35,7 +35,7 @@
 //     if (isInitialized) {
 //       return;
 //     }
-    
+
 //     let localeCode = DEFAULT_LANGUAGE;
 //     const supportedLocaleCodes = translations.getAvailableLanguages();
 //     const phoneLocaleCodes = RNLocalize.getLocales().map(
@@ -47,7 +47,7 @@
 //         return true;
 //       }
 //     });
-    
+
 //     if (localeCode !== appLanguage) {
 //       translations.setLanguage(localeCode);
 //       setAppLanguage(localeCode);

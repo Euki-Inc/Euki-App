@@ -37,12 +37,12 @@ export const imagePathToRequire: Record<string, any> = {
     '@/src/assets/images/observation.png': require('@/src/assets/images/observation.png'),
     '@/src/assets/images/abstinence.png': require('@/src/assets/images/abstinence.png'),
     // Agregar más mapeos según sea necesario
-  };
-  
-  export const getImageRequire = (imagePath: string | any): any => {
+};
+
+export const getImageRequire = (imagePath: string | any): any => {
     console.log('imagePath', imagePath);
     if (typeof imagePath === 'string' && imagePath.includes('@/src/assets/images/')) {
-      return imagePathToRequire[imagePath] || imagePath;
+        return imagePathToRequire[imagePath] || imagePath;
     }
     return imagePath;
-  }; 
+};

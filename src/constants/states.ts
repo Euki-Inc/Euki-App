@@ -50,7 +50,6 @@ const USA_STATES: { [key: string]: string } = {
     WV: 'West Virginia',
     WI: 'Wisconsin',
     WY: 'Wyoming',
-  };
-  
-  export { USA_STATES };
-  
+};
+
+export { USA_STATES };
