@@ -3,7 +3,6 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import * as en from '@/src/lib/lang/en.json';
 import * as es from '@/src/lib/lang/es.json';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import { useRoute } from '@react-navigation/native';
 import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
 import React from 'react';
@@ -57,7 +56,7 @@ interface MenstruationLayoutProps {
 }
 
 const MenstruationLayout = ({
-    title,
+    title,  
     sectionTitle,
     mainImage,
     source,
@@ -72,8 +71,6 @@ const MenstruationLayout = ({
     const i18n = new I18n({ en, es });
     // Set the locale once at the beginning of your app.
     i18n.locale = getLocales()[0].languageCode || 'en';
-    const route = useRoute();
-    console.log('Menstruation Layout route', title, route);
 
     const serializeImage = (img: any) => {
         if (!img) return undefined;
@@ -107,8 +104,8 @@ const MenstruationLayout = ({
             sectionTitle === 'Menstrual cycle 101'
         ) {
             return i18n.locale === 'es'
-                ? require('@/assets/images/mainImage_ES.png')
-                : require('@/assets/images/mainImage_EN.png');
+                ? require('@/src/assets/images/mainImage_ES.png')
+                : require('@/src/assets/images/mainImage_EN.png');
         }
         return mainImage;
     };
@@ -117,8 +114,6 @@ const MenstruationLayout = ({
         return text.replace('%@', '');
     };
 
-    console.log('params', route.params);
-
     return (
         <View style={styles.container}>
             <StatusBar
@@ -126,7 +121,7 @@ const MenstruationLayout = ({
                 barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
             />
             <HeaderWithBookmark
-                title={i18n.t((route.params as any)?.backTitle) || title}
+                title={title}
                 bookmarkData={bookmarkData}
                 fromSurvey={fromSurvey}
                 fromSearch={fromSearch}

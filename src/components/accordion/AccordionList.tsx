@@ -9,7 +9,7 @@ interface ExpandableSection {
     content: string | string[];
 }
 
-interface ExpandableItemListProps {
+interface AccordionListProps {
     sections: ExpandableSection[];
     formatContent?: (text: string | string[]) => React.ReactNode;
     onItemLayout?: (event: any) => void;
@@ -24,13 +24,13 @@ interface ExpandableItemListProps {
     name?: string;
 }
 
-const ExpandableItemList = ({
+const AccordionList = ({
     sections,
     formatContent,
     onItemLayout,
     bookmarkData,
     name,
-}: ExpandableItemListProps) => {
+}: AccordionListProps) => {
     const [expandedIndex, setExpandedIndex] = useState<{ isExpanded: boolean; id: string }>({
         isExpanded: false,
         id: '',
@@ -132,4 +132,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default ExpandableItemList;
+export default AccordionList;

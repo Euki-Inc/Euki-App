@@ -9,7 +9,7 @@ import { IconPaths } from '@/src/constants/iconPaths';
 import { menstruationData } from '@/src/data/menstruation-data';
 import * as en from '@/src/lib/lang/en.json';
 import * as es from '@/src/lib/lang/es.json';
-import { useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
+import { router, useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
 import { I18n } from 'i18n-js';
 
 const BACKGROUND_COLOR = '#f3f6f6';
@@ -65,12 +65,16 @@ const MenstruationPage: React.FC = () => {
     const routeParams = useGlobalSearchParams();
     const routeParamss = useLocalSearchParams();
     console.log('routeParams', routeParams, routeParamss);
+    
 
     const i18n = new I18n({ en, es });
 
     const handleSectionPress = (sectionId: number) => {
         switch (sectionId) {
             case 1:
+              // router.navigate
+              router.push('/(tabs)/info/[categories]/menstruation/menstrual-cycle');
+                // router.push('/info/[categories]/menstruation/menstrual-cycle');
                 console.log('navigate to MenstrualCycle');
                 // navigation.navigate('MenstrualCycle');
                 break;

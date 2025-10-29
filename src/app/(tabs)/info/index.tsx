@@ -10,22 +10,22 @@ import { useRouter } from 'expo-router';
 import { I18n } from 'i18n-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    Animated,
-    Dimensions,
-    Image,
-    LayoutAnimation,
-    Modal,
-    NativeScrollEvent,
-    NativeSyntheticEvent,
-    PanResponder,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    UIManager,
-    View,
+  Animated,
+  Dimensions,
+  Image,
+  LayoutAnimation,
+  Modal,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  PanResponder,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  UIManager,
+  View,
 } from 'react-native';
 
 const MENU_ITEMS_KEY = 'euky-menu-items';
@@ -735,7 +735,7 @@ export default function InfoScreen() {
 
         if (itemId === 1) {
             console.log('Navigating to Menstruation');
-            router.push('/(tabs)/info/[categories]/menstruation');
+            router.push('/(tabs)/info/[categories]/menstruation/main');
             // navigation.navigate('Menstruation');
         } else if (itemId === 2) {
             console.log('Navigating to Abortion');
