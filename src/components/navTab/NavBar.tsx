@@ -37,44 +37,6 @@ type NavBarPropsType = {
 export const NavBar = ({ state, navigation }: any) => {
     const [activeTab, setActiveTab] = useState<number>(state.index);
 
-    //TODO: Add translations
-    // const { translations } = useContext(LocalizationContext);
-    // const tabs: TabItem[] = [
-    //     {
-    //       id: 'cycle',
-    //       icon: 'cycle.png',
-    //       label: 'Cycle',
-    //       nativeTab: 0,
-    //       onPress: () => console.log('navigate to cycle'),
-    //     },
-    //     {
-    //       id: 'calendar',
-    //       icon: 'calendar.png',
-    //       label: 'Calendar',
-    //       nativeTab: 1,
-    //       onPress: () => console.log('navigate to calendar'),
-    //     },
-    //     {
-    //       id: 'tracking',
-    //       icon: 'track.png',
-    //       label: 'Track',
-    //       nativeTab: 2,
-    //       onPress: () => console.log('navigate to tracking'),
-    //     },
-    //     {
-    //       id: 'info',
-    //       icon: 'infox.png',
-    //       label: 'Info',
-    //       onPress: () => console.log('navigate to info'),
-    //     },
-    //     {
-    //       id: 'privacy',
-    //       icon: 'privacy.png',
-    //       label: 'Privacy',
-    //       nativeTab: 4,
-    //       onPress: () => console.log('navigate to settings'),
-    //     },
-    //   ];
 
     const handleTabPress = (name: string, key: string, index: number, isActive: boolean) => {
         console.log('handleTabPress received from navBar', name, key, index, isActive);

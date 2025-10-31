@@ -1,16 +1,13 @@
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
+import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 import { useNavigation } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
-// import { getTranslation } from '@/utils/translations';
-// import { LocalizationContext } from './Translations';
-// import { AppRootShema } from '@/schemas/appRouterShemas';
-import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 
-const BACKGROUND_COLOR = Platform.OS === 'ios' ? '#ffffff' : 'black';
+// const BACKGROUND_COLOR = Platform.OS === 'ios' ? '#ffffff' : 'black';
 const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
 
 interface HeaderWithBookmarkProps {
@@ -44,6 +41,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
     fromSurvey,
     fromSearch,
 }) => {
+    console.log('centerTitle', centerTitle);
     const navigation = useNavigation();
     //   const { translations } = useContext(LocalizationContext);
     const [isBookmarked, setIsBookmarked] = useState(false);
@@ -111,11 +109,10 @@ export const HeaderWithBookmark: React.FC<any> = ({
                         ]}
                     >
                         <Text style={styles.titleText} numberOfLines={1} ellipsizeMode="tail">
-                            {fromSurvey ? 'Quiz' : fromSearch && 'Back'}
+                            Back
                         </Text>
                     </Pressable>
                 </View>
-
                 <View style={styles.headerCenter}>
                     {centerTitle && (
                         <Text
@@ -164,6 +161,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
 
 const styles = StyleSheet.create({
     headerIos: {
+        marginTop: 60,
         height: 45,
         flexDirection: 'row',
         justifyContent: 'space-between',
@@ -247,7 +245,6 @@ const styles = StyleSheet.create({
         right: 0,
         top: Platform.OS === 'android' ? 10 : 0,
         bottom: 0,
-        zIndex: -1,
     },
     titleTextCentered: {
         fontFamily: 'SFProText-Regular',

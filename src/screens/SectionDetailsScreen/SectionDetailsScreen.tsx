@@ -2,6 +2,7 @@ import AccordionList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
+import Colors from '@/src/components/styles/colors';
 import { menstruationData } from '@/src/data/menstruation-data';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
@@ -10,8 +11,6 @@ import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, Platform, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
-
-
 
 interface SectionItem {
   id: number;
@@ -119,7 +118,7 @@ const SectionDetailPage = ({type}: {type: string}) => {
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        backgroundColor={Platform.OS === 'android' ? 'black' : Colors.Gray1}
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 

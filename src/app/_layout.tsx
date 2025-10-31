@@ -18,6 +18,7 @@ import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need t
 import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
 // import { useColorScheme } from '@/hooks/use-color-scheme';
+import Colors from '@/src/components/styles/colors';
 
 export const unstable_settings = {
     anchor: '(tabs)',
@@ -116,7 +117,9 @@ export default function RootLayout() {
             <Stack>
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             </Stack>
-            <StatusBar style="auto" />
+            <StatusBar   
+            backgroundColor={Colors.Gray1}
+             />
         </SafeAreaProvider>
     );
 }

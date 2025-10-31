@@ -536,7 +536,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    // backgroundColor: '#ffffff',
   },
   content: {
     flex: 1,

@@ -16,6 +16,7 @@ import {
     TextStyle,
     View,
 } from 'react-native';
+import Colors from '../styles/colors';
 
 interface BookmarkParams {
     headerTitle?: string;
@@ -72,6 +73,7 @@ const MenstruationLayout = ({
     // Set the locale once at the beginning of your app.
     i18n.locale = getLocales()[0].languageCode || 'en';
 
+
     const serializeImage = (img: any) => {
         if (!img) return undefined;
         try {
@@ -117,7 +119,8 @@ const MenstruationLayout = ({
     return (
         <View style={styles.container}>
             <StatusBar
-                backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+                // backgroundColor={'#FF0000'}
+                backgroundColor={Platform.OS === 'android' ? 'black' : Colors.Gray1}
                 barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
             />
             <HeaderWithBookmark
@@ -174,7 +177,7 @@ const MenstruationLayout = ({
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#ffffff',
+        // backgroundColor: '#ffffff',
     },
     scrollContainer: {
         flex: 1,
