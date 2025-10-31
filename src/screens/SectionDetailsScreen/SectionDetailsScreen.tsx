@@ -2,17 +2,14 @@ import AccordionList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
-import NavigableItemList from '@/src/components/NavigatableItemList';
+import { menstruationData } from '@/src/data/menstruation-data';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
 import { ContraceptionKeys } from '@/src/types/contraceptionTypes';
-import { getImageRequire } from '@/src/utils/imageMapper';
 import { getLocales } from 'expo-localization';
-import { useGlobalSearchParams } from 'expo-router';
 import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, Platform, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
-import { sectionDetailsData } from './data';
 
 
 
@@ -47,16 +44,15 @@ export interface SectionData {
   items: SectionItem[];
 }
 
-const SectionDetailPage = () => {
-  const globalSearchParams = useGlobalSearchParams();
-  console.log('globalSearchParams---->', globalSearchParams);
+const SectionDetailPage = ({type}: {type: string}) => {
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
 
-  // const navigation = useNavigation();
-  // const route = useRoute();
-  // const routeParams = route.params as any;
-  // const sectionData = sectionDetailsData[globalSearchParams.section as keyof typeof sectionDetailsData];
+  const data = menstruationData.sections.find(section => section.title === type);
+  const sectionData = data?.details;
+
+
+  console.log("data " , data?.details?.subSections);
 
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (Array.isArray(text)) {
@@ -82,22 +78,24 @@ const SectionDetailPage = () => {
     });
   };
 
-  // const sections = data.items
-  //   .filter(item => item.isExpandable)
-  //   .map(item => ({
-  //     id: item.id,
-  //     title: item.title,
-  //     content: item.content ? item.content : ''
-  //   }));
+  const sections = sectionData?.subSections
+    ?.filter(item => item.isExpandable)
+    .map(item => ({
+      id: item.id,
+      title: i18n.t(item.title),
+      content: item.content ? i18n.t(item.content) : ''
+    }));
 
-  // const navigableItems = data.items
-  //   .filter(item => !item.isExpandable)
-  //   .map(item => ({
-  //     id: item.id,
-  //     title: i18n.t(item.title),
-  //     route: (item.route || 'SectionDetail') as keyof any,
-  //     params: item.routeParams
-  //   }));
+  const navigableItems = sectionData?.subSections && sectionData.subSections
+    .filter(item => !item.isExpandable)
+    .map(item => ({
+      id: item.id,
+      title: i18n.t(item.title),
+      route: 'SectionDetail',
+      params: {}
+      // route: (item.route || 'SectionDetail') as keyof any,
+      // params: item.routeParams
+    }));
 
 
   const getImagePath = (image: any): string => {
@@ -118,136 +116,87 @@ const SectionDetailPage = () => {
     return `Tipo desconocido: ${typeof image}`;
   };
 
-return (
-  <>TEST</>
-)
-//   return (
-//     <View style={styles.container}>
-//       <StatusBar 
-//         backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
-//         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
-//       />
-//       <HeaderWithBookmark 
-//           title={
-//             routeParams?.backTitle  == 'back_button'  || routeParams?.backTitle == 'symptom_management'
-//               ? i18n.t('back_button')
-//               : routeParams?.headerTitle == i18n.t('info_section_stis') 
-//                 ? i18n.t('i_had_unprotected_sex') 
-//                 : routeParams?.headerTitle == 'stis' 
-//                   ? i18n.t('nav_info')
-//                   : i18n.t(routeParams?.headerTitle)
-//           }
-//         bookmarkData={{
-//           title: routeParams?.backTitle && (routeParams?.backTitle != 'i_had_unprotected_sex' &&  routeParams?.headerTitle != 'learn_ec' && routeParams?.headerTitle != 'stis') 
-//             ? routeParams?.backTitle
-               
-//             : routeParams?.headerTitle == 'stis'
-//               ? routeParams?.headerTitle
-//               : routeParams?.headerTitle == 'learn_ec'
-//                 ? routeParams?.headerTitle
-//                 : 'nav_info',
-//           description: data.description || '',
-//           route: 'SectionDetail',
-//           params: {
-//             headerTitle: routeParams?.headerTitle
-//               ? routeParams?.backTitle == 'symptom_management' 
-//                  ? 'symptom_management'
-//                  : routeParams?.backTitle == 'menstruation_related_disorders'
-//                    ? 'menstruation_related_disorders'
-//                    : routeParams?.backTitle == 'menstruation_faqs'
-//                       ? 'menstruation_faqs'
-//                       : routeParams?.headerTitle == 'info_section_stis' 
-//                          ? 'i_had_unprotected_sex' 
-//                          : routeParams?.backTitle == 'learn_ec'
-//                            ? data.backTitle
-//                            : routeParams?.headerTitle
-//               : data.backTitle,
-//             backTitle: 'back_button',
-//             mainImage: getImagePath(data.mainImage),
-//             description: data.description,
-//             items: data.items,
-//           },
-//         }}
-//       />
+  return (
+    <View style={styles.container}>
+      <StatusBar 
+        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
+      />
+      <HeaderWithBookmark 
+          title={i18n.t(type)}
+        bookmarkData={
+          {
+          title: type,
+          description: sectionData?.description || '',
+          route: 'SectionDetail',
+          params: {
+            headerTitle: sectionData?.headerTitle,
+            backTitle: 'back_button',
+            mainImage: getImagePath(sectionData?.image),
+            description: sectionData?.description,
+            items: sectionData?.subSections,
+          },
+        }
+      } />
 
-//       <ScrollView 
-//         contentContainerStyle={styles.scrollContentContainer}
-//         showsVerticalScrollIndicator={false}
-//         bounces={true}
-//         alwaysBounceVertical={false}
-//         keyboardShouldPersistTaps="handled"
-//       >
-//         <View style={styles.content}>
-//           <Text style={styles.title}>
-//             {i18n.t( (
-//               routeParams?.headerTitle
-//                 ? routeParams?.backTitle == 'symptom_management' 
-//                   ? 'symptom_management'
-//                   : routeParams?.backTitle == 'menstruation_related_disorders'
-//                      ? 'menstruation_related_disorders'
-//                      : routeParams?.backTitle == 'menstruation_faqs'
-//                        ? 'menstruation_faqs'
-//                        : routeParams?.headerTitle == 'info_section_stis' 
-//                          ? 'i_had_unprotected_sex' 
-//                          : routeParams?.backTitle == 'stis'
-//                            ? 'stis'
-//                            : routeParams?.backTitle == 'learn_ec'
-//                             ? data.backTitle
-//                            : routeParams?.headerTitle
-//                 : data.backTitle
-//             ))
-//             }
-//           </Text>
+      <ScrollView 
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.content}>
+          <Text style={styles.title}>
+            {sectionData && i18n.t(sectionData.title)}
+          </Text>
 
-//           {data.mainImage && (
-//             <View style={styles.imageContainer}>
-//               <Image 
-//                 source={getImageRequire(getImagePath(data.mainImage))}
-//                 style={getImagePath(data.mainImage)?.includes('abortion_sec_1') 
-//                   ? styles.mainImageTwo 
-//                   : styles.mainImage
-//                 } 
-//               />
-//             </View>
-//           )}
+          {sectionData?.image && (
+            <View style={styles.imageContainer}>
+              <Image 
+                source={sectionData.image}
+                style={getImagePath(sectionData.image)?.includes('abortion_sec_1') 
+                  ? styles.mainImageTwo 
+                  : styles.mainImage
+                } 
+              />
+            </View>
+          )}
           
-//           {data.description && (
-//             <View style={styles.description}>
-//               <HtmlRender
-//                 htmlText={ i18n.t(data.description)}
-//               />
-//             </View>
-//           )}
+          {sectionData?.description && (
+            <View style={styles.description}>
+              <HtmlRender
+                htmlText={ i18n.t(sectionData.description)}
+              />
+            </View>
+          )}
+            {sectionData?.subSections && (
+              <AccordionList 
+                sections={sections || []} 
+                formatContent={formatTextWithBullets}
+                bookmarkData={{
+                  title: i18n.t(sectionData.title),
+                  description: sectionData.description || '',
+                  route: 'SectionDetail',
+                  params: {
+                    headerTitle: sectionData.headerTitle,
+                    backTitle: "back_button",
+                    mainImage: getImagePath(sectionData.image),
+                    description: sectionData.description,
+                    items: sectionData.subSections
+                  },
+                  // fromBookmark: sectionData?.fromBookmark,
+                  // expandedItemId: sectionData?.expandedItemId,
+                }}
+              />
+            )
+          }
+        </View>
+      </ScrollView>
+    </View>
+  );
+};
 
-//           {navigableItems.length > 0 ? (
-//             <NavigableItemList sections={navigableItems} />
-//           ) : (
-//             sections.length > 0 && (
-//               <AccordionList 
-//                 sections={sections} 
-//                 formatContent={formatTextWithBullets}
-//                 bookmarkData={{
-//                   title: data.backTitle,
-//                   description: data.description || '',
-//                   route: 'SectionDetail',
-//                   params: {
-//                     headerTitle: data.headerTitle,
-//                     backTitle: data.backTitle,
-//                     mainImage: getImagePath(data.mainImage),
-//                     description: data.description,
-//                     items: data.items
-//                   },
-//                   fromBookmark: routeParams?.fromBookmark,
-//                   expandedItemId: routeParams?.expandedItemId,
-//                 }}
-//               />
-//             )
-//           )}
-//         </View>
-//       </ScrollView>
-//     </View>
-//   );
-// };
 
 const styles = StyleSheet.create({
   container: {

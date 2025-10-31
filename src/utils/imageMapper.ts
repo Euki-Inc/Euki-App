@@ -40,7 +40,6 @@ export const imagePathToRequire: Record<string, any> = {
 };
 
 export const getImageRequire = (imagePath: string | any): any => {
-    console.log('imagePath', imagePath);
     if (typeof imagePath === 'string' && imagePath.includes('@/src/assets/images/')) {
         return imagePathToRequire[imagePath] || imagePath;
     }

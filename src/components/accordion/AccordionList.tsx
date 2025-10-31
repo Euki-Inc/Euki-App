@@ -1,3 +1,4 @@
+import { MenstruationKeys } from '@/src/data/menstruation-data';
 import React, { useEffect, useRef, useState } from 'react';
 import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
 import ExpandableItem from './Accordion';
@@ -5,7 +6,7 @@ import ExpandableItem from './Accordion';
 
 interface ExpandableSection {
     id: number;
-    title: string;
+    title: MenstruationKeys;
     content: string | string[];
 }
 

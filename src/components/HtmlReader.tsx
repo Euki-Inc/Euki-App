@@ -301,9 +301,10 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                 <Text
                     onPress={() => {
                         // Para enlaces <a> seguimos usando WebView (enlaces externos)
-                        (navigation as any).navigate('WebViewPage', {
-                            url: href,
-                        });
+                        console.log("WebViewPage open ", href);
+                        // (navigation as any).navigate('WebViewPage', {
+                        //     url: href,
+                        // });
                     }}
                     style={[styles.paragraphText, styles.link]}
                     key={index}

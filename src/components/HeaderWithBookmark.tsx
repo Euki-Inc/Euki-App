@@ -32,7 +32,7 @@ interface HeaderWithBookmarkProps {
     fromSearch?: boolean;
 }
 
-export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
+export const HeaderWithBookmark: React.FC<any> = ({
     title,
     bookmarkData,
     onBookmarkPress,
@@ -111,7 +111,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
                         ]}
                     >
                         <Text style={styles.titleText} numberOfLines={1} ellipsizeMode="tail">
-                            {fromSurvey ? 'Quiz' : fromSearch ? 'Back' : title}
+                            {fromSurvey ? 'Quiz' : fromSearch && 'Back'}
                         </Text>
                     </Pressable>
                 </View>

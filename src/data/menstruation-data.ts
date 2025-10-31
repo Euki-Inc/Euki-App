@@ -231,7 +231,7 @@ interface Section {
     title: MenstruationKeys;
     content: Array<Record<string, never>>;
     details?: {
-        title?: MenstruationKeys;
+        title: MenstruationKeys;
         sectionTitle?: MenstruationKeys;
         headerTitle?: MenstruationKeys;
         image?: any;
@@ -795,6 +795,7 @@ export const menstruationData: {
             details: {
                 title: 'symptom_management',
                 sectionTitle: 'symptom_management',
+                description: 'symptom_management_content',
                 headerTitle: 'menstruation',
                 image: require('@/src/assets/images/menstruacionIcon.png'),
                 subSections: [

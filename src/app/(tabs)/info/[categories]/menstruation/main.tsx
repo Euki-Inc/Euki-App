@@ -72,95 +72,39 @@ const MenstruationPage: React.FC = () => {
     const handleSectionPress = (sectionId: number) => {
         switch (sectionId) {
             case 1:
-              // router.navigate
               router.push('/(tabs)/info/[categories]/menstruation/menstrual-cycle');
-                // router.push('/info/[categories]/menstruation/menstrual-cycle');
                 console.log('navigate to MenstrualCycle');
-                // navigation.navigate('MenstrualCycle');
                 break;
             case 2:
                 console.log('navigate to MenstruationPeriods');
-                // navigation.navigate('MenstruationPeriods');
+                router.push('/(tabs)/info/[categories]/menstruation/first-last-period');
                 break;
             case 3:
                 console.log('navigate to MenstruationSurvey');
-                // navigation.navigate('MenstruationSurvey');
+                router.push('/(tabs)/info/[categories]/menstruation/survey');
                 break;
             case 4:
                 console.log('navigate to MenstrualProducts');
-                // navigation.navigate('MenstrualProducts');
+                router.push('/(tabs)/info/[categories]/menstruation/menstrual-products');
                 break;
             case 5:
                 console.log('navigate to SectionDetail');
-                // navigation.navigate('SectionDetail', {
-                //   headerTitle: 'menstruation',
-                //   backTitle: 'symptom_management',
-                //   mainImage: '@/assets/images/menstruacionIcon.png',
-                //   description: 'symptom_management_content',
-                //   items: menstruationData.sections[4].details?.subSections?.map(section => ({
-                //     id: section.id,
-                //     title: section.title,
-                //     content: section.content,
-                //     isExpandable: section.isExpandable
-                //   })) || []
-                // });
+                router.push('/(tabs)/info/[categories]/menstruation/symptom-management');
                 break;
             case 6:
                 console.log('navigate to SectionDetail');
-                // navigation.navigate('SectionDetail', {
-                //   headerTitle: 'menstruation',
-                //   backTitle: 'menstruation_related_disorders',
-                //   mainImage: '@/assets/images/menstruacionIcon.png',
-                //   description: 'menstruation_related_disorders_content',
-                //   items: menstruationData.sections[5].details?.subSections?.map(section => ({
-                //     id: section.id,
-                //     title: section.title,
-                //     content: section.content,
-                //     isExpandable: section.isExpandable,
-                //     titleKey: section.title,
-                //     contentKey: section.content
-                //   })) || []
-                // });
+                router.push('/(tabs)/info/[categories]/menstruation/menstruation-related-disorders');
                 break;
             case 7:
                 console.log('navigate to SectionDetail');
-                // navigation.navigate('SectionDetail', {
-                //   headerTitle: 'menstruation',
-                //   backTitle: 'menstruation_faqs',
-                //   mainImage: '@/assets/images/menstruacionIcon.png',
-                //   description: '',
-                //   items: menstruationData.sections[6].details?.subSections?.map(section => ({
-                //     id: section.id,
-                //     title: section.title,
-                //     content: section.content,
-                //     isExpandable: section.isExpandable,
-                //     titleKey: section.title,
-                //     contentKey: section.content
-                //   })) || []
-                // });
+                router.push('/(tabs)/info/[categories]/menstruation/faqs');
                 break;
             case 8:
                 console.log('navigate to ScreenInfo');
-                // navigation.navigate('ScreenInfo', {
-                //   headerTitle: 'resources',
-                //   backTitle: 'menstruation',
-                //   mainImage: '@/assets/images/menstruacionIcon.png',
-                //   description: 'menstruation_resources_content',
-                //   links: [
-                //     {
-                //     text: 'Planned Parenthood',
-                //     url: 'https://www.plannedparenthood.org/'
-                //     },
-                //     {
-                //     text: 'AMAZE',
-                //     url: 'https://www.amaze.com/'
-                //     }
-                // ]
-                // });
+                router.push('/(tabs)/info/[categories]/menstruation/resources');
                 break;
             default:
                 console.log('navigate to ComingSoon');
-            // navigation.navigate('ComingSoon');
         }
     };
 

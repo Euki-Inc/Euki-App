@@ -16,6 +16,7 @@ interface NavigableItemListProps {
   sections: NavigableSection[];
 }
 
+//TODO: WHAT IS THIS?? HOW IS THIS DIFFERENT FRON ACCORDION LIST??
 const NavigableItemList = ({ sections }: NavigableItemListProps) => {
   const navigation = useNavigation<NativeStackNavigationProp<any>>();
 
