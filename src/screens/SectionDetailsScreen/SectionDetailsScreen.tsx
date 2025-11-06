@@ -111,6 +111,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     return `Tipo desconocido: ${typeof image}`;
   };
   console.log("sections ", navigableItems)
+  console.log("sectionData ", sectionData?.image)
 
   return (
     <View style={styles.container}>
@@ -159,7 +160,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
             </View>
           )}
           
-          {sectionData?.description && (
+          {sectionData.description && (
             <View style={styles.description}>
               <HtmlRender
                 htmlText={i18n.t(sectionData.description)}
@@ -167,7 +168,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
             </View>
           )}
 
-          {navigableItems.length > 0 ? (
+          {navigableItems?.length > 0 ? (
             <NavigableItemList sections={navigableItems} />
           ) : (sectionData?.subSections && (
               <AccordionList 

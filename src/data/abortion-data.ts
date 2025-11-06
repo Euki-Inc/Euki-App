@@ -36,133 +36,114 @@ export const abortionData = {
           id: 2,
           title: 'abortion_faqs',
           isExpandable: false,
-          route: 'ScreenInfo',
-          routeParams: {
+          details: {
             headerTitle: 'abortion_faqs',
-            backTitle: 'nav_info',
-            mainImage: '@/src/assets/images/abortion_sec_1.png',
+            image: require('@/src/assets/images/abortion_sec_1.png'),
             description: 'abortion_faqs_content',
             source: 'National Abortion Federation', // TODO: Add translation
             links: [
               {
                 text: 'recursos',
-                internalRoute: {
-                  route: 'ScreenInfo',
-                  params: {
-                    headerTitle: 'sexuality_resources',
-                    backTitle: 'back_button',
-                    mainImage: '@/assets/images/menstruacionIcon.png',
-                    description: 'menstruation_resources_content',
-                    links: [
-                      {
-                        text: 'Alliance for Period Supplies',
-                        url: 'https://allianceforperiodsupplies.org/allied-programs/'
-                      },
-                      {
-                        text: 'Good Rx',
-                        url: 'https://www.goodrx.com/'
-                      },
-                      {
-                        text: 'Planned Parenthood',
-                        url: 'https://www.plannedparenthood.org/learn/health-and-wellness/menstruation/how-to-use-menstrual-hygiene-products'
-                      },
-                      {
-                        text: 'AMAZE',
-                        url: 'https://www.amaze.org/'
-                      }
-                    ],
-                    
-                  }
-                }
               }
             ],
-            items: [
-              {
-                id: 1,
-                title: 'abortion_faqs_subheading_1',
-                content: 'abortion_faqs_content_1',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'abortion_faqs_subheading_2',
-                content: 'abortion_faqs_content_2',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'abortion_faqs_subheading_3',
-                content: 'abortion_faqs_content_3',
-                isExpandable: true,
-              },
-              {
-                id: 4,
-                title: 'abortion_faqs_subheading_4',
-                content: 'abortion_faqs_content_4',
-                isExpandable: true,
-              },
-  
-              {
-                id: 5,
-                title: 'abortion_faqs_subheading_5',
-                content: 'abortion_faqs_content_5',
-                isExpandable: true,
-              },
-  
-              {
-                id: 6,
-                title: 'abortion_faqs_subheading_6',
-                content: 'abortion_faqs_content_6',
-                isExpandable: true,
-              },
-            ]
-  
           },
-          
+          items: [
+            {
+              id: 1,
+              title: 'abortion_faqs_subheading_1',
+              content: 'abortion_faqs_content_1',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'abortion_faqs_subheading_2',
+              content: 'abortion_faqs_content_2',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'abortion_faqs_subheading_3',
+              content: 'abortion_faqs_content_3',
+              isExpandable: true,
+            },
+            {
+              id: 4,
+              title: 'abortion_faqs_subheading_4',
+              content: 'abortion_faqs_content_4',
+              isExpandable: true,
+            },
+
+            {
+              id: 5,
+              title: 'abortion_faqs_subheading_5',
+              content: 'abortion_faqs_content_5',
+              isExpandable: true,
+            },
+
+            {
+              id: 6,
+              title: 'abortion_faqs_subheading_6',
+              content: 'abortion_faqs_content_6',
+              isExpandable: true,
+            },
+          ],
+          route: '/(tabs)/info/[categories]/abortion/abortion-faqs',
         },
         {
           id: 3,
           title: 'getting_care_clinic_title',
           isExpandable: false,
-          route: 'ScreenInfo',
+          route: '/(tabs)/info/[categories]/abortion/clinic-care',
+          details: {
+            headerTitle: 'getting_care_clinic_title',
+            image: require('@/src/assets/images/abortion_sec_1.png'),
+            // description: 'getting_care_clinic_content',
+            // source: 'National Abortion Federation', // TODO: Add translation
+            links: [
+              {
+                text: 'recursos',
+              }
+            ],
+          },
+          items: [
+            {
+              id: 1,
+              title: 'getting_care_clinic_subheading_1',
+              content: 'getting_care_clinic_content_1',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'getting_care_clinic_subheading_2',
+              content: 'getting_care_clinic_content_2',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'getting_care_clinic_subheading_3',
+              content: 'getting_care_clinic_content_3',
+              isExpandable: true,
+            },
+            {
+              id: 4,
+              title: 'getting_care_clinic_subheading_4',
+              content: 'getting_care_clinic_content_4',
+              isExpandable: true,
+            },
+            {
+              id: 5,
+              title: 'getting_care_clinic_subheading_5',
+              content: 'getting_care_clinic_content_5',
+              isExpandable: true,
+            },
+            
+
+          ],
           routeParams: {
             headerTitle: 'getting_care_clinic_title',
             backTitle: 'abortion',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
-            items: [
-              {
-                id: 1,
-                title: 'getting_care_clinic_subheading_1',
-                content: 'getting_care_clinic_content_1',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'getting_care_clinic_subheading_2',
-                content: 'getting_care_clinic_content_2',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'getting_care_clinic_subheading_3',
-                content: 'getting_care_clinic_content_3',
-                isExpandable: true,
-              },
-              {
-                id: 4,
-                title: 'getting_care_clinic_subheading_4',
-                content: 'getting_care_clinic_content_4',
-                isExpandable: true,
-              },
-              {
-                id: 5,
-                title: 'getting_care_clinic_subheading_5',
-                content: 'getting_care_clinic_content_5',
-                isExpandable: true,
-              },
-              
-  
-            ],
+
             links: [
               {
                 text: 'National Abortion Federation',
@@ -193,7 +174,18 @@ export const abortionData = {
           id: 4,
           title: 'telehealth',
           isExpandable: false,
-          route: 'ScreenInfo',
+          details: {
+            headerTitle: 'telehealth',
+            image: require('@/src/assets/images/abortion_sec_1.png'),
+            description: 'telehealth_content',
+            // source: 'National Abortion Federation', // TODO: Add translation
+            links: [
+              {
+                text: 'recursos',
+              },
+            ]
+          },
+          route: '/(tabs)/info/[categories]/abortion/telehealth',
           routeParams: {
             headerTitle: 'telehealth',
             backTitle: 'nav_info',
@@ -205,12 +197,12 @@ export const abortionData = {
           id: 5,
           title: 'self_managed_abortion_title',
           isExpandable: false,
-          route: 'ScreenInfo',
-          routeParams: {
+          route: '/(tabs)/info/[categories]/abortion/self-managed-abortion',
+          details: {
             headerTitle: 'self_managed_abortion_title',
-            backTitle: 'nav_info',
-            mainImage: '@/src/assets/images/abortion_sec_1.png',
+            image: require('@/src/assets/images/abortion_sec_1.png'),
             description: 'self_managed_abortion_content',
+            source: 'National Abortion Federation', // TODO: Add translation
             links: [
               {
                 text: 'línea directa de Repro Legal',
@@ -231,57 +223,23 @@ export const abortionData = {
               
               
             ]
+          },
+          routeParams: {
+            headerTitle: 'self_managed_abortion_title',
+            backTitle: 'nav_info',
+            mainImage: '@/src/assets/images/abortion_sec_1.png',
+            description: 'self_managed_abortion_content',
           }
         },
         {
           id: 6,
           title: 'abortion_stories_title',
           isExpandable: false,
-          route: 'ScreenInfo',
-          routeParams: {
+          route: '/(tabs)/info/[categories]/abortion/abortion-stories',
+          details: {
             headerTitle: 'abortion_stories_title',
-            backTitle: 'nav_info',
-            mainImage: '@/src/assets/images/abortion_sec_1.png',
-            description: 'abortion_stories_content',
-            items: [
-              {
-                id: 1,
-                title: 'abortion_story_1_title',
-                content: 'abortion_story_1_content',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'abortion_story_2_title',
-                content: 'abortion_story_2_content',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'abortion_story_3_title',
-                content: 'abortion_story_3_content',
-                isExpandable: true,
-              },
-              {
-                id: 4,
-                title: 'abortion_story_4_title',
-                content: 'abortion_story_4_content',
-                isExpandable: true,
-              },
-              {
-                id: 5,
-                title: 'abortion_story_5_title',
-                content: 'abortion_story_5_content',
-                isExpandable: true,
-              },
-              {
-                id: 6,
-                title: 'abortion_story_6_title',
-                content: 'abortion_story_6_content',
-                isExpandable: true,
-              },
-  
-            ],
+            image: require('@/src/assets/images/abortion_sec_1.png'),
+            description: 'abortion_stories_content',// TODO: Add translation
             links: [
               {
                 text: 'internet',
@@ -334,37 +292,81 @@ export const abortionData = {
               },
               
             ]
+          },
+          items: [
+            {
+              id: 1,
+              title: 'abortion_story_1_title',
+              content: 'abortion_story_1_content',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'abortion_story_2_title',
+              content: 'abortion_story_2_content',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'abortion_story_3_title',
+              content: 'abortion_story_3_content',
+              isExpandable: true,
+            },
+            {
+              id: 4,
+              title: 'abortion_story_4_title',
+              content: 'abortion_story_4_content',
+              isExpandable: true,
+            },
+            {
+              id: 5,
+              title: 'abortion_story_5_title',
+              content: 'abortion_story_5_content',
+              isExpandable: true,
+            },
+            {
+              id: 6,
+              title: 'abortion_story_6_title',
+              content: 'abortion_story_6_content',
+              isExpandable: true,
+            },
+
+          ],
+          routeParams: {
+            headerTitle: 'abortion_stories_title',
+            backTitle: 'nav_info',
+            mainImage: '@/src/assets/images/abortion_sec_1.png',
+            description: 'abortion_stories_content',
           }
         },
         {
           id: 7,
           title: 'payment_abortion',
           isExpandable: false,
-          route: 'ScreenInfo',
-          routeParams: {
+          route: '/(tabs)/info/[categories]/abortion/payment',
+          items: [
+            {
+              id: 1,
+              title: 'payment_subheading_1',
+              content: 'payment_content_1',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'payment_subheading_2',
+              content: 'payment_content_2',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'payment_subheading_3',
+              content: 'payment_content_3',
+              isExpandable: true,
+            }
+          ],
+          details: {
             headerTitle: 'payment_abortion',
-            backTitle: 'nav_info',
-            mainImage: '@/assets/images/abortion_sec_1.png',
-            items: [
-              {
-                id: 1,
-                title: 'payment_subheading_1',
-                content: 'payment_content_1',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'payment_subheading_2',
-                content: 'payment_content_2',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'payment_subheading_3',
-                content: 'payment_content_3',
-                isExpandable: true,
-              }
-            ],
+            image: require('@/src/assets/images/abortion_sec_1.png'), // TODO: Add translation
             links: [
               {
                 text: 'abortion fund',
@@ -394,64 +396,22 @@ export const abortionData = {
                 text: 'La Red Nacional de Fondos de Aborto',
                 url: 'https://www.abortionfunds.org/'
               },
-              
-              
-              
-              
-              
-              
-              
             ]
+          },
+          routeParams: {
+            headerTitle: 'payment_abortion',
+            backTitle: 'nav_info',
+            mainImage: '@/assets/images/abortion_sec_1.png',
           }
         },
         {
           id: 8,
           title: 'post_abortion_care',
           isExpandable: false,
-          route: 'ScreenInfo',
-          routeParams: {
+          route: '/(tabs)/info/[categories]/abortion/aftercare',
+          details: {
             headerTitle: 'post_abortion_care',
-            backTitle: 'nav_info',
-            mainImage: '@/assets/images/abortion_sec_1.png',
-            items: [
-              {
-                id: 1,
-                title: 'post_abortion_subheading_1',
-                content: 'post_abortion_content_1',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'post_abortion_subheading_2',
-                content: 'post_abortion_content_2',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'post_abortion_subheading_3',
-                content: 'post_abortion_content_3',
-                isExpandable: true,
-              },
-              {
-                id: 4,
-                title: 'post_abortion_subheading_4',
-                content: 'post_abortion_content_4',
-                isExpandable: true,
-              },
-              {
-                id: 5,
-                title: 'post_abortion_subheading_5',
-                content: 'post_abortion_content_5',
-                isExpandable: true,
-              },
-              {
-                id: 6,
-                title: 'post_abortion_subheading_6',
-                content: 'post_abortion_content_6',
-                isExpandable: true,
-              },
-  
-            ],
+            image: require('@/src/assets/images/abortion_sec_1.png'),
             links: [
               {
                 text: 'línea directa de abortos espontáneos',
@@ -493,61 +453,62 @@ export const abortionData = {
                 text: '1 in 3 campaign',
                 url: 'http://www.1in3campaign.org/'
               }
-              
-              
-              
-            ]
+            ],// TODO: Add translation
+          },
+          items: [
+            {
+              id: 1,
+              title: 'post_abortion_subheading_1',
+              content: 'post_abortion_content_1',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'post_abortion_subheading_2',
+              content: 'post_abortion_content_2',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'post_abortion_subheading_3',
+              content: 'post_abortion_content_3',
+              isExpandable: true,
+            },
+            {
+              id: 4,
+              title: 'post_abortion_subheading_4',
+              content: 'post_abortion_content_4',
+              isExpandable: true,
+            },
+            {
+              id: 5,
+              title: 'post_abortion_subheading_5',
+              content: 'post_abortion_content_5',
+              isExpandable: true,
+            },
+            {
+              id: 6,
+              title: 'post_abortion_subheading_6',
+              content: 'post_abortion_content_6',
+              isExpandable: true,
+            },
+
+          ],
+          routeParams: {
+            headerTitle: 'post_abortion_care',
+            backTitle: 'nav_info',
+            mainImage: '@/assets/images/abortion_sec_1.png',
           }
         },
         {
           id: 9,
           title: 'abortion_laws',
           isExpandable: false,
-          route: 'ScreenInfo',
-          routeParams: {
+          route: '/(tabs)/info/[categories]/abortion/abortion-laws',
+          details: {
             headerTitle: 'abortion_laws',
-            backTitle: 'nav_info',
-            mainImage: '@/assets/images/abortion_sec_1.png',
+            image: require('@/src/assets/images/abortion_sec_1.png'),
             description: 'abortion_laws_content',
-            source: 'If\/When\/How',
-            items: [
-              {
-                id: 1,
-                title: 'counseling requirements_dropdown',
-                content: 'counseling requirements_copy',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'judicial bypass_dropdown',
-                content: 'judicial bypass_copy',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'legal risk_dropdown',
-                content: 'Legal risk_copy',
-                isExpandable: true,
-              },
-              {
-                id: 4,
-                title: 'Parental involvement laws_dropdown',
-                content: 'Parental involvement laws_copy',
-                isExpandable: true,
-              },
-              {
-                id: 5,
-                title: 'waiting periods_dropdown',
-                content: 'waiting periods_copy',
-                isExpandable: true,
-              },
-              {
-                id: 6,
-                title: 'shield laws_dropdown',
-                content: 'shield laws_copy',
-                isExpandable: true,
-              }
-            ],
             links: [
               {
                 text: 'Center for Reproductive Rights',
@@ -581,309 +542,357 @@ export const abortionData = {
                 text: 'leyes de intervención de los padres',
                 url: 'https://www.reprolegalhelpline.org/abortion-laws-by-state/'
               },
-              
-  
             ]
+          },
+          items: [
+            {
+              id: 1,
+              title: 'counseling requirements_dropdown',
+              content: 'counseling requirements_copy',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'judicial bypass_dropdown',
+              content: 'judicial bypass_copy',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'legal risk_dropdown',
+              content: 'Legal risk_copy',
+              isExpandable: true,
+            },
+            {
+              id: 4,
+              title: 'Parental involvement laws_dropdown',
+              content: 'Parental involvement laws_copy',
+              isExpandable: true,
+            },
+            {
+              id: 5,
+              title: 'waiting periods_dropdown',
+              content: 'waiting periods_copy',
+              isExpandable: true,
+            },
+            {
+              id: 6,
+              title: 'shield laws_dropdown',
+              content: 'shield laws_copy',
+              isExpandable: true,
+            }
+          ],
+          routeParams: {
+            headerTitle: 'abortion_laws',
+            backTitle: 'nav_info',
+            mainImage: '@/assets/images/abortion_sec_1.png',
+            description: 'abortion_laws_content',
+            source: 'If\/When\/How',
           }
         },
         {
           id: 10,
           title: 'resources_title',
           isExpandable: false,
-          route: 'ScreenInfo',
+          route: '/(tabs)/info/[categories]/abortion/resources',
+          details: {
+            headerTitle: 'resources_title',
+            image: require('@/src/assets/images/abortion_sec_1.png'),
+            description: 'resources_description',
+            links: [
+              {
+               text: 'I Need an A',
+               url: 'https://www.ineedana.org/'
+              },
+              {
+               text: 'I Need an A',
+               url: 'https://www.ineedana.org/'
+              },
+              {
+               text: 'SASS',
+               url: 'https://abortionpillinfo.org/'
+              },
+              {
+               text: 'How to Use the Abortion Pill',
+               url: 'https://abortionpillinfo.org/'
+              },
+              {
+               text: 'Women Help Women',
+               url: 'https://www.womenhelp.org/'
+              },
+              {
+               text: 'Women on Web',
+               url: 'https://www.womenonwaves.org/'
+              },
+              {
+               text: 'Aid Access',
+               url: 'https://www.aidaccess.org/'
+              },
+              {
+               text: 'Repro Legal Helpline',
+               url: 'https://www.reprolegalhelpline.org/'
+              },
+              {
+               text: 'Miscarriage and Abortion Hotline',
+               url: 'https://mahotline.org/'
+              },
+              {
+               text: 'World Health Organization',
+               url: 'https://www.who.int/'
+              },
+              {
+               text: "Reddit's abortion forum",
+               url: 'https://www.reddit.com/r/Abortion/'
+              },
+              {
+               text: "Online Abortion Resource Support",
+               url: 'https://www.abortionsquad.org/'
+              },
+              {
+               text: 'Abortion on Demand',
+               url: 'https://www.abortionondemand.org/'
+              },
+              {
+               text: 'Abortion Care Network',
+               url: 'https://www.abortioncarenetwork.org/'
+              },
+              {
+               text: 'National Abortion Federation',
+               url: 'https://www.prochoice.org/'
+              },
+              {
+               text: 'National Network of Abortion Funds',
+               url: 'https://www.abortionfunds.org/'
+              },
+              {
+               text: 'Planned Parenthood',
+               url: 'https://www.plannedparenthood.org/'
+              },
+              {
+               text: 'Nurses for Sexual and Reproductive Health',
+               url: 'https://www.nsrh.org/'
+              },
+              {
+               text: 'Physicians for Reproductive Health',
+               url: 'https://www.prh.org/'
+              },
+              {
+               text: 'Reproductive Health Access Project',
+               url: 'https://www.reproductiveaccess.org/'
+              },
+              {
+               text: 'AVOW Texas',
+               url: 'https://www.avowtexas.org/'
+              },
+              {
+               text: 'Black Women for Wellness',
+               url: 'https://www.bwwla.org/'
+              },
+              {
+               text: 'Black Women\'s Health Imperative',
+               url: 'https://www.bwhi.org/'
+              },
+              {
+               text: 'Bold Futures',
+               url: 'https://www.boldfutures.org/'
+              },
+              {
+               text: 'California Latinas for Reproductive Justice',
+               url: 'https://www.californialatinas.org/'
+              },
+              {
+               text: 'Colorado Organization for Latina Opportunity and Reproductive Rights',
+               url: 'https://www.coloradolatina.org/'
+              },
+              {
+               text: 'Forward Together',
+               url: 'https://www.forwardtogether.org/'
+              },
+              {
+               text: 'Holler Health Justice',
+               url: 'https://www.hollerhealthjustice.org/'
+              },
+              {
+               text: 'Illinois Caucus for Adolescent Health (ICAH)',
+               url: 'https://www.ICAH.org/'
+              },
+              {
+               text: 'Indigenous Women Rising',
+               url: 'https://www.iwrising.org/'
+              },
+              {
+               text: "In Our Own Voice: National Black Women's Reproductive Justice Agenda",
+               url: 'https://www.blackrj.org/'
+              },
+              {
+               text: "National Asian Pacific American Women's Forum",
+               url: 'https://www.nawapawf.org/'
+              },
+              {
+               text: 'National Latina Institute for Reproductive Health',
+               url: 'https://www.latinainstitute.org/'
+              },
+              {
+               text: 'New Voices for Reproductive Justice',
+               url: 'https://www.newvoicesrj.org/'
+              },
+              {
+               text: 'Our Justice',
+               url: 'https://www.ourjustice.net/'
+              },
+              {
+               text: 'ReproAction',
+               url: 'https://www.reproaction.org/'
+              },
+              {
+               text: 'Shero Mississippi',
+               url: 'https://www.sheroms.org/'
+              },
+              {
+               text: 'SisterLove',
+               url: 'https://www.sisterlove.org/'
+              },
+              {
+               text: 'Sister Reach',
+               url: 'https://www.sisterreach-tn.org/'
+              },
+              {
+               text: 'SisterSong: Women of Color Reproductive Justice Collective',
+               url: 'https://www.sistersong.net/'
+              },
+              {
+               text: 'SPARK: Reproductive Justice NOW',
+               url: 'https://www.sparkrj.org/'
+              },
+             {
+               text: 'We Testify',
+               url: 'https://www.wetestify.org/'
+             },
+             {
+               text: 'ACLU',
+               url: 'https://www.aclu.org/'
+             },
+             {
+               text: 'Center for Reproductive Rights',
+               url: 'https://www.reproductiverights.org/'
+             },
+             {
+               text: 'If\/When\/How',
+               url: 'https://www.ifwhenhow.org/'
+             },
+             {
+               text: 'Jane\'s Due Process',
+               url: 'https://www.janestdueprocess.org/'
+             },
+             {
+               text: 'Pregnancy Justice',
+               url: 'https://www.pregnancyjusticeus.org/'
+             },
+             {
+               text: 'NARAL',
+               url: 'https://www.reproductivefreedomforall.org/'
+             },
+             {
+               text: 'Advancing New Standards in Reproductive Health (ANSIRH)',
+               url: 'https://www.ansirh.org/'
+             },
+             {
+               text: 'Guttmacher Institute',
+               url: 'https://www.guttmacher.org/'
+             },
+             {
+               text: 'Gynuity Health Projects',
+               url: 'https://www.gynuity.org/'
+             },
+             {
+               text: 'Ibis Reproductive Health',
+               url: 'https://www.ibisreproductivehealth.org/'
+             },
+             {
+               text: 'Ipas',
+               url: 'https://www.ipas.org/'
+             },
+             {
+               text: 'All-Options Talkline',
+               url: 'https://www.all-options.org/find-support/talkline/'
+             },
+             {
+               text: 'Emotional and Spiritual Resolution After an Abortion',
+               url: 'http://pregnancyoptions.info/emotional&spiritual.htm'
+             },
+             {
+               text: 'Healthy Coping After an Abortion',
+               url: 'https://allentownwomenscenter.com/wp-content/uploads/2018/02/Healthy-Coping-After-Abortion.pdf'
+             },
+             {
+               text: 'Ending a Wanted Pregnancy',
+               url: 'http://endingawantedpregnancy.com/'
+             },
+             {
+               text: 'You Are Not Alone',
+               url: 'https://www.catholicsforchoice.org/wp-content/uploads/2015/04/2015_YouAreNotAlone.pdf'
+             },
+             {
+               text: 'this list of post-abortion support referrals',
+               url: 'https://static1.squarespace.com/static/599c9a3d6f4ca3531892d817/t/5a22df5a652deacb4188ced5/1512234843738/OurJustice_Post-Abortion+Support+Resources.pdf'
+             },
+             {
+               text: 'lista de referencias de apoyo post-aborto',
+               url: 'https://static1.squarespace.com/static/599c9a3d6f4ca3531892d817/t/5a22df5a652deacb4188ced5/1512234843738/OurJustice_Post-Abortion+Support+Resources.pdf'
+             },
+             {
+               text: 'Our Justice',
+               url: 'https://www.ourjustice.net/'
+             }
+             ]
+          },
+          items: [
+            {
+              id: 1,
+              title: 'resources_subheading_1',
+              content: 'resources_content_1',
+              isExpandable: true,
+            },
+            {
+              id: 2,
+              title: 'resources_subheading_2',
+              content: 'resources_content_2',
+              isExpandable: true,
+            },
+            {
+              id: 3,
+              title: 'resources_subheading_3',
+              content: 'resources_content_3',
+              isExpandable: true,
+            },
+
+            {
+              id: 4,
+              title: 'resources_subheading_4',
+              content: 'resources_content_4',
+              isExpandable: true,
+            },
+
+            {
+              id: 5,
+              title: 'resources_subheading_5',
+              content: 'resources_content_5',
+              isExpandable: true,
+            },
+
+            {
+              id: 6,
+              title: 'resources_subheading_6',
+              content: 'resources_content_6',
+              isExpandable: true,
+            },
+            
+          ],
           routeParams: {
             headerTitle: 'resources_title',
             backTitle: 'nav_info',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
             description: 'resources_description',
-            items: [
-              {
-                id: 1,
-                title: 'resources_subheading_1',
-                content: 'resources_content_1',
-                isExpandable: true,
-              },
-              {
-                id: 2,
-                title: 'resources_subheading_2',
-                content: 'resources_content_2',
-                isExpandable: true,
-              },
-              {
-                id: 3,
-                title: 'resources_subheading_3',
-                content: 'resources_content_3',
-                isExpandable: true,
-              },
-  
-              {
-                id: 4,
-                title: 'resources_subheading_4',
-                content: 'resources_content_4',
-                isExpandable: true,
-              },
-  
-              {
-                id: 5,
-                title: 'resources_subheading_5',
-                content: 'resources_content_5',
-                isExpandable: true,
-              },
-  
-              {
-                id: 6,
-                title: 'resources_subheading_6',
-                content: 'resources_content_6',
-                isExpandable: true,
-              },
-              
-            ],
-            links: [
-             {
-              text: 'I Need an A',
-              url: 'https://www.ineedana.org/'
-             },
-             {
-              text: 'I Need an A',
-              url: 'https://www.ineedana.org/'
-             },
-             {
-              text: 'SASS',
-              url: 'https://abortionpillinfo.org/'
-             },
-             {
-              text: 'How to Use the Abortion Pill',
-              url: 'https://abortionpillinfo.org/'
-             },
-             {
-              text: 'Women Help Women',
-              url: 'https://www.womenhelp.org/'
-             },
-             {
-              text: 'Women on Web',
-              url: 'https://www.womenonwaves.org/'
-             },
-             {
-              text: 'Aid Access',
-              url: 'https://www.aidaccess.org/'
-             },
-             {
-              text: 'Repro Legal Helpline',
-              url: 'https://www.reprolegalhelpline.org/'
-             },
-             {
-              text: 'Miscarriage and Abortion Hotline',
-              url: 'https://mahotline.org/'
-             },
-             {
-              text: 'World Health Organization',
-              url: 'https://www.who.int/'
-             },
-             {
-              text: "Reddit's abortion forum",
-              url: 'https://www.reddit.com/r/Abortion/'
-             },
-             {
-              text: "Online Abortion Resource Support",
-              url: 'https://www.abortionsquad.org/'
-             },
-             {
-              text: 'Abortion on Demand',
-              url: 'https://www.abortionondemand.org/'
-             },
-             {
-              text: 'Abortion Care Network',
-              url: 'https://www.abortioncarenetwork.org/'
-             },
-             {
-              text: 'National Abortion Federation',
-              url: 'https://www.prochoice.org/'
-             },
-             {
-              text: 'National Network of Abortion Funds',
-              url: 'https://www.abortionfunds.org/'
-             },
-             {
-              text: 'Planned Parenthood',
-              url: 'https://www.plannedparenthood.org/'
-             },
-             {
-              text: 'Nurses for Sexual and Reproductive Health',
-              url: 'https://www.nsrh.org/'
-             },
-             {
-              text: 'Physicians for Reproductive Health',
-              url: 'https://www.prh.org/'
-             },
-             {
-              text: 'Reproductive Health Access Project',
-              url: 'https://www.reproductiveaccess.org/'
-             },
-             {
-              text: 'AVOW Texas',
-              url: 'https://www.avowtexas.org/'
-             },
-             {
-              text: 'Black Women for Wellness',
-              url: 'https://www.bwwla.org/'
-             },
-             {
-              text: 'Black Women\'s Health Imperative',
-              url: 'https://www.bwhi.org/'
-             },
-             {
-              text: 'Bold Futures',
-              url: 'https://www.boldfutures.org/'
-             },
-             {
-              text: 'California Latinas for Reproductive Justice',
-              url: 'https://www.californialatinas.org/'
-             },
-             {
-              text: 'Colorado Organization for Latina Opportunity and Reproductive Rights',
-              url: 'https://www.coloradolatina.org/'
-             },
-             {
-              text: 'Forward Together',
-              url: 'https://www.forwardtogether.org/'
-             },
-             {
-              text: 'Holler Health Justice',
-              url: 'https://www.hollerhealthjustice.org/'
-             },
-             {
-              text: 'Illinois Caucus for Adolescent Health (ICAH)',
-              url: 'https://www.ICAH.org/'
-             },
-             {
-              text: 'Indigenous Women Rising',
-              url: 'https://www.iwrising.org/'
-             },
-             {
-              text: "In Our Own Voice: National Black Women's Reproductive Justice Agenda",
-              url: 'https://www.blackrj.org/'
-             },
-             {
-              text: "National Asian Pacific American Women's Forum",
-              url: 'https://www.nawapawf.org/'
-             },
-             {
-              text: 'National Latina Institute for Reproductive Health',
-              url: 'https://www.latinainstitute.org/'
-             },
-             {
-              text: 'New Voices for Reproductive Justice',
-              url: 'https://www.newvoicesrj.org/'
-             },
-             {
-              text: 'Our Justice',
-              url: 'https://www.ourjustice.net/'
-             },
-             {
-              text: 'ReproAction',
-              url: 'https://www.reproaction.org/'
-             },
-             {
-              text: 'Shero Mississippi',
-              url: 'https://www.sheroms.org/'
-             },
-             {
-              text: 'SisterLove',
-              url: 'https://www.sisterlove.org/'
-             },
-             {
-              text: 'Sister Reach',
-              url: 'https://www.sisterreach-tn.org/'
-             },
-             {
-              text: 'SisterSong: Women of Color Reproductive Justice Collective',
-              url: 'https://www.sistersong.net/'
-             },
-             {
-              text: 'SPARK: Reproductive Justice NOW',
-              url: 'https://www.sparkrj.org/'
-             },
-            {
-              text: 'We Testify',
-              url: 'https://www.wetestify.org/'
-            },
-            {
-              text: 'ACLU',
-              url: 'https://www.aclu.org/'
-            },
-            {
-              text: 'Center for Reproductive Rights',
-              url: 'https://www.reproductiverights.org/'
-            },
-            {
-              text: 'If\/When\/How',
-              url: 'https://www.ifwhenhow.org/'
-            },
-            {
-              text: 'Jane\'s Due Process',
-              url: 'https://www.janestdueprocess.org/'
-            },
-            {
-              text: 'Pregnancy Justice',
-              url: 'https://www.pregnancyjusticeus.org/'
-            },
-            {
-              text: 'NARAL',
-              url: 'https://www.reproductivefreedomforall.org/'
-            },
-            {
-              text: 'Advancing New Standards in Reproductive Health (ANSIRH)',
-              url: 'https://www.ansirh.org/'
-            },
-            {
-              text: 'Guttmacher Institute',
-              url: 'https://www.guttmacher.org/'
-            },
-            {
-              text: 'Gynuity Health Projects',
-              url: 'https://www.gynuity.org/'
-            },
-            {
-              text: 'Ibis Reproductive Health',
-              url: 'https://www.ibisreproductivehealth.org/'
-            },
-            {
-              text: 'Ipas',
-              url: 'https://www.ipas.org/'
-            },
-            {
-              text: 'All-Options Talkline',
-              url: 'https://www.all-options.org/find-support/talkline/'
-            },
-            {
-              text: 'Emotional and Spiritual Resolution After an Abortion',
-              url: 'http://pregnancyoptions.info/emotional&spiritual.htm'
-            },
-            {
-              text: 'Healthy Coping After an Abortion',
-              url: 'https://allentownwomenscenter.com/wp-content/uploads/2018/02/Healthy-Coping-After-Abortion.pdf'
-            },
-            {
-              text: 'Ending a Wanted Pregnancy',
-              url: 'http://endingawantedpregnancy.com/'
-            },
-            {
-              text: 'You Are Not Alone',
-              url: 'https://www.catholicsforchoice.org/wp-content/uploads/2015/04/2015_YouAreNotAlone.pdf'
-            },
-            {
-              text: 'this list of post-abortion support referrals',
-              url: 'https://static1.squarespace.com/static/599c9a3d6f4ca3531892d817/t/5a22df5a652deacb4188ced5/1512234843738/OurJustice_Post-Abortion+Support+Resources.pdf'
-            },
-            {
-              text: 'lista de referencias de apoyo post-aborto',
-              url: 'https://static1.squarespace.com/static/599c9a3d6f4ca3531892d817/t/5a22df5a652deacb4188ced5/1512234843738/OurJustice_Post-Abortion+Support+Resources.pdf'
-            },
-            {
-              text: 'Our Justice',
-              url: 'https://www.ourjustice.net/'
-            }
-            ]
           }
         }
       ]
@@ -901,6 +910,7 @@ export const abortionData = {
                   headerTitle: 'medication_abortion_101_title',
                   image: require('@/src/assets/images/medication_abortion.png'),
                   description: 'medication_abortion_101_content',
+                  cards: true,
                 },
                 items: [
                   {
@@ -953,6 +963,12 @@ export const abortionData = {
                 description: 'suction_abortion_content',
                 source: 'NATIONAL ABORTION FEDERATION',
                 cardsTwo: true,
+                details: {
+                  headerTitle: 'suction_abortion_title',
+                  image: require('@/src/assets/images/procedural_abortion.png'),
+                  description: 'suction_abortion_content',
+
+                },
                 items: [
                   {
                     id: 1,

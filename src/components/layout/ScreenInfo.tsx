@@ -1,5 +1,5 @@
 import React, { JSX, useRef } from 'react';
-import { Image, Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 // import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import ExpandableItemList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
@@ -72,7 +72,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
 
   //TODO: add logic to get items
   const items:any = data.items || [];
-
+  console.log("items ", data.items)
 
   const handleLinkPress = (link: LinkType) => {
     if (link.internalRoute) {
@@ -353,6 +353,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
     }
   };
 
+
   const getImagePath = (image: any): string | undefined => {
     if (!image) return undefined;
     if (typeof image === 'number') {
@@ -361,11 +362,8 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
     return image;
   };
 
-//   return (
-//     <>
-//     <Text>TESTING</Text>
-//     </>
-//   ) 
+  // console.log("IMAGE ", data?.details?.image.includes('abortion_sec_1') )
+
 
   return (
     <View style={styles.container}>
@@ -380,9 +378,9 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             // backTitle: data?.details?.backTitle,
             mainImage: data?.details?.image ? getImagePath(data?.details?.image) : undefined,
             description: data?.details?.description,
-            // source: data?.details?.source,
+            source: data?.details?.source,
             links: data?.details?.resources?.map(resource => resource.links),
-            // boldTexts: data?.details?.boldTexts || [],
+            boldTexts: data?.details?.boldTexts || [],
             items: data?.details?.subSections?.map(item => ({
               ...item,
               title: item.title,
@@ -410,11 +408,12 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             <View style={styles.imageContainer}>
               <Image 
                 source={data?.details?.image}
-                style={
-                  getImagePath(data?.details?.image)?.includes('abortion_sec_1') 
-                    ? styles.mainImageTwo 
-                    : styles.mainImage
-                } 
+                // style={
+                //   getImagePath(data?.details?.image)?.includes('abortion_sec_1') 
+                //     ? styles.mainImageTwo 
+                //     : styles.mainImage
+                // } 
+                style={styles.mainImageTwo}
               />
             </View>
           )}
@@ -425,71 +424,73 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             />
           )}
 
-          {/* {source && (
+          {data?.details?.source && (
             <Text style={styles.sourceText}>
-              {currentLanguage === 'en' ? 'Source' : 'Fuente'}: {source}
+              {i18n.locale === 'en' ? 'Source' : 'Fuente'}: {data?.details?.source}
             </Text>
-          )} */}
+          )}
 
-          {/* <View style={styles.sourceContainer}></View> */}
+          <View style={styles.sourceContainer}></View>
 
-          {/* {cards && (
+          {data?.details?.cards && (
             <View style={styles.cardsContainer}>
             
             <Pressable style={styles.card} onPress={() => {
-              navigation.push('Medinfo', {
-                title: 'mife_miso_12_weeks',
-                text1: 'mife_miso_12_text_1',
-                text2: 'mife_miso_12_text_2',
-                text3: 'mife_miso_12_text_3',
-                text4: 'mife_miso_12_text_4',
-                text5: 'mife_miso_12_text_5',
-                text6: 'mife_miso_12_text_6',
-                text7: 'mife_miso_12_text_7',
-                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-                image1: '@/assets/images/miso1.png',
-                image2: '@/assets/images/miso2.png',
-                image3: '@/assets/images/miso3.png',
-                image4: '@/assets/images/miso4.png',
-                image5: '@/assets/images/miso5.png',
-                image6: '@/assets/images/miso6.png',
-                buttonText: getTranslation(translations, 'set_reminders'),
-              });
+              // navigation.push('Medinfo', {
+              //   title: 'mife_miso_12_weeks',
+              //   text1: 'mife_miso_12_text_1',
+              //   text2: 'mife_miso_12_text_2',
+              //   text3: 'mife_miso_12_text_3',
+              //   text4: 'mife_miso_12_text_4',
+              //   text5: 'mife_miso_12_text_5',
+              //   text6: 'mife_miso_12_text_6',
+              //   text7: 'mife_miso_12_text_7',
+              //   source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+              //   image1: '@/assets/images/miso1.png',
+              //   image2: '@/assets/images/miso2.png',
+              //   image3: '@/assets/images/miso3.png',
+              //   image4: '@/assets/images/miso4.png',
+              //   image5: '@/assets/images/miso5.png',
+              //   image6: '@/assets/images/miso6.png',
+              //   buttonText: getTranslation(translations, 'set_reminders'),
+              // }
+            // );
+            console.log("Pressed somehting here")
             }}>
               <Image 
-                source={getImageRequire('@/assets/images/two_pen.png')}
+                source={require('@/src/assets/images/two_pen.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{getTranslation(translations, 'mife_miso')}</Text>
+              <Text style={styles.cardTitle}>{i18n.t('mife_miso')}</Text>
             </Pressable>
             <Pressable style={styles.card} onPress={() => {
-              navigation.push('MedinfoDetail', {
-                title: 'misoprostol_12_weeks',
-                text1: 'misoprostol_12_text_1',
-                text2: 'misoprostol_12_text_2',
-                text3: 'misoprostol_12_text_3',
-                text4: 'misoprostol_12_text_4',
-                text5: 'misoprostol_12_text_5',
-                text6: 'misoprostol_12_text_6',
-                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-                image1: '@/src/assets/images/miso3.png',
-                image2: '@/src/assets/images/miso4.png',
-                image3: '@/src/assets/images/miso3.png',
-                image4: '@/src/assets/images/miso5.png',
-                image5: '@/src/assets/images/miso6.png',
-                buttonText: getTranslation(translations, 'set_reminders'),
-              });
+              // navigation.push('MedinfoDetail', {
+              //   title: 'misoprostol_12_weeks',
+              //   text1: 'misoprostol_12_text_1',
+              //   text2: 'misoprostol_12_text_2',
+              //   text3: 'misoprostol_12_text_3',
+              //   text4: 'misoprostol_12_text_4',
+              //   text5: 'misoprostol_12_text_5',
+              //   text6: 'misoprostol_12_text_6',
+              //   source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+              //   image1: '@/src/assets/images/miso3.png',
+              //   image2: '@/src/assets/images/miso4.png',
+              //   image3: '@/src/assets/images/miso3.png',
+              //   image4: '@/src/assets/images/miso5.png',
+              //   image5: '@/src/assets/images/miso6.png',
+              //   buttonText: getTranslation(translations, 'set_reminders'),
+              // });
             }}>
               <Image 
-                source={getImageRequire('@/src/assets/images/one_pen.png')}
+                source={require('@/src/assets/images/one_pen.png')}
                 style={styles.cardImageTwo}
               />
-              <Text style={styles.cardTitle}>{getTranslation(translations, 'miso' )}</Text>
+              <Text style={styles.cardTitle}>{i18n.t('miso')}</Text>
             </Pressable>
           </View>
-          ) */}
+          )
 
-          {/* } */}
+          }
 
           {/* {cardsTwo && (
             <View style={styles.cardsContainer}>

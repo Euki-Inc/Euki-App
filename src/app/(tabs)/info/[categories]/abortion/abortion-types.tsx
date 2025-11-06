@@ -45,78 +45,14 @@ const AbortionTypesPage = () => {
           
           <Text style={styles.description}>{i18n.t('abortion_types_content')}</Text>
           <View style={styles.cardsContainer}>
-            <Pressable style={styles.card} onPress={() => {
-                router.push('/(tabs)/info/[categories]/abortion/medication-abortion');
-        }}>
+            <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/medication-abortion')}>
               <Image
                 source={require('@/src/assets/images/medication_abortion.png')}
                 style={styles.cardImage}
               />
               <Text style={styles.cardTitle}>{i18n.t('medication_abortion_101_title')}</Text>
             </Pressable>
-            <Pressable style={styles.card} onPress={() => {
-                console.log("Pressed procedural abortion")
-            //   navigation.push('ScreenInfo', {
-            //     headerTitle: 'suction_abortion_title',
-            //     backTitle: 'abortion_types',
-            //     mainImage: '@/assets/images/procedural_abortion.png',
-            //     description: 'suction_abortion_content',
-            //     source: 'NATIONAL ABORTION FEDERATION',
-            //     cardsTwo: true,
-            //     items: [
-            //       {
-            //         id: 1,
-            //         title: 'what_will_be_like',
-            //         isExpandable: true,
-            //         content: 'procedural_abortion_what will it be like_new combined'
-            //       },
-            //       {
-            //         id: 2,
-            //         title: 'suction_abortion_subheading_3',
-            //         isExpandable: true,
-            //         content: 'suction_abortion_content_3'
-            //       }
-            //     ],
-            //     links: [
-            //       {
-            //         text: 'There are many reasons people seek abortions',
-            //         url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-            //       },
-            //       {
-            //         text: 'muchas razones por las que algunas personas solicitan servicios de aborto',
-            //         url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-            //       },
-            //       {
-            //         text: 'Abortions after 12 weeks',
-            //         url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-            //       },
-            //       {
-            //         text: 'Los abortos después de la semana 12',
-            //         url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-            //       },
-            //       {
-            //         text: 'National Abortion Federation',
-            //         url: 'https://prochoice.org/patients/find-a-provider/'
-            //       },
-            //       {
-            //         text: 'Federación Nacional del Aborto',
-            //         url: 'https://prochoice.org/patients/find-a-provider/'
-            //       },
-            //       {
-            //         text: 'fondos para abortos',
-            //         url: 'https://abortionfunds.org/'
-            //       },
-            //       {
-            //         text: 'abortion funds',
-            //         url: 'https://abortionfunds.org/'
-            //       },
-            //       {
-            //         text: 'Later Abortion Initiative.',
-            //         url: 'https://abortionfunds.org/'
-            //       }
-            //     ]
-            //   });
-            }}>
+            <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/procedural-abortion')}>
               <Image
                 source={require('@/src/assets/images/procedural_abortion.png')}
                 style={styles.cardImage}
