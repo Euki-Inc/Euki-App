@@ -6,7 +6,6 @@ import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
-import { menstruationData } from '@/src/data/menstruation-data';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
 import { getLocales } from 'expo-localization';
@@ -46,10 +45,7 @@ interface ScreenInfoParams {
   expandedItemId?: string;
 }
 
-// type Props = NativeStackScreenProps<any, 'ScreenInfo'>;
-
-export const ScreenInfoPage = ({type}: {type: string}) => {
-//   const { translations } = useContext(LocalizationContext);
+export const ScreenInfoPage = ({data}: {data: any}) => {
 //   const { 
 //     headerTitle, 
 //     backTitle, 
@@ -63,20 +59,19 @@ export const ScreenInfoPage = ({type}: {type: string}) => {
 //     cardsTwo = false,
 //     expandedItemId = ''
 //   }: ScreenInfoParams = route.params;
-//   const currentLanguage = translations.getLanguage();
+
   const scrollViewRef = useRef<ScrollView>(null);
-//   const routeParams = route.params as any;
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
   
   //TODO: in the future, addd logic to get miscarriage_faqs and other screen data
-  const data = menstruationData.sections.find(section => section.title === type);
+  // const data = menstruationData.sections.find(section => section.title === type);
   console.log('data ScreenInfoPage', data);
   const getLinks = () => data?.details?.resources?.flatMap(r => r.links) ?? [];
   const links = getLinks();
 
   //TODO: add logic to get items
-  const items:any = [];
+  const items:any = data.items || [];
 
 
   const handleLinkPress = (link: LinkType) => {
@@ -261,8 +256,8 @@ export const ScreenInfoPage = ({type}: {type: string}) => {
           <ExpandableItemList 
             sections={expandableItems.map(item => ({
               id: item.id,
-              title: item.title,
-              content: item.content || ''
+              title: i18n.t(item.title),
+              content: i18n.t(item.content || '')
             }))}
             formatContent={formatTextWithBullets}
             onItemLayout={handleItemLayout}
@@ -296,6 +291,7 @@ export const ScreenInfoPage = ({type}: {type: string}) => {
           <NavigableItemList 
             sections={navigableItems.map(item => ({
               id: item.id,
+              // title: item.title,
               title: i18n.t(item.title),
               route: item.route || 'ScreenInfo',
               params: {

@@ -735,11 +735,10 @@ export default function InfoScreen() {
 
         if (itemId === 1) {
             console.log('Navigating to Menstruation');
-            router.push('/(tabs)/info/[categories]/menstruation/main');
-            // navigation.navigate('Menstruation');
+            router.push('/(tabs)/info/[categories]/menstruation');
         } else if (itemId === 2) {
             console.log('Navigating to Abortion');
-            // navigation.navigate('AbortionSection');
+            router.push('/(tabs)/info/[categories]/abortion');
         } else if (itemId === 3) {
             console.log('Navigating to Contraception');
             // navigation.navigate('Contraception');

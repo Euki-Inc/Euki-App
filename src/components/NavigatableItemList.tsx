@@ -1,9 +1,7 @@
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import NavigableItem from '@/src/components/NavigatableItem';
+import { router } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-// import { AppRootShema } from '@/schemas/appRouterShemas';
-import NavigableItem from '@/src/components/NavigatableItem';
 
 interface NavigableSection {
   id: number;
@@ -18,11 +16,12 @@ interface NavigableItemListProps {
 
 //TODO: WHAT IS THIS?? HOW IS THIS DIFFERENT FRON ACCORDION LIST??
 const NavigableItemList = ({ sections }: NavigableItemListProps) => {
-  const navigation = useNavigation<NativeStackNavigationProp<any>>();
+  // const navigation = useNavigation<NativeStackNavigationProp<any>>();
 
   const handleItemPress = (section: NavigableSection) => {
     if (section.route) {
-      navigation.push(section.route as any, section.params);
+      console.log("TITLE on NavigableItemList ", section.title)
+      router.push(section.route as any);
     }
   };
 

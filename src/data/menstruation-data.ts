@@ -248,7 +248,7 @@ interface Section {
     };
 }
 
-export const menstruationData: {
+export type SectionDataTypes = {
     headerTitle: MenstruationKeys;
     title: MenstruationKeys;
     introduction: {
@@ -257,7 +257,9 @@ export const menstruationData: {
     };
     subheader: MenstruationKeys;
     sections: Section[];
-} = {
+}
+
+export const menstruationData: SectionDataTypes = {
     headerTitle: 'menstruation_period',
     title: 'menstruation_period',
     introduction: {
@@ -266,6 +268,7 @@ export const menstruationData: {
     },
     subheader: 'menstrual_cycle_101_content',
     sections: [
+        //each of these section goes to sectionDetails page.
         {
             id: 1,
             title: 'menstrual_cycle_101',

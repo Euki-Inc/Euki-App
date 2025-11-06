@@ -2,8 +2,8 @@ import AccordionList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
+import NavigableItemList from '@/src/components/NavigatableItemList';
 import Colors from '@/src/components/styles/colors';
-import { menstruationData } from '@/src/data/menstruation-data';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
 import { ContraceptionKeys } from '@/src/types/contraceptionTypes';
@@ -34,7 +34,6 @@ interface SectionItem {
   };
 }
 
-//TODO: Create data file for each screens with route params. 
 export interface SectionData {
   headerTitle: ContraceptionKeys;
   backTitle: ContraceptionKeys;
@@ -43,15 +42,15 @@ export interface SectionData {
   items: SectionItem[];
 }
 
-const SectionDetailPage = ({type}: {type: string}) => {
+const SectionDetailScreen = ({data}: { data: any}) => {
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
 
-  const data = menstruationData.sections.find(section => section.title === type);
+  // const data = menstruationData.sections.find(section => section.title === type);
   const sectionData = data?.details;
 
 
-  console.log("data " , data?.details?.subSections);
+
 
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (Array.isArray(text)) {
@@ -90,12 +89,9 @@ const SectionDetailPage = ({type}: {type: string}) => {
     .map(item => ({
       id: item.id,
       title: i18n.t(item.title),
-      route: 'SectionDetail',
-      params: {}
-      // route: (item.route || 'SectionDetail') as keyof any,
-      // params: item.routeParams
+      route: (item.route || 'SectionDetail') as keyof any,
+      params: item.routeParams || {},
     }));
-
 
   const getImagePath = (image: any): string => {
     if (typeof image === 'number') {
@@ -114,6 +110,7 @@ const SectionDetailPage = ({type}: {type: string}) => {
     }
     return `Tipo desconocido: ${typeof image}`;
   };
+  console.log("sections ", navigableItems)
 
   return (
     <View style={styles.container}>
@@ -122,10 +119,10 @@ const SectionDetailPage = ({type}: {type: string}) => {
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 
-          title={i18n.t(type)}
+          title={i18n.t(data.title)}
         bookmarkData={
           {
-          title: type,
+          title: data.title,
           description: sectionData?.description || '',
           route: 'SectionDetail',
           params: {
@@ -154,7 +151,7 @@ const SectionDetailPage = ({type}: {type: string}) => {
             <View style={styles.imageContainer}>
               <Image 
                 source={sectionData.image}
-                style={getImagePath(sectionData.image)?.includes('abortion_sec_1') 
+                style={sectionData.title === "knowledge_base_title" 
                   ? styles.mainImageTwo 
                   : styles.mainImage
                 } 
@@ -165,11 +162,14 @@ const SectionDetailPage = ({type}: {type: string}) => {
           {sectionData?.description && (
             <View style={styles.description}>
               <HtmlRender
-                htmlText={ i18n.t(sectionData.description)}
+                htmlText={i18n.t(sectionData.description)}
               />
             </View>
           )}
-            {sectionData?.subSections && (
+
+          {navigableItems.length > 0 ? (
+            <NavigableItemList sections={navigableItems} />
+          ) : (sectionData?.subSections && (
               <AccordionList 
                 sections={sections || []} 
                 formatContent={formatTextWithBullets}
@@ -184,11 +184,11 @@ const SectionDetailPage = ({type}: {type: string}) => {
                     description: sectionData.description,
                     items: sectionData.subSections
                   },
-                  // fromBookmark: sectionData?.fromBookmark,
-                  // expandedItemId: sectionData?.expandedItemId,
+                  fromBookmark: sectionData?.fromBookmark,
+                  expandedItemId: sectionData?.expandedItemId,
                 }}
               />
-            )
+            ))
           }
         </View>
       </ScrollView>
@@ -293,4 +293,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SectionDetailPage; 
+export default SectionDetailScreen; 
