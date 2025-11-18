@@ -40,7 +40,7 @@ const BulletText: React.FC<BulletTextProps> = ({ items, showBullets = false }) =
       lastIndex = match.index + match[0].length;
     }
 
-    // Agregar el texto restante después del último link
+    // Add the remaining text after the last link
     if (lastIndex < text.length) {
       parts.push(text.substring(lastIndex));
     }

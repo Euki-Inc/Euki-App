@@ -2,7 +2,7 @@ interface InternalLink {
     text: string;
     path: string;
     params?: any;
-    isPhrase?: boolean; // Para frases específicas
+    isPhrase?: boolean; // For specific phrases
 }
 
 export const INTERNAL_LINKS: InternalLink[] = [

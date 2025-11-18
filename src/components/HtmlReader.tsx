@@ -71,18 +71,18 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
     };
 
     const handleInfoSymbol = (context: string) => {
-        console.log('🔍 [HtmlReader] Buscando info para contexto:', context);
+        console.log('🔍 [HtmlReader] Searching for info for context:', context);
 
         const infoText = findInfoTextForContext(context);
 
         if (infoText) {
-            console.log('✅ [HtmlReader] Texto de info encontrado');
+            console.log('✅ [HtmlReader] Info text found');
             setPopupText(infoText);
             setPopupVisible(true);
         } else {
-            console.log('❌ [HtmlReader] No se encontró texto de info para el contexto');
-            // Fallback: mostrar mensaje genérico
-            setPopupText('Información adicional no disponible en este momento.');
+            console.log('❌ [HtmlReader] No info text found for context');
+            // Fallback: show generic message
+            setPopupText('Additional information not available at this time.');
             setPopupVisible(true);
         }
     };
@@ -185,14 +185,14 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                     .join('');
             }
 
-            // 🚨 DETECTAR NÚMEROS PRIMERO
+            // 🚨 DETECT NUMBERS FIRST
             if (/\d/.test(textContent)) {
-                // Si parece incompleto, buscar el resto en el contexto
+                // If it seems incomplete, search for the rest in the context
                 let fullNumber = textContent;
                 if (textContent.length < 12) {
-                    // Número muy corto, buscar más
+                    // Number too short, search for more
 
-                    // Obtener todo el texto del párrafo
+                    // Get all text from the paragraph
                     const extractAllText = (node: any): string => {
                         if (!node) return '';
                         if (typeof node === 'string') return node;
@@ -210,7 +210,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                         contextText = siblings.map(extractAllText).join(' ');
                     }
 
-                    // Buscar números completos en contexto
+                    // Search for complete numbers in context
                     if (
                         contextText.includes('510') &&
                         contextText.includes('674') &&
@@ -218,7 +218,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                     ) {
                         fullNumber = '(510) 674-1414';
                     } else if (contextText.includes('1-800') || contextText.includes('1 800')) {
-                        // Buscar patrón 1-800-XXX-XXXX
+                        // Search for pattern 1-800-XXX-XXXX
                         const match = contextText.match(/1[\s\-]?800[\s\-]?\d{3}[\s\-]?\d{4}/);
                         if (match) {
                             fullNumber = match[0].replace(/[\s]/g, '-').replace(/--+/g, '-');
@@ -241,10 +241,10 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                 );
             }
 
-            // Obtener el contexto del párrafo padre para hacer matching con frases
+            // Get context from parent paragraph to match with phrases
             let contextText = '';
 
-            // Función recursiva para extraer todo el texto de un nodo
+            // Recursive function to extract all text from a node
             const extractAllText = (node: any): string => {
                 if (!node) return '';
 
@@ -258,17 +258,17 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                 return '';
             };
 
-            // Buscar el contexto en el parent o sus hermanos
+            // Search for context in parent or its siblings
             if (parent) {
                 contextText = extractAllText(parent);
             }
 
-            // Si no hay contexto del parent, buscar en los hermanos (siblings)
+            // If there's no context from parent, search in siblings
             if (!contextText && siblings && Array.isArray(siblings)) {
                 contextText = siblings.map(extractAllText).join(' ');
             }
 
-            // Buscar la ruta correspondiente al texto con contexto
+            // Search for the corresponding route to the text with context
             const foundLink = findLinkForText(textContent, contextText);
 
             return (
@@ -282,7 +282,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                                     (navigation as any).navigate(foundLink.path);
                                 }
                             } catch (error) {
-                                console.error('❌ Error en navegación:', error);
+                                console.error('❌ Navigation error:', error);
                             }
                         } else {
                         }
@@ -331,59 +331,59 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
         if (node.name === 'br') {
             return <View key={index} style={{ height: 16 }} />;
         }
-        // ✅ Manejar símbolos de información
+        // ✅ Handle information symbols
         if (node.name === 'span' && node.attribs && node.attribs.class === 'info-symbol') {
-            // Obtener el contexto del párrafo padre
+            // Get context from parent paragraph
             let contextText = '';
 
-            // Función recursiva mejorada para extraer todo el texto de un nodo
+            // Improved recursive function to extract all text from a node
             const extractAllText = (node: any): string => {
                 if (!node) return '';
 
-                // Si es un string directo
+                // If it's a direct string
                 if (typeof node === 'string') return node;
 
-                // Si tiene propiedad data (nodos de texto)
+                // If it has data property (text nodes)
                 if (node.data && typeof node.data === 'string') return node.data;
 
-                // Si tiene children, procesarlos recursivamente
+                // If it has children, process them recursively
                 if (node.children && Array.isArray(node.children)) {
                     return node.children.map(extractAllText).join('');
                 }
 
-                // Si es un nodo con type='text'
+                // If it's a node with type='text'
                 if (node.type === 'text' && node.data) return node.data;
 
                 return '';
             };
 
-            // 🔍 Buscar contexto en múltiples niveles
-            console.log('🧪 [HtmlReader] Analizando nodo:', {
+            // 🔍 Search for context at multiple levels
+            console.log('🧪 [HtmlReader] Analyzing node:', {
                 parentName: parent?.name,
                 siblingsLength: siblings?.length,
                 nodeInfo: node,
             });
 
-            // Intentar extraer contexto del parent
+            // Try to extract context from parent
             if (parent) {
                 contextText = extractAllText(parent);
-                console.log('👨‍👩‍👧‍👦 [HtmlReader] Contexto desde parent:', contextText);
+                console.log('👨‍👩‍👧‍👦 [HtmlReader] Context from parent:', contextText);
             }
 
-            // Si no hay contexto, intentar con siblings
+            // If there's no context, try with siblings
             if (!contextText && siblings && Array.isArray(siblings)) {
                 contextText = siblings.map(extractAllText).join(' ');
-                console.log('👫 [HtmlReader] Contexto desde siblings:', contextText);
+                console.log('👫 [HtmlReader] Context from siblings:', contextText);
             }
 
-            // Si aún no hay contexto, usar un contexto más amplio
+            // If still no context, use a broader context
             if (!contextText) {
-                // Intentar buscar en el nodo raíz de toda la estructura
-                console.log('🌐 [HtmlReader] No se encontró contexto, buscando más amplio...');
-                contextText = 'telesalud'; // Fallback temporal para debugging
+                // Try to search in the root node of the entire structure
+                console.log('🌐 [HtmlReader] No context found, searching more broadly...');
+                contextText = 'telesalud'; // Temporary fallback for debugging
             }
 
-            console.log('✅ [HtmlReader] Contexto final para ⓘ:', `"${contextText}"`);
+            console.log('✅ [HtmlReader] Final context for ⓘ:', `"${contextText}"`);
 
             return (
                 <Text

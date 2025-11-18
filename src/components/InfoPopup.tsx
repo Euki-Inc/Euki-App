@@ -24,15 +24,15 @@ export const InfoPopup: React.FC<InfoPopupProps> = ({ visible, infoText, onClose
             <Pressable style={styles.overlay} onPress={onClose}>
                 <View style={styles.container}>
                     <Pressable onPress={() => {}} style={styles.popup}>
-                        {/* Contenido del popup */}
+                        {/* Popup content */}
                         <View style={styles.content}>
                             <Text style={styles.infoText}>{infoText}</Text>
                         </View>
 
-                        {/* Línea separadora */}
+                        {/* Separator line */}
                         <View style={styles.separator} />
 
-                        {/* Botón OK */}
+                        {/* OK button */}
                         <View style={styles.footer}>
                             <TouchableOpacity onPress={onClose} style={styles.okButton}>
                                 <Text style={styles.okButtonText}>OK</Text>

@@ -1,7 +1,7 @@
 interface InfoSymbol {
-    text: string; // Frase de referencia donde aparece el símbolo ⓘ
-    popupText: string; // Texto que se muestra en el popup
-    isPhrase?: boolean; // Para frases específicas (default: false para palabras exactas)
+    text: string; // Reference phrase where the symbol ⓘ appears
+    popupText: string; // Text displayed in the popup
+    isPhrase?: boolean; // For specific phrases (default: false for exact words)
 }
 
 export const INFO_SYMBOLS: InfoSymbol[] = [
@@ -31,18 +31,18 @@ export const INFO_SYMBOLS: InfoSymbol[] = [
     },
 ];
 
-// Función para normalizar texto (remover tildes y símbolos)
+// Function to normalize text (remove accents and symbols)
 const normalizeText = (text: string): string => {
     return text
         .toLowerCase()
         .trim()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '') // Remover tildes
-        .replace(/[^\w\s-]/g, '') // Remover símbolos excepto guiones y espacios
-        .replace(/\s+/g, ' '); // Normalizar espacios
+        .replace(/[\u0300-\u036f]/g, '') // Remove accents
+        .replace(/[^\w\s-]/g, '') // Remove symbols except hyphens and spaces
+        .replace(/\s+/g, ' '); // Normalize spaces
 };
 
-// Función para encontrar el texto del popup basado en el contexto
+// Function to find popup text based on context
 export const findInfoTextForContext = (context: string): string | null => {
     if (!context || typeof context !== 'string') {
         return null;
@@ -50,7 +50,7 @@ export const findInfoTextForContext = (context: string): string | null => {
 
     const normalizedContext = normalizeText(context);
 
-    // Buscar por frases específicas primero
+    // Search for specific phrases first
     const phraseMatch = INFO_SYMBOLS.find((symbol) => {
         if (!symbol.text || typeof symbol.text !== 'string') return false;
 
@@ -65,7 +65,7 @@ export const findInfoTextForContext = (context: string): string | null => {
         return phraseMatch.popupText;
     }
 
-    // Buscar por palabras exactas
+    // Search for exact words
     const wordMatch = INFO_SYMBOLS.find((symbol) => {
         if (!symbol.text || typeof symbol.text !== 'string') return false;
         return !symbol.isPhrase && normalizeText(symbol.text) === normalizedContext;

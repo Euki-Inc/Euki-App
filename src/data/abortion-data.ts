@@ -1022,3 +1022,39 @@ export const abortionData = {
                   }
                 ]
   }
+
+  export const mifeMisoData = {
+      title: 'mife_miso_12_weeks',
+      text1: 'mife_miso_12_text_1',
+      text2: 'mife_miso_12_text_2',
+      text3: 'mife_miso_12_text_3',
+      text4: 'mife_miso_12_text_4',
+      text5: 'mife_miso_12_text_5',
+      text6: 'mife_miso_12_text_6',
+      text7: 'mife_miso_12_text_7',
+      source: 'Source: WHO',
+      image1: '@/src/assets/images/miso1.png',
+      image2: '@/src/assets/images/miso2.png',
+      image3: '@/src/assets/images/miso3.png',
+      image4: '@/src/assets/images/miso4.png',
+      image5: '@/src/assets/images/miso5.png',
+      image6: '@/src/assets/images/miso6.png',
+      buttonText: 'set_reminders',
+    }
+
+export const misoprostolData = {
+    title: 'misoprostol_12_weeks',
+    text1: 'misoprostol_12_text_1',
+    text2: 'misoprostol_12_text_2',
+    text3: 'misoprostol_12_text_3',
+    text4: 'misoprostol_12_text_4',
+    text5: 'misoprostol_12_text_5',
+    text6: 'misoprostol_12_text_6',
+    source: 'Source: WHO',
+    image1: '@/src/assets/images/miso3.png',
+    image2: '@/src/assets/images/miso4.png',
+    image3: '@/src/assets/images/miso3.png',
+    image4: '@/src/assets/images/miso5.png',
+    image5: '@/src/assets/images/miso6.png',
+    buttonText: 'set_reminders',
+  }

@@ -9,6 +9,7 @@ import NavigableItemList from '@/src/components/NavigatableItemList';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
 import { getLocales } from 'expo-localization';
+import { router } from 'expo-router';
 import { I18n } from 'i18n-js';
 
 
@@ -217,7 +218,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
         }
       }
   
-      // Procesar números de teléfono al final
+      // Process phone numbers at the end
       parts = parts.map(part => 
         typeof part === 'string' ? formatPhoneNumbers(part) : part
       ) as (string | JSX.Element)[];
@@ -316,39 +317,39 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
   };
 
   const restoreImage = (imageString: string | number | undefined) => {
-    console.log('🖼️ restoreImage recibió:', imageString, 'tipo:', typeof imageString);
+    console.log('🖼️ restoreImage received:', imageString, 'type:', typeof imageString);
     if (!imageString) return undefined;
     try {
       if (typeof imageString === 'number') {
-        console.log('✅ restoreImage devolvió número:', imageString);
+        console.log('✅ restoreImage returned number:', imageString);
         return imageString;
       }
       
       let parsedImage;
       try {
         parsedImage = JSON.parse(imageString);
-        console.log('✅ restoreImage parseó JSON:', parsedImage, 'tipo:', typeof parsedImage);
+        console.log('✅ restoreImage parsed JSON:', parsedImage, 'type:', typeof parsedImage);
       } catch (jsonError) {
         parsedImage = imageString;
-        console.log('✅ restoreImage usó string directamente:', parsedImage);
+        console.log('✅ restoreImage used string directly:', parsedImage);
       }
       
       if (typeof parsedImage === 'string' && imagePathToRequire[parsedImage]) {
-        console.log('✅ restoreImage convirtió ruta a require:', parsedImage);
+        console.log('✅ restoreImage converted path to require:', parsedImage);
         return imagePathToRequire[parsedImage];
       }
       
       if (typeof parsedImage === 'string') {
         const numberImage = parseInt(parsedImage, 10);
         if (!isNaN(numberImage)) {
-          console.log('✅ restoreImage convirtió string a número:', numberImage);
+          console.log('✅ restoreImage converted string to number:', numberImage);
           return numberImage;
         }
       }
       
       return parsedImage;
     } catch (e) {
-      console.error('❌ Error en restoreImage:', e);
+      console.error('❌ Error in restoreImage:', e);
       return undefined;
     }
   };
@@ -436,26 +437,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             <View style={styles.cardsContainer}>
             
             <Pressable style={styles.card} onPress={() => {
-              // navigation.push('Medinfo', {
-              //   title: 'mife_miso_12_weeks',
-              //   text1: 'mife_miso_12_text_1',
-              //   text2: 'mife_miso_12_text_2',
-              //   text3: 'mife_miso_12_text_3',
-              //   text4: 'mife_miso_12_text_4',
-              //   text5: 'mife_miso_12_text_5',
-              //   text6: 'mife_miso_12_text_6',
-              //   text7: 'mife_miso_12_text_7',
-              //   source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-              //   image1: '@/assets/images/miso1.png',
-              //   image2: '@/assets/images/miso2.png',
-              //   image3: '@/assets/images/miso3.png',
-              //   image4: '@/assets/images/miso4.png',
-              //   image5: '@/assets/images/miso5.png',
-              //   image6: '@/assets/images/miso6.png',
-              //   buttonText: getTranslation(translations, 'set_reminders'),
-              // }
-            // );
-            console.log("Pressed somehting here")
+              router.push('/(tabs)/info/[categories]/abortion/mife-miso');
             }}>
               <Image 
                 source={require('@/src/assets/images/two_pen.png')}
@@ -463,24 +445,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
               />
               <Text style={styles.cardTitle}>{i18n.t('mife_miso')}</Text>
             </Pressable>
-            <Pressable style={styles.card} onPress={() => {
-              // navigation.push('MedinfoDetail', {
-              //   title: 'misoprostol_12_weeks',
-              //   text1: 'misoprostol_12_text_1',
-              //   text2: 'misoprostol_12_text_2',
-              //   text3: 'misoprostol_12_text_3',
-              //   text4: 'misoprostol_12_text_4',
-              //   text5: 'misoprostol_12_text_5',
-              //   text6: 'misoprostol_12_text_6',
-              //   source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-              //   image1: '@/src/assets/images/miso3.png',
-              //   image2: '@/src/assets/images/miso4.png',
-              //   image3: '@/src/assets/images/miso3.png',
-              //   image4: '@/src/assets/images/miso5.png',
-              //   image5: '@/src/assets/images/miso6.png',
-              //   buttonText: getTranslation(translations, 'set_reminders'),
-              // });
-            }}>
+            <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/misoprostol')}>
               <Image 
                 source={require('@/src/assets/images/one_pen.png')}
                 style={styles.cardImageTwo}

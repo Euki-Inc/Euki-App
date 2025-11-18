@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ProvidersFormatedList } from '@/src/types/providerTypes';
 import { SupportsFormatedList } from '@/src/types/supportTypes';
 
-type StorageKeys = 'euky-storage';
+type StorageKeys = 'euky-storage' | 'euky-notes-storage';
 
 export type FiltersSchema = {
     abortionTypeOptions?: string[];
@@ -40,10 +40,12 @@ const CACHE_DURATION = 5000; // 5 seconds
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     const [dataStorage, setDataStorage] = useState<StorageSchema>();
     const lastFetchRef = useRef<number>(0);
-
+    console.log("inside useLocalStorage ")
     // ✅ Function to check if cache is valid
     const isCacheValid = useCallback((cacheKey: string): boolean => {
+        console.log("come here")
         const cached = storageCache.get(cacheKey);
+        console.log("cached ", cached)
         if (!cached) return false;
 
         const isValid = Date.now() - cached.timestamp < CACHE_DURATION;
@@ -52,12 +54,16 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         }
         return isValid;
     }, []);
+    console.log("inside useLocalStorage 1")
+
 
     // ✅ Function to get data from cache
     const getFromCache = useCallback((cacheKey: string): any => {
         const cached = storageCache.get(cacheKey);
         return cached?.data;
     }, []);
+    console.log("inside useLocalStorage 2")
+
 
     // ✅ Function to save to cache
     const saveToCache = useCallback((cacheKey: string, data: any): void => {
@@ -67,6 +73,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         });
     }, []);
 
+    console.log("inside useLocalStorage 3")
+    
     const saveStorageData = useCallback(
         async (value: StorageSchema) => {
             try {
@@ -94,6 +102,9 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         [key, saveToCache]
     );
 
+    console.log("inside useLocalStorage 4")
+
+
     const removeStorage = useCallback(async () => {
         try {
             await AsyncStorage.removeItem(key);
@@ -109,32 +120,40 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         }
     }, [key]);
 
-    const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> => {
-        try {
-            // ✅ Check cache first
-            if (isCacheValid(key)) {
-                const cachedData = getFromCache(key);
-                console.log('🚀 [getStoredData] Datos desde caché:', {
-                    zipCode: cachedData?.userResponse?.zipCode,
-                    howFarCanTravel: cachedData?.userResponse?.howFarCanTravel,
-                    weeksPregnant: cachedData?.userResponse?.weeksPregnant,
-                });
-                setDataStorage(cachedData);
-                return cachedData;
-            }
+    console.log("inside useLocalStorage 5")
 
-            // ✅ Throttling - avoid frequent queries
-            const now = Date.now();
-            if (now - lastFetchRef.current < 1000) {
-                // 1 segundo mínimo entre consultas
-                console.log('⏳ [getStoredData] Throttling - consulta muy frecuente');
-                return dataStorage;
-            }
-            lastFetchRef.current = now;
+
+const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> => {
+    console.log("inside useLocalStorage  6")
+
+        try {
+
+            console.log("GETTING IT ")
+            // console.log("getStoredData")
+            // // ✅ Check cache first
+            // if (isCacheValid(key)) {
+            //     const cachedData = getFromCache(key);
+            //     console.log('🚀 [getStoredData] Data from cache:', {
+            //         zipCode: cachedData?.userResponse?.zipCode,
+            //         howFarCanTravel: cachedData?.userResponse?.howFarCanTravel,
+            //         weeksPregnant: cachedData?.userResponse?.weeksPregnant,
+            //     });
+            //     setDataStorage(cachedData);
+            //     return cachedData;
+            // }
+
+            // // ✅ Throttling - avoid frequent queries
+            // const now = Date.now();
+            // if (now - lastFetchRef.current < 1000) {
+            //     // 1 second minimum between queries
+            //     console.log('⏳ [getStoredData] Throttling - query too frequent');
+            //     return dataStorage;
+            // }
+            // lastFetchRef.current = now;
 
             const value = await AsyncStorage.getItem(key);
             if (!value) {
-                console.log('❌ [getStoredData] No hay datos en storage');
+                console.log('❌ [getStoredData] No data in storage');
                 setDataStorage(undefined);
                 return undefined;
             }
@@ -144,8 +163,9 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
 
             // ✅ Save to cache
             saveToCache(key, parsedValue);
+            console.log("parsedValue ", parsedValue)
 
-            console.log('✅ [getStoredData] Datos obtenidos desde AsyncStorage:', {
+            console.log('✅ [getStoredData] Data obtained from AsyncStorage:', {
                 zipCode: parsedValue.userResponse?.zipCode,
                 howFarCanTravel: parsedValue.userResponse?.howFarCanTravel,
                 weeksPregnant: parsedValue.userResponse?.weeksPregnant,
@@ -157,6 +177,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
             return undefined;
         }
     }, [key, isCacheValid, getFromCache, saveToCache, dataStorage]);
+
+    console.log("inside useLocalStorage 7")
 
     const removeAnswers = useCallback(async () => {
         try {
@@ -171,6 +193,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
             return { result: false };
         }
     }, [getStoredData, saveStorageData]);
+
+    console.log("inside useLocalStorage 8")
 
     const saveWithKey = useCallback(
         async (key: string, value: any) => {
@@ -187,6 +211,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         },
         [saveToCache]
     );
+    console.log("inside useLocalStorage 9")
+
 
     const getByKey = useCallback(
         async (key: string) => {

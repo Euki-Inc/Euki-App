@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     minHeight: 80,
   },
   headerExpanded: {
-    // Sin cambios cuando está expandido
+    // No changes when expanded
   },
   
   title: {
@@ -282,11 +282,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#1F1F1F',
     alignSelf: 'center',
     borderRadius: 12,
-    // Sin height ni aspectRatio aquí
+    // No height or aspectRatio here
   },
   image: {
     width: '100%',
-    aspectRatio: 0.75, // Ajusta esto si la imagen tiene otra relación
+    aspectRatio: 0.75, // Adjust this if the image has a different ratio
     resizeMode: 'contain',
     height: undefined,
     alignSelf: 'center',

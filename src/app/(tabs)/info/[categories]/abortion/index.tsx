@@ -25,16 +25,18 @@ const AbortionSectionPage = () => {
     //WTH is going on here
 
     //navigate to the welcome screen
-    if (dataStorage) {
+    // if (dataStorage) {
+      // console.log("DATA STORAGE", dataStorage);
     //   navigation.navigate('welcome');
-    } else {
+    // } else {
     //   navigation.navigate('welcome');
-    }
+    console.log("CLLICK")
+    router.push('/(tabs)/info/[categories]/abortion/find-care');
+    // }
   };
 
   const handleInformationPress = () => {
     router.push('/(tabs)/info/[categories]/abortion/information');
-    //   headerTitle: 'knowledge_base_title',
     //   backTitle: 'abortion',
     //   mainImage: '@/assets/images/abortion_sec_1.png',
     //   description: 'knowledge_base_content',

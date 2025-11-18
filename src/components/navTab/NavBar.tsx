@@ -36,7 +36,7 @@ type NavBarPropsType = {
 
 export const NavBar = ({ state, navigation }: any) => {
     const [activeTab, setActiveTab] = useState<number>(state.index);
-
+    
 
     const handleTabPress = (name: string, key: string, index: number, isActive: boolean) => {
         console.log('handleTabPress received from navBar', name, key, index, isActive);
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
         height: 24,
     },
     activeTabIcon: {
-        // El icono activo mantiene el mismo tamaño
+        // Active icon maintains the same size
     },
     separator: {
         width: '100%',

@@ -43,7 +43,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
 }) => {
     console.log('centerTitle', centerTitle);
     const navigation = useNavigation();
-    //   const { translations } = useContext(LocalizationContext);
+
     const [isBookmarked, setIsBookmarked] = useState(false);
 
     useEffect(() => {

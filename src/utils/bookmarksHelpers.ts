@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 function cleanParams(obj: Record<string, any>) {
     const cleaned = Object.fromEntries(Object.entries(obj).filter(([_, v]) => v !== undefined));
-    // Remover campos que varían por idioma y backTitle de la comparación
+    // Remove fields that vary by language and backTitle from the comparison
     const { backTitle, buttonText, source, ...paramsWithoutLanguageDependent } = cleaned;
     return paramsWithoutLanguageDependent;
 }
@@ -37,7 +37,7 @@ export async function isBookmarkInStorage(bookmarkData: {
                     const { mainImage, ...cleanParamsFromStorage } = rawParams;
                     const cleanedParamsFromStorage = cleanParams(cleanParamsFromStorage);
 
-                    console.log('📋 Comparando (sin expandedItemId):', {
+                    console.log('📋 Comparing (without expandedItemId):', {
                         key,
                         cleanedParamsFromStorage,
                         cleanedParams,
@@ -50,7 +50,7 @@ export async function isBookmarkInStorage(bookmarkData: {
                         JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams)
                     ) {
                         found = true;
-                        console.log('✅ Bookmark encontrado (sin expandedItemId)');
+                        console.log('✅ Bookmark found (without expandedItemId)');
                     }
                 } else {
                     const lastDashIndex = key.lastIndexOf('-');
@@ -65,7 +65,7 @@ export async function isBookmarkInStorage(bookmarkData: {
 
                     const expandedItemIdStr = bookmarkData.expandedItemId ?? 'null';
 
-                    console.log('📋 Comparando (con expandedItemId):', {
+                    console.log('📋 Comparing (with expandedItemId):', {
                         key,
                         cleanedParamsFromStorage,
                         cleanedParams,
@@ -83,18 +83,18 @@ export async function isBookmarkInStorage(bookmarkData: {
                         expandedItemIdFromKey === expandedItemIdStr
                     ) {
                         found = true;
-                        console.log('✅ Bookmark encontrado (con expandedItemId)');
+                        console.log('✅ Bookmark found (with expandedItemId)');
                     }
                 }
             } catch (e) {
-                console.log('❌ Error al procesar key:', key, e);
+                console.log('❌ Error processing key:', key, e);
             }
         });
 
-        console.log('🔍 Resultado de búsqueda:', found);
+        console.log('🔍 Search result:', found);
         return found;
     } catch (error) {
-        console.log('❌ Error general en isBookmarkInStorage:', error);
+        console.log('❌ General error in isBookmarkInStorage:', error);
         return false;
     }
 }

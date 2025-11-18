@@ -1,70 +1,83 @@
-import { Directory, File, Paths } from 'expo-file-system';
-import * as SQLite from 'expo-sqlite';
-import { Platform } from 'react-native';
+import { useSQLiteContext } from 'expo-sqlite';
 
 const EXPECTED_DB_SIZE = 1500000;
 
 const copyDatabaseFile = async () => {
-    // data.db file gets created when first time your app initializes and opens a SQLite database connection using expo-sqlite
-    const iosLibraryPath = new Directory(
-        Paths.document.parentDirectory.parentDirectory.parentDirectory.parentDirectory,
-        'Library'
-    );
-    const androidDocumentsPath = Paths.document.parentDirectory.parentDirectory.parentDirectory.uri;
+//   if (!FileSystem.documentDirectory) {
+//     throw new Error('Document directory is not available');
+//   }
+  
+//   const dbPath = `${FileSystem.documentDirectory}LocalDatabase/data.db`;
+//   const androidDbPath = `${FileSystem.documentDirectory}data.db`;
+//   console.log('dbPath', dbPath);
+//   console.log('androidDbPath', androidDbPath);
 
-    const iosDbPath = `${iosLibraryPath.uri}LocalDatabase/data.db`;
-    const androidDbPath = `${androidDocumentsPath}data.db`;
+// const targetDbPath = `@/src/data/data.db`;
 
-    const iosFile = new File(iosLibraryPath, 'LocalDatabase', 'data.db');
-    const androidFile = new File(androidDocumentsPath, 'Documents', 'data.db');
-    const targetedFile = Platform.OS === 'android' ? androidFile : iosFile;
 
-    const targetDbPath = Platform.OS === 'android' ? androidDbPath : iosDbPath;
 
-    //local db file exists
-    if (targetedFile.exists) {
-        if (targetedFile.size >= EXPECTED_DB_SIZE) {
-            // comes here when app is already installed.
-            console.log('here 1');
+//   const targetDbPath = Platform.OS === 'android' ? androidDbPath : dbPath;
 
-            return null;
-        } else {
-            console.log('here 2');
+//   const fileInfo = await FileSystem.getInfoAsync(targetDbPath);
+//   const fileExists = fileInfo.exists;
+//   console.log('fileExists ', fileExists);
+  
+//   if (fileExists && !fileInfo.isDirectory && 'size' in fileInfo) {
+//     if (fileInfo.size >= EXPECTED_DB_SIZE) {
+//       console.log("here 1");
+//       return null;
+//     } else {
+//       console.log("here 2");
+//       await FileSystem.deleteAsync(targetDbPath, { idempotent: true });
+//     }
+//   }
 
-            targetedFile.delete();
-        }
-    }
+  try {
+    // comes here when app is freshly installed
+    // console.log("here 3");
 
-    //comes here when app is opened for the first time after fresh install and no local db file exists
-    try {
-        const dbFile = new File(`${Paths.document.uri}/SQLite/data.db`);
-        //TODO: verify this dbDir for ios and android
-        console.log('db dir ', dbFile);
-        // dbFile.copy(targetedFile);
+    // Ensure the directory exists
+    // const dirPath = Platform.OS === 'android' 
+    //   ? FileSystem.documentDirectory 
+    //   : `${FileSystem.documentDirectory}LocalDatabase/`;
+    
+    // const dirInfo = await FileSystem.getInfoAsync(dirPath);
+    // if (!dirInfo.exists) {
+    //   await FileSystem.makeDirectoryAsync(dirPath, { intermediates: true });
+    // }
 
-        // const sourcePath =
-        //   Platform.OS === 'android' ? 'data.db' : `${Paths.bundle}/data.db`;
-        // /data/data/com.euki/databases
-
-        const fileSize = targetedFile.size;
-        console.log('file size ', fileSize);
-        if (targetedFile.exists && fileSize < EXPECTED_DB_SIZE) {
-            throw new Error(`Error: Tamaño de archivo incorrecto: ${fileSize}`);
-        }
-
-        return targetDbPath;
-    } catch (error) {
-        throw error;
-    }
+    // In Expo, bundle files are not directly readable via FileSystem
+    // If you need to copy a pre-populated database:
+    // 1. Add the database file to src/assets/ directory
+    // 2. Import it at the top: import databaseAsset from '../assets/data.db';
+    // 3. Use Asset.fromModule(databaseAsset) to get a readable URI
+    // 
+    // For now, we'll skip the copy and let expo-sqlite create the database
+    // The database will be created when openDatabaseAsync is called
+    // console.log('Skipping database copy from bundle (not accessible in Expo). Database will be created by expo-sqlite if needed.');
+    // return null;
+  } catch (error) {
+    // console.error('Error in copyDatabaseFile:', error);
+    // // Don't throw - allow the app to continue and create database if needed
+    // return null;
+  }
 };
 
-//create a SQLite database file
 const openDatabase = async () => {
-    try {
-        return await SQLite.openDatabaseAsync('data.db');
-    } catch (error) {
-        throw error;
-    }
+  try {
+
+    const db = useSQLiteContext();
+    
+    // await copyDatabaseFile();
+
+    // const dbName = 'data.db' 
+
+    
+    // const db = await SQLite.openDatabaseAsync(dbName);
+    return db;
+  } catch (error) {
+    throw error;
+  }
 };
 
 export { copyDatabaseFile, openDatabase };

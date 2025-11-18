@@ -95,20 +95,20 @@ const SectionDetailScreen = ({data}: { data: any}) => {
 
   const getImagePath = (image: any): string => {
     if (typeof image === 'number') {
-      // Mapeo inverso de números a rutas
+      // Reverse mapping of numbers to paths
       const numberToPath: Record<number, string> = {
         18: '@/src/assets/images/abortion_sec_1.png',
         20: '@/src/assets/images/medication_abortion.png',
         21: '@/src/assets/images/medication_abortion.png',
         27: '@/src/assets/images/contraceptionIcon.png',
-        // Agregar más mapeos según sea necesario
+        // Add more mappings as needed
       };
-      return numberToPath[image] || `Número desconocido: ${image}`;
+      return numberToPath[image] || `Unknown number: ${image}`;
     }
     if (typeof image === 'string') {
       return image;
     }
-    return `Tipo desconocido: ${typeof image}`;
+    return `Unknown type: ${typeof image}`;
   };
   console.log("sections ", navigableItems)
   console.log("sectionData ", sectionData?.image)

@@ -19,10 +19,14 @@ import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
 // import { useColorScheme } from '@/hooks/use-color-scheme';
 import Colors from '@/src/components/styles/colors';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SQLiteProvider } from 'expo-sqlite';
 
 export const unstable_settings = {
     anchor: '(tabs)',
 };
+
+const queryClient = new QueryClient();
 
 export default function RootLayout() {
     // const { latestBleedingTracking = 0 } = props;
@@ -113,13 +117,18 @@ export default function RootLayout() {
     }, [getByKey, saveWithKey]);
 
     return (
+        
         <SafeAreaProvider>
-            <Stack>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            </Stack>
-            <StatusBar   
-            backgroundColor={Colors.Gray1}
-             />
+            <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/assets/zipcode.db')}}>
+                <QueryClientProvider client={queryClient}>
+                    <Stack>
+                        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                    </Stack>
+                    <StatusBar   
+                        backgroundColor={Colors.Gray1}
+                    />
+                </QueryClientProvider>
+            </SQLiteProvider>
         </SafeAreaProvider>
     );
 }

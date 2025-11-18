@@ -1,5 +1,5 @@
-// Mapeo estático de rutas a require() para evitar require dinámico
-// React Native no permite require() con strings dinámicos
+// Static mapping of paths to require() to avoid dynamic require
+// React Native does not allow require() with dynamic strings
 export const imagePathToRequire: Record<string, any> = {
     '@/src/assets/images/miso1.png': require('@/src/assets/images/miso1.png'),
     '@/src/assets/images/miso2.png': require('@/src/assets/images/miso2.png'),
@@ -36,7 +36,7 @@ export const imagePathToRequire: Record<string, any> = {
     '@/src/assets/images/trompes.png': require('@/src/assets/images/trompes.png'),
     '@/src/assets/images/observation.png': require('@/src/assets/images/observation.png'),
     '@/src/assets/images/abstinence.png': require('@/src/assets/images/abstinence.png'),
-    // Agregar más mapeos según sea necesario
+    // Add more mappings as needed
 };
 
 export const getImageRequire = (imagePath: string | any): any => {
