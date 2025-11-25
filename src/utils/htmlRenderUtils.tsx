@@ -3,7 +3,7 @@ import Colors from '@/src/components/styles/colors';
 
 export const HtmlRenderBySizeFN = (
   size: number = 16,
-  navigation: any,
+  // navigation: any,
   onLinkPress?: () => void,
 ) => {
   const renderHtmlAsText = (
@@ -32,9 +32,9 @@ export const HtmlRenderBySizeFN = (
         <Text
           onPress={() => {
             onLinkPress?.();
-            navigation.navigate('WebViewPage', {
-              url: node.attribs.href,
-            });
+            // navigation.navigate('WebViewPage', {
+            //   url: node.attribs.href,
+            // });
           }}
           size={size}
           className="underline"

@@ -1,5 +1,5 @@
 import Colors from '@/src/components/styles/colors';
-import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router';
 import React, { memo, ReactNode, useCallback } from 'react';
 import {
     GestureResponderEvent,
@@ -8,8 +8,10 @@ import {
     PressableProps,
     StyleProp,
     StyleSheet,
-    ViewStyle,
+    ViewStyle
 } from 'react-native';
+
+
 type ButtonProps = PressableProps & {
     style?: StyleProp<ViewStyle>;
     children?: ReactNode;
@@ -30,19 +32,17 @@ const Button = memo((props: ButtonProps) => {
         ...rest
     } = props;
 
-    const navigation = useNavigation<any>();
+    // const navigation = useNavigation<any>();
 
     const handleLinkingUrl = useCallback(async () => {
         if (linkingUrl) {
             if (linkingUrl.includes('http')) {
-                navigation.navigate('WebViewPage', {
-                    url: linkingUrl,
-                });
+                router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${linkingUrl}`);
             } else {
-                await Linking.openURL(linkingUrl);
+                await Linking.openURL(linkingUrl).then(() => console.log("LINKING ", linkingUrl)).catch((e) => console.log("ERROR LINKING ", e));
             }
         }
-    }, [linkingUrl, navigation]);
+    }, [linkingUrl]);
 
     const handlePress = (event: GestureResponderEvent) => {
         onPress && onPress(event);

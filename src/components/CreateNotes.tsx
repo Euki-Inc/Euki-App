@@ -108,6 +108,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
     padding: 12,
     width: '100%',
+    height: '20%'
   },
   headerContainer: {
     flexDirection: 'row',

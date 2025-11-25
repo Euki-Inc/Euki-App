@@ -1,21 +1,31 @@
+import { EmotionalSupportIcon } from '@/src/assets/images/svg/EmotionalSupportIcon';
+import { FinancialSupportIcon } from '@/src/assets/images/svg/FinancialSupportIcon';
+import { InClinicIcon } from '@/src/assets/images/svg/InClinicIcon';
+import { LegalSupportIcon } from '@/src/assets/images/svg/LegalSupportIcon';
+import { LogisticalSupportIcon } from '@/src/assets/images/svg/LogisticalSupportIcon';
+import { MedAbortionIcon } from '@/src/assets/images/svg/MedAbortionIcon';
+import { PencilIcon } from '@/src/assets/images/svg/PencilIcon';
+import { PillsByMailIcon } from '@/src/assets/images/svg/PillsByMailIcon';
+import { ProceduralAbortionIcon } from '@/src/assets/images/svg/ProceduralAbortionIcon';
+import { VirtualVisitIcon } from '@/src/assets/images/svg/VirtualVisitIcon';
 import { Text } from '@/src/components/CustomText';
-import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
 import { USA_STATES } from '@/src/constants/states';
-import { View } from 'react-native';
+import en from '@/src/lib/lang/en.json';
+import es from '@/src/lib/lang/es.json';
+import { getLocales } from 'expo-localization';
+import { I18n } from 'i18n-js';
+import { StyleSheet, View } from 'react-native';
 
-export const GetAbortionTypeOptions = (translations: any) => {
+export const GetAbortionTypeOptions = () => {
+  const i18n = new I18n({ en, es });
+  i18n.locale = getLocales()[0].languageCode || 'en';
   return [
     {
       key: 'medication-abortion',
       label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="medication-abortion"
-          />
-          <Text> {translations.filter_abortion_type_medication} </Text>
+        <View style={styles.optionRow}>
+          <MedAbortionIcon />
+          <Text> {i18n.t('filter_abortion_type_medication')} </Text>
         </View>
       ),
       value: 'medication-abortion',
@@ -23,13 +33,9 @@ export const GetAbortionTypeOptions = (translations: any) => {
     {
       key: 'procedural-abortion',
       label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="procedural-abortion"
-          />
-          <Text> {translations.filter_abortion_type_procedural} </Text>
+        <View style={styles.optionRow}>
+          <ProceduralAbortionIcon />
+          <Text> {i18n.t('filter_abortion_type_procedural')} </Text>
         </View>
       ),
       value: 'procedural-abortion',
@@ -37,14 +43,16 @@ export const GetAbortionTypeOptions = (translations: any) => {
   ];
 };
 
-export const GetModelOfCareOptions = (translations: any) => {
+export const GetModelOfCareOptions = () => {
+  const i18n = new I18n({ en, es });
+
   return [
     {
       key: 'in-clinic',
       label: (
-        <View className="flex-row items-center">
-          <Icon size={20} color={Colors.light.secondary} name="in-clinic" />
-          <Text> {translations.filter_model_in_clinic} </Text>
+        <View style={styles.optionRow}>
+          <InClinicIcon />
+          <Text> {i18n.t('filter_model_in_clinic')} </Text>
         </View>
       ),
       value: 'in-clinic',
@@ -52,9 +60,9 @@ export const GetModelOfCareOptions = (translations: any) => {
     {
       key: 'virtual-visit',
       label: (
-        <View className="flex-row items-center">
-          <Icon size={20} color={Colors.light.secondary} name="virtual-visit" />
-          <Text> {translations.filter_model_virtual} </Text>
+        <View style={styles.optionRow}>
+          <VirtualVisitIcon />
+          <Text> {i18n.t('filter_model_virtual')} </Text>
         </View>
       ),
       value: 'virtual-visit',
@@ -62,9 +70,9 @@ export const GetModelOfCareOptions = (translations: any) => {
     {
       key: 'no-visit-required',
       label: (
-        <View className="flex-row items-center">
-          <Icon size={20} color={Colors.light.secondary} name="pills-by-mail" />
-          <Text> {translations.no_visit_required} </Text>
+        <View style={styles.optionRow}>
+          <PillsByMailIcon />
+          <Text> {i18n.t('no_visit_required')} </Text>
         </View>
       ),
       value: 'no-visit-required',
@@ -72,28 +80,28 @@ export const GetModelOfCareOptions = (translations: any) => {
   ];
 };
 
-export const GetDistanceOptions = (translations: any) => {
+export const GetDistanceOptions = () => {
+  const i18n = new I18n({ en, es });
+  
   return [
-    { label: translations.carenav_question_5_distance_25, value: '25' },
-    { label: translations.carenav_question_5_distance_50, value: '50' },
-    { label: translations.carenav_question_5_distance_100, value: '100' },
-    { label: translations.carenav_question_5_distance_250, value: '250' },
-    { label: translations.carenav_question_5_distance_500, value: '500' },
+    { label: i18n.t('carenav_question_5_distance_25'), value: '25' },
+    { label: i18n.t('carenav_question_5_distance_50'), value: '50' },
+    { label: i18n.t('carenav_question_5_distance_100'), value: '100' },
+    { label: i18n.t('carenav_question_5_distance_250'), value: '250' },
+    { label: i18n.t('carenav_question_5_distance_500'), value: '500' },
   ];
 };
 
-export const GetSupportOptions = (translations: any) => {
+export const GetSupportOptions = () => {
+  const i18n = new I18n({ en, es });
+
   return [
     {
       key: 'financial-support',
       label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="financial-support"
-          />
-          <Text> {translations.filter_support_financial} </Text>
+        <View style={styles.optionRow}>
+          <FinancialSupportIcon />
+          <Text> {i18n.t('filter_support_financial')} </Text>
         </View>
       ),
       value: 'financial-support',
@@ -101,9 +109,9 @@ export const GetSupportOptions = (translations: any) => {
     {
       key: 'legal-support',
       label: (
-        <View className="flex-row items-center">
-          <Icon size={20} color={Colors.light.secondary} name="legal-support" />
-          <Text> {translations.filter_support_legal} </Text>
+        <View style={styles.optionRow}>
+          <LegalSupportIcon />
+          <Text> {i18n.t('filter_support_legal')} </Text>
         </View>
       ),
       value: 'legal-support',
@@ -111,13 +119,9 @@ export const GetSupportOptions = (translations: any) => {
     {
       key: 'emotional-support',
       label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="emotional-support"
-          />
-          <Text> {translations.filter_support_emotional} </Text>
+        <View style={styles.optionRow}>
+          <EmotionalSupportIcon />
+          <Text> {i18n.t('filter_support_emotional')} </Text>
         </View>
       ),
       value: 'emotional-support',
@@ -125,13 +129,9 @@ export const GetSupportOptions = (translations: any) => {
     {
       key: 'logistic-support',
       label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="logistic-support"
-          />
-          <Text> {translations.filter_support_logistical} </Text>
+        <View style={styles.optionRow}>
+          <LogisticalSupportIcon />
+          <Text> {i18n.t('filter_support_logistical') } </Text>
         </View>
       ),
       value: 'logistic-support',
@@ -139,14 +139,16 @@ export const GetSupportOptions = (translations: any) => {
   ];
 };
 
-export const GetNotesOptions = (translations: any) => {
+export const GetNotesOptions = () => {
+  const i18n = new I18n({ en, es });
+
   return [
     {
       key: 'notes',
       label: (
-        <View className="flex-row items-center">
-          <Icon size={20} color={Colors.light.primary} name="edit" />
-          <Text> {translations.filter_notestaken_mynotes} </Text>
+        <View style={styles.optionRow}>
+          <PencilIcon />
+          <Text> {i18n.t('filter_notestaken_mynotes') } </Text>
         </View>
       ),
       value: 'notes',
@@ -162,3 +164,10 @@ export const GetstatesOptions = () => {
     };
   });
 };
+
+const styles = StyleSheet.create({
+  optionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+});

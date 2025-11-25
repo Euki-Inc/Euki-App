@@ -21,7 +21,7 @@ import {
   TelehealthSchemaResponse,
 } from '@/src/types/telehealthProviderTypes';
 
-import { ProviderDetailPageSchema } from '@/src/app/(tabs)/info/[categories]/abortion/provider-detail';
+import { ProviderDetailPageSchema } from '@/src/app/(tabs)/info/[categories]/abortion/provider/provider-detail';
 import { StorageSchema } from '@/src/hooks/useLocalStorage';
 import { convertToQuery } from '@/src/utils/stringHelpers';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';

@@ -69,7 +69,7 @@ import { I18n } from 'i18n-js';
         
         const saveResult = await saveStorageData(newStorageData);
         if (saveResult?.result) {
-          router.push('/(tabs)/info/[categories]/abortion/providers');
+          router.push('/(tabs)/info/[categories]/abortion/provider');
         }
       }
     };

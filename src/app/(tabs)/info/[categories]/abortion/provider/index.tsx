@@ -34,6 +34,7 @@ import useUserDataLocalStorage from '@/src/hooks/useUserLocalStorage';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
 import { getLocales } from 'expo-localization';
+import { router, useGlobalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { I18n } from 'i18n-js';
 
@@ -72,27 +73,6 @@ const ProvidersPage = () => {
   } = useFetchProvidersAndTeleProviders();
 
   const LOADING_TIMEOUT = 30000;
-
-  // const db = useSQLiteContext();
-  // const test = db.getFirstSync('SELECT zip FROM zip_codes', [92109]);
-  // console.log("test ", test);
-  // // db.getFirstSync('SELECT sqlite_version()')
-  //     // const tableCheck = db.getFirstAsync<{ name: string }>(
-  //     //   "SELECT name FROM sqlite_master WHERE type='table' AND name='zip_codes'"
-  //     // );
-
-  //     // console.log("tableCheck ", tableCheck);
-  //     const userLocation = db.getFirstAsync<{
-  //       zip: string;
-  //       lat: string;
-  //       lng: string;
-  //       city: string;
-  //       state_name: string;
-  //     }>(
-  //       'SELECT zip, lat, lng, city, state_name FROM zip_codes WHERE zip = ? LIMIT 1',
-  //       ['92109']
-  //     );
-  //     console.log("userLocation ", userLocation);
 
   useEffect(() => {
     console.log('🔍 Estado del error:', {
@@ -136,6 +116,11 @@ const ProvidersPage = () => {
     };
   }, [isFetchingProviders, isLoading, dataProvidersAndTeleProviders]);
 
+
+  const routeName = useGlobalSearchParams()
+  console.log(
+    "routeName", routeName
+  )
   const handleRetry = () => {
     console.log('🔄 Intentando recargar datos');
     setIsErrorModalVisible(false);
@@ -315,14 +300,7 @@ const ProvidersPage = () => {
     stateName?: string,
     medLmp?: number,
   ): void => {
-    // navigation.navigate('providerDetail', {
-    //   urlSlug,
-    //   providerType,
-    //   state,
-    //   distance,
-    //   stateName,
-    //   medLmpOverride: medLmp,
-    // });
+    router.push(`/(tabs)/info/[categories]/abortion/provider/provider-detail?urlSlug=${urlSlug}&providerType=${providerType}&state=${state}&distance=${distance}&stateName=${stateName}&medLmpOverride=${medLmp}`);
   };
 
   const handleFinishOnboarding = (): void => {

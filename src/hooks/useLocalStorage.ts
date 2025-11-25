@@ -43,9 +43,7 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     console.log("inside useLocalStorage ")
     // ✅ Function to check if cache is valid
     const isCacheValid = useCallback((cacheKey: string): boolean => {
-        console.log("come here")
         const cached = storageCache.get(cacheKey);
-        console.log("cached ", cached)
         if (!cached) return false;
 
         const isValid = Date.now() - cached.timestamp < CACHE_DURATION;
@@ -54,7 +52,6 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         }
         return isValid;
     }, []);
-    console.log("inside useLocalStorage 1")
 
 
     // ✅ Function to get data from cache
@@ -62,7 +59,6 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         const cached = storageCache.get(cacheKey);
         return cached?.data;
     }, []);
-    console.log("inside useLocalStorage 2")
 
 
     // ✅ Function to save to cache
@@ -73,7 +69,6 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         });
     }, []);
 
-    console.log("inside useLocalStorage 3")
     
     const saveStorageData = useCallback(
         async (value: StorageSchema) => {
@@ -127,29 +122,26 @@ const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> =
     console.log("inside useLocalStorage  6")
 
         try {
+            // ✅ Check cache first
+            if (isCacheValid(key)) {
+                const cachedData = getFromCache(key);
+                console.log('🚀 [getStoredData] Data from cache:', {
+                    zipCode: cachedData?.userResponse?.zipCode,
+                    howFarCanTravel: cachedData?.userResponse?.howFarCanTravel,
+                    weeksPregnant: cachedData?.userResponse?.weeksPregnant,
+                });
+                setDataStorage(cachedData);
+                return cachedData;
+            }
 
-            console.log("GETTING IT ")
-            // console.log("getStoredData")
-            // // ✅ Check cache first
-            // if (isCacheValid(key)) {
-            //     const cachedData = getFromCache(key);
-            //     console.log('🚀 [getStoredData] Data from cache:', {
-            //         zipCode: cachedData?.userResponse?.zipCode,
-            //         howFarCanTravel: cachedData?.userResponse?.howFarCanTravel,
-            //         weeksPregnant: cachedData?.userResponse?.weeksPregnant,
-            //     });
-            //     setDataStorage(cachedData);
-            //     return cachedData;
-            // }
-
-            // // ✅ Throttling - avoid frequent queries
-            // const now = Date.now();
-            // if (now - lastFetchRef.current < 1000) {
-            //     // 1 second minimum between queries
-            //     console.log('⏳ [getStoredData] Throttling - query too frequent');
-            //     return dataStorage;
-            // }
-            // lastFetchRef.current = now;
+            // ✅ Throttling - avoid frequent queries
+            const now = Date.now();
+            if (now - lastFetchRef.current < 1000) {
+                // 1 second minimum between queries
+                console.log('⏳ [getStoredData] Throttling - query too frequent');
+                return dataStorage;
+            }
+            lastFetchRef.current = now;
 
             const value = await AsyncStorage.getItem(key);
             if (!value) {
@@ -163,7 +155,6 @@ const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> =
 
             // ✅ Save to cache
             saveToCache(key, parsedValue);
-            console.log("parsedValue ", parsedValue)
 
             console.log('✅ [getStoredData] Data obtained from AsyncStorage:', {
                 zipCode: parsedValue.userResponse?.zipCode,
@@ -178,7 +169,6 @@ const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> =
         }
     }, [key, isCacheValid, getFromCache, saveToCache, dataStorage]);
 
-    console.log("inside useLocalStorage 7")
 
     const removeAnswers = useCallback(async () => {
         try {
@@ -194,7 +184,6 @@ const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> =
         }
     }, [getStoredData, saveStorageData]);
 
-    console.log("inside useLocalStorage 8")
 
     const saveWithKey = useCallback(
         async (key: string, value: any) => {
@@ -211,7 +200,6 @@ const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> =
         },
         [saveToCache]
     );
-    console.log("inside useLocalStorage 9")
 
 
     const getByKey = useCallback(

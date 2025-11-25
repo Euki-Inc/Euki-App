@@ -1,12 +1,11 @@
 import Colors from '@/src/components/styles/colors';
-import { useNavigation, useRoute } from '@react-navigation/native';
 import { FC, useState } from 'react';
 import {
-    Alert,
-    ImageBackground,
-    ImageSourcePropType,
-    StyleSheet,
-    View,
+  Alert,
+  ImageBackground,
+  ImageSourcePropType,
+  StyleSheet,
+  View,
 } from 'react-native';
 
 import { Button } from '@/src/components/button';
@@ -14,11 +13,11 @@ import { Text } from '@/src/components/CustomText';
 import EditAnswersMenu from '@/src/components/EditAnswersMenu';
 import Filters from '@/src/components/Filters/Filters';
 
-// import { LocalizationContext } from '@/components/ui/Translations';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
 import { getLocales } from 'expo-localization';
+import { router, useGlobalSearchParams } from 'expo-router';
 import { I18n } from 'i18n-js';
 const activeBrlurImage: ImageSourcePropType = require('@/src/assets/images/blur_active.png');
 
@@ -29,9 +28,10 @@ type HeaderProvidersProps = {
 export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
-  const navigation = useNavigation<any>();
-  const currentRoute = useRoute();
-  const routeName = currentRoute.name;
+  const routeName = useGlobalSearchParams()
+  console.log(
+    "routeName", routeName.urlSlug
+  )
   const [openFilters, setOpenFilters] = useState<boolean>(false);
 
   const { removeStorage } = useLocalStorage();
@@ -50,7 +50,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
 
   const handleOnselectEdit = async (selectedItem: any): Promise<void> => {
     if (selectedItem === 'UPDATE ANSWERS') {
-      navigation.navigate('welcomeForm');
+        router.push('/(tabs)/info/[categories]/abortion/find-care/find-care-form');
     } else if (selectedItem === 'DELETE ANSWERS') {
       Alert.alert(
         'Confirm',
@@ -64,7 +64,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
             text: 'OK',
             onPress: async () => {
               await removeStorage();
-              navigation.navigate('welcome');
+              router.push('/(tabs)/info/[categories]/abortion/find-care/find-care-form');
             },
           },
         ],
@@ -80,10 +80,10 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
 
   return (
     <View>
-      <View className="flex-row">
+      <View style={styles.container}>
         <Button
           onPress={() => {
-            navigation.navigate('providers');
+            router.push('/(tabs)/info/[categories]/abortion/provider');
           }}
           style={[
             styles.buttons,
@@ -105,7 +105,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
 
         <Button
           onPress={() => {
-            navigation.navigate('support');
+            router.push('/(tabs)/info/[categories]/abortion/provider/support');
           }}
           style={[
             styles.buttons,
@@ -143,7 +143,11 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+  },
   containerButtons: {
+    flexDirection: 'row',
     borderBottomColor: Colors.black,
     borderBottomWidth: 1,
   },

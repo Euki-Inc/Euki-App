@@ -3,12 +3,11 @@ import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import Colors from '@/src/components/styles/colors';
 
-import { Text } from '@/src/components/CustomText';
-import { ExpandedText } from '@/src/components/ExpandedText';
-import CheckBoxButtons from '@/src/components/RadioButtons';
 import { Button } from '@/src/components/button';
-// import { LocalizationContext } from '@/src/components/Translations';
+import CheckBoxButtons from '@/src/components/CheckBoxButtons';
+import { Text } from '@/src/components/CustomText';
 import { DropdownComponent, DropdownSchema } from '@/src/components/Dropdown';
+import { ExpandedText } from '@/src/components/ExpandedText';
 import useLocalStorage, { FiltersSchema } from '@/src/hooks/useLocalStorage';
 
 const statesOptions = GetstatesOptions();
@@ -46,6 +45,7 @@ const Filters: FC<FiltersProps> = props => {
 
   useEffect(() => {
     if (dataStorage && dataStorage?.filters) {
+      console.log('dataStorage FILTERS??', dataStorage?.filters);
       setFilterState(dataStorage?.filters);
     }
   }, [dataStorage]);
@@ -142,12 +142,12 @@ const Filters: FC<FiltersProps> = props => {
       <ScrollView>
         <View style={styles.body}>
           <View>
-            <View className="mt-8">
+            <View style={styles.sectionContainer}>
               <Text weight={'bold'} size={20}>
                 {i18n.t('nav_bar_providers')}
               </Text>
 
-              <View className="mt-4 pl-5 bg-white">
+              <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
@@ -156,12 +156,12 @@ const Filters: FC<FiltersProps> = props => {
                   <CheckBoxButtons
                     defaultValues={filterState.abortionTypeOptions}
                     onChange={handleOnSelectAbortionType}
-                    options={GetAbortionTypeOptions(i18n)}
+                    options={GetAbortionTypeOptions()}
                   />
                 </ExpandedText>
               </View>
 
-              <View className="mt-4 pl-5 bg-white">
+              <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
@@ -170,37 +170,37 @@ const Filters: FC<FiltersProps> = props => {
                   <CheckBoxButtons
                     defaultValues={filterState.modelOfCareOptions}
                     onChange={handleOnSelectModelOfCareOptions}
-                    options={GetModelOfCareOptions(i18n)}
+                    options={GetModelOfCareOptions()}
                   />
                 </ExpandedText>
               </View>
 
               {dataStorage?.userResponse?.zipCode && (
-                <View className="mt-4 pl-5 bg-white">
+                <View style={styles.filterItemContainer}>
                   <ExpandedText
                     isExpanded
                     labelProps={{ style: styles.labelExpanded }}
                     icon={{ size: 20 }}
                     label={i18n.t('filter_header_distance')}>
-                    <View className="mt-2">
+                    <View style={styles.dropdownContainer}>
                       <DropdownComponent
                         defaultValue={filterState.providerDistance}
                         placeholder={i18n.t('select_distance_dropdown')}
                         onChange={handleOnSelectProviderDistance}
-                        options={GetDistanceOptions(i18n)}
+                        options={GetDistanceOptions()}
                       />
                     </View>
                   </ExpandedText>
                 </View>
               )}
 
-              <View className="mt-4 pl-5 bg-white">
+              <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={i18n.t('filter_header_state')}>
-                  <View className="mt-2">
+                  <View style={styles.dropdownContainer}>
                     <DropdownComponent
                       defaultValue={filterState.providerState}
                       onChange={handleOnSelectProviderState}
@@ -211,12 +211,12 @@ const Filters: FC<FiltersProps> = props => {
               </View>
             </View>
 
-            <View className="mt-8">
+            <View style={styles.sectionContainer}>
               <Text weight={'bold'} size={20}>
                 {i18n.t('nav_bar_support')}
               </Text>
 
-              <View className="mt-4 pl-5 bg-white">
+              <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
@@ -225,18 +225,18 @@ const Filters: FC<FiltersProps> = props => {
                   <CheckBoxButtons
                     defaultValues={filterState.supportOptions}
                     onChange={handleOnSelectSupportOptions}
-                    options={GetSupportOptions(i18n)}
+                    options={GetSupportOptions()}
                   />
                 </ExpandedText>
               </View>
 
-              <View className="mt-4 pl-5 bg-white">
+              <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={i18n.t('filter_header_state')}>
-                  <View className="mt-2">
+                  <View style={styles.dropdownContainer}>
                     <DropdownComponent
                       defaultValue={filterState.supportState}
                       onChange={handleOnSelectSupportState}
@@ -247,11 +247,11 @@ const Filters: FC<FiltersProps> = props => {
               </View>
             </View>
 
-            <View className="mt-8">
+            <View style={styles.sectionContainer}>
               <Text weight={'bold'} size={20}>
                 {i18n.t('filter_header_notes')}
               </Text>
-              <View className="mt-4 pl-5 bg-white">
+              <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
@@ -260,7 +260,7 @@ const Filters: FC<FiltersProps> = props => {
                   <CheckBoxButtons
                     defaultValues={filterState.notesValue}
                     onChange={handleOnSelectNotes}
-                    options={GetNotesOptions(i18n)}
+                    options={GetNotesOptions()}
                   />
                 </ExpandedText>
               </View>
@@ -277,7 +277,7 @@ const Filters: FC<FiltersProps> = props => {
             </Text>
           </Button>
         </View>
-        <View className="mt-4">
+        <View style={styles.clearButtonContainer}>
           <Button onPress={handleOnClear} color="transparent">
             <Text color={Colors.black}>
               {i18n.t('filter_clear_all_button').toLocaleUpperCase()}
@@ -309,9 +309,27 @@ const styles = StyleSheet.create({
   },
   footer: {
     padding: 16,
+    height: '22%',
   },
   labelExpanded: {
     fontSize: 20,
+  },
+  providers: {
+    marginTop: 8,
+  },
+  sectionContainer: {
+    marginTop: 32,
+  },
+  filterItemContainer: {
+    marginTop: 16,
+    paddingLeft: 20,
+    backgroundColor: Colors.white,
+  },
+  dropdownContainer: {
+    marginTop: 8,
+  },
+  clearButtonContainer: {
+    marginTop: 16,
   },
 });
 

@@ -1,17 +1,17 @@
 import Colors from '@/src/components/styles/colors';
 import {
-    NavigationProp,
-    ParamListBase,
-    useFocusEffect,
+  NavigationProp,
+  ParamListBase,
+  useFocusEffect,
 } from '@react-navigation/native';
 import React, { FC, useCallback, useRef, useState } from 'react';
 import {
-    Image,
-    ImageSourcePropType,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    View
+  Image,
+  ImageSourcePropType,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  View
 } from 'react-native';
 
 import { Button } from '@/src/components/button';
@@ -105,10 +105,9 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
     
     if (formComplete) {
         console.log("FORM COMPLETE")
-        router.push('/(tabs)/info/[categories]/abortion/providers');
+        router.push('/(tabs)/info/[categories]/abortion/provider');
     } else {
-        router.push('/(tabs)/info/[categories]/abortion/find-care-form');
-    //   navigation.navigate('WelcomeForm');
+        router.push('/(tabs)/info/[categories]/abortion/find-care/find-care-form');
     }
   }, [userFormData, isFormComplete, navigation]);
 

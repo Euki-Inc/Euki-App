@@ -1,4 +1,4 @@
-import { ProviderDetailPageSchema } from '@/src/app/(tabs)/info/[categories]/abortion/provider-detail';
+import { ProviderDetailPageSchema } from '@/src/app/(tabs)/info/[categories]/abortion/provider/provider-detail';
 import { ProvidersItemSchema } from '@/src/components/BoxProviderItem';
 import { USA_STATES } from '@/src/constants/states';
 import { StorageNotesSchema } from '@/src/hooks/useNotesLocalStorage';

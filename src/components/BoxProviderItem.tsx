@@ -2,7 +2,6 @@ import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/src/components/CustomText';
-import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import * as en from '@/src/lib/lang/en.json';
 import * as es from '@/src/lib/lang/es.json';
@@ -10,6 +9,12 @@ import { KeyValueType } from '@/src/types/supportTypes';
 import { customRound } from '@/src/utils/datesHelper';
 import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
+import { InClinicIcon } from '../assets/images/svg/InClinicIcon';
+import { MedAbortionIcon } from '../assets/images/svg/MedAbortionIcon';
+import { PencilIcon } from '../assets/images/svg/PencilIcon';
+import { PillsByMailIcon } from '../assets/images/svg/PillsByMailIcon';
+import { ProceduralAbortionIcon } from '../assets/images/svg/ProceduralAbortionIcon';
+import { VirtualVisitIcon } from '../assets/images/svg/VirtualVisitIcon';
 
 export type ProvidersItemSchema = {
   id: string;
@@ -38,9 +43,8 @@ interface BoxProviderItemProps {
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {  
-
-    const i18n = new I18n({ en, es });
-    i18n.locale = getLocales()[0].languageCode || 'en';
+  const i18n = new I18n({ en, es });
+  i18n.locale = getLocales()[0].languageCode || 'en';
 
   const { provider, onPress, note, state, stateName } = props;
 
@@ -70,9 +74,6 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
               : provider.location}
           </Text>
         </View>
-        {/* <View className="basis-1/12">
-          <Icon size={24} name="pin" color={Colors.light.primary} />
-        </View> */}
       </View>
       <View style={styles.body}>
         <CreateServices
@@ -82,7 +83,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
       </View>
       {note && (
         <View style={[styles.inlineItems, styles.footer]}>
-          <Icon size={24} name="edit" color={Colors.light.primary} />
+          <PencilIcon />
           <Text style={styles.comments} color={Colors.Gray2}>
             {note}
           </Text>
@@ -96,7 +97,9 @@ const CreateServices = (props: {
   services: KeyValueType;
   providerType: string;
 }) => {
-    const i18n = new I18n({ en, es });
+  const i18n = new I18n({ en, es });
+  i18n.locale = getLocales()[0].languageCode || 'en';
+  
 
   const { services, providerType } = props;
   const { surgical, medicalByMail, medLmp } = services;
@@ -106,60 +109,35 @@ const CreateServices = (props: {
       {providerType === 'teleProvider' && (
         <View>
           <View style={[styles.inlineItems, styles.service]}>
-            <Icon
-              size={24}
-              name="medication-abortion"
-              color={Colors.light.secondary}
-            />
+            <MedAbortionIcon />
             <Text>{i18n.t('medication_abortion_preview')} </Text>
-            <Icon
-              size={24}
-              name="pills-by-mail"
-              color={Colors.light.secondary}
-            />
+            <PillsByMailIcon />
           </View>
-          {/* <View className="ml-5" style={[styles.inlineItems, styles.service]}>
-            <Icon
-              size={24}
-              name="pills-by-mail"
-              color={Colors.light.secondary}
-            />
-            <Text>{translations.no_visit_required} </Text>
-          </View> */}
         </View>
       )}
 
       {providerType === 'provider' &&
         (surgical === true || medicalByMail === true || medLmp > 0) && (
           <View style={[styles.inlineItems, styles.service]}>
-            <Icon
-              size={24}
-              name="medication-abortion"
-              color={Colors.light.secondary}
-            />
+            <MedAbortionIcon />
             <Text>{i18n.t('medication_abortion_preview')}</Text>
             {(surgical || medLmp > 0) && (
-              <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+              <InClinicIcon />
             )}
             {medicalByMail && (
-              <Icon
-                size={24}
-                name="virtual-visit"
-                color={Colors.light.secondary}
-              />
+              <View style={styles.virtualVisitIconStyle}>
+              <Text style={{ paddingRight: 5}}>or</Text>
+              <VirtualVisitIcon />
+              </View>
             )}
           </View>
         )}
 
       {surgical === true && (
         <View style={[styles.inlineItems, styles.service]}>
-          <Icon
-            size={24}
-            name="procedural-abortion"
-            color={Colors.light.secondary}
-          />
+          <ProceduralAbortionIcon />
           <Text>{i18n.t('procedural_abortion_preview')}</Text>
-          <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+          <InClinicIcon />
         </View>
       )}
     </View>
@@ -206,6 +184,10 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     gap: 12,
   },
+  virtualVisitIconStyle : {
+    display: 'flex',
+    flexDirection: 'row'
+  }
 });
 
 export default BoxProviderItem;
