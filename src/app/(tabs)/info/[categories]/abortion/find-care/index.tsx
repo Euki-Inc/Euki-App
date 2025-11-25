@@ -96,7 +96,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   }, [removeAnswers]);
 
   const handlePress = useCallback((): void => {
-    const formComplete = isFormComplete(userFormData);
+    // const formComplete = isFormComplete(userFormData);
+    const formComplete = false;
     
     console.log('🎯 [WelcomePage] Navegando:', {
       formComplete,

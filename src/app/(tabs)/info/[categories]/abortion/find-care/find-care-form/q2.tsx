@@ -14,6 +14,7 @@ import es from '@/src/lib/lang/es.json';
 import type { UserLocation } from '@/src/types/abortionTypes';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { getLocales } from 'expo-localization';
+import { useSQLiteContext } from 'expo-sqlite';
 import { I18n } from 'i18n-js';
 
 type InitialFormQ2Props = {
@@ -27,6 +28,8 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
 }: InitialFormQ2Props) => {
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
+  const db = useSQLiteContext();
+
   
   const [zipCode, setZipCode] = useState('');
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
@@ -83,10 +86,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
     }
 
     try {
-    //   const location = await getZipCodeByZip(zip);
-
-    // TODO: Remove this after testing
-      const location = {"city": "San Diego", "lat": "32.78699", "lng": "-117.23273", "state_name": "California", "zip": "92109"}
+      const location = db.getFirstSync('SELECT lat, lng, zip, city, state_name FROM zip_codes WHERE zip = ?', [zip]);
 
       if (!mountedRef.current) {
         isLoadingRef.current = false;
