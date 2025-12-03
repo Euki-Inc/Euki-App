@@ -10,22 +10,22 @@ import { useRouter } from 'expo-router';
 import { I18n } from 'i18n-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Animated,
-  Dimensions,
-  Image,
-  LayoutAnimation,
-  Modal,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  PanResponder,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  UIManager,
-  View,
+    Animated,
+    Dimensions,
+    Image,
+    LayoutAnimation,
+    Modal,
+    NativeScrollEvent,
+    NativeSyntheticEvent,
+    PanResponder,
+    Platform,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    UIManager,
+    View,
 } from 'react-native';
 
 const MENU_ITEMS_KEY = 'euky-menu-items';
@@ -741,9 +741,10 @@ export default function InfoScreen() {
             router.push('/(tabs)/info/[categories]/abortion');
         } else if (itemId === 3) {
             console.log('Navigating to Contraception');
-            // navigation.navigate('Contraception');
+            router.push('/(tabs)/info/[categories]/contraception');
         } else if (itemId === 4) {
             console.log('Navigating to STIs');
+            router.push('/(tabs)/info/[categories]/stis');
             // navigation.navigate('SectionDetail', {
             //   headerTitle: 'stis',
             //   backTitle: 'i_had_unprotected_sex',

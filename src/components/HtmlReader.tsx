@@ -2,6 +2,7 @@ import { InfoPopup } from '@/src/components/InfoPopup';
 import { findInfoTextForContext } from '@/src/constants/infoSymbols';
 import { INTERNAL_LINKS } from '@/src/constants/internalLinks';
 import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import HTMLView from 'react-native-htmlview';
@@ -277,9 +278,12 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                         if (foundLink) {
                             try {
                                 if (foundLink.params) {
-                                    (navigation as any).navigate(foundLink.path, foundLink.params);
+                                    router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${foundLink.url}');
+
+                                    // (navigation as any).navigate(foundLink.path, foundLink.params);
                                 } else {
-                                    (navigation as any).navigate(foundLink.path);
+                                    router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${foundLink.url}');
+                                    // (navigation as any).navigate(foundLink.path);
                                 }
                             } catch (error) {
                                 console.error('❌ Navigation error:', error);
@@ -299,13 +303,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
 
             return (
                 <Text
-                    onPress={() => {
-                        // Para enlaces <a> seguimos usando WebView (enlaces externos)
-                        console.log("WebViewPage open ", href);
-                        // (navigation as any).navigate('WebViewPage', {
-                        //     url: href,
-                        // });
-                    }}
+                    onPress={() => router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${href}`)}
                     style={[styles.paragraphText, styles.link]}
                     key={index}
                 >

@@ -46,7 +46,6 @@ const SectionDetailScreen = ({data}: { data: any}) => {
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
 
-  // const data = menstruationData.sections.find(section => section.title === type);
   const sectionData = data?.details;
 
 
@@ -110,8 +109,8 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     }
     return `Unknown type: ${typeof image}`;
   };
-  console.log("sections ", navigableItems)
-  console.log("sectionData ", sectionData?.image)
+  console.log("SECTION DATA image", sectionData);
+  console.log("TITLE  HEREEEE",  i18n.t(sectionData.title))
 
   return (
     <View style={styles.container}>
@@ -168,9 +167,9 @@ const SectionDetailScreen = ({data}: { data: any}) => {
             </View>
           )}
 
-          {navigableItems?.length > 0 ? (
-            <NavigableItemList sections={navigableItems} />
-          ) : (sectionData?.subSections && (
+          {navigableItems?.length > 0 && 
+            <NavigableItemList sections={navigableItems} />}
+          {sectionData?.subSections && (
               <AccordionList 
                 sections={sections || []} 
                 formatContent={formatTextWithBullets}
@@ -189,7 +188,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
                   expandedItemId: sectionData?.expandedItemId,
                 }}
               />
-            ))
+            )
           }
         </View>
       </ScrollView>

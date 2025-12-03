@@ -21,6 +21,7 @@ const NavigableItemList = ({ sections }: NavigableItemListProps) => {
   const handleItemPress = (section: NavigableSection) => {
     if (section.route) {
       console.log("TITLE on NavigableItemList ", section.title)
+      console.log("ROUTE on NavigableItemList ", section)
       router.push(section.route as any);
     }
   };

@@ -47,20 +47,6 @@ interface ScreenInfoParams {
 }
 
 export const ScreenInfoPage = ({data}: {data: any}) => {
-//   const { 
-//     headerTitle, 
-//     backTitle, 
-//     mainImage, 
-//     description, 
-//     source, 
-//     links, 
-//     boldTexts = [], 
-//     items,
-//     cards = false,
-//     cardsTwo = false,
-//     expandedItemId = ''
-//   }: ScreenInfoParams = route.params;
-
   const scrollViewRef = useRef<ScrollView>(null);
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
@@ -79,7 +65,9 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
     if (link.internalRoute) {
     //   navigation.push(link.internalRoute.route, link.internalRoute.params);
     } else if (link.url) {
-    //   navigation.navigate('WebViewPage', { url: link.url });
+      console.log("LINK")
+      router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${link.url}')
+
     }
   };
 
@@ -402,13 +390,13 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
       >
         <View style={styles.content}>
           <Text style={styles.title}>
-            {i18n.t(data?.details?.headerTitle || '')}
+            {i18n.t(data?.details?.headerTitle || data.title)}
           </Text>
 
-          {data?.details?.image && (
+          {data?.details?.image || data.mainImage && (
             <View style={styles.imageContainer}>
               <Image 
-                source={data?.details?.image}
+                source={data?.details?.image || data.mainImage}
                 // style={
                 //   getImagePath(data?.details?.image)?.includes('abortion_sec_1') 
                 //     ? styles.mainImageTwo 
@@ -419,9 +407,9 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             </View>
           )}
 
-          {data?.details?.description && (
+          {data?.details?.description || data.content && (
             <HtmlRender
-              htmlText={i18n.t(data?.details?.description)}
+              htmlText={i18n.t(data?.details?.description || data.content)}
             />
           )}
 
