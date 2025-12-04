@@ -53,12 +53,12 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
   
   //TODO: in the future, addd logic to get miscarriage_faqs and other screen data
   // const data = menstruationData.sections.find(section => section.title === type);
-  console.log('data ScreenInfoPage', data);
+  console.log('data ScreenInfoPage', data?.details?.image || data?.mainImage );
   const getLinks = () => data?.details?.resources?.flatMap(r => r.links) ?? [];
   const links = getLinks();
 
   //TODO: add logic to get items
-  const items:any = data.items || [];
+  const items:any = data?.items || data?.details?.subSections || [];
   console.log("items ", data.items)
 
   const handleLinkPress = (link: LinkType) => {
@@ -240,13 +240,13 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
     const navigableItems = items.filter(item => !item.isExpandable);
 
     return (
-      <>
+      <View>
         {expandableItems.length > 0 && (
           <ExpandableItemList 
             sections={expandableItems.map(item => ({
               id: item.id,
-              title: i18n.t(item.title),
-              content: i18n.t(item.content || '')
+              title: item.title,
+              content: item.content
             }))}
             formatContent={formatTextWithBullets}
             onItemLayout={handleItemLayout}
@@ -289,7 +289,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             }))}
           />
         )}
-      </>
+      </View>
     );
   };
 
@@ -379,8 +379,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             // cards,
             // cardsTwo,
           }
-        }}
-      />
+        }}/>
 
 
        <ScrollView 
@@ -393,21 +392,17 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             {i18n.t(data?.details?.headerTitle || data.title)}
           </Text>
 
-          {data?.details?.image || data.mainImage && (
+          {(data?.details?.image || data?.mainImage) && (
             <View style={styles.imageContainer}>
               <Image 
-                source={data?.details?.image || data.mainImage}
-                // style={
-                //   getImagePath(data?.details?.image)?.includes('abortion_sec_1') 
-                //     ? styles.mainImageTwo 
-                //     : styles.mainImage
-                // } 
+                // source={require('@/src/assets/images/contraceptionIcon.png')}
+                source={data?.details?.image || data?.mainImage}
                 style={styles.mainImageTwo}
               />
             </View>
           )}
 
-          {data?.details?.description || data.content && (
+          {data?.details?.description || data?.content.length > 0 && (
             <HtmlRender
               htmlText={i18n.t(data?.details?.description || data.content)}
             />
@@ -434,7 +429,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
               <Text style={styles.cardTitle}>{i18n.t('mife_miso')}</Text>
             </Pressable>
             <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/misoprostol')}>
-              <Image 
+              <Image
                 source={require('@/src/assets/images/one_pen.png')}
                 style={styles.cardImageTwo}
               />

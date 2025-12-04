@@ -1,5 +1,6 @@
 export type ContraceptionKeys = 
   | 'contraception'
+  | 'coercion_title'
   | 'contraception_content'
   | 'compare_methods'
   | 'method_information'
@@ -164,8 +165,9 @@ export type ContraceptionKeys =
   interface Section {
     id: number;
     title: ContraceptionKeys;
-    content: Array<Record<string, never>>;
+    content: any;
     route?: keyof any;
+    mainImage?: any;
     details?: {
       title?: ContraceptionKeys;
       sectionTitle?: ContraceptionKeys;
@@ -1092,32 +1094,98 @@ export const contraceptionData: {
       {
         id: 4,
         title: 'preparing_for_clinic',
-        content: [{}],
-        route: 'ComingSoon'
+        route: '/(tabs)/info/[categories]/contraception/preparing-for-clinic',
+        mainImage: require('@/src/assets/images/contraceptionIcon.png'),
+        content: [],
+        details: {
+          headerTitle: 'preparing_for_clinic',
+          sectionTitle: 'preparing_for_clinic',
+          image: require('@/src/assets/images/contraceptionIcon.png'),
+          subSections: [
+          {
+            id: 1,
+            title: 'prepare_clinic_heading_1',
+            content: 'prepare_clinic_content_1',
+            isExpandable: true
+          },
+          {
+            id: 2,
+            title: 'prepare_clinic_heading_2',
+            content: 'prepare_clinic_content_2',
+            isExpandable: true
+          },
+          {
+            id: 3,
+            title: 'prepare_clinic_heading_3',
+            content: 'prepare_clinic_content_3',
+            isExpandable: true
+          }
+        ],
+      }
       },
       {
         id: 5,
         title: 'talking_about_contraception',
-        content: [{}],
-        route: 'ComingSoon'
+        route: '/(tabs)/info/[categories]/contraception/taking-about-contraception',
+        content: 'talking_contraception_content',
+        mainImage: require('@/src/assets/images/contraceptionIcon.png'),
+        details: {
+          links: [
+            {
+              text: 'Bedsider',
+              url: 'https://www.bedsider.org/features/311-not-awkward-5-tips-for-talking-to-anyone-about-sex-and-birth-control?show_locale_unavailable=true'
+            },
+            {
+              text: 'Your Life',
+              url: 'https://www.your-life.com/en/your-questions/lets-talk-about-it'
+            },
+            {
+              text: 'Planned Parenthood',
+              url: 'https://www.plannedparenthood.org/learn/teens/stds-birth-control-pregnancy/how-do-i-talk-my-parents-about-birth-control-and-stds'
+            }
+          ]
+        }
       },
       {
         id: 6,
-        title: 'coercion',
-        content: [{}],
-        route: 'ComingSoon'
+        title: 'coercion_title',
+        content: 'coercion_content',
+        route: '/(tabs)/info/[categories]/contraception/coercion',
+        mainImage: require('@/src/assets/images/contraceptionIcon.png'),
       },
       {
         id: 7,
         title: 'what_if_no_method_works',
-        content: [{}],
-        route: 'ComingSoon'
+        route: '/(tabs)/info/[categories]/contraception/what-if-no-method-works',
+        mainImage: require('@/src/assets/images/contraceptionIcon.png'),
+        content: 'what_if_no_method_works_content',
       },
       {
         id: 8,
         title: 'resources',
-        content: [{}],
-        route: 'ComingSoon'
+        content: 'contraception_resources_content',
+        route: '/(tabs)/info/[categories]/contraception/resources',
+        mainImage: require('@/src/assets/images/contraceptionIcon.png'),
+        details : {
+              links: [
+                {
+                  text: 'Bedsider',
+                  url: 'https://www.bedsider.org/es'
+                },
+                {
+                  text: 'Planned Parenthood',
+                  url: 'https://www.plannedparenthood.org/'
+                },
+                {
+                  text: 'Scarleteen',
+                  url: 'https://www.scarleteen.com/article/sexual_health/birth_control_bingo'
+                },
+                {
+                  text: 'Free the Pill',
+                  url: 'https://freethepill.org/resources/where-can-i-get-birth-control-pills-online'
+                }
+              ]
+        }
       }
     ]
   };

@@ -41,7 +41,6 @@ export const HeaderWithBookmark: React.FC<any> = ({
     fromSurvey,
     fromSearch,
 }) => {
-    console.log('centerTitle', centerTitle);
     const navigation = useNavigation();
 
     const [isBookmarked, setIsBookmarked] = useState(false);
