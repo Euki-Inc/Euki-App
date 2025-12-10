@@ -733,20 +733,17 @@ export default function InfoScreen() {
             return;
         }
         if (itemId === 1) {
-            console.log('Navigating to Menstruation');
             router.push('/(tabs)/info/[categories]/menstruation');
         } else if (itemId === 2) {
-            console.log('Navigating to Abortion');
             router.push('/(tabs)/info/[categories]/abortion');
         } else if (itemId === 3) {
-            console.log('Navigating to Contraception');
             router.push('/(tabs)/info/[categories]/contraception');
         } else if (itemId === 4) {
-            console.log('Navigating to STIs');
             router.push('/(tabs)/info/[categories]/stis');
         } else if (itemId === 5) {
-            console.log('Navigating to Sexuality');
             router.push('/(tabs)/info/[categories]/sexuality');
+        } else if (itemId === 6) {
+            router.push('/(tabs)/info/[categories]/pregnancy');
         }
     };
 
