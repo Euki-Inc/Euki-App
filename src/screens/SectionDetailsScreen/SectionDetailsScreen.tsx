@@ -79,8 +79,8 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     ?.filter(item => item.isExpandable)
     .map(item => ({
       id: item.id,
-      title: i18n.t(item.title),
-      content: item.content ? i18n.t(item.content) : ''
+      title: item.title,
+      content: item.content
     }));
 
   const navigableItems = sectionData?.subSections && sectionData.subSections

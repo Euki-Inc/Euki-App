@@ -395,14 +395,13 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
           {(data?.details?.image || data?.mainImage) && (
             <View style={styles.imageContainer}>
               <Image 
-                // source={require('@/src/assets/images/contraceptionIcon.png')}
                 source={data?.details?.image || data?.mainImage}
                 style={styles.mainImageTwo}
               />
             </View>
           )}
 
-          {data?.details?.description || data?.content.length > 0 && (
+          {(data?.details?.description || data?.content?.length > 0) && (
             <HtmlRender
               htmlText={i18n.t(data?.details?.description || data.content)}
             />

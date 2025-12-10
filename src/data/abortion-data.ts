@@ -174,6 +174,7 @@ export const abortionData = {
           id: 4,
           title: 'telehealth',
           isExpandable: false,
+          content: 'telehealth_content',
           details: {
             headerTitle: 'telehealth',
             image: require('@/src/assets/images/abortion_sec_1.png'),
