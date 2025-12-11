@@ -744,6 +744,8 @@ export default function InfoScreen() {
             router.push('/(tabs)/info/[categories]/sexuality');
         } else if (itemId === 6) {
             router.push('/(tabs)/info/[categories]/pregnancy');
+        } else if (itemId === 7) {
+            router.push('/(tabs)/info/[categories]/miscarriage');
         }
     };
 

@@ -280,7 +280,6 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
           <NavigableItemList 
             sections={navigableItems.map(item => ({
               id: item.id,
-              // title: item.title,
               title: i18n.t(item.title),
               route: item.route || 'ScreenInfo',
               params: {

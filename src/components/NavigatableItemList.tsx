@@ -14,14 +14,10 @@ interface NavigableItemListProps {
   sections: NavigableSection[];
 }
 
-//TODO: WHAT IS THIS?? HOW IS THIS DIFFERENT FRON ACCORDION LIST??
 const NavigableItemList = ({ sections }: NavigableItemListProps) => {
-  // const navigation = useNavigation<NativeStackNavigationProp<any>>();
-
   const handleItemPress = (section: NavigableSection) => {
     if (section.route) {
-      console.log("TITLE on NavigableItemList ", section.title)
-      console.log("ROUTE on NavigableItemList ", section)
+      console.log("COME HERE NAVIGATABLE ITEM LIST", section.route)
       router.push(section.route as any);
     }
   };
