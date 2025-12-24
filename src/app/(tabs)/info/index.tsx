@@ -99,12 +99,8 @@ interface Positions {
     [key: number]: Position;
 }
 
-//Main Info Screen - shows the list of categories
+
 export default function InfoScreen() {
-    //TODO: Implement custom header with only search bar
-    //TODO: Replace console logs with actual Expo navigation to pages
-    // const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
-    // const { translations } = useContext(LocalizationContext);
     const router = useRouter();
 
     const [isEditMode, setIsEditMode] = useState(false);
@@ -788,7 +784,7 @@ export default function InfoScreen() {
                 <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
                     <View style={styles.logo}></View>
                     <Pressable
-                        onPress={() => console.log('Navigating to Info Section Search Page')}
+                        onPress={() => router.push('/(tabs)/info/info-search')}
                         hitSlop={10}
                     >
                         <ShapeIcon />

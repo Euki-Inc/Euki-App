@@ -10,6 +10,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import en from '@/src/lib/lang/en.json';
 import es from '@/src/lib/lang/es.json';
+import { useLocalSearchParams } from 'expo-router';
 
 type SectionType = 
   | 'menstrual_cycle'
@@ -54,7 +55,8 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
   const i18n = new I18n({ en, es });
   i18n.locale = getLocales()[0].languageCode || 'en';
 
-  const routeParams = {};
+  const routeParams = useLocalSearchParams();
+  console.log('routeParams', routeParams);
   
   const getSectionData = (sectionType: SectionType) => {
     console.log('Menstruation Section Page sectionType', sectionType)

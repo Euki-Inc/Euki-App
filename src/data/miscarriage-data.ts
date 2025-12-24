@@ -15,7 +15,6 @@ export const miscarriageData = {
           backTitle: 'miscarriage',
           mainImage: '@/src/assets/images/sexualityIcon.png',
           description: 'treatment_options_content',
-          // source: 'American Family Physician',
           boldTexts: [
             'Observa y espera',
             'Tratamiento quirúrgico/ procedimiento de succión',
@@ -37,7 +36,6 @@ export const miscarriageData = {
           backTitle: 'miscarriage',
           mainImage: '@/src/assets/images/miscarriageIcon.png',
           description: 'emotional_care_content',
-          // source: 'Everyday Feminism',
         }
       },
       {
