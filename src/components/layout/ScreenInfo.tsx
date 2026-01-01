@@ -53,7 +53,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
   
   //TODO: in the future, addd logic to get miscarriage_faqs and other screen data
   // const data = menstruationData.sections.find(section => section.title === type);
-  console.log('data ScreenInfoPage', data?.details?.image || data?.mainImage );
+  console.log('data ScreenInfoPage', data);
   const getLinks = () => data?.details?.resources?.flatMap(r => r.links) ?? [];
   const links = getLinks();
 
@@ -358,8 +358,8 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
       <HeaderWithBookmark 
         title={i18n.t(data?.details?.headerTitle || '')}
         bookmarkData={{
-          title: data?.details?.title,
-          description: data?.details?.description || '',
+          title: "sexuality",
+          description: "sexuality_content",
           route: 'ScreenInfo',
           params: {
             headerTitle: data?.details?.headerTitle,

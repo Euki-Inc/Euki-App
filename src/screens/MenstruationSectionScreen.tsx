@@ -53,10 +53,11 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<View[]>([]);
   const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
+  // i18n.locale = getLocales()[0].languageCode || 'en';
 
   const routeParams = useLocalSearchParams();
   console.log('routeParams', routeParams);
+  console.log("language code", getLocales()[0].languageCode);
   
   const getSectionData = (sectionType: SectionType) => {
     console.log('Menstruation Section Page sectionType', sectionType)

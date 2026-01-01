@@ -13,7 +13,6 @@ import {
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
-import { copyDatabaseFile } from '@/src/storage/dbConfig';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
 import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
@@ -29,8 +28,6 @@ export const unstable_settings = {
 const queryClient = new QueryClient();
 
 export default function RootLayout() {
-    // const { latestBleedingTracking = 0 } = props;
-    // const colorScheme = useColorScheme();
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
     // const [currentScreen, setCurrentScreen] = useState<string>('');
 
@@ -49,18 +46,11 @@ export default function RootLayout() {
                 }
             }
         })();
-    }, [dataStorage, removeStorage]);
+    }, [dataStorage, removeStorage]);                                                                        
+
 
     useEffect(() => {
-        const initializeDatabase = async () => {
-            await copyDatabaseFile();
-        };
-
-        initializeDatabase();
-    }, []);
-
-    useEffect(() => {
-        const loadInitialData = async () => {
+        const loadInitialData = async () => { 
             try {
                 console.log('loading initial data');
                 // ✅ Perform all queries in parallel to reduce loading time

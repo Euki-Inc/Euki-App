@@ -103,7 +103,7 @@ export async function toggleBookmarkInStorage(
     bookmarkData: {
         title: string;
         description: string;
-        route: keyof AppRootShema;
+        route: keyof any;
         expandedItemId?: string;
         params?: Record<string, any>;
     },
@@ -113,6 +113,7 @@ export async function toggleBookmarkInStorage(
     const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
 
     try {
+        console.log('bookmarkData', bookmarkData);
         const currentBookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
         const bookmarksObj = currentBookmarks ? JSON.parse(currentBookmarks) : {};
         const { mainImage, ...paramsWithoutImage } = bookmarkData.params || {};

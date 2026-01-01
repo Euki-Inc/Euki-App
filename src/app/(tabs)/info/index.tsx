@@ -774,8 +774,7 @@ export default function InfoScreen() {
     };
 
     const handleFavoritesPress = () => {
-        console.log('Navigating to BookMarks screen');
-        // navigation.navigate('Bookmarks');
+        router.push('/(tabs)/info/bookmarks');
     };
 
     return (

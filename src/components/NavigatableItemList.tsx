@@ -17,7 +17,6 @@ interface NavigableItemListProps {
 const NavigableItemList = ({ sections }: NavigableItemListProps) => {
   const handleItemPress = (section: NavigableSection) => {
     if (section.route) {
-      console.log("COME HERE NAVIGATABLE ITEM LIST", section.route)
       router.push(section.route as any);
     }
   };

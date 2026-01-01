@@ -51,11 +51,7 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
             storageCache.delete(cacheKey);
         }
         return isValid;
-
-        // return false;
-
     }, []);
-    // const isCacheValid = false;
 
 
     // ✅ Function to get data from cache
@@ -100,8 +96,6 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         },
         [key, saveToCache]
     );
-
-    console.log("inside useLocalStorage 4")
 
 
     const removeStorage = useCallback(async () => {
