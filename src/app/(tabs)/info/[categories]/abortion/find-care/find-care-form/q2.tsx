@@ -9,13 +9,10 @@ import { Input } from '@/src/components/Input';
 import LawsBox from '@/src/components/LawsBox';
 import Colors from '@/src/components/styles/colors';
 import useLocalStorage, { StorageSchema } from '@/src/hooks/useLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { UserLocation } from '@/src/types/abortionTypes';
 import { KeyValueType } from '@/src/types/supportTypes';
-import { getLocales } from 'expo-localization';
 import { useSQLiteContext } from 'expo-sqlite';
-import { I18n } from 'i18n-js';
 
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -26,8 +23,6 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
   onNextPage,
   formResponses,
 }: InitialFormQ2Props) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   const db = useSQLiteContext();
 
   
@@ -70,7 +65,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
     
     if (zip.length !== 5) {
       userLocationRef.current = null;
-      zipErrorRef.current = zip.length > 0 ? i18n.t('enter_a_valid_us_zip_code_(5_digits)') : '';
+      zipErrorRef.current = zip.length > 0 ? getTranslation('enter_a_valid_us_zip_code_(5_digits)') : '';
       setUserLocation(null);
       setZipError(zipErrorRef.current);
       isLoadingRef.current = false;
@@ -95,7 +90,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
       }
 
       if (!location) {
-        zipErrorRef.current = i18n.t('enter_a_valid_us_zip_code_(5_digits)');
+        zipErrorRef.current = getTranslation('enter_a_valid_us_zip_code_(5_digits)');
         userLocationRef.current = null;
         setZipError(zipErrorRef.current);
         setUserLocation(null);
@@ -112,7 +107,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
         setIsLoading(false);
         return;
       }
-      zipErrorRef.current = i18n.t('enter_a_valid_us_zip_code_(5_digits)');
+      zipErrorRef.current = getTranslation('enter_a_valid_us_zip_code_(5_digits)');
       userLocationRef.current = null;
       setZipError(zipErrorRef.current);
       setUserLocation(null);
@@ -127,7 +122,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
       duration: 150,
       useNativeDriver: true,
     }).start();
-  }, [i18n, saveWithKey, fadeAnim]);
+  }, [saveWithKey, fadeAnim]);
 
   // Debounce para validación
   const debounceTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -243,7 +238,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>{i18n.t('carenav_question_3')}</Text>
+        <Text size={20}>{getTranslation('carenav_question_3')}</Text>
       </View>
       <ScrollView 
         style={styles.scrollView}
@@ -259,7 +254,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
             <Input
               value={zipCode}
               onChangeText={handleOnChange}
-              placeholder={i18n.t('zip_code')}
+              placeholder={getTranslation('zip_code')}
               keyboardType={
                 Platform.OS === 'android' ? 'numeric' : 'number-pad'
               }
@@ -298,7 +293,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
       {/* <Text>HELLO</Text> */}
       <View style={styles.sliderItemFooter}>
         <Button disabled={!isValidZipCode || isLoading} onPress={handleNextClick}>
-          <Text color={'white'}>{i18n.t('next').toUpperCase()}</Text>
+          <Text color={'white'}>{getTranslation('next').toUpperCase()}</Text>
         </Button>
       </View>
     </View>

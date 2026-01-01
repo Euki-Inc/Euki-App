@@ -1,20 +1,14 @@
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React, { useEffect } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 
 const AbortionSectionPage = () => {
   const { dataStorage, getStoredData } = useLocalStorage();
-
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   useEffect(() => {
     getStoredData();
@@ -38,11 +32,11 @@ const AbortionSectionPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={i18n.t('nav_info')}
+        title={getTranslation('nav_info')}
         bookmarkData={{
           title: 'abortion',
           description: '',
-          route: 'AbortionSection',
+          route: '/(tabs)/info/[categories]/abortion',
           params: {
             headerTitle: 'abortion',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
@@ -58,7 +52,7 @@ const AbortionSectionPage = () => {
       >
         <View style={styles.content}>
           <View style={styles.titleContainer}>
-            <Text style={styles.title}>{i18n.t('abortion')}</Text>
+            <Text style={styles.title}>{getTranslation('abortion')}</Text>
           </View>
 
           <View style={{ alignItems: 'center' }}>
@@ -67,7 +61,7 @@ const AbortionSectionPage = () => {
                 source={require('@/src/assets/images/abortion_sec_0.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{i18n.t('carenav_intro_button')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('carenav_intro_button')}</Text>
             </Pressable>
 
             <Pressable style={styles.card} onPress={handleInformationPress}>
@@ -75,7 +69,7 @@ const AbortionSectionPage = () => {
                 source={require('@/src/assets/images/abortion_sec_1.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{i18n.t('information')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('information')}</Text>
             </Pressable>
           </View>
         </View>

@@ -6,16 +6,12 @@ import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 //TODO: Add Localization provider
 import useLocalStorage from '@/src/hooks/useLocalStorage';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
 import {
     getGestationalLimits,
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 // import { useColorScheme } from '@/hooks/use-color-scheme';
 import Colors from '@/src/components/styles/colors';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -30,11 +26,6 @@ const queryClient = new QueryClient();
 export default function RootLayout() {
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
     // const [currentScreen, setCurrentScreen] = useState<string>('');
-
-    // Set the key-value pairs for the different languages you want to support.
-    const i18n = new I18n({ en, es });
-    // Set the locale once at the beginning of your app.
-    i18n.locale = getLocales()[0].languageCode || 'en';
 
     useEffect(() => {
         (async () => {

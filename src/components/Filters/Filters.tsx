@@ -20,11 +20,8 @@ import {
   GetstatesOptions,
   GetSupportOptions,
 } from '@/src/components/Filters/FilterOptions';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 
 export type FiltersProps = {
   onCancel?: () => void;
@@ -34,9 +31,7 @@ export type FiltersProps = {
 const Filters: FC<FiltersProps> = props => {
   const { onCancel, onFilter } = props;
   const { dataStorage, getStoredData } = useLocalStorage();
-  // const { translations } = useContext(LocalizationContext);
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
+
 
   useEffect(() => {
     getStoredData();
@@ -135,7 +130,7 @@ const Filters: FC<FiltersProps> = props => {
       <View style={styles.header}>
         <Pressable onPress={handleOnCancel}>
           <Text fontVariant="medium" size={12}>
-            {i18n.t('cancel')}
+            {getTranslation('cancel')}
           </Text>
         </Pressable>
       </View>
@@ -144,7 +139,7 @@ const Filters: FC<FiltersProps> = props => {
           <View>
             <View style={styles.sectionContainer}>
               <Text weight={'bold'} size={20}>
-                {i18n.t('nav_bar_providers')}
+                {getTranslation('nav_bar_providers')}
               </Text>
 
               <View style={styles.filterItemContainer}>
@@ -152,7 +147,7 @@ const Filters: FC<FiltersProps> = props => {
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={i18n.t('filter_header_abortion type')}>
+                  label={getTranslation('filter_header_abortion type')}>
                   <CheckBoxButtons
                     defaultValues={filterState.abortionTypeOptions}
                     onChange={handleOnSelectAbortionType}
@@ -166,7 +161,7 @@ const Filters: FC<FiltersProps> = props => {
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={i18n.t('filter_header_model of care')}>
+                  label={getTranslation('filter_header_model of care')}>
                   <CheckBoxButtons
                     defaultValues={filterState.modelOfCareOptions}
                     onChange={handleOnSelectModelOfCareOptions}
@@ -181,11 +176,11 @@ const Filters: FC<FiltersProps> = props => {
                     isExpanded
                     labelProps={{ style: styles.labelExpanded }}
                     icon={{ size: 20 }}
-                    label={i18n.t('filter_header_distance')}>
+                    label={getTranslation('filter_header_distance')}>
                     <View style={styles.dropdownContainer}>
                       <DropdownComponent
                         defaultValue={filterState.providerDistance}
-                        placeholder={i18n.t('select_distance_dropdown')}
+                        placeholder={getTranslation('select_distance_dropdown')}
                         onChange={handleOnSelectProviderDistance}
                         options={GetDistanceOptions()}
                       />
@@ -199,7 +194,7 @@ const Filters: FC<FiltersProps> = props => {
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={i18n.t('filter_header_state')}>
+                  label={getTranslation('filter_header_state')}>
                   <View style={styles.dropdownContainer}>
                     <DropdownComponent
                       defaultValue={filterState.providerState}
@@ -213,7 +208,7 @@ const Filters: FC<FiltersProps> = props => {
 
             <View style={styles.sectionContainer}>
               <Text weight={'bold'} size={20}>
-                {i18n.t('nav_bar_support')}
+                {getTranslation('nav_bar_support')}
               </Text>
 
               <View style={styles.filterItemContainer}>
@@ -221,7 +216,7 @@ const Filters: FC<FiltersProps> = props => {
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={i18n.t('filter_header_support_options')}>
+                  label={getTranslation('filter_header_support_options')}>
                   <CheckBoxButtons
                     defaultValues={filterState.supportOptions}
                     onChange={handleOnSelectSupportOptions}
@@ -235,7 +230,7 @@ const Filters: FC<FiltersProps> = props => {
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={i18n.t('filter_header_state')}>
+                  label={getTranslation('filter_header_state')}>
                   <View style={styles.dropdownContainer}>
                     <DropdownComponent
                       defaultValue={filterState.supportState}
@@ -249,14 +244,14 @@ const Filters: FC<FiltersProps> = props => {
 
             <View style={styles.sectionContainer}>
               <Text weight={'bold'} size={20}>
-                {i18n.t('filter_header_notes')}
+                {getTranslation('filter_header_notes')}
               </Text>
               <View style={styles.filterItemContainer}>
                 <ExpandedText
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={i18n.t('filter_header_my_notes')}>
+                  label={getTranslation('filter_header_my_notes')}>
                   <CheckBoxButtons
                     defaultValues={filterState.notesValue}
                     onChange={handleOnSelectNotes}
@@ -273,14 +268,14 @@ const Filters: FC<FiltersProps> = props => {
         <View>
           <Button onPress={handleOnFilter}>
             <Text color={Colors.white}>
-              {i18n.t('filter_show_results_button').toLocaleUpperCase()}
+              {getTranslation('filter_show_results_button').toLocaleUpperCase()}
             </Text>
           </Button>
         </View>
         <View style={styles.clearButtonContainer}>
           <Button onPress={handleOnClear} color="transparent">
             <Text color={Colors.black}>
-              {i18n.t('filter_clear_all_button').toLocaleUpperCase()}
+              {getTranslation('filter_clear_all_button').toLocaleUpperCase()}
             </Text>
           </Button>
         </View>

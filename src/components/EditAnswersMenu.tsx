@@ -1,9 +1,6 @@
 import { Text } from '@/src/components/CustomText';
 import Colors from '@/src/components/styles/colors';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 import SelectDropdown from 'react-native-select-dropdown';
@@ -13,15 +10,13 @@ type EditAnswersMenuProps = {
 };
 
 const EditAnswersMenu: FC<EditAnswersMenuProps> = ({ onSelect }) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   const editOptions = [
     {
-      title: i18n.t('nav_bar_edit_answers_update').toLocaleUpperCase(),
+      title: getTranslation('nav_bar_edit_answers_update').toLocaleUpperCase(),
       key: 'UPDATE ANSWERS',
     },
     {
-      title: i18n.t('nav_bar_edit_answers_delete').toLocaleUpperCase(),
+      title: getTranslation('nav_bar_edit_answers_delete').toLocaleUpperCase(),
       key: 'DELETE ANSWERS',
     },
   ];
@@ -37,7 +32,7 @@ const EditAnswersMenu: FC<EditAnswersMenuProps> = ({ onSelect }) => {
         return (
           <View style={styles.dropdownButtonStyle}>
             <Text fontVariant="medium" color={Colors.black}>
-              {i18n.t('nav_bar_edit_answers').toLocaleUpperCase()}
+              {getTranslation('nav_bar_edit_answers').toLocaleUpperCase()}
             </Text>
           </View>
         );

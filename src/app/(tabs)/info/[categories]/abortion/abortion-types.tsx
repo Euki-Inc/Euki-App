@@ -1,18 +1,11 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 
 const AbortionTypesPage = () => {
-    const i18n = new I18n({ en, es });
-    i18n.locale = getLocales()[0].languageCode || 'en';
-
-
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
@@ -20,7 +13,7 @@ const AbortionTypesPage = () => {
         bookmarkData={{
           title: 'abortion_types',
           description: 'abortion_types_content',
-          route: 'AbortionTypes',
+          route: '/(tabs)/info/[categories]/abortion/abortion-types',
           params: {
             headerTitle: 'abortion_types',
             backTitle: 'nav_info',
@@ -37,27 +30,27 @@ const AbortionTypesPage = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.scrollContent}>
-          <Text style={styles.title}>{ i18n.t('abortion_types')}</Text>
+          <Text style={styles.title}>{ getTranslation('abortion_types')}</Text>
           <Image
             source={require('@/src/assets/images/abortion_sec_1.png')}
             style={styles.mainImage}
           />
           
-          <Text style={styles.description}>{i18n.t('abortion_types_content')}</Text>
+          <Text style={styles.description}>{getTranslation('abortion_types_content')}</Text>
           <View style={styles.cardsContainer}>
             <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/medication-abortion')}>
               <Image
                 source={require('@/src/assets/images/medication_abortion.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{i18n.t('medication_abortion_101_title')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('medication_abortion_101_title')}</Text>
             </Pressable>
             <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/procedural-abortion')}>
               <Image
                 source={require('@/src/assets/images/procedural_abortion.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{i18n.t('suction_abortion_title')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('suction_abortion_title')}</Text>
             </Pressable>
           </View>
         </View>

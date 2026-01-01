@@ -1,12 +1,9 @@
 import { Text } from '@/src/components/CustomText';
 import ContraceptionLayout from '@/src/components/layout/ContraceptionLayout';
 import { contraceptionData } from '@/src/data/contraception-data';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import { getLocales } from 'expo-localization';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Dimensions, Image, Pressable, StyleSheet, View } from 'react-native';
 
@@ -16,8 +13,6 @@ const screenWidth = Dimensions.get('window').width;
 const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
 
 const ContraceptionInfoPage = () => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   const methodsData = contraceptionData.sections[1]; 
 //   const backTitle = (params as {backTitle?: string}).backTitle;
 
@@ -30,8 +25,8 @@ const ContraceptionInfoPage = () => {
 
   return (
     <ContraceptionLayout
-      title={i18n.t(contraceptionData.headerTitle)}
-      sectionTitle={i18n.t('method_information')}
+      title={getTranslation(contraceptionData.headerTitle)}
+      sectionTitle={getTranslation('method_information')}
       bookmarkData={{
         title: 'method_information',
         description: methodsData.details?.description || '',
@@ -56,7 +51,7 @@ const ContraceptionInfoPage = () => {
           >
             <Image source={getImageRequire(method.image)} style={styles.methodImage} />
             <Text style={styles.methodTitle}>
-              {i18n.t(method.title)}
+              {getTranslation(method.title)}
             </Text>
           </Pressable>
         ))}

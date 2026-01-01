@@ -38,16 +38,13 @@ import LoadingScreen from '@/src/components/screens/LoadingScreen';
 import { LANGUAGE_API } from '@/src/constants/envConstants';
 import { USA_STATES } from '@/src/constants/states';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
 import { useGetProviderBySlug, useGetTeleProviderBySlug } from '@/src/services/providersService';
 import { customRound } from '@/src/utils/datesHelper';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
 import { transformToPhoneNumber } from '@/src/utils/stringHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getLocales } from 'expo-localization';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { router, useLocalSearchParams } from 'expo-router';
-import { I18n } from 'i18n-js';
 import { useEffect, useState } from 'react';
 import HTMLView from 'react-native-htmlview';
 
@@ -102,9 +99,6 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
   const { urlSlug, providerType, state, distance, stateName, medLmpOverride } = useLocalSearchParams();
 
 
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
-
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [stateNameText, setStateNameText] = useState('');
   const [isOverlayMapVisible, setIsOverlayMapVisible] = useState(false);
@@ -119,7 +113,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
       : useGetTeleProviderBySlug;
   const { data, isLoading } = getProviderFn(urlSlug as string, {
     locale:
-      LANGUAGE_API[i18n.locale as keyof typeof LANGUAGE_API],
+      LANGUAGE_API[getCurrentLocale() as keyof typeof LANGUAGE_API],
   });
   console.log("PROVIDER INFO ", data?.addressLink )
   const stateFullName = USA_STATES[state as keyof typeof USA_STATES];
@@ -323,7 +317,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           onOverlayClose={handleOnOverlayClose}
         />
       )}
-      <AppHeader title={i18n.t('nav_bar_providers')} />
+      <AppHeader title={getTranslation('nav_bar_providers')} />
       <ScrollView>
         <View style={styles.content}>
           <View style={[styles.header]}>
@@ -331,7 +325,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
               <Text size={20}>{storedClinic?.name ?? data?.name}</Text>
               <Text>
                 {storedClinic?.providerType === 'teleProvider'
-                  ? i18n.t('online_provider')
+                  ? getTranslation('online_provider')
                   : storedClinic?.location ?? data?.location}
                 {typeof distance === 'number' &&
                   !isNaN(distance) &&
@@ -340,14 +334,14 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                       color={Colors.light.primary}
                       onPress={() => {
                         openModal(
-                          i18n.t('definition_overlay_distancecalc_header'),
-                          i18n.t('definition_overlay_distancecalc_copy'),
+                          getTranslation('definition_overlay_distancecalc_header'),
+                          getTranslation('definition_overlay_distancecalc_copy'),
                         );
                       }}>
                       {' '}
-                      {i18n.t('distance_calc', {
-                        miles: customRound(distance),
-                      })}
+                      {getTranslation('distance_calc')
+                        .replace('{miles}', customRound(distance).toString())
+                        .replace('{{miles}}', customRound(distance).toString())}
                     </Text>
                   )}
               </Text>
@@ -368,7 +362,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           {storedClinic && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
-                {i18n.t('abortion_services_header_provider_page')}
+                {getTranslation('abortion_services_header_provider_page')}
               </Text>
               <View className="mt-3">
                 <CreateServices
@@ -386,7 +380,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
             abortionCost) && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
-                {i18n.t('payment_info_header')}
+                {getTranslation('payment_info_header')}
               </Text>
               <View className="mt-3">
                 {data?.paymentInfo.financialSupport && (
@@ -396,13 +390,13 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                       <Pressable
                         onPress={() => {
                           openModal(
-                            i18n.t('definition_overlay_abortionfunds_header'),
-                            i18n.t('definition_overlay_abortionfund'),
+                            getTranslation('definition_overlay_abortionfunds_header'),
+                            getTranslation('definition_overlay_abortionfund'),
                           );
                         }}>
                         <HTMLView
                           renderNode={RenderNodeSize16}
-                          value={`<p>${i18n.t('payment_info_4')}</p>`}
+                          value={`<p>${getTranslation('payment_info_4')}</p>`}
                         />
                       </Pressable>
                     </View>
@@ -414,7 +408,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                       <CheckmarkIcon />
                       <HTMLView
                         renderNode={RenderNodeSize16}
-                        value={`<p>${i18n.t('payment_info_3')}</p>`}
+                        value={`<p>${getTranslation('payment_info_3')}</p>`}
                       />
                     </View>
                   </View>
@@ -425,9 +419,9 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                       <MedAbortionIcon />
                       <HTMLView
                         renderNode={RenderNodeSize16}
-                        value={`<p>${i18n.t('payment_info_1', {
-                          dollars: abortionCost,
-                        })}</p>`}
+                        value={`<p>${getTranslation('payment_info_1')
+                          .replace('{dollars}', abortionCost.toString())
+                          .replace('{{dollars}}', abortionCost.toString())}</p>`}
                       />
                     </View>
                   </View>
@@ -442,7 +436,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                         onPress={() =>
                           router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data.priceList}`)
                         }>
-                        {i18n.t('payment_info_2')}
+                        {getTranslation('payment_info_2')}
                       </Text>
                     </View>
                   </View>
@@ -453,7 +447,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
-              {i18n.t('provider_info_provider_page')}
+              {getTranslation('provider_info_provider_page')}
             </Text>
             <View className="mt-3">
               <View style={styles.buttons}>
@@ -463,7 +457,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                     onPress={() => handleToggleOverlay('browse')}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
-                      {i18n.t('visit_website_button')}
+                      {getTranslation('visit_website_button')}
                     </Text>
                   </Button>
                 )}
@@ -474,7 +468,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                     onPress={() => handleToggleOverlay('call')}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
-                      {i18n.t('call_provider_button')}
+                      {getTranslation('call_provider_button')}
                     </Text>
                   </Button>
                 )}
@@ -483,7 +477,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
               {data?.address && (
                 <View className="mt-4">
                   <Text size={14} color={Colors.Gray2}>
-                    {i18n.t('provider_info_address')}
+                    {getTranslation('provider_info_address')}
                   </Text>
                   <Pressable onPress={() => handleToggleOverlay('map')}>
                     <Text color={Colors.light.primary} className="underline">
@@ -500,7 +494,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                 <View className="mt-4">
                   <View>
                     <Text size={14} color={Colors.Gray2}>
-                      {i18n.t('provider_info_hours')}
+                      {getTranslation('provider_info_hours')}
                     </Text>
                     <Text fontVariant="medium">{data?.hours.timeZone}</Text>
                   </View>
@@ -552,7 +546,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
               {data?.about && (
                 <View className="mt-4">
                   <Text size={14} color={Colors.Gray2}>
-                    {i18n.t('about_provider_header')}
+                    {getTranslation('about_provider_header')}
                   </Text>
                   <Text>{data?.about}</Text>
                 </View>
@@ -563,9 +557,9 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           <View className="mt-4">
             <HTMLView
               renderNode={renderUpdatedText}
-              value={`<p>${i18n.t('provider_info_last_updated', {
-                date: data?.dateupdated ?? '',
-              })}</p>`}
+              value={`<p>${getTranslation('provider_info_last_updated')
+                .replace('{date}', data?.dateupdated ?? '')
+                .replace('{{date}}', data?.dateupdated ?? '')}</p>`}
             />
           </View>
         </View>
@@ -577,7 +571,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           color="lightPrimary">
           <PencilIcon />
           <Text size={16} fontVariant="medium" color={Colors.black}>
-            {i18n.t('note_button').toLocaleUpperCase()}
+            {getTranslation('note_button').toLocaleUpperCase()}
           </Text>
         </Button>
       </View>
@@ -587,11 +581,11 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           setIsOverlayMapVisible(false);
         }}
         modalType={'MAP'}
-        message={i18n.t('overlay_map')}
+        message={getTranslation('overlay_map')}
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: i18n.t('open_map_button').toLocaleUpperCase(),
+          label: getTranslation('open_map_button').toLocaleUpperCase(),
 
           onPress: () => {
             handleGoToOverlayAction('map');
@@ -607,18 +601,18 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           setIsOverlayBrowserVisible(false);
         }}
         modalType={'BROWSE'}
-        message={i18n.t('overlay_secure_browser')}
+        message={getTranslation('overlay_secure_browser')}
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: i18n.t('got_it_button').toLocaleUpperCase(),
+          label: getTranslation('got_it_button').toLocaleUpperCase(),
 
           onPress: () => {
             handleGoToOverlayAction('browse');
           },
         }}
         secondaryAction={{
-          label: i18n.t('read_more_button').toLocaleUpperCase(),
+          label: getTranslation('read_more_button').toLocaleUpperCase(),
           onPress: () => {
             handleToggleOverlay('readMore');
           },
@@ -633,18 +627,18 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           setIsOverlayCallVisible(false);
         }}
         modalType={'CALL'}
-        message={i18n.t('overlay_call')}
+        message={getTranslation('overlay_call')}
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: i18n.t('makecall_button').toLocaleUpperCase(),
+          label: getTranslation('makecall_button').toLocaleUpperCase(),
 
           onPress: () => {
             handleGoToOverlayAction('call');
           },
         }}
         secondaryAction={{
-          label: i18n.t('cancel').toLocaleUpperCase(),
+          label: getTranslation('cancel').toLocaleUpperCase(),
           onPress: () => setIsOverlayCallVisible(false),
         }}
         showCheckbox={true}
@@ -654,11 +648,11 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
       <OverlayReadMore
         isVisible={isOverlayReadMoreVisible}
         onClose={() => handleToggleOverlay('readMore')}
-        htmlContent={i18n.t('overlay_map_read_more')}
+        htmlContent={getTranslation('overlay_map_read_more')}
         showCheckbox={true}
         onCheckboxToggle={checked => handleDontShowAgain('browse', checked)}
         primaryAction={{
-          label: i18n.t('got_it_button').toLocaleUpperCase(),
+          label: getTranslation('got_it_button').toLocaleUpperCase(),
           onPress: () => {
             handleGoToOverlayAction('browse');
           },
@@ -675,7 +669,6 @@ const CreateServices = (props: {
 }) => {
   const { services, providerType } = props;
   const RenderNodeSize16 = HtmlRenderBySizeFN(16);
-  const i18n = new I18n({ en, es });
 
   const { medical, surgical, surgicalLmp, medicalByMail, legalstatus, medLmp } =
     services;
@@ -708,16 +701,16 @@ const CreateServices = (props: {
             <Pressable
               onPress={() => {
                 openModal(
-                  i18n.t('filter_abortion_type_medication'),
-                  i18n.t('definition_overlay_medication_abortion_copy'),
+                  getTranslation('filter_abortion_type_medication'),
+                  getTranslation('definition_overlay_medication_abortion_copy'),
                 );
               }}>
               <HTMLView
                 renderNode={RenderNodeSize16}
-                value={`<p>${i18n.t('medication_abortion_GA_limit_[x] wk', {
-                    weeks: medLmp ?? props.medLmpOverride,
-                  },
-                )}</p>`}
+                value={`<p>${getTranslation('medication_abortion_GA_limit_[x] wk')
+                  .replace('{weeks}', (medLmp ?? props.medLmpOverride)?.toString() ?? '')
+                  .replace('{{weeks}}', (medLmp ?? props.medLmpOverride)?.toString() ?? '')
+                  .replace('[x]', (medLmp ?? props.medLmpOverride)?.toString() ?? '')}</p>`}
               />
             </Pressable>
           </View>
@@ -728,11 +721,11 @@ const CreateServices = (props: {
                 color={Colors.light.primary}
                 onPress={() => {
                   openModal(
-                    i18n.t('filter_model_in_clinic'),
-                    i18n.t('definition_overlay_in_clinic_copy'),
+                    getTranslation('filter_model_in_clinic'),
+                    getTranslation('definition_overlay_in_clinic_copy'),
                   );
                 }}>
-                {i18n.t('filter_model_in_clinic')}
+                {getTranslation('filter_model_in_clinic')}
               </Text>
             </View>
           )}
@@ -743,11 +736,11 @@ const CreateServices = (props: {
                 color={Colors.light.primary}
                 onPress={() => {
                   openModal(
-                    i18n.t('filter_model_virtual'),
-                    i18n.t('definition_overlay_virtual_visit_copy'),
+                    getTranslation('filter_model_virtual'),
+                    getTranslation('definition_overlay_virtual_visit_copy'),
                   );
                 }}>
-                {i18n.t('filter_model_virtual')}
+                {getTranslation('filter_model_virtual')}
               </Text>
             </View>
           )}
@@ -761,12 +754,12 @@ const CreateServices = (props: {
             <Text
               onPress={() => {
                 openModal(
-                  i18n.t('no_visit_required'),
-                  i18n.t('definition_overlay_no_visit_copy'),
+                  getTranslation('no_visit_required'),
+                  getTranslation('definition_overlay_no_visit_copy'),
                 );
               }}
               color={Colors.light.primary}>
-              {i18n.t('no_visit_required')}
+              {getTranslation('no_visit_required')}
             </Text>
           </View>
         </View>
@@ -777,8 +770,8 @@ const CreateServices = (props: {
           <Pressable
             onPress={() => {
               openModal(
-                i18n.t('filter_abortion_type_procedural'),
-                i18n.t('definition_overlay_procedural_abortion_copy'),
+                getTranslation('filter_abortion_type_procedural'),
+                getTranslation('definition_overlay_procedural_abortion_copy'),
               );
             }}
             className="mt-5"
@@ -786,11 +779,10 @@ const CreateServices = (props: {
             <ProceduralAbortionIcon />
             <HTMLView
               renderNode={RenderNodeSize16}
-              value={`<p>${i18n.t('procedural_abortion_GA_limit_[x] wk', 
-                {
-                  weeks: surgicalLmp,
-                },
-              )}</p>`}
+              value={`<p>${getTranslation('procedural_abortion_GA_limit_[x] wk')
+                .replace('{weeks}', surgicalLmp?.toString() ?? '')
+                .replace('{{weeks}}', surgicalLmp?.toString() ?? '')
+                .replace('[x]', surgicalLmp?.toString() ?? '')}</p>`}
               onLinkPress={url =>
                 router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${url}`)
               }
@@ -802,12 +794,12 @@ const CreateServices = (props: {
             <Text
               onPress={() => {
                 openModal(
-                  i18n.t('filter_model_in_clinic'),
-                  i18n.t('definition_overlay_in_clinic_copy'),
+                  getTranslation('filter_model_in_clinic'),
+                  getTranslation('definition_overlay_in_clinic_copy'),
                 );
               }}
               color={Colors.light.primary}>
-              {i18n.t('filter_model_in_clinic')}
+              {getTranslation('filter_model_in_clinic')}
             </Text>
           </View>
         </View>

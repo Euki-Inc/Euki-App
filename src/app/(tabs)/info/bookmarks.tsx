@@ -1,9 +1,7 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -54,7 +52,6 @@ export default function BookmarksScreen() {
     const [bookmarks, setBookmarks] = useState<Record<string, BookmarkItem>>({});
     const [swipeableItems, setSwipeableItems] = useState<SwipeableBookmarkItem[]>([]);
     const scrollViewRef = useRef<ScrollView>(null);
-    const i18n = new I18n({ en, es });
   
     // Cargar marcadores cada vez que la pantalla obtiene el foco
     useFocusEffect(
@@ -182,7 +179,7 @@ export default function BookmarksScreen() {
     return (
         <View style={styles.container}>
           <HeaderWithBookmark 
-            title={i18n.t("nav_info")}
+            title={getTranslation("nav_info")}
             hideBackButton={false}
             hideBookmarkButton={true}
             bookmarkData={{
@@ -207,7 +204,7 @@ export default function BookmarksScreen() {
           >
             <View style={styles.content}>
               <Text style={styles.headerTitle}>
-                {i18n.t('bookmarks')}
+                {getTranslation('bookmarks')}
               </Text>
               <Image 
                 source={require('@/src/assets/images/icon_bookmark.png')} 
@@ -217,10 +214,10 @@ export default function BookmarksScreen() {
               {Object.entries(bookmarks).length === 0 ? (
                   <>
                   <Text style={styles.emptyText}>
-                    {i18n.t('bookmarks_empty_title')}
+                    {getTranslation('bookmarks_empty_title')}
                   </Text>
                   <Text style={styles.emptyContentText}>
-                    {i18n.t('bookmarks_empty_content')}
+                    {getTranslation('bookmarks_empty_content')}
                   </Text>
                   </>
               ) : (
@@ -233,7 +230,7 @@ export default function BookmarksScreen() {
                         onPress={() => handleDeleteBookmark(item.key)}
                       >
                         <Text style={styles.deleteButtonText}>
-                          {i18n.t('delete')}
+                          {getTranslation('delete')}
                         </Text>
                       </Pressable>
                     </View>
@@ -255,10 +252,10 @@ export default function BookmarksScreen() {
                         onPress={() => handleBookmarkPress(item.bookmark)}
                       >
                         <Text style={styles.bookmarkTitle}>
-                          {stripHtmlLinks(i18n.t(item.bookmark.title))}
+                          {stripHtmlLinks(getTranslation(item.bookmark.title))}
                         </Text>
                         <Text style={styles.bookmarkDescription} numberOfLines={3}>
-                          {stripHtmlLinks(i18n.t(item.bookmark.description))}
+                          {stripHtmlLinks(getTranslation(item.bookmark.description))}
                         </Text>
                       </Pressable>
                     </Animated.View>

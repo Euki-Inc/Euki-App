@@ -1,10 +1,7 @@
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
+import { getCurrentLocale } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import {
     Image,
@@ -69,9 +66,6 @@ const MenstruationLayout = ({
     fromSurvey,
     fromSearch,
 }: MenstruationLayoutProps) => {
-    const i18n = new I18n({ en, es });
-    // Set the locale once at the beginning of your app.
-    i18n.locale = getLocales()[0].languageCode || 'en';
 
 
     const serializeImage = (img: any) => {
@@ -105,7 +99,7 @@ const MenstruationLayout = ({
             sectionTitle === 'Conceptos básicos del ciclo menstrual' ||
             sectionTitle === 'Menstrual cycle 101'
         ) {
-            return i18n.locale === 'es'
+            return getCurrentLocale() === 'es'
                 ? require('@/src/assets/images/mainImage_ES.png')
                 : require('@/src/assets/images/mainImage_EN.png');
         }

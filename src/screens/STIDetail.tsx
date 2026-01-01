@@ -2,10 +2,7 @@ import ExpandableItemList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import Colors from '@/src/components/styles/colors';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import React, { useRef } from 'react';
 import { Image, Platform, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 
@@ -28,8 +25,7 @@ const STIDetailPage= ({ data }: { data: any }) => {
     //   const { title, backTitle, content, mainImage, items } = route.params;
 //   const routeParams = route.params as { fromBookmark?: boolean; expandedItemId?: string };
     console.log("STI detail page ", data)
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';       
+  const currentLocale = getCurrentLocale();       
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (!text) return null;
     
@@ -70,11 +66,11 @@ const STIDetailPage= ({ data }: { data: any }) => {
       />
 
       <HeaderWithBookmark 
-        title={i18n.t(data.backTitle)}
+        title={getTranslation(data.backTitle)}
         bookmarkData={{
           title: data.title,
           description: data.content,
-          route: 'STIDetail',
+          route: '/(tabs)/info/[categories]/sti/sti-detail',
           params: data
         }}
       />
@@ -89,7 +85,7 @@ const STIDetailPage= ({ data }: { data: any }) => {
       >
         <View style={styles.content}>
           <Text style={styles.title}>
-            {i18n.t(data.title)}
+            {getTranslation(data.title)}
           </Text>
 
           {data.mainImage && (
@@ -100,7 +96,7 @@ const STIDetailPage= ({ data }: { data: any }) => {
               />
               <View style={styles.sourceContainer}>
                 <Text style={styles.sourceText}>
-                  {i18n.locale === 'es' ? 'Fuente: ' : 'Source: '}Centers for Disease Control
+                  {currentLocale === 'es' ? 'Fuente: ' : 'Source: '}Centers for Disease Control
                 </Text>
               </View>
             </View>

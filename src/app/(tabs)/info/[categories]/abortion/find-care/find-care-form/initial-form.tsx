@@ -25,12 +25,9 @@ import InitialFormQ5 from './q5';
 import { ProgressBar } from '@/src/components/ui/ProgressBar';
   
   import useLocalStorage, { StorageSchema } from '@/src/hooks/useLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getLocales } from 'expo-localization';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 
   const { width } = Dimensions.get('window');
   
@@ -43,8 +40,6 @@ import { I18n } from 'i18n-js';
     onCancel,
     onNotNow,
   }: InitialFormProps) => {
-    const i18n = new I18n({ en, es });
-    i18n.locale = getLocales()[0].languageCode || 'en';
         
     const scrollRef = useRef<SwiperFlatList>(null);
     
@@ -151,7 +146,7 @@ import { I18n } from 'i18n-js';
               onPress={goToPrev}>
               {currentPosition > 1 && (
                 <Text style={styles.headerContainerActionsButtonLabel}>
-                  {'<'} {i18n.t('back_button').toLocaleUpperCase()}
+                  {'<'} {getTranslation('back_button').toLocaleUpperCase()}
                 </Text>
               )}
             </Pressable>
@@ -159,7 +154,7 @@ import { I18n } from 'i18n-js';
               style={styles.headerContainerActionsButton}
               onPress={handleCancel}>
               <Text style={styles.headerContainerActionsButtonLabel}>
-                {i18n.t('cancel').toLocaleUpperCase()}
+                {getTranslation('cancel').toLocaleUpperCase()}
               </Text>
             </Pressable>
           </View>

@@ -22,10 +22,8 @@ import CreateNotes from '@/src/components/CreateNotes';
 import { Text } from '@/src/components/CustomText';
 import { AppHeader } from '@/src/components/Header';
 import LoadingScreen from '@/src/components/screens/LoadingScreen';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { router, useLocalSearchParams } from 'expo-router';
-import { I18n } from 'i18n-js';
 import HTMLView from 'react-native-htmlview';
 
 type SupportDetailPageProps = {
@@ -50,12 +48,11 @@ const renderUpdatedText = (
 };
 
 const SupportDetailPage = () => {
-  const i18n = new I18n({ en, es });
   const routerParams = useLocalSearchParams();
 
   const { data, isLoading } = useGetSupportBySlug(routerParams.urlSlug as string, {
     locale:
-      LANGUAGE_API[i18n.locale as keyof typeof LANGUAGE_API],
+      LANGUAGE_API[getCurrentLocale() as keyof typeof LANGUAGE_API],
   });
   const regions: string = formatRegionsListAsShortName(data?.regions);
 
@@ -96,7 +93,7 @@ const SupportDetailPage = () => {
           {data?.eligibility && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
-                {i18n.t('support_eligibility_header')}
+                {getTranslation('support_eligibility_header')}
               </Text>
               <View className="mt-3">
                 <Text>{data?.eligibility}</Text>
@@ -106,7 +103,7 @@ const SupportDetailPage = () => {
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
-              {i18n.t('support_contact_info_header')}
+              {getTranslation('support_contact_info_header')}
             </Text>
             <View className="mt-3">
               <View style={styles.buttons}>
@@ -116,7 +113,7 @@ const SupportDetailPage = () => {
                     linkingUrl={data?.website}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
-                      {i18n.t('visit_website_button')}
+                      {getTranslation('visit_website_button')}
                     </Text>
                   </Button>
                 )}
@@ -127,7 +124,7 @@ const SupportDetailPage = () => {
                     linkingUrl={transformToPhoneNumber(data.helplinePhone)}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
-                      {i18n.t('call_provider_button')}
+                      {getTranslation('call_provider_button')}
                     </Text>
                   </Button>
                 )}
@@ -136,7 +133,7 @@ const SupportDetailPage = () => {
               {data?.website && (
                 <View className="mt-3">
                   <Text size={14} color={Colors.Gray2}>
-                    {i18n.t('support_website_header')}
+                    {getTranslation('support_website_header')}
                   </Text>
                   <Text
                     onPress={() => {
@@ -151,7 +148,7 @@ const SupportDetailPage = () => {
               {data?.helplinePhone && (
                 <View className="mt-3">
                   <Text size={14} color={Colors.Gray2}>
-                    {i18n.t('provider_info_phone_number')}
+                    {getTranslation('provider_info_phone_number')}
                   </Text>
                   <Text color={Colors.light.primary}>{data.helplinePhone}</Text>
                 </View>
@@ -163,10 +160,10 @@ const SupportDetailPage = () => {
             <HTMLView
               renderNode={renderUpdatedText}
               value={`<p>${
-                i18n.t('provider_info_last_updated', {
-                  date: data?.lastModified ?? '',
-                })
-                .toLocaleString()
+                getTranslation('provider_info_last_updated')
+                  .replace('{date}', data?.lastModified ?? '')
+                  .replace('{{date}}', data?.lastModified ?? '')
+                  .toLocaleString()
               }</p>`}
               onLinkPress={url => {
                 //TODO: comeback to webview
@@ -184,7 +181,7 @@ const SupportDetailPage = () => {
           color="lightPrimary">
           <PencilIcon />
           <Text size={16} fontVariant="medium" color={Colors.black}>
-            {i18n.t('note_button').toLocaleUpperCase()}
+            {getTranslation('note_button').toLocaleUpperCase()}
           </Text>
         </Button>
       </View>
@@ -194,7 +191,6 @@ const SupportDetailPage = () => {
 
 const CreateServices = (props: { services: any[] }) => {
   const { services } = props;
-  const i18n = new I18n({ en, es });
 
   const renderServiceList = (
     filteredServices: any[],
@@ -251,35 +247,35 @@ const CreateServices = (props: { services: any[] }) => {
       {hasSupportServices && (
         <View style={[styles.boxBorderTop]}>
           <Text className="text-center" size={20}>
-            {i18n.t('support_services_header')}
+            {getTranslation('support_services_header')}
           </Text>
 
           <View className="mt-3">
             {financialSupportServices.length > 0 &&
               renderServiceList(
                 financialSupportServices,
-                i18n.t('filter_support_financial'),
+                getTranslation('filter_support_financial'),
                 'financial-support',
               )}
 
             {legalSupportServices.length > 0 &&
               renderServiceList(
                 legalSupportServices,
-                i18n.t('filter_support_legal'),
+                getTranslation('filter_support_legal'),
                 'legal-support',
               )}
 
             {emotionalSupportServices.length > 0 &&
               renderServiceList(
                 emotionalSupportServices,
-                i18n.t('filter_support_emotional'),
+                getTranslation('filter_support_emotional'),
                 'emotional-support',
               )}
 
             {logisticalSupportServices.length > 0 &&
               renderServiceList(
                 logisticalSupportServices,
-                i18n.t('filter_support_logistical'),
+                getTranslation('filter_support_logistical'),
                 'logistic-support',
               )}
           </View>

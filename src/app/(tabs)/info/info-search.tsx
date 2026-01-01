@@ -1,10 +1,8 @@
 import { SearchIcon } from '@/src/assets/images/svg/SearchIcon';
 import { INFO_SECTION_SEARCH_DATA } from '@/src/data/info-search-data';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React, { useState } from 'react';
 import { Alert, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -23,7 +21,6 @@ export default function InfoSearchScreen() {
     const [query, setQuery] = useState('');
     const [results, setResults] = useState<SearchDataItem[]>([]);
     const [jsonOutput, setJsonOutput] = useState('');
-    const i18n = new I18n({ en, es });
   
     // Function to clean text removing HTML tags and content between <>
     const cleanText = (text: string) => {
@@ -31,11 +28,6 @@ export default function InfoSearchScreen() {
       // Remove HTML tags and content between <>
       return text.replace(/<[^>]*>/g, '').trim();
     };
-
-
-    const getTranslation = (key: string) => {
-      return i18n.t(key);
-    };  
   
     const handleSearch = (text: string) => {
       setQuery(text);
@@ -44,8 +36,8 @@ export default function InfoSearchScreen() {
       } else {
         const filtered = INFO_SECTION_SEARCH_DATA
           .map(item => {
-            const title = i18n.t(item.titleKey) || '';
-            const description = i18n.t(item.descriptionKey) || '';
+            const title = getTranslation(item.titleKey) || '';
+            const description = getTranslation(item.descriptionKey) || '';
             const inTitle = title.toLowerCase().includes(text.toLowerCase());
             const inDescription = description.toLowerCase().includes(text.toLowerCase());
             let score = 0;
@@ -81,8 +73,8 @@ export default function InfoSearchScreen() {
     };
   
     const renderItem = ({ item, index }: any) => {
-      const title = i18n.t(item.titleKey);
-      const description = i18n.t(item.descriptionKey);
+      const title = getTranslation(item.titleKey);
+      const description = getTranslation(item.descriptionKey);
       const hasDescription = !!description;
       const isLast = index === results.length - 1;
   
@@ -169,7 +161,7 @@ export default function InfoSearchScreen() {
         )} */}
         <View style={styles.header}>
           <TouchableOpacity onPress={() => router.back()}>
-            <Text style={styles.doneText}>{i18n.t('done').toUpperCase()}</Text>
+            <Text style={styles.doneText}>{getTranslation('done').toUpperCase()}</Text>
           </TouchableOpacity>
           
         </View>
@@ -178,7 +170,7 @@ export default function InfoSearchScreen() {
             <SearchIcon />
             <TextInput
               style={styles.searchInput}
-            //   placeholder={getTranslation(translations, 'search')}
+              placeholder={getTranslation('search')}
               value={query}
               onChangeText={handleSearch}
             />

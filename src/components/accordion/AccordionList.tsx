@@ -1,8 +1,5 @@
 import { MenstruationKeys } from '@/src/data/menstruation-data';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 import React, { useEffect, useRef, useState } from 'react';
 import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
 import ExpandableItem from './Accordion';
@@ -41,9 +38,7 @@ const AccordionList = ({
         id: '',
     });
     const scrollRef = useRef<ScrollView>(null);
-    const expandedRef = useRef<number | null>(null);
-    const i18n = new I18n({ en, es });
-    i18n.locale = getLocales()[0].languageCode || 'en';     
+    const expandedRef = useRef<number | null>(null);     
     const handleItemPress = (itemId: string) => {
         if (expandedIndex?.id === itemId) {
             setExpandedIndex({ isExpanded: false, id: '' });
@@ -97,8 +92,8 @@ const AccordionList = ({
                     {sections.map((section, index) => (
                         <ExpandableItem
                             key={section.id}
-                            title={i18n.t(section.title)}
-                            content={i18n.t(section.content)}
+                            title={getTranslation(section.title)}
+                            content={getTranslation(section.content)}
                             isExpanded={
                                 expandedIndex.isExpanded && expandedIndex?.id === index.toString()
                             }

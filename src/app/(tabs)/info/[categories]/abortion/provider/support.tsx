@@ -19,10 +19,8 @@ import { orderSupportsByStates } from '@/src/utils/supportUtils';
 
 import useLocalStorage, { FiltersSchema } from '@/src/hooks/useLocalStorage';
 import useNotesLocalStorage from '@/src/hooks/useNotesLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { RelativePathString, router } from 'expo-router';
-import { I18n } from 'i18n-js';
 
 
 
@@ -31,14 +29,13 @@ const MemoizedBoxSupportItem = memo(BoxSuppportItem);
 
 // Memoizar los renderizadores
 const renderSectionHeader =
-  (i18n: I18n) =>
   ({ section: { state } }) =>
     (
       <AlertBox
         style={styles.alertBox}
         type="success"
         title={USA_STATES[state]}>
-        {state === 'NA' && <Text>{i18n.t('national_copy')}</Text>}
+        {state === 'NA' && <Text>{getTranslation('national_copy')}</Text>}
       </AlertBox>
     );
 
@@ -54,7 +51,6 @@ const renderItem =
     );
 
 const SupportPage = () => {
-  const i18n = new I18n({ en, es });
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
@@ -138,8 +134,8 @@ const SupportPage = () => {
   );
 
   const memoizedRenderSectionHeader = useCallback(
-    renderSectionHeader(i18n),
-    [i18n],
+    renderSectionHeader,
+    [],
   );
 
   return (

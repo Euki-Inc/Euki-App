@@ -4,12 +4,8 @@ import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 // import { useNavigation, useRoute } from '@react-navigation/native';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { menstruationData, MenstruationKeys } from '@/src/data/menstruation-data';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
-
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
 import { router } from 'expo-router';
 
 type NavigationProp = NativeStackNavigationProp<any>;
@@ -53,8 +49,7 @@ interface SectionDetails {
 
 const MenstrualProductsPage = () => {
   const sectionData = menstruationData.sections[3].details as SectionDetails;
-  const i18n = new I18n({ en, es });
-  const currentLanguage = getLocales()[0].languageCode || 'en';
+  const currentLanguage = getCurrentLocale();
   
   if (!sectionData || !sectionData.headerTitle || !sectionData.sectionTitle || !sectionData.products) return null;
   
@@ -71,7 +66,7 @@ const MenstrualProductsPage = () => {
     return {
       title: 'menstrual_products',
       description: '',
-      route: 'MenstrualProducts' as const,
+      route: '/(tabs)/info/[categories]/menstruation/menstrual-products',
       params: {
         headerTitle: 'back_button',
         backTitle: 'menstruation',
@@ -90,7 +85,7 @@ const MenstrualProductsPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={i18n.t('menstruation')}
+        title={getTranslation('menstruation')}
         bookmarkData={getBookmarkData()}
       />
 
@@ -101,7 +96,7 @@ const MenstrualProductsPage = () => {
         bounces={true}
         alwaysBounceVertical={false}
       >
-        <Text style={styles.sectionTitle}>{i18n.t(sectionData.sectionTitle)}</Text>
+        <Text style={styles.sectionTitle}>{getTranslation(sectionData.sectionTitle)}</Text>
         <View style={styles.grid}>
           {products.map((product) => (
             <Pressable 
@@ -113,7 +108,7 @@ const MenstrualProductsPage = () => {
                 <Image source={product.image} style={styles.productImage} />
               </View>
               <Text style={styles.productTitle}>
-                {i18n.t(product.title)}
+                {getTranslation(product.title)}
               </Text>
             </Pressable>
           ))}

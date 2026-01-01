@@ -3,12 +3,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/src/components/CustomText';
 import Colors from '@/src/components/styles/colors';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { customRound } from '@/src/utils/datesHelper';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 import { InClinicIcon } from '../assets/images/svg/InClinicIcon';
 import { MedAbortionIcon } from '../assets/images/svg/MedAbortionIcon';
 import { PencilIcon } from '../assets/images/svg/PencilIcon';
@@ -42,9 +39,7 @@ interface BoxProviderItemProps {
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
-) => {  
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
+) => {
 
   const { provider, onPress, note, state, stateName } = props;
 
@@ -68,9 +63,9 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
           <Text color={Colors.light.primary}>{provider.name}</Text>
           <Text size={14}>
             {provider.providerType === 'teleProvider'
-              ? i18n.t('online_provider')
+              ? getTranslation('online_provider')
               : provider.distance
-              ? `${provider.location}, ${i18n.t('distance', { miles: customRound(provider.distance) })}`
+              ? `${provider.location}, ${getTranslation('distance').replace('{{miles}}', customRound(provider.distance).toString())}`
               : provider.location}
           </Text>
         </View>
@@ -97,10 +92,6 @@ const CreateServices = (props: {
   services: KeyValueType;
   providerType: string;
 }) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
-  
-
   const { services, providerType } = props;
   const { surgical, medicalByMail, medLmp } = services;
 
@@ -110,7 +101,7 @@ const CreateServices = (props: {
         <View>
           <View style={[styles.inlineItems, styles.service]}>
             <MedAbortionIcon />
-            <Text>{i18n.t('medication_abortion_preview')} </Text>
+            <Text>{getTranslation('medication_abortion_preview')} </Text>
             <PillsByMailIcon />
           </View>
         </View>
@@ -120,7 +111,7 @@ const CreateServices = (props: {
         (surgical === true || medicalByMail === true || medLmp > 0) && (
           <View style={[styles.inlineItems, styles.service]}>
             <MedAbortionIcon />
-            <Text>{i18n.t('medication_abortion_preview')}</Text>
+            <Text>{getTranslation('medication_abortion_preview')}</Text>
             {(surgical || medLmp > 0) && (
               <InClinicIcon />
             )}
@@ -136,7 +127,7 @@ const CreateServices = (props: {
       {surgical === true && (
         <View style={[styles.inlineItems, styles.service]}>
           <ProceduralAbortionIcon />
-          <Text>{i18n.t('procedural_abortion_preview')}</Text>
+          <Text>{getTranslation('procedural_abortion_preview')}</Text>
           <InClinicIcon />
         </View>
       )}

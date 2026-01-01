@@ -5,13 +5,10 @@ import { Button } from '@/src/components/button';
 import { Text } from '@/src/components/CustomText';
 import { SliderButton } from '@/src/components/SliderButton';
 import Colors from '@/src/components/styles/colors';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { YYYYMMDD } from '@/src/utils/datesHelper';
 import dayjs from 'dayjs';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 
 type InitialFormQ5Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -20,8 +17,6 @@ type InitialFormQ5Props = {
 const InitialFormQ5: FC<InitialFormQ5Props> = ({
   onNextPage,
 }: InitialFormQ5Props) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   const [finalValue, setFinalValue] = useState<number>(14);
   const todayDate = dayjs();
@@ -42,9 +37,9 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>{i18n.t('carenav_delete_results_header')}</Text>
+        <Text size={20}>{getTranslation('carenav_delete_results_header')}</Text>
         <Text style={styles.paragraph}>
-          {i18n.t('carenav_delete_results_copy')}
+          {getTranslation('carenav_delete_results_copy')}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
@@ -68,7 +63,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleFinishButton}>
           <Text color={Colors.white}>
-            {i18n.t('filter_show_results_button').toUpperCase()}
+            {getTranslation('filter_show_results_button').toUpperCase()}
           </Text>
         </Button>
       </View>

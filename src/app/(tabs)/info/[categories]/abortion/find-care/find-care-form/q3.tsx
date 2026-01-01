@@ -5,11 +5,8 @@ import { Button } from '@/src/components/button';
 import { Text } from '@/src/components/CustomText';
 import { ExpandedText } from '@/src/components/ExpandedText';
 import RadioButtons from '@/src/components/RadioButtons';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 
 type InitialFormQ3Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -18,8 +15,6 @@ type InitialFormQ3Props = {
 const InitialFormQ3: FC<InitialFormQ3Props> = ({
   onNextPage,
 }: InitialFormQ3Props) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   
   const [finalValue, setFinalValue] = useState<string | undefined>();
 
@@ -38,9 +33,9 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
           isInlineIcon
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 20 }}
           labelProps={{ size: 20, lineHeight: 30 }}
-          label={i18n.t('carenav_question_4')}>
+          label={getTranslation('carenav_question_4')}>
           <Text className="mt-3" size={16}>
-            {i18n.t('carenav_question_4_tool_tip')}
+            {getTranslation('carenav_question_4_tool_tip')}
           </Text>
         </ExpandedText>
       </View>
@@ -52,12 +47,12 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
             options={[
               {
                 key: 'yes',
-                label: i18n.t('carenav_question_4_answer_1'),
+                label: getTranslation('carenav_question_4_answer_1'),
                 value: 'yes',
               },
               {
                 key: 'no',
-                label: i18n.t('carenav_question_4_answer_2'),
+                label: getTranslation('carenav_question_4_answer_2'),
                 value: 'no',
               },
             ]}
@@ -66,7 +61,7 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!finalValue} onPress={handleNextClick}>
-          <Text color={'white'}>{i18n.t('next').toUpperCase()}</Text>
+          <Text color={'white'}>{getTranslation('next').toUpperCase()}</Text>
         </Button>
       </View>
     </View>

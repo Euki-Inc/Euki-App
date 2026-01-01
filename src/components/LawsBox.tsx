@@ -3,8 +3,6 @@ import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
 import {
     AbortionLawsData,
     GestationalLimitsData,
@@ -13,8 +11,7 @@ import {
 import { dateExtract } from '@/src/utils/datesHelper';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
 import { useNavigation } from '@react-navigation/native';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 import {
     FC,
     useCallback,
@@ -52,9 +49,6 @@ import HTMLView from 'react-native-htmlview';
   
     const { getByKey } = useLocalStorage();
     const isFetchingData = useRef(false);
-  
-    const i18n = new I18n({ en, es });
-    i18n.locale = getLocales()[0].languageCode || 'en';
     const fetchLawsData = useCallback(async () => {
       if (isFetchingData.current) {
         return;
@@ -155,7 +149,7 @@ import HTMLView from 'react-native-htmlview';
       }
   
       if (telemedicine && !telemedicine.legal) {
-        title = i18n.t('some_legal_risks_header');
+        title = getTranslation('some_legal_risks_header');
       }
   
       return title;
@@ -176,20 +170,18 @@ import HTMLView from 'react-native-htmlview';
       const weeksParsedTonumber = Number(limit?.week || undefined);
   
       if (weeksParsedTonumber !== 99) {
-        return `${i18n.t('some_legal_risks_state_GA_limit_viability')
+        return `${getTranslation('some_legal_risks_state_GA_limit_viability')
           .replace('{weeks}', limit?.week?.toString() || '0')
           .replace('{days}', '0')}`;
       } else {
-        return i18n
-          .t('some_legal_risks_viability')
-          .toString();
+        return getTranslation('some_legal_risks_viability');
       }
     };
   
     return (
       <View>
         {fromZipCode && (
-          <Text>{i18n.t('carenav_question_2_restrictions')}</Text>
+          <Text>{getTranslation('carenav_question_2_restrictions')}</Text>
         )}
         <AlertBox className="mt-5" title={getTitleText()}>
           {telemedicine && !telemedicine.legal && (
@@ -201,7 +193,7 @@ import HTMLView from 'react-native-htmlview';
                   color={Colors.light.warningYellow}
                 />
               </View>
-              <Text>{i18n.t('some_legal_risks_shield_laws_copy')}</Text>
+              <Text>{getTranslation('some_legal_risks_shield_laws_copy')}</Text>
             </View>
           )}
           {((telemedicine && telemedicine.legal && limit?.week !== undefined) ||
@@ -232,9 +224,9 @@ import HTMLView from 'react-native-htmlview';
                 </View>
                 <HTMLView
                   renderNode={RenderNodeSize16}
-                  value={`<p>${ i18n.t('some_legal_risks_waiting_copy',
-                    { hours: waitingPeriod ? waitingPeriod.toString() : '0'}
-                  )}</p>`}
+                  value={`<p>${ getTranslation('some_legal_risks_waiting_copy')
+                    .replace('{{hours}}', waitingPeriod ? waitingPeriod.toString() : '0')
+                    .replace('{hours}', waitingPeriod ? waitingPeriod.toString() : '0')}</p>`}
                 />
               </View>
             )}
@@ -252,7 +244,7 @@ import HTMLView from 'react-native-htmlview';
                 <View style={styles.phoneContainer}>
                   <Text>
                     {extractMainText(
-                      i18n.t('some_legal_risks_norestrictions'),
+                      getTranslation('some_legal_risks_norestrictions'),
                     )}
                   </Text>
                 </View>
@@ -270,7 +262,7 @@ import HTMLView from 'react-native-htmlview';
   
               <HTMLView
                 renderNode={RenderNodeSize16}
-                value={`<p>${i18n.t('some_legal_risks_parental_consent_copy')
+                value={`<p>${getTranslation('some_legal_risks_parental_consent_copy')
                 }</p>`}
               />
             </View>
@@ -282,19 +274,19 @@ import HTMLView from 'react-native-htmlview';
   
             <View style={styles.phoneContainer}>
               <Text>
-                {extractMainText(i18n.t('some_legal_risks_helpline_copy'))}
+                {extractMainText(getTranslation('some_legal_risks_helpline_copy'))}
               </Text>
   
               <TouchableOpacity
                 onPress={() => {
                   Linking.openURL(
                     `tel: +1 ${extractPhone(
-                      i18n.t('some_legal_risks_helpline_copy'),
+                      getTranslation('some_legal_risks_helpline_copy'),
                     )}`,
                   );
                 }}>
                 <Text style={styles.phoneText}>
-                  {extractPhone(i18n.t('some_legal_risks_helpline_copy'))}
+                  {extractPhone(getTranslation('some_legal_risks_helpline_copy'))}
                 </Text>
               </TouchableOpacity>
             </View>

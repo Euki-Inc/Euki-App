@@ -1,19 +1,13 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import { misoprostolData } from '@/src/data/abortion-data';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 const MisoprostolPage = () => {
   const { title, text1, text2, text3, text4, text5, text6, source, image1, image2, image3, image4, image5, buttonText } = misoprostolData;
-
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   // Function to save the bookmark (you can adapt it to your bookmark system)
   const handleBookmark = () => {
@@ -47,12 +41,12 @@ const MisoprostolPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={i18n.t('medication_abortion_101_title')}
+        title={getTranslation('medication_abortion_101_title')}
         onBookmarkPress={handleBookmark}
         bookmarkData={{
           title,
           description: text1,
-          route: 'MedinfoDetail',
+          route: '/(tabs)/info/[categories]/abortion/misoprostol',
           params: {
             title,
             text1,
@@ -82,11 +76,11 @@ const MisoprostolPage = () => {
         <View style={styles.content}>
           
           <Text style={styles.title}>
-            {i18n.t(title)}
+            {getTranslation(title)}
           </Text>
 
           <HtmlRender
-            htmlText={i18n.t(text1)}
+            htmlText={getTranslation(text1)}
           />
 
             <View style={styles.imageContainer}>
@@ -97,7 +91,7 @@ const MisoprostolPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text2)}
+              htmlText={getTranslation(text2)}
             />
 
             <View style={styles.imageContainer}>
@@ -108,7 +102,7 @@ const MisoprostolPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text3)}
+              htmlText={getTranslation(text3)}
             />
 
             <View style={styles.imageContainer}>
@@ -119,7 +113,7 @@ const MisoprostolPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text4)}
+              htmlText={getTranslation(text4)}
             />
 
             <View style={styles.imageContainer}>
@@ -130,7 +124,7 @@ const MisoprostolPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text5)}
+              htmlText={getTranslation(text5)}
             />
 
             <View style={styles.imageContainer}>
@@ -141,7 +135,7 @@ const MisoprostolPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text6)}
+              htmlText={getTranslation(text6)}
             />
 
           

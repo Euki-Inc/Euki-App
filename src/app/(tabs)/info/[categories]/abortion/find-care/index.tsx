@@ -22,12 +22,9 @@ import { AppHeader } from '@/src/components/Header';
 import HTMLView from 'react-native-htmlview';
 
 import useLocalStorage, { StorageSchema } from '@/src/hooks/useLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
-import { getLocales } from 'expo-localization';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 
 const imageUrl: ImageSourcePropType = require('@/src/assets/images/find_abortion_care_now.png');
 
@@ -43,12 +40,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   const isLoadingRef = useRef(false);
   const hasInitialized = useRef(false); // ✅ Initialization control
 
-  const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
+  const RenderNodeSize16 = HtmlRenderBySizeFN(16);
 
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
-
-//   const { translations, initializeAppLanguage } = useContext(LocalizationContext);
 
   // ✅ Check if form is complete
   const isFormComplete = useCallback((formData: StorageSchema['userResponse'] | null): boolean => {
@@ -173,8 +166,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
   // ✅ Determine button text based on whether form is complete
   const buttonText = isFormComplete(userFormData) 
-    ? i18n.t('see_results_button') 
-    : i18n.t('carenav_intro_button');
+    ? getTranslation('see_results_button') 
+    : getTranslation('carenav_intro_button');
 
 
   return (
@@ -186,12 +179,12 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
       <ScrollView>
         <AppHeader
           navLink="backToNative"
-          title={i18n.t('abortion')}
+          title={getTranslation('abortion')}
           showBookMark={false}
         />
         <View style={styles.container}>
           <View className="flex-row justify-between">
-            <Text size={20}>{i18n.t('carenav_intro_header')}</Text>
+            <Text size={20}>{getTranslation('carenav_intro_header')}</Text>
           </View>
           <View style={styles.containerCenter}>
             <Image style={{ width: 216, height: 200 }} source={imageUrl} />
@@ -199,7 +192,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           <View>
             <HTMLView
               renderNode={RenderNodeSize16}
-              value={`<p>${i18n.t('carenav_intro_body_1')}</p>`}
+              value={`<p>${getTranslation('carenav_intro_body_1')}</p>`}
             />
           </View>
         </View>
@@ -213,18 +206,18 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
         <View style={styles.container}>
           <Text size={20} style={styles.paragraph}>
-            {i18n.t('carenav_intro_body_2')}
+            {getTranslation('carenav_intro_body_2')}
           </Text>
           <HTMLView
             renderNode={RenderNodeSize16}
-            value={`<p>${i18n.t('carenav_intro_body_3')}</p>`}
+            value={`<p>${getTranslation('carenav_intro_body_3')}</p>`}
           />
         </View>
 
         <View>
           <ExpandedText
             style={styles.expandedText}
-            label={i18n.t('carenav_intro_lower_level_header_1')}
+            label={getTranslation('carenav_intro_lower_level_header_1')}
             labelProps={{
               weight: 700,
               color: Colors.light.primary,
@@ -235,7 +228,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             <HTMLView
               style={styles.HTMLView}
               renderNode={RenderNodeSize16}
-              value={`<p>${i18n.t('carenav_intro_lower_level_body_1')}</p>`}
+              value={`<p>${getTranslation('carenav_intro_lower_level_body_1')}</p>`}
               onLinkPress={url => {
                 navigation.navigate('WebViewPage', {
                   url: url,
@@ -246,7 +239,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
           <ExpandedText
             style={styles.expandedText}
-            label={i18n.t('carenav_intro_lower_level_header_2')}
+            label={getTranslation('carenav_intro_lower_level_header_2')}
             labelProps={{
               weight: 700,
               color: Colors.light.primary,
@@ -257,7 +250,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             <HTMLView
               style={styles.HTMLView}
               renderNode={RenderNodeSize16}
-              value={`<p>${i18n.t('carenav_intro_lower_level_body_2')}</p>`}
+              value={`<p>${getTranslation('carenav_intro_lower_level_body_2')}</p>`}
               onLinkPress={url =>
                 navigation.navigate('WebViewPage', {
                   url: url,
@@ -268,7 +261,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
           <ExpandedText
             style={styles.expandedText}
-            label={i18n.t('carenav_intro_lower_level_header_3')}
+            label={getTranslation('carenav_intro_lower_level_header_3')}
             labelProps={{
               weight: 700,
               color: Colors.light.primary,
@@ -279,7 +272,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             <HTMLView
               style={styles.HTMLView}
               renderNode={RenderNodeSize16}
-              value={`<p>${i18n.t('carenav_intro_lower_level_body_3')}</p>`}
+              value={`<p>${getTranslation('carenav_intro_lower_level_body_3')}</p>`}
               onLinkPress={url =>
                 navigation.navigate('WebViewPage', {
                   url: url,

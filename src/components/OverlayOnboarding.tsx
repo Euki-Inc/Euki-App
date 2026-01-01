@@ -10,12 +10,8 @@ import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { Text } from '@/src/components/CustomText';
 import Colors from '@/src/components/styles/colors';
-
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
 import { KeyValueType } from '@/src/types/supportTypes';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 
 export type OverlayOnboardingProps = SvgProps & {
   onFinished: () => void;
@@ -31,10 +27,7 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
   const overlayDimentionsW = screenWidth;
   const overlayDimentionsH = screenWidth * 1.104;
 
-  const [currentStep, setCurrentStep] = useState<number>(0);
-
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';   
+  const [currentStep, setCurrentStep] = useState<number>(0);   
 
 
   const topPosition = useRef(new Animated.Value(-overlayDimentionsH)).current;
@@ -58,13 +51,13 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
   const steps: KeyValueType[] = [
     {
       topPosition: topZeroPosition + 80,
-      label: i18n.t('onboarding_provider_header'),
-      description: i18n.t('onboarding_provider_support_text'),
+      label: getTranslation('onboarding_provider_header'),
+      description: getTranslation('onboarding_provider_support_text'),
     },
     {
       topPosition: topZeroPosition + 130,
-      label: i18n.t('onboarding_customize_results_header'),
-      description: i18n.t('onboarding_customize_results_text'),
+      label: getTranslation('onboarding_customize_results_header'),
+      description: getTranslation('onboarding_customize_results_text'),
     },
   ];
 

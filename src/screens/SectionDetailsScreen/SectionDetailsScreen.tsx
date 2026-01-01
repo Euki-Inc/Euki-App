@@ -4,11 +4,8 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
 import Colors from '@/src/components/styles/colors';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { ContraceptionKeys } from '@/src/types/contraceptionTypes';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, Platform, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 
@@ -43,13 +40,8 @@ export interface SectionData {
 }
 
 const SectionDetailScreen = ({data}: { data: any}) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   const sectionData = data?.details;
-
-
-
 
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (Array.isArray(text)) {
@@ -87,7 +79,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     .filter(item => !item.isExpandable)
     .map(item => ({
       id: item.id,
-      title: i18n.t(item.title),
+      title: getTranslation(item.title),
       route: (item.route || 'SectionDetail') as keyof any,
       params: item.routeParams || {},
     }));
@@ -109,8 +101,6 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     }
     return `Unknown type: ${typeof image}`;
   };
-  console.log("SECTION DATA image", sectionData);
-  console.log("TITLE  HEREEEE",  i18n.t(sectionData.title))
 
   return (
     <View style={styles.container}>
@@ -119,12 +109,12 @@ const SectionDetailScreen = ({data}: { data: any}) => {
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 
-          title={i18n.t(data.title)}
+          title={getTranslation(data.title)}
         bookmarkData={
           {
           title: data.title,
           description: sectionData?.description || '',
-          route: 'SectionDetail',
+          route: data.route,
           params: {
             headerTitle: sectionData?.headerTitle,
             backTitle: 'back_button',
@@ -144,7 +134,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
       >
         <View style={styles.content}>
           <Text style={styles.title}>
-            {sectionData && i18n.t(sectionData.title)}
+            {sectionData && getTranslation(sectionData.title)}
           </Text>
 
           {sectionData?.image && (
@@ -162,7 +152,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
           {sectionData.description && (
             <View style={styles.description}>
               <HtmlRender
-                htmlText={i18n.t(sectionData.description)}
+                htmlText={getTranslation(sectionData.description)}
               />
             </View>
           )}
@@ -174,9 +164,9 @@ const SectionDetailScreen = ({data}: { data: any}) => {
                 sections={sections || []} 
                 formatContent={formatTextWithBullets}
                 bookmarkData={{
-                  title: i18n.t(sectionData.title),
+                  title: getTranslation(sectionData.title),
                   description: sectionData.description || '',
-                  route: 'SectionDetail',
+                  route: data.route,
                   params: {
                     headerTitle: sectionData.headerTitle,
                     backTitle: "back_button",

@@ -3,11 +3,9 @@ import { Button } from '@/src/components/button';
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
-import { I18n } from 'i18n-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Animated,
@@ -143,7 +141,6 @@ export default function InfoScreen() {
     const [gestureStartTime, setGestureStartTime] = useState<number | null>(null);
     const [hasLongPressed, setHasLongPressed] = useState(false);
     const MIN_GESTURE_TIME = 50;
-    const i18n = new I18n({ en, es });
 
     const validateAndCorrectPositions = useCallback(() => {
         setMenuItems((prevItems) => {
@@ -531,7 +528,7 @@ export default function InfoScreen() {
                     const defaultItems = [
                         {
                             id: 1,
-                            title: i18n.t('menstruation'),
+                            title: getTranslation('menstruation'),
                             imageUrl: require('@/src/assets/images/menstruacionIcon.png'),
                             color: '#FF6347',
                             isVisible: true,
@@ -539,7 +536,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 2,
-                            title: i18n.t('abortion'),
+                            title: getTranslation('abortion'),
                             imageUrl: require('@/src/assets/images/abortionIcon.png'),
                             color: '#90EE90',
                             isVisible: true,
@@ -547,7 +544,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 3,
-                            title: i18n.t('contraception'),
+                            title: getTranslation('contraception'),
                             imageUrl: require('@/src/assets/images/contraceptionIcon.png'),
                             color: '#4682B4',
                             isVisible: true,
@@ -555,7 +552,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 4,
-                            title: i18n.t('stis'),
+                            title: getTranslation('stis'),
                             imageUrl: require('@/src/assets/images/stisIcon.png'),
                             color: '#32CD32',
                             isVisible: true,
@@ -563,7 +560,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 5,
-                            title: i18n.t('sexuality'),
+                            title: getTranslation('sexuality'),
                             imageUrl: require('@/src/assets/images/sexualityIcon.png'),
                             color: '#FFD700',
                             isVisible: true,
@@ -571,7 +568,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 6,
-                            title: i18n.t('pregnancy_options'),
+                            title: getTranslation('pregnancy_options'),
                             imageUrl: require('@/src/assets/images/pregnancyIcon.png'),
                             color: '#1E90FF',
                             isVisible: true,
@@ -579,7 +576,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 7,
-                            title: i18n.t('miscarriage'),
+                            title: getTranslation('miscarriage'),
                             imageUrl: require('@/src/assets/images/miscarriageIcon.png'),
                             color: '#32CD32',
                             isVisible: true,
@@ -965,7 +962,7 @@ export default function InfoScreen() {
                             fill={'none'}
                             strokeWidth={2}
                         />
-                        <Text style={styles.favoritesText}>Bookmarks</Text>
+                        <Text style={styles.favoritesText}>{getTranslation('bookmarks')}</Text>
                     </Pressable>
                     <View style={styles.buttonContainer}>
                         <Button
@@ -974,7 +971,7 @@ export default function InfoScreen() {
                             color="primaryInverse"
                         >
                             <Text style={{ color: Colors.light.primary }}>
-                                {isEditMode ? 'DONE' : 'EDIT DISPLAY'}
+                                {isEditMode ? getTranslation('done') : getTranslation('edit_tiles')}
                             </Text>
                         </Button>
                     </View>

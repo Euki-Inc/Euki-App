@@ -1,19 +1,13 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import { mifeMisoData } from '@/src/data/abortion-data';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 const MifeMisoPage = () => {
   const { title, text1, text2, text3, text4, text5, text6, text7, source, image1, image2, image3, image4, image5, image6, buttonText } = mifeMisoData;
-
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   return (
     <View style={styles.container}>
@@ -22,7 +16,7 @@ const MifeMisoPage = () => {
         bookmarkData={{
           title,
           description: text1,
-          route: 'Medinfo',
+          route: '/(tabs)/info/[categories]/abortion/mife-miso',
           params: {
             title,
             text1,
@@ -55,11 +49,11 @@ const MifeMisoPage = () => {
         <View style={styles.content}>
           
           <Text style={styles.title}>
-            {i18n.t(title)}
+            {getTranslation(title)}
           </Text>
 
           <HtmlRender
-            htmlText={i18n.t(text1)}
+            htmlText={getTranslation(text1)}
           />
 
           
@@ -72,7 +66,7 @@ const MifeMisoPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text2)}
+              htmlText={getTranslation(text2)}
             />
 
             <View style={styles.imageContainer}>
@@ -83,7 +77,7 @@ const MifeMisoPage = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {i18n.t(text3)}
+              {getTranslation(text3)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -94,7 +88,7 @@ const MifeMisoPage = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {i18n.t(text4)}
+              {getTranslation(text4)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -105,7 +99,7 @@ const MifeMisoPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text5)}
+              htmlText={getTranslation(text5)}
             />
 
             <View style={styles.imageContainer}>
@@ -116,7 +110,7 @@ const MifeMisoPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text6)}
+              htmlText={getTranslation(text6)}
             />
 
             <View style={styles.imageContainer}>
@@ -127,7 +121,7 @@ const MifeMisoPage = () => {
               />
             </View>
             <HtmlRender
-              htmlText={i18n.t(text7)}
+              htmlText={getTranslation(text7)}
             />
           
           {/* <Text style={styles.source}>{source}</Text> */}

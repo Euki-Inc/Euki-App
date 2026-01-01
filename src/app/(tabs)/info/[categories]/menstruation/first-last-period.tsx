@@ -1,19 +1,12 @@
 import { Text } from '@/src/components/CustomText';
 import MenstruationLayout from '@/src/components/layout/MenstruationLayout';
-import { menstruationData } from '@/src/data/menstruation-data';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 
 const FirstLastPeriod = () => {
-  const periodsData = menstruationData.sections[1];
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   
 
   const handlePeriodPress = (periodType: string) => {
@@ -30,10 +23,10 @@ const FirstLastPeriod = () => {
 
   return (
     <MenstruationLayout
-      title={i18n.t("menstruation")}
-      sectionTitle={i18n.t("first_period_to_last_period")}
+      title={getTranslation("menstruation")}
+      sectionTitle={getTranslation("first_period_to_last_period")}
       mainImage={require('@/src/assets/images/menstruacionIcon.png')}
-      description={i18n.t("first_period_to_last_period_content")}
+      description={getTranslation("first_period_to_last_period_content")}
       bookmarkData={{
         title: 'first_period_to_last_period',
         description: 'first_period_to_last_period_content',
@@ -55,7 +48,7 @@ const FirstLastPeriod = () => {
             source={require('@/src/assets/images/menarquia.png')}
             style={styles.periodImage}
           />
-          <Text style={styles.periodTitle}>{i18n.t("menarche")}</Text>
+          <Text style={styles.periodTitle}>{getTranslation("menarche")}</Text>
         </Pressable>
 
         <Pressable 
@@ -66,7 +59,7 @@ const FirstLastPeriod = () => {
             source={require('@/src/assets/images/menopausia.png')}
             style={styles.periodImage}
           />
-          <Text style={styles.periodTitle}>{i18n.t("menopause")}</Text>
+          <Text style={styles.periodTitle}>{getTranslation("menopause")}</Text>
         </Pressable>
       </View>
     </MenstruationLayout>

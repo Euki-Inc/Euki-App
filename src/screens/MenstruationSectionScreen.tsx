@@ -3,14 +3,10 @@ import ExpandableSectionsLayout from '@/src/components/layout/ExpandableSectionL
 import MenstruationLayout from '@/src/components/layout/MenstruationLayout';
 import ResourcesLayout from '@/src/components/layout/ResourcesLayout';
 import { menstruationData } from '@/src/data/menstruation-data';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { useLocalSearchParams } from 'expo-router';
 
 type SectionType = 
   | 'menstrual_cycle'
@@ -52,12 +48,10 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
 
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<View[]>([]);
-  const i18n = new I18n({ en, es });
-  // i18n.locale = getLocales()[0].languageCode || 'en';
 
   const routeParams = useLocalSearchParams();
   console.log('routeParams', routeParams);
-  console.log("language code", getLocales()[0].languageCode);
+  console.log("language code", getCurrentLocale());
   
   const getSectionData = (sectionType: SectionType) => {
     console.log('Menstruation Section Page sectionType', sectionType)
@@ -70,10 +64,10 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
         if (!subSection || !subSection.details || !subSection.details.subSections) return null;
         
         return {
-          title: i18n.t('menstruation'),
-          sectionTitle: i18n.t('menarche'),
+          title: getTranslation('menstruation'),
+          sectionTitle: getTranslation('menarche'),
           mainImage: require('@/src/assets/images/menarquia.png'),
-          description: i18n.t('menarche_content'),
+          description: getTranslation('menarche_content'),
           sections: subSection.details.subSections,
           customBookmarkParams: {
             route: 'Menarquia',
@@ -95,10 +89,10 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
         if (!subSection || !subSection.details || !subSection.details.subSections) return null;
         
         return {
-          title: i18n.t('menstruation'),
-          sectionTitle: i18n.t('menopause'),
+          title: getTranslation('menstruation'),
+          sectionTitle: getTranslation('menopause'),
           mainImage: require('@/src/assets/images/menopausia.png'),
-          description: i18n.t('menopause_content'),
+          description: getTranslation('menopause_content'),
           sections: subSection.details.subSections,
           customBookmarkParams: {
             route: 'Menopausia',
@@ -115,26 +109,26 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
       case 'symptom_management':
         const symptomData = menstruationData.sections[4].details!;
         return {
-          title: i18n.t('menstruation'),
-          sectionTitle: i18n.t(menstruationData.sections[4].title),
+          title: getTranslation('menstruation'),
+          sectionTitle: getTranslation(menstruationData.sections[4].title),
           mainImage: symptomData.image,
-          description: i18n.t('symptom_management_content'),
+          description: getTranslation('symptom_management_content'),
           sections: symptomData.subSections || []
         };
       case 'menstruation_related_disorders':
         const disordersData = menstruationData.sections[5].details!;
         return {
-          title: i18n.t('menstruation'),
-          sectionTitle: i18n.t(menstruationData.sections[5].title),
+          title: getTranslation('menstruation'),
+          sectionTitle: getTranslation(menstruationData.sections[5].title),
           mainImage: disordersData.image,
-          description: i18n.t('menstruation_related_disorders_content'),
+          description: getTranslation('menstruation_related_disorders_content'),
           sections: disordersData.subSections || []
         };
       case 'menstruation_faqs':
         const faqsData = menstruationData.sections[6].details!;
         return {
-          title: i18n.t('menstruation'),
-          sectionTitle: i18n.t(menstruationData.sections[6].title),
+          title: getTranslation('menstruation'),
+          sectionTitle: getTranslation(menstruationData.sections[6].title),
           mainImage: faqsData.image,
           description: '',
           sections: faqsData.subSections || []
@@ -148,11 +142,11 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
     const cycleData = menstruationData.sections[0].details!;
     const sections = cycleData.subSections?.map(section => ({
       id: section.id,
-      title: i18n.t(section.title),
-      content: i18n.t(section.content),
+      title: getTranslation(section.title),
+      content: getTranslation(section.content),
       image: section.image ? {
         source: section.image.source,
-        caption: i18n.t(section.image.caption)
+        caption: getTranslation(section.image.caption)
       } : undefined,
       isExpandable: true,
       titleKey: section.title,
@@ -162,10 +156,10 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
 
     return (
       <ExpandableSectionsLayout
-        title={ i18n.t('menstruation_period')}
-        sectionTitle={i18n.t(menstruationData.sections[0].title)}
+        title={ getTranslation('menstruation_period')}
+        sectionTitle={getTranslation(menstruationData.sections[0].title)}
         mainImage={cycleData.image}
-        description={i18n.t(cycleData.description || '')}
+        description={getTranslation(cycleData.description || '')}
         sections={sections}
         backTitle="menstruation"
         source=""
@@ -192,16 +186,16 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
     const resourcesData = menstruationData.sections[7].details!;
     const sections = (resourcesData.resources || []).map(resource => ({
       id: resource.id,
-      title: i18n.t(resource.title),
+      title: getTranslation(resource.title),
       links: resource.links
     }));
 
     return (
       <ResourcesLayout
-        title={ i18n.t('menstruation')}
-        sectionTitle={i18n.t(menstruationData.sections[7].title)}
+        title={ getTranslation('menstruation')}
+        sectionTitle={getTranslation(menstruationData.sections[7].title)}
         mainImage={resourcesData.image}
-        description={i18n.t('menstruation_resources_content')}
+        description={getTranslation('menstruation_resources_content')}
       />
     );
   }
@@ -211,11 +205,11 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
 
   const sections = data.sections.map(section => ({
     id: section.id,
-    title: i18n.t(section.title),
-    content: i18n.t(section.content),
+    title: getTranslation(section.title),
+    content: getTranslation(section.content),
     image: section.image && {
       source: section.image.source,
-      caption: i18n.t(section.image.caption)
+      caption: getTranslation(section.image.caption)
     },
     titleKey: section.title,
     contentKey: section.content

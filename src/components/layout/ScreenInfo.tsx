@@ -6,11 +6,8 @@ import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 
 
 interface ItemType {
@@ -48,8 +45,7 @@ interface ScreenInfoParams {
 
 export const ScreenInfoPage = ({data}: {data: any}) => {
   const scrollViewRef = useRef<ScrollView>(null);
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
+  const currentLocale = getCurrentLocale();
   
   //TODO: in the future, addd logic to get miscarriage_faqs and other screen data
   // const data = menstruationData.sections.find(section => section.title === type);
@@ -280,7 +276,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
           <NavigableItemList 
             sections={navigableItems.map(item => ({
               id: item.id,
-              title: i18n.t(item.title),
+              title: getTranslation(item.title),
               route: item.route || 'ScreenInfo',
               params: {
                 ...item.routeParams,
@@ -350,17 +346,14 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
     return image;
   };
 
-  // console.log("IMAGE ", data?.details?.image.includes('abortion_sec_1') )
-
-
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={i18n.t(data?.details?.headerTitle || '')}
+        title={getTranslation(data?.details?.headerTitle || '')}
         bookmarkData={{
           title: "sexuality",
           description: "sexuality_content",
-          route: 'ScreenInfo',
+          route: '/(tabs)/info/[categories]/sexuality',
           params: {
             headerTitle: data?.details?.headerTitle,
             // backTitle: data?.details?.backTitle,
@@ -388,7 +381,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
       >
         <View style={styles.content}>
           <Text style={styles.title}>
-            {i18n.t(data?.details?.headerTitle || data.title)}
+            {getTranslation(data?.details?.headerTitle || data.title)}
           </Text>
 
           {(data?.details?.image || data?.mainImage) && (
@@ -402,13 +395,13 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
 
           {(data?.details?.description || data?.content?.length > 0) && (
             <HtmlRender
-              htmlText={i18n.t(data?.details?.description || data.content)}
+              htmlText={getTranslation(data?.details?.description || data.content)}
             />
           )}
 
           {data?.details?.source && (
             <Text style={styles.sourceText}>
-              {i18n.locale === 'en' ? 'Source' : 'Fuente'}: {data?.details?.source}
+              {currentLocale === 'en' ? 'Source' : 'Fuente'}: {data?.details?.source}
             </Text>
           )}
 
@@ -424,14 +417,14 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
                 source={require('@/src/assets/images/two_pen.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{i18n.t('mife_miso')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('mife_miso')}</Text>
             </Pressable>
             <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/misoprostol')}>
               <Image
                 source={require('@/src/assets/images/one_pen.png')}
                 style={styles.cardImageTwo}
               />
-              <Text style={styles.cardTitle}>{i18n.t('miso')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('miso')}</Text>
             </Pressable>
           </View>
           )

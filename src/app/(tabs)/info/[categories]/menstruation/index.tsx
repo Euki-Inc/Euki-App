@@ -7,10 +7,8 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
 import { menstruationData } from '@/src/data/menstruation-data';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
-import { router, useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
+import { router } from 'expo-router';
 
 const BACKGROUND_COLOR = '#f3f6f6';
 
@@ -62,45 +60,30 @@ const deserializeImage = (img: any) => {
 };
 
 const MenstruationPage: React.FC = () => {
-    const routeParams = useGlobalSearchParams();
-    const routeParamss = useLocalSearchParams();
-    console.log('routeParams', routeParams, routeParamss);
-    
-
-    const i18n = new I18n({ en, es });
-
     const handleSectionPress = (sectionId: number) => {
         switch (sectionId) {
             case 1:
               router.push('/(tabs)/info/[categories]/menstruation/menstrual-cycle');
-                console.log('navigate to MenstrualCycle');
                 break;
             case 2:
-                console.log('navigate to MenstruationPeriods');
                 router.push('/(tabs)/info/[categories]/menstruation/first-last-period');
                 break;
             case 3:
-                console.log('navigate to MenstruationSurvey');
                 router.push('/(tabs)/info/[categories]/menstruation/survey');
                 break;
             case 4:
-                console.log('navigate to MenstrualProducts');
                 router.push('/(tabs)/info/[categories]/menstruation/menstrual-products');
                 break;
             case 5:
-                console.log('navigate to SectionDetail');
                 router.push('/(tabs)/info/[categories]/menstruation/symptom-management');
                 break;
             case 6:
-                console.log('navigate to SectionDetail');
                 router.push('/(tabs)/info/[categories]/menstruation/menstruation-related-disorders');
                 break;
             case 7:
-                console.log('navigate to SectionDetail');
                 router.push('/(tabs)/info/[categories]/menstruation/faqs');
                 break;
             case 8:
-                console.log('navigate to ScreenInfo');
                 router.push('/(tabs)/info/[categories]/menstruation/resources');
                 break;
             default:
@@ -115,7 +98,7 @@ const MenstruationPage: React.FC = () => {
         return {
             title,
             description,
-            route: 'Menstruation',
+            route: '/(tabs)/info/[categories]/menstruation',
             params: {
                 headerTitle: title,
                 backTitle: 'nav_info',
@@ -148,7 +131,7 @@ const MenstruationPage: React.FC = () => {
                 showsVerticalScrollIndicator={false}
             >
                 <View style={styles.contentContainer}>
-                    <Text style={styles.title}>{i18n.t(menstruationData.title)}</Text>
+                    <Text style={styles.title}>{getTranslation(menstruationData.title)}</Text>
 
                     <View style={styles.imageContainer}>
                         <Image
@@ -157,7 +140,7 @@ const MenstruationPage: React.FC = () => {
                         />
                     </View>
                     <Text style={styles.introText}>
-                        {i18n.t(menstruationData.introduction.text)}
+                        {getTranslation(menstruationData.introduction.text)}
                     </Text>
 
                     <View style={styles.sectionsContainer}>
@@ -173,7 +156,7 @@ const MenstruationPage: React.FC = () => {
                                 onPress={() => handleSectionPress(section.id)}
                             >
                                 <Text style={styles.sectionTitle} numberOfLines={3}>
-                                    {i18n.t(section.title)}
+                                    {getTranslation(section.title)}
                                 </Text>
                                 <Icon path={IconPaths.next} size={20} color="#4A3880" />
                             </Pressable>

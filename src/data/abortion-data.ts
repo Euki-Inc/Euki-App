@@ -14,6 +14,7 @@ export const abortionData = {
     backTitle: 'abortion',
     mainImage: '@/src/assets/images/abortion_sec_1.png',
     description: 'knowledge_base_content',
+    route: '/(tabs)/info/[categories]/abortion/information',
     details: {
       title: 'knowledge_base_title',
       image: require('@/src/assets/images/abortion_sec_1.png'),

@@ -3,21 +3,18 @@ import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import { contraceptionData, ContraceptionKeys } from '@/src/data/contraception-data';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import { getLocales } from 'expo-localization';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import {
-    Image,
-    Platform,
-    Pressable,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    View,
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  View,
 } from 'react-native';
 
 interface SubSection {
@@ -89,9 +86,6 @@ const BACKGROUND_COLOR = 'black';
 
 const ContraceptionPage: React.FC = () => {
 
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
-
   const handleSectionPress = (sectionId: number) => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);
     console.log('section', section);
@@ -113,11 +107,11 @@ const ContraceptionPage: React.FC = () => {
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark
-        title={i18n.t('back_button')}
+        title={getTranslation('back_button')}
         bookmarkData={{
           title: contraceptionData.headerTitle,
           description: contraceptionData.introduction.text,
-          route: 'Contraception',
+          route: '/(tabs)/info/[categories]/contraception',
           params: {
             headerTitle: contraceptionData.headerTitle,
             title: contraceptionData.title,
@@ -135,7 +129,7 @@ const ContraceptionPage: React.FC = () => {
       >
         <View style={styles.contentContainer}>
           <Text style={styles.title}>
-            {i18n.t(contraceptionData.title)}
+            {getTranslation(contraceptionData.title)}
           </Text>
 
           <View style={styles.imageContainer}>
@@ -147,12 +141,12 @@ const ContraceptionPage: React.FC = () => {
 
           <HtmlRender
             style={styles.introText}
-            htmlText={i18n.t(contraceptionData.introduction.text)}
+            htmlText={getTranslation(contraceptionData.introduction.text)}
           />
           {contraceptionData.subheader && (
             <HtmlRender
               style={styles.subheader}
-              htmlText={i18n.t(contraceptionData.subheader)}
+              htmlText={getTranslation(contraceptionData.subheader)}
             />
           )}
 
@@ -164,7 +158,7 @@ const ContraceptionPage: React.FC = () => {
                 onPress={() => handleSectionPress(section.id)}
               >
                 <Text style={styles.sectionTitle}>
-                  {i18n.t(section.title)}
+                  {getTranslation(section.title)}
                 </Text>
                 <NextIcon />
               </Pressable>

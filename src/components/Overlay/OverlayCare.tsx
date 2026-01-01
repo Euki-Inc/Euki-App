@@ -2,10 +2,7 @@ import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
 import ModalComponent from '@/src/components/Modal';
 import Colors from '@/src/components/styles/colors';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { FC, useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
@@ -47,8 +44,6 @@ const OverlayCare: FC<OverlayProps> = ({
   onCheckboxToggle,
 }) => {
   const [isChecked, setIsChecked] = useState(false);
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   const handleCheckboxToggle = () => {
     const newCheckedState = !isChecked;
@@ -94,7 +89,7 @@ const OverlayCare: FC<OverlayProps> = ({
               )}
             </View>
             <Text style={styles.checkboxLabel}>
-              {i18n.t('dont_show_button')}
+              {getTranslation('dont_show_button')}
             </Text>
           </Pressable>
         )}

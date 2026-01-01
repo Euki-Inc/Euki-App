@@ -1,11 +1,8 @@
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { getLocales } from 'expo-localization';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React from 'react';
 import { Dimensions, Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 
@@ -363,8 +360,6 @@ const stiList = [
 ];
 
 const STIGridPage = () => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   const handleCardPress = (sti: typeof stiList[0]) => {
     console.log("HERE", sti.route)
@@ -379,11 +374,11 @@ const STIGridPage = () => {
       />
 
       <HeaderWithBookmark 
-        title={i18n.t('back_button')}
+        title={getTranslation('back_button')}
         bookmarkData={{
           title: 'sti_information',
           description: 'sti_short_info',
-          route: 'STIGrid',
+          route: '/(tabs)/info/[categories]/stis',
           params: {
             backTitle: 'back_button',
             mainImage: require('@/src/assets/images/stisIcon.png')
@@ -400,7 +395,7 @@ const STIGridPage = () => {
       >
         <View style={styles.content}>
           <Text style={styles.title}>
-            {i18n.t('sti_information')}
+            {getTranslation('sti_information')}
           </Text>
           <View style={styles.imageContainer}>
           
@@ -423,7 +418,7 @@ const STIGridPage = () => {
                   numberOfLines={2}
                   ellipsizeMode="tail"
                 >
-                  {i18n.t(sti.title)}
+                  {getTranslation(sti.title)}
                 </Text>
               </Pressable>
             ))}

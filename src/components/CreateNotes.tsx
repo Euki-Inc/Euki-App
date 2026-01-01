@@ -7,9 +7,7 @@ import useNotesLocalStorage from '@/src/hooks/useNotesLocalStorage';
 import { Text } from '@/src/components/CustomText';
 import { Input } from '@/src/components/Input';
 import Overlay from '@/src/components/Overlay/Overlay';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 
 const maxLength: number = 500;
 export type CreateNotesProps = ViewProps & {
@@ -23,7 +21,6 @@ const CreateNotes: FC<CreateNotesProps> = ({
   style,
   ...rest
 }) => {
-const i18n = new I18n({ en, es });
   const [inputNoteValue, setInputNoteValue] = useState<string>('');
   const { dataNotesStorage, getNotesStoredData, saveNotesStorageData } =
     useNotesLocalStorage();
@@ -67,14 +64,14 @@ const i18n = new I18n({ en, es });
             <Text
               color={Colors.Gray2}
               style={styles.headerContainerActionsButtonLabel}>
-              { i18n.t('cancel') }
+              { getTranslation('cancel') }
             </Text>
           </Pressable>
           <Pressable onPress={handleAddNote}>
             <Text
               color={Colors.light.primary}
               style={styles.headerContainerActionsButtonLabel}>
-              { i18n.t('notes_add_note') }
+              { getTranslation('notes_add_note') }
             </Text>
           </Pressable>
         </View>

@@ -31,19 +31,14 @@ import { groupClinicsByStates } from '@/src/utils/providerUtils';
 import useLocalStorage, { FiltersSchema } from '@/src/hooks/useLocalStorage';
 import useNotesLocalStorage from '@/src/hooks/useNotesLocalStorage';
 import useUserDataLocalStorage from '@/src/hooks/useUserLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { router, useGlobalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { I18n } from 'i18n-js';
 
 
 
 const ProvidersPage = () => {
   const db = useSQLiteContext();
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
 
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
     useUserDataLocalStorage();
@@ -324,7 +319,7 @@ const ProvidersPage = () => {
           style={styles.moreResults}
           onPress={handleOnPressMoreResults}>
           <Text size={14} weight="bold" color={Colors.light.primary}>
-            {`${i18n.t('more_results').toLocaleUpperCase()} (${separatedLists.outOfRange.reduce(
+            {`${getTranslation('more_results').toLocaleUpperCase()} (${separatedLists.outOfRange.reduce(
               (acc, section) => acc + section.data.length,
               0,
             )})`}
@@ -373,14 +368,14 @@ const ProvidersPage = () => {
             type="success"
             title={
               state === 'NA'
-                ? i18n.t('national_header')
+                ? getTranslation('national_header')
                 : state === 'Nearest'
-                ? i18n.t('other_options_header')
+                ? getTranslation('other_options_header')
                 : USA_STATES[state]
             }>
-            {state === 'NA' && <Text>{i18n.t('national_copy')}</Text>}
+            {state === 'NA' && <Text>{getTranslation('national_copy')}</Text>}
             {state === 'Nearest' && (
-              <Text>{i18n.t('other_options_copy')}</Text>
+              <Text>{getTranslation('other_options_copy')}</Text>
             )}
           </AlertBox>
         )}
@@ -407,7 +402,7 @@ const ProvidersPage = () => {
         onReset={handleReset}
       />
 
-        <AppHeader navLink="welcome" title={i18n.t('findcare_button')} />
+        <AppHeader navLink="welcome" title={getTranslation('findcare_button')} />
       <HeaderProviders onFilter={handleOnFilter} />
 
       {!isErrorModalVisible && (

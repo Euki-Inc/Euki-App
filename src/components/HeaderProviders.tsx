@@ -14,11 +14,8 @@ import EditAnswersMenu from '@/src/components/EditAnswersMenu';
 import Filters from '@/src/components/Filters/Filters';
 
 import useLocalStorage from '@/src/hooks/useLocalStorage';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
-import { getLocales } from 'expo-localization';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { router, useGlobalSearchParams } from 'expo-router';
-import { I18n } from 'i18n-js';
 const activeBrlurImage: ImageSourcePropType = require('@/src/assets/images/blur_active.png');
 
 type HeaderProvidersProps = {
@@ -26,8 +23,6 @@ type HeaderProvidersProps = {
 };
 
 export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   const routeName = useGlobalSearchParams()
   console.log(
     "routeName", routeName.urlSlug
@@ -98,7 +93,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
             source={activeBrlurImage}
             resizeMode="cover">
             <Text fontVariant="medium" color={Colors.black}>
-              {i18n.t('nav_bar_providers').toLocaleUpperCase()}
+              {getTranslation('nav_bar_providers').toLocaleUpperCase()}
             </Text>
           </ImageBackground>
         </Button>
@@ -120,7 +115,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
             source={activeBrlurImage}
             resizeMode="cover">
             <Text fontVariant="medium" color={Colors.black}>
-              {i18n.t('nav_bar_support').toLocaleUpperCase()}
+              {getTranslation('nav_bar_support').toLocaleUpperCase()}
             </Text>
           </ImageBackground>
         </Button>
@@ -134,7 +129,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
           color="white"
           className="items-end">
           <Text fontVariant="medium" color={Colors.black}>
-            {i18n.t('nav_bar_filter').toLocaleUpperCase()}
+            {getTranslation('nav_bar_filter').toLocaleUpperCase()}
           </Text>
         </Button>
       </View>

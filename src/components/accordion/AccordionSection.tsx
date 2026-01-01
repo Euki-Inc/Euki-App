@@ -2,11 +2,8 @@ import { Text } from '@/src/components/CustomText';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
-import * as en from '@/src/lib/lang/en.json';
-import * as es from '@/src/lib/lang/es.json';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation, getCurrentLocale } from '@/src/translations/getTranslation';
 import React, { useEffect, useState } from 'react';
 import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 const { width: screenWidth } = Dimensions.get('window');
@@ -56,14 +53,12 @@ const AccordionSection = ({
   isFirst,
   isLast
 }: AccordionSectionProps) => {
-  const i18n = new I18n({ en, es });
-  // Set the locale once at the beginning of your app.
-i18n.locale = getLocales()[0].languageCode || 'en';
   const [currentPage, setCurrentPage] = useState(0);
   const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
   const [isBookmarked, setIsBookmarked] = useState(false);
   const SECTIONS_WITHOUT_BULLETS = 'Observación de la fertilidad';
   const SUBSECTION_WITH_BULLETS_KEY = 'positive_negative_effect';
+  const currentLocale = getCurrentLocale();
 
 
   useEffect(() => {
@@ -104,29 +99,29 @@ i18n.locale = getLocales()[0].languageCode || 'en';
     }
   };
 
-  const items = contentKey ? i18n.t(contentKey).split('\n') : content.split('\n')
+  const items = contentKey ? getTranslation(contentKey).split('\n') : content.split('\n')
     .map(line => line.trim())
     .filter(line => line.length > 0)
     .map(line => line.replace(/^[-•]\s*/, ''));
 
   const carouselData = [
     {
-      image: i18n.locale  === 'es' ? 
+      image: currentLocale === 'es' ? 
         require('@/src/assets/images/reproductive_organs_ES.png') :
         require('@/src/assets/images/reproductive_organs_EN.png'),
-      caption: i18n.t('whole_body_look')
+      caption: getTranslation('whole_body_look')
     },
     {
-      image: i18n.locale  === 'es' ? 
+      image: currentLocale === 'es' ? 
         require('@/src/assets/images/reproductive_organs2_ES.png') :
         require('@/src/assets/images/reproductive_organs2_EN.png'),
-      caption: i18n.t('closer_body_look')
+      caption: getTranslation('closer_body_look')
     },
     {
-      image: i18n.locale  === 'es' ? 
+      image: currentLocale === 'es' ? 
         require('@/src/assets/images/reproductive_organs3_ES.png') :
         require('@/src/assets/images/reproductive_organs3_EN.png'),
-      caption: i18n.t('outside_body_look')
+      caption: getTranslation('outside_body_look')
     }
   ];
 
@@ -136,7 +131,7 @@ i18n.locale = getLocales()[0].languageCode || 'en';
         style={[styles.header, isExpanded && styles.headerExpanded]} 
         onPress={() => onExpand(id)}
       >
-        <Text style={styles.title}>{ titleKey ? i18n.t(titleKey) : title}</Text>
+        <Text style={styles.title}>{ titleKey ? getTranslation(titleKey) : title}</Text>
         {isExpanded ? (
           <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
             <Icon 

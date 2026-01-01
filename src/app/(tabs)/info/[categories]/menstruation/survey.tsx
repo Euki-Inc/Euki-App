@@ -1,19 +1,16 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-    Dimensions,
-    FlatList,
-    Image,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  Dimensions,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 
 type Props = NativeStackScreenProps<any, 'MenstruationSurvey'>;
@@ -45,56 +42,54 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [allSlides, setAllSlides] = useState<any[]>([]);
   const [showResults, setShowResults] = useState(false);
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   const [questions, setQuestions] = useState<QuestionType[]>([
     {
       id: 'q1',
-      question: i18n.t('id_prefer_to_get_menstrual_products'),
+      question: getTranslation('id_prefer_to_get_menstrual_products'),
       options: [
-        { id: 'q1_1', text: i18n.t('at_the_pharmacy') },
-        { id: 'q1_2', text: i18n.t('at_the_grocery_store') },
-        { id: 'q1_3', text: i18n.t('at_the_gas_station') },
-        { id: 'q1_4', text: i18n.t('online') },
-        { id: 'q1_5', text: i18n.t('free_at_a_clinic') },
+        { id: 'q1_1', text: getTranslation('at_the_pharmacy') },
+        { id: 'q1_2', text: getTranslation('at_the_grocery_store') },
+        { id: 'q1_3', text: getTranslation('at_the_gas_station') },
+        { id: 'q1_4', text: getTranslation('online') },
+        { id: 'q1_5', text: getTranslation('free_at_a_clinic') },
       ],
       selectedOption: null,
     },
     {
       id: 'q2',
-        question: i18n.t('id_prefer_to_pay'),
+        question: getTranslation('id_prefer_to_pay'),
       options: [
-        { id: 'q2_1', text: i18n.t('about_5_10_per_month') },
-        { id: 'q2_2', text: i18n.t('about_15_20_per_month') },
-        { id: 'q2_3', text: i18n.t('about_20_50_one_time') },
+        { id: 'q2_1', text: getTranslation('about_5_10_per_month') },
+        { id: 'q2_2', text: getTranslation('about_15_20_per_month') },
+        { id: 'q2_3', text: getTranslation('about_20_50_one_time') },
       ],
       selectedOption: null,
     },
     {
       id: 'q3',
-      question: i18n.t('id_like_a_product_i_can_swim_in'),
+      question: getTranslation('id_like_a_product_i_can_swim_in'),
       options: [
-        { id: 'q3_1', text: i18n.t('yes') },
-        { id: 'q3_2', text: i18n.t('no') },
+        { id: 'q3_1', text: getTranslation('yes') },
+        { id: 'q3_2', text: getTranslation('no') },
       ],
       selectedOption: null,
     },
     {
       id: 'q4',
-      question: i18n.t('i_want_a_product_that_i_only_have_to_change_every'),
+      question: getTranslation('i_want_a_product_that_i_only_have_to_change_every'),
       options: [
-        { id: 'q4_1', text: i18n.t('two_four_hours') },
-        { id: 'q4_2', text: i18n.t('four_eight_hours') },
-        { id: 'q4_3', text: i18n.t('up_to_12_hours') },
+        { id: 'q4_1', text: getTranslation('two_four_hours') },
+        { id: 'q4_2', text: getTranslation('four_eight_hours') },
+        { id: 'q4_3', text: getTranslation('up_to_12_hours') },
       ],
       selectedOption: null,
     },
     {
       id: 'q5',
-        question: i18n.t('id_prefer_a_product_that_i_can'),
+        question: getTranslation('id_prefer_a_product_that_i_can'),
       options: [
-        { id: 'q5_1', text: i18n.t('wear_outside_of_my_body') },
-        { id: 'q5_2', text: i18n.t('insert_into_my_body') },
+        { id: 'q5_1', text: getTranslation('wear_outside_of_my_body') },
+        { id: 'q5_2', text: getTranslation('insert_into_my_body') },
       ],
       selectedOption: null,
     },
@@ -104,7 +99,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'reusable_pad',
       id_number: 1,
-      name: i18n.t('reusable_pad'),
+      name: getTranslation('reusable_pad'),
       image: require('@/src/assets/images/menstraution_product1.png'),
       isSelected: false,
       isRecommended: false,
@@ -112,7 +107,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'disposable_pad',
       id_number: 2,
-      name: i18n.t('disposable_pad'),
+      name: getTranslation('disposable_pad'),
       image: require('@/src/assets/images/menstraution_product2.png'),
       isSelected: false,
       isRecommended: false,
@@ -120,7 +115,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'tampon',
       id_number: 3,
-      name: i18n.t('tampon'),
+      name: getTranslation('tampon'),
       image: require('@/src/assets/images/menstraution_product3.png'),
       isSelected: false,
       isRecommended: false,
@@ -128,7 +123,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'menstrual_cup',
       id_number: 4,
-      name: i18n.t('menstrual_cup'),
+      name: getTranslation('menstrual_cup'),
       image: require('@/src/assets/images/menstraution_product4.png'),
       isSelected: false,
       isRecommended: false,
@@ -136,7 +131,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'menstrual_disc',
       id_number: 5,
-      name: i18n.t('menstrual_disc'),
+      name: getTranslation('menstrual_disc'),
       image: require('@/src/assets/images/menstraution_product5.png'),
       isSelected: false,
       isRecommended: false,
@@ -144,7 +139,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'period_underwear',
       id_number: 6,
-      name: i18n.t('period_underwear'),
+      name: getTranslation('period_underwear'),
       image: require('@/src/assets/images/menstraution_product6.png'),
       isSelected: false,
       isRecommended: false,
@@ -152,7 +147,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     {
       id: 'liner',
       id_number: 7,
-      name: i18n.t('liner'),
+      name: getTranslation('liner'),
       image: require('@/src/assets/images/menstraution_product7.png'),
       isSelected: false,
       isRecommended: false,
@@ -165,7 +160,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     const introSlide = {
       id: 'intro',
       type: 'intro',
-      content: i18n.t('menstruation_quiz_instructions')
+      content: getTranslation('menstruation_quiz_instructions')
     };
     
     const questionSlides = questions.map(q => ({
@@ -179,8 +174,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
       id: 'results',
       type: 'results',
       content: hasUserAnswers 
-        ? i18n.t('recommended_methods_menstruation')
-        : i18n.t('no_recommended_methods_menstruation')
+        ? getTranslation('recommended_methods_menstruation')
+        : getTranslation('no_recommended_methods_menstruation')
     };
     
     setAllSlides([introSlide, ...questionSlides, resultsSlide]);

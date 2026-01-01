@@ -1,11 +1,8 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { getLocales } from 'expo-localization';
 import { router } from 'expo-router';
-import { I18n } from 'i18n-js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Dimensions,
@@ -47,72 +44,69 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
   const [allSlides, setAllSlides] = useState<any[]>([]);
   // const [showResults, setShowResults] = useState(false);
 
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en'; 
-
   const CHECK_PATH = "M5 13l4 4L19 7";
   const [questions, setQuestions] = useState<QuestionType[]>([
     {
       id: 'q1',
-      question: i18n.t('how_want_start_method'),
+      question: getTranslation('how_want_start_method'),
       options: [
-        { id: 'q1_1', text: i18n.t('pn_my_own') },
-        { id: 'q1_2', text: i18n.t('at_a_clinic') },
-        { id: 'q1_3', text: i18n.t('want_permanent_method') },
+        { id: 'q1_1', text: getTranslation('pn_my_own') },
+        { id: 'q1_2', text: getTranslation('at_a_clinic') },
+        { id: 'q1_3', text: getTranslation('want_permanent_method') },
       ],
       selectedOption: null,
     },
     {
       id: 'q2',
-      question: i18n.t('how_often_use_method'),
+      question: getTranslation('how_often_use_method'),
       options: [
-        { id: 'q2_1', text: i18n.t('when_i_have_sex') },
-        { id: 'q2_2', text: i18n.t('daily') },
-        { id: 'q2_3', text: i18n.t('weekly') },
-        { id: 'q2_4', text: i18n.t('monthly') },
-        { id: 'q2_5', text: i18n.t('yearly_or_less') },
+        { id: 'q2_1', text: getTranslation('when_i_have_sex') },
+        { id: 'q2_2', text: getTranslation('daily') },
+        { id: 'q2_3', text: getTranslation('weekly') },
+        { id: 'q2_4', text: getTranslation('monthly') },
+        { id: 'q2_5', text: getTranslation('yearly_or_less') },
       ],
       selectedOption: null,
     },
     {
       id: 'q3',
-      question: i18n.t('how_important_is_pregnancy'),
+      question: getTranslation('how_important_is_pregnancy'),
       options: [
-        { id: 'q3_1', text: i18n.t('very_important') },
-        { id: 'q3_2', text: i18n.t('somewhat_important') },
-        { id: 'q3_3', text: i18n.t('not_important') },
+        { id: 'q3_1', text: getTranslation('very_important') },
+        { id: 'q3_2', text: getTranslation('somewhat_important') },
+        { id: 'q3_3', text: getTranslation('not_important') },
       ],
       selectedOption: null,
     },
     {
       id: 'q4',
-      question: i18n.t('what_benefic_interest'),
+      question: getTranslation('what_benefic_interest'),
       options: [
-        { id: 'q4_1', text: i18n.t('regular_period') },
-        { id: 'q4_2', text: i18n.t('lighter_bleeding') },
-        { id: 'q4_3', text: i18n.t('less_cramping') },
-        { id: 'q4_4', text: i18n.t('less_acne') },
+        { id: 'q4_1', text: getTranslation('regular_period') },
+        { id: 'q4_2', text: getTranslation('lighter_bleeding') },
+        { id: 'q4_3', text: getTranslation('less_cramping') },
+        { id: 'q4_4', text: getTranslation('less_acne') },
       ],
       selectedOption: null,
     },
     {
       id: 'q5',
-    question: i18n.t('what_side_effects_ok'),
+    question: getTranslation('what_side_effects_ok'),
       options: [
-        { id: 'q5_1', text: i18n.t('lighter_period') },
-        { id: 'q5_2', text: i18n.t('heavier_period') },
-        { id: 'q5_3', text: i18n.t('weight_gain') },
-        { id: 'q5_4', text: i18n.t('no_side_effects') },
+        { id: 'q5_1', text: getTranslation('lighter_period') },
+        { id: 'q5_2', text: getTranslation('heavier_period') },
+        { id: 'q5_3', text: getTranslation('weight_gain') },
+        { id: 'q5_4', text: getTranslation('no_side_effects') },
       ],
       selectedOption: null,
     },
     {
       id: 'q6',
-      question: i18n.t('how_stop_using_method'),
+      question: getTranslation('how_stop_using_method'),
       options: [
-        { id: 'q1_1', text: i18n.t('pn_my_own') },
-        { id: 'q1_2', text: i18n.t('at_a_clinic') },
-        { id: 'q1_3', text: i18n.t('want_permanent_method') },
+        { id: 'q1_1', text: getTranslation('pn_my_own') },
+        { id: 'q1_2', text: getTranslation('at_a_clinic') },
+        { id: 'q1_3', text: getTranslation('want_permanent_method') },
       ],
       selectedOption: null,
     },
@@ -122,7 +116,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'iud',
       id_number: 1,
-      name: i18n.t('iud'),
+      name: getTranslation('iud'),
       image: require('@/src/assets/images/diu.png'),
       isSelected: false,
       isRecommended: false,
@@ -130,7 +124,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'copper_uid',
       id_number: 2,
-      name: i18n.t('copper_uid'),
+      name: getTranslation('copper_uid'),
       image: require('@/src/assets/images/copper_diu.png'),
       isSelected: false,
       isRecommended: false,
@@ -138,7 +132,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'implant',
       id_number: 3,
-      name: i18n.t('implant'),
+      name: getTranslation('implant'),
       image: require('@/src/assets/images/implante.png'),
       isSelected: false,
       isRecommended: false,
@@ -146,7 +140,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'shot',
       id_number: 4,
-      name: i18n.t('shot'),
+      name: getTranslation('shot'),
       image: require('@/src/assets/images/shot.png'),
       isSelected: false,
       isRecommended: false,
@@ -154,7 +148,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'patch',
       id_number: 5,
-      name: i18n.t('patch'),
+      name: getTranslation('patch'),
       image: require('@/src/assets/images/path.png'),
       isSelected: false,
       isRecommended: false,
@@ -162,7 +156,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'pill',
       id_number: 6,
-      name: i18n.t('pill'),
+      name: getTranslation('pill'),
       image: require('@/src/assets/images/pill.png'),
       isSelected: false,
       isRecommended: false,
@@ -170,7 +164,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'ring',
       id_number: 7,
-      name: i18n.t('ring'),
+      name: getTranslation('ring'),
       image: require('@/src/assets/images/ring.png'),
       isSelected: false,
       isRecommended: false,
@@ -178,7 +172,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'other_barriers',
       id_number: 8,
-      name: i18n.t('other_barriers'),
+      name: getTranslation('other_barriers'),
       image: require('@/src/assets/images/other_barriers.png'),
       isSelected: false,
       isRecommended: false,
@@ -186,7 +180,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'condom',
       id_number: 9,
-      name: i18n.t('condom'),
+      name: getTranslation('condom'),
       image: require('@/src/assets/images/condom.png'),
       isSelected: false,
       isRecommended: false,
@@ -194,7 +188,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'pull_out',
       id_number: 10,
-      name: i18n.t('pull_out'),
+      name: getTranslation('pull_out'),
       image: require('@/src/assets/images/pull_out.png'),
       isSelected: false,
       isRecommended: false,
@@ -202,7 +196,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'tubes_tied',
       id_number: 11,
-      name: i18n.t('tubes_tied'),
+      name: getTranslation('tubes_tied'),
       image: require('@/src/assets/images/trompes.png'),
       isSelected: false,
       isRecommended: false,
@@ -210,7 +204,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     {
       id: 'fertility_awareness',
       id_number: 12,
-      name: i18n.t('rhythm'),
+      name: getTranslation('rhythm'),
       image: require('@/src/assets/images/observation.png'),
       isSelected: false,
       isRecommended: false,
@@ -223,7 +217,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     const introSlide = {
       id: 'intro',
       type: 'intro',
-      content: i18n.t('contraception_quiz_instructions')
+      content: getTranslation('contraception_quiz_instructions')
     };
     
     const questionSlides = questions.map(q => ({
@@ -237,8 +231,8 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       id: 'results',
       type: 'results',
       content: hasUserAnswers 
-        ? i18n.t('recommended_methods')
-        : i18n.t('no_recommended_methods')
+        ? getTranslation('recommended_methods')
+        : getTranslation('no_recommended_methods')
     };
     
     setAllSlides([introSlide, ...questionSlides, resultsSlide]);
@@ -502,8 +496,8 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       updatedSlides[resultsIndex] = {
         ...updatedSlides[resultsIndex],
         content: hasUserAnswers 
-          ? i18n.t('recommended_methods_menstruation')
-          : i18n.t('no_recommended_methods_menstruation')
+          ? getTranslation('recommended_methods_menstruation')
+          : getTranslation('no_recommended_methods_menstruation')
       };
       setAllSlides(updatedSlides);
     }
@@ -582,8 +576,13 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
   return (
     <SafeAreaProvider style={styles.container}>
       <HeaderWithBookmark 
-        title={i18n.t('back_button')}
-        centerTitle={i18n.t('quiz')}
+        title={getTranslation('back_button')}
+        bookmarkData={{
+          title: 'contraception',
+          description: 'contraception_content',
+          route: '/(tabs)/info/[categories]/contraception/compare-methods',
+        }}
+        centerTitle={getTranslation('quiz')}
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />

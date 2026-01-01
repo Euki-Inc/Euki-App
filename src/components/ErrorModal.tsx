@@ -2,10 +2,7 @@ import { HummIcon } from '@/src/assets/images/svg/HummIcon';
 import { Text } from '@/src/components/CustomText';
 import ModalComponent from '@/src/components/Modal';
 import Colors from '@/src/components/styles/colors';
-import en from '@/src/translations/en.json';
-import es from '@/src/translations/es.json';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -20,8 +17,6 @@ const ErrorModal: FC<ErrorModalProps> = ({
   onRetry,
   onReset,
 }) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
   return (
     <ModalComponent isVisible={isVisible} hideCloseButton>
       <View style={styles.content}>
@@ -31,7 +26,7 @@ const ErrorModal: FC<ErrorModalProps> = ({
         />
         
         <Text style={styles.message}>
-          {i18n.t('error_loading_results')}
+          {getTranslation('error_loading_results')}
         </Text>
 
         <View style={styles.buttonContainer}>
@@ -40,7 +35,7 @@ const ErrorModal: FC<ErrorModalProps> = ({
             onPress={onRetry}
           >
             <Text style={[styles.buttonText, styles.retryText]}>
-              {i18n.t('retry')}
+              {getTranslation('retry')}
             </Text>
           </Pressable>
           
@@ -49,7 +44,7 @@ const ErrorModal: FC<ErrorModalProps> = ({
             onPress={onReset}
           >
             <Text style={[styles.buttonText, styles.resetText]}>
-              {i18n.t('reset')}
+              {getTranslation('reset')}
             </Text>
           </Pressable>
         </View>
