@@ -37,15 +37,6 @@ export async function isBookmarkInStorage(bookmarkData: {
                     const { mainImage, ...cleanParamsFromStorage } = rawParams;
                     const cleanedParamsFromStorage = cleanParams(cleanParamsFromStorage);
 
-                    console.log('📋 Comparing (without expandedItemId):', {
-                        key,
-                        cleanedParamsFromStorage,
-                        cleanedParams,
-                        paramsMatch:
-                            JSON.stringify(cleanedParamsFromStorage) ===
-                            JSON.stringify(cleanedParams),
-                    });
-
                     if (
                         JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams)
                     ) {
@@ -64,18 +55,6 @@ export async function isBookmarkInStorage(bookmarkData: {
                     const cleanedParamsFromStorage = cleanParams(cleanParamsFromStorage);
 
                     const expandedItemIdStr = bookmarkData.expandedItemId ?? 'null';
-
-                    console.log('📋 Comparing (with expandedItemId):', {
-                        key,
-                        cleanedParamsFromStorage,
-                        cleanedParams,
-                        expandedItemIdFromKey,
-                        expandedItemIdStr,
-                        paramsMatch:
-                            JSON.stringify(cleanedParamsFromStorage) ===
-                            JSON.stringify(cleanedParams),
-                        expandedItemIdMatch: expandedItemIdFromKey === expandedItemIdStr,
-                    });
 
                     if (
                         JSON.stringify(cleanedParamsFromStorage) ===
@@ -113,7 +92,7 @@ export async function toggleBookmarkInStorage(
     const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
 
     try {
-        console.log('bookmarkData', bookmarkData);
+        console.log('bookmarkData being saved', bookmarkData);
         const currentBookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
         const bookmarksObj = currentBookmarks ? JSON.parse(currentBookmarks) : {};
         const { mainImage, ...paramsWithoutImage } = bookmarkData.params || {};

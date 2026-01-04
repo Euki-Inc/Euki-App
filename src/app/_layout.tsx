@@ -5,16 +5,15 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 //TODO: Add Localization provider
+import Colors from '@/src/components/styles/colors';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import {
     getGestationalLimits,
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
-import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
-// import { useColorScheme } from '@/hooks/use-color-scheme';
-import Colors from '@/src/components/styles/colors';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
 import { SQLiteProvider } from 'expo-sqlite';
 
 export const unstable_settings = {

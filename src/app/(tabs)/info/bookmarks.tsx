@@ -52,8 +52,7 @@ export default function BookmarksScreen() {
     const [bookmarks, setBookmarks] = useState<Record<string, BookmarkItem>>({});
     const [swipeableItems, setSwipeableItems] = useState<SwipeableBookmarkItem[]>([]);
     const scrollViewRef = useRef<ScrollView>(null);
-  
-    // Cargar marcadores cada vez que la pantalla obtiene el foco
+
     useFocusEffect(
       React.useCallback(() => {
         loadBookmarks();
@@ -61,7 +60,6 @@ export default function BookmarksScreen() {
     );
   
     useEffect(() => {
-      // Crear items swipeables cuando cambian los bookmarks
       const items = Object.entries(bookmarks).map(([key, bookmark]) => ({
         key,
         bookmark,
@@ -73,6 +71,7 @@ export default function BookmarksScreen() {
   
     const loadBookmarks = async () => {
       try {
+        // await AsyncStorage.clear();
         const stored = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
         if (stored) {
           const parsedBookmarks = JSON.parse(stored);
@@ -84,27 +83,8 @@ export default function BookmarksScreen() {
       }
     };
   
-    const handleBookmarkPress = (bookmark: BookmarkItem) => {
-      console.log('bookmarkxxxx', bookmark.route, {
-        ...bookmark.params,
-        headerTitle: bookmark.params?.headerTitle || bookmark.title,
-        backTitle: 'back_button',
-        mainImage: bookmark.params?.mainImage,
-        expandedItemId: bookmark.expandedItemId?.toString() || null,
-        fromBookmark: true
-      });
-
-      router.push(bookmark.route as any);
-    //TODO: Make sure every reference to HeaderWithBookmark is updated to send correct route.
-    //   (navigation.navigate as any)(bookmark.route, {
-    //     ...bookmark.params,
-    //     headerTitle: bookmark.params?.headerTitle || bookmark.title,
-    //     backTitle: 'back_button',
-    //     mainImage: bookmark.params?.mainImage,
-    //     expandedItemId: bookmark.expandedItemId?.toString() || null,
-    //     fromBookmark: true
-    //   });
-    };
+    const handleBookmarkPress = (bookmark: BookmarkItem) => router.push(bookmark.route as any);
+  
   
     const handleDeleteBookmark = async (bookmarkKey: string) => {
       try {
@@ -254,9 +234,9 @@ export default function BookmarksScreen() {
                         <Text style={styles.bookmarkTitle}>
                           {stripHtmlLinks(getTranslation(item.bookmark.title))}
                         </Text>
-                        <Text style={styles.bookmarkDescription} numberOfLines={3}>
+                        {item.bookmark.description && <Text style={styles.bookmarkDescription} numberOfLines={3}>
                           {stripHtmlLinks(getTranslation(item.bookmark.description))}
-                        </Text>
+                        </Text>}
                       </Pressable>
                     </Animated.View>
                   </View>

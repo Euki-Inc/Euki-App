@@ -40,7 +40,6 @@ export interface SectionData {
 }
 
 const SectionDetailScreen = ({data}: { data: any}) => {
-
   const sectionData = data?.details;
 
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
@@ -101,6 +100,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     }
     return `Unknown type: ${typeof image}`;
   };
+  console.log("SECTION DETAILS BOOKMARK ", data)
 
   return (
     <View style={styles.container}>
@@ -164,7 +164,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
                 sections={sections || []} 
                 formatContent={formatTextWithBullets}
                 bookmarkData={{
-                  title: getTranslation(sectionData.title),
+                  title: sectionData.title,
                   description: sectionData.description || '',
                   route: data.route,
                   params: {

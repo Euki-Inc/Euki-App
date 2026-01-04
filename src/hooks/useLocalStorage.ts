@@ -13,9 +13,9 @@ export type FiltersSchema = {
     abortionTypeOptions?: string[];
     modelOfCareOptions?: string[];
     supportOptions?: string[];
-    providerDistance?: any; //TODO: update to dropdown schema
-    providerState?: any; //TODO: update to dropdown schema
-    supportState?: any; //TODO: update to dropdown schema
+    providerDistance?: any;
+    providerState?: any;
+    supportState?: any;
     notesValue?: string[];
 };
 
@@ -24,7 +24,7 @@ export type StorageSchema = {
         weeksPregnant?: string;
         zipCode?: number;
         areMinor?: boolean;
-        howFarCanTravel?: any; //TODO: update to dropdown schema
+        howFarCanTravel?: any; 
         deleteDataOn?: string;
     };
     filters?: FiltersSchema;
@@ -40,7 +40,7 @@ const CACHE_DURATION = 5000; // 5 seconds
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     const [dataStorage, setDataStorage] = useState<StorageSchema>();
     const lastFetchRef = useRef<number>(0);
-    console.log("inside useLocalStorage ")
+
     // ✅ Function to check if cache is valid
     const isCacheValid = useCallback((cacheKey: string): boolean => {
         const cached = storageCache.get(cacheKey);
@@ -113,12 +113,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
         }
     }, [key]);
 
-    console.log("inside useLocalStorage 5")
-
 
 const getStoredData = useCallback(async (): Promise<StorageSchema | undefined> => {
-    console.log("inside useLocalStorage  6")
-
         try {
             // ✅ Check cache first
             if (isCacheValid(key)) {

@@ -230,6 +230,7 @@ interface Section {
     id: number;
     title: MenstruationKeys;
     content: Array<Record<string, never>>;
+    route?: string;
     details?: {
         title: MenstruationKeys;
         sectionTitle?: MenstruationKeys;
@@ -894,6 +895,7 @@ export const menstruationData: SectionDataTypes = {
         },
         {
             id: 7,
+            route: '/(tabs)/info/[categories]/menstruation/faqs',
             title: 'menstruation_faqs_title',
             content: [{}],
             details: {

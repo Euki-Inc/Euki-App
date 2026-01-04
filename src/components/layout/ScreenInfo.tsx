@@ -49,21 +49,18 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
   
   //TODO: in the future, addd logic to get miscarriage_faqs and other screen data
   // const data = menstruationData.sections.find(section => section.title === type);
-  console.log('data ScreenInfoPage', data);
+  // console.log('data ScreenInfoPage', data);
   const getLinks = () => data?.details?.resources?.flatMap(r => r.links) ?? [];
   const links = getLinks();
 
   //TODO: add logic to get items
   const items:any = data?.items || data?.details?.subSections || [];
-  console.log("items ", data.items)
 
   const handleLinkPress = (link: LinkType) => {
     if (link.internalRoute) {
     //   navigation.push(link.internalRoute.route, link.internalRoute.params);
     } else if (link.url) {
-      console.log("LINK")
       router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${link.url}')
-
     }
   };
 
@@ -224,17 +221,13 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
       return formatTextWithBold(line, index);
     });
   };
-  
-  const handleBackPress = () => {
-    // navigation.goBack();
-  };
 
   const renderItems = () => {
     if (!items) return null;
 
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
-
+    console.log("SCREEN INFO PAGE DATA", data.route);
     return (
       <View>
         {expandableItems.length > 0 && (
@@ -249,7 +242,7 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             bookmarkData={{
               title: data?.details?.headerTitle || '',
               description: data?.details?.description || '',
-              route: 'ScreenInfo',
+              route: data?.route,
               params: {
                 headerTitle: data?.details?.headerTitle || '',
                 backTitle: "back_title",
@@ -351,9 +344,9 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
       <HeaderWithBookmark 
         title={getTranslation(data?.details?.headerTitle || '')}
         bookmarkData={{
-          title: "sexuality",
-          description: "sexuality_content",
-          route: '/(tabs)/info/[categories]/sexuality',
+          title: data?.title,
+          description: data.details?.description,
+          route: data?.route,
           params: {
             headerTitle: data?.details?.headerTitle,
             // backTitle: data?.details?.backTitle,

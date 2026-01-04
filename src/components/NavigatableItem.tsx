@@ -10,7 +10,6 @@ interface NavigableItemProps {
 }
 
 const NavigableItem = ({ title, onPress }: NavigableItemProps) => {
-  console.log("NavigableItem ", title)
   return (
     <View>
       <Pressable

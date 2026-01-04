@@ -455,7 +455,7 @@ export const abortionData = {
                 text: '1 in 3 campaign',
                 url: 'http://www.1in3campaign.org/'
               }
-            ],// TODO: Add translation
+            ],
           },
           items: [
             {

@@ -5,8 +5,6 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 export default function TabLayout() {
-    //TODO: Comeback to resetting navigation on tab switch https://docs.expo.dev/router/advanced/custom-tabs/#resetting-navigation
-
     return (
         <Tabs tabBar={(props) => <NavBar {...props} screenOptions={{ headerShown: false }}/>}>
             <Tabs.Screen name="index" options={{ title: 'Cycle' }} />
