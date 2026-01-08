@@ -1,5 +1,4 @@
 import { MenstruationKeys } from '@/src/data/menstruation-data';
-import { getTranslation } from '@/src/translations/getTranslation';
 import React, { useEffect, useRef, useState } from 'react';
 import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
 import ExpandableItem from './Accordion';
@@ -76,11 +75,13 @@ const AccordionList = ({
     const screenWidth = Dimensions.get('window').width;
 
     useEffect(() => {
+        console.log("BOOKMARK DATA", bookmarkData);
         if (bookmarkData?.fromBookmark) {
+            console.log("HEREEE");
             setExpandedIndex({ isExpanded: true, id: bookmarkData?.expandedItemId || '' });
         }
     }, [bookmarkData?.fromBookmark]);
-
+    console.log("ACCORDION LIST BOOKMARK DATA", bookmarkData?.expandedItemId);
     return (
         <View style={[styles.outerContainer, { width: screenWidth }]}>
             <ScrollView
@@ -92,8 +93,8 @@ const AccordionList = ({
                     {sections.map((section, index) => (
                         <ExpandableItem
                             key={section.id}
-                            title={getTranslation(section.title)}
-                            content={getTranslation(section.content)}
+                            title={section.title}
+                            content={section.content}
                             isExpanded={
                                 expandedIndex.isExpanded && expandedIndex?.id === index.toString()
                             }

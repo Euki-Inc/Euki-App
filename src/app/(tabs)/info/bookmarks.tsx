@@ -36,7 +36,6 @@ interface BookmarkItem {
   
   // Función para eliminar etiquetas HTML y dejar solo el texto visible
   function stripHtmlLinks(text: string): string {
-    console.log('text', text);
     if (!text) return '';
     return text
       .replace(/<a [^>]*>(.*?)<\/a>/gi, '$1') // Eliminar enlaces

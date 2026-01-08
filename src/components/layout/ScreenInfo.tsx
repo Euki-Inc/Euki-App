@@ -7,7 +7,7 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
-import { router } from 'expo-router';
+import { router, useGlobalSearchParams } from 'expo-router';
 
 
 interface ItemType {
@@ -43,13 +43,13 @@ interface ScreenInfoParams {
   expandedItemId?: string;
 }
 
-export const ScreenInfoPage = ({data}: {data: any}) => {
+export const ScreenInfoPage = ({data, fromBookmark}: {data: any, fromBookmark?: boolean}) => {
   const scrollViewRef = useRef<ScrollView>(null);
   const currentLocale = getCurrentLocale();
+  console.log("SCREEN INFO PAGE DATA FROM BOOKMARK", data, fromBookmark);
+  const routeParams = useGlobalSearchParams();
+  console.log("SCREEN INFO ROUTE PARAMS", routeParams);
   
-  //TODO: in the future, addd logic to get miscarriage_faqs and other screen data
-  // const data = menstruationData.sections.find(section => section.title === type);
-  // console.log('data ScreenInfoPage', data);
   const getLinks = () => data?.details?.resources?.flatMap(r => r.links) ?? [];
   const links = getLinks();
 
@@ -227,7 +227,8 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
 
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
-    console.log("SCREEN INFO PAGE DATA", data.route);
+    console.log("SCREEN INFO PAGE DATA!!!", data.details?.headerTitle, data.details?.description);
+    console.log("ROUTER PARAMS", routeParams);
     return (
       <View>
         {expandableItems.length > 0 && (
@@ -242,7 +243,9 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
             bookmarkData={{
               title: data?.details?.headerTitle || '',
               description: data?.details?.description || '',
-              route: data?.route,
+              route: data?.route + "?fromBookmark=true",
+              fromBookmark: (routeParams?.fromBookmark  == 'true' ? true : false),
+              expandedItemId: routeParams?.expandedItemId as string,
               params: {
                 headerTitle: data?.details?.headerTitle || '',
                 backTitle: "back_title",
@@ -260,8 +263,6 @@ export const ScreenInfoPage = ({data}: {data: any}) => {
                 cards: data?.details?.cards || false,
                 cardsTwo: data?.details?.cardsTwo || false,
               },
-            //   fromBookmark: routeParams?.fromBookmark,
-            //   expandedItemId: routeParams?.expandedItemId
             }}
           />
         )}

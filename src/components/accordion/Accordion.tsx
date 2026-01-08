@@ -7,6 +7,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 // import { getTranslation } from '@/utils/translations';
 // import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HtmlRender } from '@/src/components/HtmlReader';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 
 interface ExpandableItemProps {
@@ -22,7 +23,7 @@ interface ExpandableItemProps {
     bookmarkData?: {
         title: string;
         description: string;
-        route: keyof any;
+        route: any;
         params?: Record<string, any>;
         expandedItemId?: string;
     };
@@ -40,12 +41,12 @@ const ExpandableItem = ({
     isLast,
     bookmarkData,
 }: ExpandableItemProps) => {
-    //   const { translations } = useContext(LocalizationContext);
     const animatedHeight = useRef(new Animated.Value(0)).current;
     const viewRef = useRef<View>(null);
     const contentViewRef = useRef<View>(null);
     const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
     const [isBookmarked, setIsBookmarked] = useState(false);
+    console.log("ACCORDION ITEM", bookmarkData);
 
     useEffect(() => {
         Animated.timing(animatedHeight, {
@@ -72,12 +73,7 @@ const ExpandableItem = ({
     }, [isExpanded]);
 
     const getTranslatedContent = () => {
-        return content;
-        // if (Array.isArray(content)) {
-        //   return content.map(key => getTranslation(translations, ke
-        //     y)).join('\n\n');
-        // }
-        // return getTranslation(translations, content);
+        return getTranslation(content as string);
     };
 
     useEffect(() => {
@@ -89,6 +85,7 @@ const ExpandableItem = ({
                 params: bookmarkData.params,
                 expandedItemId: id,
             });
+            console.log("ACCORDION check bookmark", exists);
             setIsBookmarked(exists);
         };
         checkBookmark();
@@ -103,10 +100,11 @@ const ExpandableItem = ({
             return;
         }
         try {
+            console.log("BOOKMARK DATA TO SEND from accordion ID", id);
             const bookmarkDataToSend = {
                 title: title,
                 description: content as string,
-                route: bookmarkData.route,
+                route: bookmarkData.route + "&expandedItemId=" + id,
                 params: bookmarkData.params,
                 expandedItemId: id,
             };
@@ -130,8 +128,7 @@ const ExpandableItem = ({
             >
                 <View style={styles.itemContent}>
                     <Text style={styles.itemTitle} numberOfLines={3}>
-                        {title}
-                        {/* {getTranslation(translations, title)} */}
+                        {getTranslation(title)}
                     </Text>
                 </View>
                 {isExpanded ? (

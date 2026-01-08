@@ -53,6 +53,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
                 route: bookmarkData.route,
                 params: bookmarkData.params,
             });
+            console.log("BOOKMARK EXISTS?? FROM HEADER", exists);
             setIsBookmarked(exists);
         };
         checkBookmark();
