@@ -66,7 +66,7 @@ const STIDetailPage= ({ data }: { data: any }) => {
       />
 
       <HeaderWithBookmark 
-        title={getTranslation(data.backTitle)}
+        title={getTranslation("back_button")}
         bookmarkData={{
           title: data.title,
           description: data.content,

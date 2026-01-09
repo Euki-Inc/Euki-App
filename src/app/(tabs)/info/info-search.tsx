@@ -91,16 +91,8 @@ export default function InfoSearchScreen() {
             fromBookmark: true
           } );
 
-          console.log('ROUTE from info-search:', item.route);
+          console.log('ROUTE from info-search:', item);
           router.push(item.route);
-        //   (navigation.navigate as any)(item.route, {
-        //     ...item.params,
-        //     headerTitle: item.params?.headerTitle || title,
-        //     backTitle: 'back_button',
-        //     mainImage: item.params?.mainImage,
-        //     expandedItemId: item.expandedItemId?.toString() || null,
-        //     fromBookmark: true
-        //   });
         }
       };
   

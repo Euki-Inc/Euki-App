@@ -13597,7 +13597,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "274",
     "titleKey": "stis",
     "descriptionKey": "stis_description",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+    "route": "/(tabs)/info/[categories]/stis",
     "params": {
       "headerTitle": "stis",
       "backTitle": "back_button",
@@ -13608,13 +13608,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 1,
           "title": "sti_short_info",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/stis"
+          "route": "/(tabs)/info/[categories]/stis/sti-info"
         },
         {
           "id": 2,
           "title": "preventing_sti",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/preventing-sti",
           "routeParams": {
             "headerTitle": "preventing_sti",
             "backTitle": "back_button",
@@ -13627,7 +13627,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 3,
           "title": "getting_tested",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/getting-tested",
           "routeParams": {
             "headerTitle": "getting_tested",
             "backTitle": "back_button",
@@ -13657,7 +13657,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 4,
           "title": "talking_to_partner",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/talking-to-partner",
           "routeParams": {
             "headerTitle": "talking_to_partner",
             "backTitle": "back_button",
@@ -13670,7 +13670,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 5,
           "title": "stis_faqs",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/sti-faqs",
           "routeParams": {
             "headerTitle": "stis_faqs",
             "backTitle": "back_button",
@@ -13708,7 +13708,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 6,
           "title": "sexuality_resources",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/resources",
           "routeParams": {
             "headerTitle": "sexuality_resources",
             "backTitle": "back_button",
@@ -13749,7 +13749,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "276",
     "titleKey": "bacterial_vaginosis",
     "descriptionKey": "bacterial_vaginosis_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/bacterial_vaginosis",
     "params": {
       "title": "bacterial_vaginosis",
       "backTitle": "back_button",
@@ -13789,7 +13789,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "277",
     "titleKey": "what_is_it",
     "descriptionKey": "bacterial_vaginosis_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/bacterial_vaginosis?expandedItemId=0",
     "params": {
       "title": "bacterial_vaginosis",
       "backTitle": "back_button",
@@ -13830,7 +13830,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "278",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "bacterial_vaginosis_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/bacterial_vaginosis?expandedItemId=1",
     "params": {
       "title": "bacterial_vaginosis",
       "backTitle": "back_button",
@@ -13871,7 +13871,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "279",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "bacterial_vaginosis_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/bacterial_vaginosis?expandedItemId=2",
     "params": {
       "title": "bacterial_vaginosis",
       "backTitle": "back_button",
@@ -13912,7 +13912,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "280",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "bacterial_vaginosis_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/bacterial_vaginosis?expandedItemId=3",
     "params": {
       "title": "bacterial_vaginosis",
       "backTitle": "back_button",
@@ -13953,7 +13953,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "281",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "bacterial_vaginosis_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/bacterial_vaginosis?expandedItemId=4",
     "params": {
       "title": "bacterial_vaginosis",
       "backTitle": "back_button",
@@ -13994,7 +13994,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "282",
     "titleKey": "chlamydia",
     "descriptionKey": "chlamydia_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/chlamydia",
     "params": {
       "title": "chlamydia",
       "backTitle": "back_button",
@@ -14034,7 +14034,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "283",
     "titleKey": "what_is_it",
     "descriptionKey": "chlamydia_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/chlamydia?expandedItemId=0",
     "params": {
       "title": "chlamydia",
       "backTitle": "back_button",
@@ -14075,7 +14075,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "284",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "chlamydia_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/chlamydia?expandedItemId=1",
     "params": {
       "title": "chlamydia",
       "backTitle": "back_button",
@@ -14116,7 +14116,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "285",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "chlamydia_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/chlamydia?expandedItemId=2",
     "params": {
       "title": "chlamydia",
       "backTitle": "back_button",
@@ -14157,7 +14157,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "286",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "chlamydia_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/chlamydia?expandedItemId=3",
     "params": {
       "title": "chlamydia",
       "backTitle": "back_button",
@@ -14198,7 +14198,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "287",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "chlamydia_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/chlamydia?expandedItemId=4",
     "params": {
       "title": "chlamydia",
       "backTitle": "back_button",
@@ -14239,7 +14239,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "288",
     "titleKey": "herpes",
     "descriptionKey": "herpes_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/herpes",
     "params": {
       "title": "herpes",
       "backTitle": "back_button",
@@ -14279,7 +14279,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "289",
     "titleKey": "what_is_it",
     "descriptionKey": "herpes_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/herpes?expandedItemId=0",
     "params": {
       "title": "herpes",
       "backTitle": "back_button",
@@ -14320,7 +14320,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "290",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "herpes_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/herpes?expandedItemId=1",
     "params": {
       "title": "herpes",
       "backTitle": "back_button",
@@ -14361,7 +14361,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "291",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "herpes_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/herpes?expandedItemId=2",
     "params": {
       "title": "herpes",
       "backTitle": "back_button",
@@ -14402,7 +14402,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "292",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "herpes_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/herpes?expandedItemId=3",
     "params": {
       "title": "herpes",
       "backTitle": "back_button",
@@ -14443,7 +14443,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "293",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "herpes_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/herpes?expandedItemId=4",
     "params": {
       "title": "herpes",
       "backTitle": "back_button",
@@ -14484,7 +14484,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "294",
     "titleKey": "gonorrhea",
     "descriptionKey": "gonorrhea_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/gonorrhea",
     "params": {
       "title": "gonorrhea",
       "backTitle": "back_button",
@@ -14524,7 +14524,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "295",
     "titleKey": "what_is_it",
     "descriptionKey": "gonorrhea_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/gonorrhea?expandedItemId=0",
     "params": {
       "title": "gonorrhea",
       "backTitle": "back_button",
@@ -14565,7 +14565,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "296",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "gonorrhea_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/gonorrhea?expandedItemId=1",
     "params": {
       "title": "gonorrhea",
       "backTitle": "back_button",
@@ -14606,7 +14606,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "297",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "gonorrhea_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/gonorrhea?expandedItemId=2",
     "params": {
       "title": "gonorrhea",
       "backTitle": "back_button",
@@ -14647,7 +14647,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "298",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "gonorrhea_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/gonorrhea?expandedItemId=3",
     "params": {
       "title": "gonorrhea",
       "backTitle": "back_button",
@@ -14688,7 +14688,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "299",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "gonorrhea_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/gonorrhea?expandedItemId=4",
     "params": {
       "title": "gonorrhea",
       "backTitle": "back_button",
@@ -14729,7 +14729,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "300",
     "titleKey": "hiv_aids",
     "descriptionKey": "hiv_aids_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hiv_aids",
     "params": {
       "title": "hiv_aids",
       "backTitle": "back_button",
@@ -14769,7 +14769,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "301",
     "titleKey": "what_is_it",
     "descriptionKey": "hiv_aids_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hiv_aids?expandedItemId=0",
     "params": {
       "title": "hiv_aids",
       "backTitle": "back_button",
@@ -14810,7 +14810,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "302",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "hiv_aids_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hiv_aids?expandedItemId=1",
     "params": {
       "title": "hiv_aids",
       "backTitle": "back_button",
@@ -14851,7 +14851,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "303",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "hiv_aids_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hiv_aids?expandedItemId=2",
     "params": {
       "title": "hiv_aids",
       "backTitle": "back_button",
@@ -14892,7 +14892,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "304",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "hiv_aids_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hiv_aids?expandedItemId=3",
     "params": {
       "title": "hiv_aids",
       "backTitle": "back_button",
@@ -14933,7 +14933,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "305",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "hiv_aids_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hiv_aids?expandedItemId=4",
     "params": {
       "title": "hiv_aids",
       "backTitle": "back_button",
@@ -14974,7 +14974,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "306",
     "titleKey": "hpv",
     "descriptionKey": "hpv_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hpv",
     "params": {
       "title": "hpv",
       "backTitle": "back_button",
@@ -15014,7 +15014,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "307",
     "titleKey": "what_is_it",
     "descriptionKey": "hpv_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hpv?expandedItemId=0",
     "params": {
       "title": "hpv",
       "backTitle": "back_button",
@@ -15055,7 +15055,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "308",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "hpv_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hpv?expandedItemId=1",
     "params": {
       "title": "hpv",
       "backTitle": "back_button",
@@ -15096,7 +15096,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "309",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "hpv_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hpv?expandedItemId=2",
     "params": {
       "title": "hpv",
       "backTitle": "back_button",
@@ -15137,7 +15137,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "310",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "hpv_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hpv?expandedItemId=3",
     "params": {
       "title": "hpv",
       "backTitle": "back_button",
@@ -15178,7 +15178,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "311",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "hpv_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/hpv?expandedItemId=4",
     "params": {
       "title": "hpv",
       "backTitle": "back_button",
@@ -15219,7 +15219,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "312",
     "titleKey": "syphilis",
     "descriptionKey": "syphilis_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/syphilis",
     "params": {
       "title": "syphilis",
       "backTitle": "back_button",
@@ -15259,7 +15259,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "313",
     "titleKey": "what_is_it",
     "descriptionKey": "syphilis_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/syphilis?expandedItemId=0",
     "params": {
       "title": "syphilis",
       "backTitle": "back_button",
@@ -15300,7 +15300,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "314",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "syphilis_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/syphilis?expandedItemId=1",
     "params": {
       "title": "syphilis",
       "backTitle": "back_button",
@@ -15341,7 +15341,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "315",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "syphilis_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/syphilis?expandedItemId=2",
     "params": {
       "title": "syphilis",
       "backTitle": "back_button",
@@ -15382,7 +15382,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "316",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "syphilis_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/syphilis?expandedItemId=3",
     "params": {
       "title": "syphilis",
       "backTitle": "back_button",
@@ -15423,7 +15423,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "317",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "syphilis_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/syphilis?expandedItemId=4",
     "params": {
       "title": "syphilis",
       "backTitle": "back_button",
@@ -15464,7 +15464,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "318",
     "titleKey": "trichomoniasis",
     "descriptionKey": "trichomoniasis_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/trichomoniasis",
     "params": {
       "title": "trichomoniasis",
       "backTitle": "back_button",
@@ -15504,7 +15504,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "319",
     "titleKey": "what_is_it",
     "descriptionKey": "trichomoniasis_content_1",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/trichomoniasis?expandedItemId=0",
     "params": {
       "title": "trichomoniasis",
       "backTitle": "back_button",
@@ -15545,7 +15545,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "320",
     "titleKey": "how_do_you_get_it",
     "descriptionKey": "trichomoniasis_content_2",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/trichomoniasis?expandedItemId=1",
     "params": {
       "title": "trichomoniasis",
       "backTitle": "back_button",
@@ -15586,7 +15586,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "321",
     "titleKey": "what_are_the_symptoms",
     "descriptionKey": "trichomoniasis_content_3",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/trichomoniasis?expandedItemId=2",
     "params": {
       "title": "trichomoniasis",
       "backTitle": "back_button",
@@ -15627,7 +15627,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "322",
     "titleKey": "how_can_you_prevent_it",
     "descriptionKey": "trichomoniasis_content_4",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/trichomoniasis?expandedItemId=3",
     "params": {
       "title": "trichomoniasis",
       "backTitle": "back_button",
@@ -15668,7 +15668,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "323",
     "titleKey": "how_do_you_treat_it",
     "descriptionKey": "trichomoniasis_content_5",
-    "route": "/(tabs)/info/[categories]/stis/sti-types/[type]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/stis/sti-types/trichomoniasis?expandedItemId=4",
     "params": {
       "title": "trichomoniasis",
       "backTitle": "back_button",
@@ -15709,7 +15709,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "324",
     "titleKey": "preventing_sti",
     "descriptionKey": "preventing_sti_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/stis/preventing-sti",
     "params": {
       "headerTitle": "preventing_sti",
       "backTitle": "back_button",
@@ -15726,7 +15726,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "325",
     "titleKey": "getting_tested",
     "descriptionKey": "getting_tested_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/stis/getting-tested",
     "params": {
       "headerTitle": "getting_tested",
       "backTitle": "back_button",
@@ -15760,7 +15760,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "326",
     "titleKey": "talking_to_partner",
     "descriptionKey": "talking_to_partner_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/stis/talking-to-partner",
     "params": {
       "headerTitle": "talking_to_partner",
       "backTitle": "back_button",
@@ -15777,7 +15777,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "327",
     "titleKey": "stis_faqs",
     "descriptionKey": "stis_faqs_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/stis/sti-faqs",
     "params": {
       "headerTitle": "stis_faqs",
       "backTitle": "back_button",
@@ -15819,7 +15819,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "328",
     "titleKey": "stis_faq_question_1",
     "descriptionKey": "stis_faq_answer_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=0",
     "params": {
       "headerTitle": "stis_faqs",
       "backTitle": "back_button",
@@ -15862,7 +15862,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "329",
     "titleKey": "stis_faq_question_2",
     "descriptionKey": "stis_faq_answer_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=1",
     "params": {
       "headerTitle": "stis_faqs",
       "backTitle": "back_button",
@@ -15905,7 +15905,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "330",
     "titleKey": "stis_faq_question_3",
     "descriptionKey": "stis_faq_answer_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=2",
     "params": {
       "headerTitle": "stis_faqs",
       "backTitle": "back_button",
@@ -15948,7 +15948,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "331",
     "titleKey": "stis_faq_question_4",
     "descriptionKey": "stis_faq_answer_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=3",
     "params": {
       "headerTitle": "stis_faqs",
       "backTitle": "back_button",
@@ -15991,7 +15991,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "332",
     "titleKey": "sexuality_resources",
     "descriptionKey": "resources_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/resources",
     "params": {
       "headerTitle": "sexuality_resources",
       "backTitle": "back_button",
@@ -16021,7 +16021,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "333",
     "titleKey": "pregnancy_options",
     "descriptionKey": "pregnancy_options_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy",
     "params": {
       "headerTitle": "pregnancy_options",
       "backTitle": "back_button",
@@ -16033,7 +16033,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 1,
           "title": "pregnancy_parenting",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/pregnancy/parenting",
           "routeParams": {
             "headerTitle": "pregnancy_parenting",
             "backTitle": "back_button",
@@ -16059,7 +16059,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 2,
           "title": "pregnancy_adoption",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/pregnancy/adoption",
           "routeParams": {
             "headerTitle": "pregnancy_adoption",
             "backTitle": "back_button",
@@ -16101,7 +16101,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 3,
           "title": "pregnancy_abortion",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/pregnancy/abortion",
           "routeParams": {
             "headerTitle": "pregnancy_abortion",
             "backTitle": "back_button",
@@ -16113,7 +16113,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 4,
           "title": "pregnancy_im_unsure",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/pregnancy/unsure",
           "routeParams": {
             "headerTitle": "pregnancy_im_unsure",
             "backTitle": "back_button",
@@ -16135,7 +16135,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 5,
           "title": "pregnancy_more_info",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/pregnancy/more-info",
           "routeParams": {
             "headerTitle": "pregnancy_more_info",
             "backTitle": "back_button",
@@ -16153,7 +16153,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "334",
     "titleKey": "pregnancy_parenting",
     "descriptionKey": "pregnancy_parenting_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy/parenting",
     "params": {
       "headerTitle": "pregnancy_parenting",
       "backTitle": "back_button",
@@ -16183,7 +16183,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "335",
     "titleKey": "pregnancy_adoption",
     "descriptionKey": "pregnancy_adoption_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy/adoption",
     "params": {
       "headerTitle": "pregnancy_adoption",
       "backTitle": "back_button",
@@ -16229,7 +16229,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "336",
     "titleKey": "pregnancy_abortion",
     "descriptionKey": "pregnancy_abortion_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy/abortion",
     "params": {
       "headerTitle": "pregnancy_abortion",
       "backTitle": "back_button",
@@ -16245,7 +16245,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "337",
     "titleKey": "pregnancy_im_unsure",
     "descriptionKey": "pregnancy_im_unsure_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy/unsure",
     "params": {
       "headerTitle": "pregnancy_im_unsure",
       "backTitle": "back_button",
@@ -16271,7 +16271,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "338",
     "titleKey": "pregnancy_more_info",
     "descriptionKey": "pregnancy_more_info_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy/more-info",
     "params": {
       "headerTitle": "pregnancy_more_info",
       "backTitle": "back_button",
@@ -16287,7 +16287,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "339",
     "titleKey": "preparing_for_clinic",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16322,7 +16322,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "340",
     "titleKey": "prepare_clinic_heading_1",
     "descriptionKey": "prepare_clinic_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic?expandedItemId=0",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16358,7 +16358,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "341",
     "titleKey": "prepare_clinic_heading_2",
     "descriptionKey": "prepare_clinic_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic?expandedItemId=1",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16394,7 +16394,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "342",
     "titleKey": "prepare_clinic_heading_3",
     "descriptionKey": "prepare_clinic_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic?expandedItemId=2",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16430,7 +16430,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "343",
     "titleKey": "talking_contraception_title",
     "descriptionKey": "talking_contraception_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/talking-contraception",
     "params": {
       "headerTitle": "talking_contraception_title",
       "backTitle": "back_button",
@@ -16460,7 +16460,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "344",
     "titleKey": "coercion_title",
     "descriptionKey": "coercion_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/coercion",
     "params": {
       "headerTitle": "coercion_title",
       "backTitle": "back_button",
@@ -16476,7 +16476,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "345",
     "titleKey": "what_if_no_method_works",
     "descriptionKey": "what_if_no_method_works_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/what-if-no-method-works",
     "params": {
       "headerTitle": "what_if_no_method_works",
       "backTitle": "back_button",
@@ -16492,9 +16492,9 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "346",
     "titleKey": "resources",
     "descriptionKey": "contraception_resources_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/contraception/resources",
     "params": {
-      "headerTitle": "resources",
+      "headerTitle": "contraception_resources",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "description": "contraception_resources_content",
@@ -16526,7 +16526,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "347",
     "titleKey": "i_had_unprotected_sex",
     "descriptionKey": "stis_description",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+    "route": "/(tabs)/info/[categories]/contraception/i-had-unprotected-sex",
     "params": {
       "headerTitle": "info_section_stis",
       "backTitle": "back_button",
@@ -16537,13 +16537,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 1,
           "title": "sti_short_info",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/stis"
+          "route": "/(tabs)/info/[categories]/stis/sti-info"
         },
         {
           "id": 2,
           "title": "preventing_sti",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/preventing-sti",
           "routeParams": {
             "headerTitle": "preventing_sti",
             "backTitle": "back_button",
@@ -16556,7 +16556,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 3,
           "title": "getting_tested",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/getting-tested",
           "routeParams": {
             "headerTitle": "getting_tested",
             "backTitle": "back_button",
@@ -16586,7 +16586,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 4,
           "title": "talking_to_partner",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/talking-to-partner",
           "routeParams": {
             "headerTitle": "talking_to_partner",
             "backTitle": "back_button",
@@ -16599,7 +16599,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 5,
           "title": "stis_faqs",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/stis/sti-faqs",
           "routeParams": {
             "headerTitle": "stis_faqs",
             "backTitle": "back_button",
@@ -16637,7 +16637,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 6,
           "title": "sexuality_resources",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/resources",
           "routeParams": {
             "headerTitle": "sexuality_resources",
             "backTitle": "back_button",
@@ -16667,7 +16667,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "348",
     "titleKey": "sexuality",
     "descriptionKey": "sexuality_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality",
     "params": {
       "headerTitle": "sexuality",
       "backTitle": "back_button",
@@ -16680,7 +16680,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "sexuality_101",
           "content": "sexuality_101_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/sexuality-101",
           "routeParams": {
             "headerTitle": "sexuality_101",
             "backTitle": "back_button",
@@ -16690,7 +16690,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               {
                 "text": "recursos",
                 "internalRoute": {
-                  "route": "/(tabs)/info/[categories]/menstruation/resources",
+                  "route": "/(tabs)/info/[categories]/sexuality/resources",
                   "params": {
                     "headerTitle": "sexuality_resources",
                     "backTitle": "back_button",
@@ -16799,7 +16799,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               {
                 "text": "resources",
                 "internalRoute": {
-                  "route": "/(tabs)/info/[categories]/menstruation/resources",
+                  "route": "/(tabs)/info/[categories]/sexuality/resources",
                   "params": {
                     "headerTitle": "sexuality_resources",
                     "backTitle": "back_button",
@@ -16965,7 +16965,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "sexuality_consent",
           "content": "sexuality_consent_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/consent",
           "routeParams": {
             "headerTitle": "sexuality_consent",
             "backTitle": "back_button",
@@ -16978,7 +16978,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "sexuality_practicing_abstinence",
           "content": "sexuality_practicing_abstinence_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/practicing-abstinence",
           "routeParams": {
             "headerTitle": "sexuality_practicing_abstinence",
             "backTitle": "back_button",
@@ -16991,7 +16991,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "sexuality_improving_sex_life",
           "content": "sexuality_improving_sex_life_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/improving-sex-life",
           "routeParams": {
             "headerTitle": "sexuality_improving_sex_life",
             "backTitle": "back_button",
@@ -17022,7 +17022,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "resources",
           "content": "sexuality_sex_education_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/resources",
           "routeParams": {
             "headerTitle": "resources",
             "backTitle": "back_button",
@@ -17137,7 +17137,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "349",
     "titleKey": "sexuality_101",
     "descriptionKey": "sexuality_101_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/sexuality-101",
     "params": {
       "headerTitle": "sexuality_101",
       "backTitle": "back_button",
@@ -17147,7 +17147,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -17256,7 +17256,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "resources",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -17425,7 +17425,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "350",
     "titleKey": "sexuality_101_heading_1",
     "descriptionKey": "sexuality_101_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=0",
     "params": {
       "headerTitle": "sexuality_101",
       "backTitle": "back_button",
@@ -17435,7 +17435,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -17544,7 +17544,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "resources",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -17714,7 +17714,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "351",
     "titleKey": "sexuality_101_heading_2",
     "descriptionKey": "sexuality_101_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=1",
     "params": {
       "headerTitle": "sexuality_101",
       "backTitle": "back_button",
@@ -17724,7 +17724,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -17833,7 +17833,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "resources",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18003,7 +18003,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "352",
     "titleKey": "sexuality_101_heading_3",
     "descriptionKey": "sexuality_101_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=2",
     "params": {
       "headerTitle": "sexuality_101",
       "backTitle": "back_button",
@@ -18013,7 +18013,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18122,7 +18122,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "resources",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18292,7 +18292,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "353",
     "titleKey": "sexuality_101_heading_4",
     "descriptionKey": "sexuality_101_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=3",
     "params": {
       "headerTitle": "sexuality_101",
       "backTitle": "back_button",
@@ -18302,7 +18302,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18411,7 +18411,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "resources",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18581,7 +18581,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "354",
     "titleKey": "sexuality_101_heading_5",
     "descriptionKey": "sexuality_101_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=4",
     "params": {
       "headerTitle": "sexuality_101",
       "backTitle": "back_button",
@@ -18591,7 +18591,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+              "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18700,7 +18700,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "resources",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/sexuality/resources",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -18870,7 +18870,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "355",
     "titleKey": "sexuality_consent",
     "descriptionKey": "sexuality_consent_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/consent",
     "params": {
       "headerTitle": "sexuality_consent",
       "backTitle": "back_button",
@@ -18886,7 +18886,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "356",
     "titleKey": "sexuality_practicing_abstinence",
     "descriptionKey": "sexuality_practicing_abstinence_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/practicing-abstinence",
     "params": {
       "headerTitle": "sexuality_practicing_abstinence",
       "backTitle": "back_button",
@@ -18902,7 +18902,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "357",
     "titleKey": "sexuality_improving_sex_life",
     "descriptionKey": "sexuality_improving_sex_life_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/sexuality/sex-life",
     "params": {
       "headerTitle": "sexuality_improving_sex_life",
       "backTitle": "back_button",
@@ -18936,7 +18936,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "358",
     "titleKey": "miscarriage",
     "descriptionKey": "miscarriage_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage",
     "params": {
       "headerTitle": "miscarriage",
       "backTitle": "back_button",
@@ -18949,7 +18949,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "treatment_options",
           "content": "sexuality_101_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/sexuality/sexuality-101",
           "routeParams": {
             "headerTitle": "treatment_options",
             "backTitle": "back_button",
@@ -18971,7 +18971,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "emotional_care",
           "content": "emotional_care_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/miscarriage/emotional-care",
           "routeParams": {
             "headerTitle": "emotional_care",
             "backTitle": "back_button",
@@ -18985,7 +18985,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "shared_stories",
           "content": "shared_stories_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/miscarriage/shared-stories",
           "routeParams": {
             "headerTitle": "shared_stories",
             "backTitle": "back_button",
@@ -19081,7 +19081,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "miscarriage_faqs",
           "content": "miscarriage_faqs_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs",
           "routeParams": {
             "headerTitle": "miscarriage_faqs",
             "backTitle": "back_button",
@@ -19133,7 +19133,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "resources",
           "content": "miscarriage_resources_content",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/miscarriage/resources",
           "routeParams": {
             "headerTitle": "resources",
             "backTitle": "back_button",
@@ -19169,7 +19169,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "359",
     "titleKey": "treatment_options",
     "descriptionKey": "treatment_options_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage/treatment-options",
     "params": {
       "headerTitle": "treatment_options",
       "backTitle": "back_button",
@@ -19193,7 +19193,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "360",
     "titleKey": "emotional_care",
     "descriptionKey": "emotional_care_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage/emotional-care",
     "params": {
       "headerTitle": "emotional_care",
       "backTitle": "back_button",
@@ -19210,7 +19210,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "361",
     "titleKey": "shared_stories",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
@@ -19309,11 +19309,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "362",
     "titleKey": "shared_stories_heading_1",
     "descriptionKey": "shared_stories_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=0",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
-      "mainImage": "@/assets/images/miscarriageIcon.png",
+      "mainImage": "@/src/assets/images/miscarriageIcon.png",
       "links": [
         {
           "text": "Sue",
@@ -19409,11 +19409,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "363",
     "titleKey": "shared_stories_heading_2",
     "descriptionKey": "shared_stories_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=1",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
-      "mainImage": "@/assets/images/miscarriageIcon.png",
+      "mainImage": "@/src/assets/images/miscarriageIcon.png",
       "links": [
         {
           "text": "Sue",
@@ -19509,11 +19509,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "364",
     "titleKey": "shared_stories_heading_3",
     "descriptionKey": "shared_stories_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=2",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
-      "mainImage": "@/assets/images/miscarriageIcon.png",
+      "mainImage": "@/src/assets/images/miscarriageIcon.png",
       "links": [
         {
           "text": "Sue",
@@ -19609,7 +19609,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "365",
     "titleKey": "shared_stories_heading_4",
     "descriptionKey": "shared_stories_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=3",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
@@ -19709,7 +19709,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "366",
     "titleKey": "shared_stories_heading_5",
     "descriptionKey": "shared_stories_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=4",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
@@ -19809,7 +19809,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "367",
     "titleKey": "shared_stories_heading_6",
     "descriptionKey": "shared_stories_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=5",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
@@ -19909,7 +19909,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "368",
     "titleKey": "shared_stories_heading_7",
     "descriptionKey": "shared_stories_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=6",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
@@ -20009,7 +20009,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "369",
     "titleKey": "shared_stories_heading_8",
     "descriptionKey": "shared_stories_content_8",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=7",
+    "route": "/(tabs)/info/[categories]/miscarriage/shared-stories?expandedItemId=7",
     "params": {
       "headerTitle": "shared_stories",
       "backTitle": "back_button",
@@ -20109,7 +20109,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "370",
     "titleKey": "miscarriage_faqs",
     "descriptionKey": "miscarriage_faqs_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs",
     "params": {
       "headerTitle": "miscarriage_faqs",
       "backTitle": "back_button",
@@ -20164,7 +20164,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "371",
     "titleKey": "miscarriage_faqs_heading_1",
     "descriptionKey": "miscarriage_faqs_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs?expandedItemId=0",
     "params": {
       "headerTitle": "miscarriage_faqs",
       "backTitle": "back_button",
@@ -20220,7 +20220,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "372",
     "titleKey": "miscarriage_faqs_heading_2",
     "descriptionKey": "miscarriage_faqs_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs?expandedItemId=1",
     "params": {
       "headerTitle": "miscarriage_faqs",
       "backTitle": "back_button",
@@ -20276,7 +20276,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "373",
     "titleKey": "miscarriage_faqs_heading_3",
     "descriptionKey": "miscarriage_faqs_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs?expandedItemId=2",
     "params": {
       "headerTitle": "miscarriage_faqs",
       "backTitle": "back_button",
@@ -20332,7 +20332,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "374",
     "titleKey": "miscarriage_faqs_heading_4",
     "descriptionKey": "miscarriage_faqs_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs?expandedItemId=3",
     "params": {
       "headerTitle": "miscarriage_faqs",
       "backTitle": "back_button",
@@ -20388,7 +20388,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "375",
     "titleKey": "miscarriage_faqs_heading_6",
     "descriptionKey": "miscarriage_faqs_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/miscarriage/miscarriage-faqs?expandedItemId=4",
     "params": {
       "headerTitle": "miscarriage_faqs",
       "backTitle": "back_button",
@@ -20444,7 +20444,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "376",
     "titleKey": "resources",
     "descriptionKey": "miscarriage_resources_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/miscarriage/resources",
     "params": {
       "headerTitle": "resources",
       "backTitle": "back_button",
