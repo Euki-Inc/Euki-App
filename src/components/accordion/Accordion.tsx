@@ -44,9 +44,7 @@ const ExpandableItem = ({
     const animatedHeight = useRef(new Animated.Value(0)).current;
     const viewRef = useRef<View>(null);
     const contentViewRef = useRef<View>(null);
-    const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
     const [isBookmarked, setIsBookmarked] = useState(false);
-    console.log("ACCORDION ITEM", bookmarkData);
 
     useEffect(() => {
         Animated.timing(animatedHeight, {
@@ -100,13 +98,13 @@ const ExpandableItem = ({
             return;
         }
         try {
-            console.log("BOOKMARK DATA TO SEND from accordion ID", id);
             const bookmarkDataToSend = {
                 title: title,
                 description: content as string,
-                route: bookmarkData.route + "&expandedItemId=" + id,
+                route: bookmarkData.route + "?expandedItemId=" + id + "&fromBookmark=true",
                 params: bookmarkData.params,
                 expandedItemId: id,
+                fromBookmark: true
             };
             const newIsBookmarked = await toggleBookmarkInStorage(bookmarkDataToSend, isBookmarked);
             setIsBookmarked(newIsBookmarked);

@@ -5,7 +5,7 @@ import React from 'react';
 const AbortionLaws = () => {
     const data = abortionData.details.subSections.find(section => section.title === "abortion_laws");
     return (
-        <ScreenInfoPage data={data} />
+        <ScreenInfoPage data={data} fromBookmark={true}/>
     )
 }
 

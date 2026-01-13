@@ -1,8 +1,9 @@
 import { MenstruationKeys } from '@/src/data/menstruation-data';
+import { useGlobalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
 import ExpandableItem from './Accordion';
-// import { AppRootShema } from '@/schemas/appRouterShemas';
+
 
 interface ExpandableSection {
     id: number;
@@ -46,6 +47,7 @@ const AccordionList = ({
 
         setExpandedIndex({ isExpanded: true, id: itemId.toString() });
     };
+    const routeParams = useGlobalSearchParams();
 
     const handleItemLayout = (event: any) => {
         if (onItemLayout) {
@@ -78,7 +80,7 @@ const AccordionList = ({
         console.log("BOOKMARK DATA", bookmarkData);
         if (bookmarkData?.fromBookmark) {
             console.log("HEREEE");
-            setExpandedIndex({ isExpanded: true, id: bookmarkData?.expandedItemId || '' });
+            setExpandedIndex({ isExpanded: true, id: bookmarkData?.expandedItemId || routeParams?.expandedItemId as string || '' });
         }
     }, [bookmarkData?.fromBookmark]);
     console.log("ACCORDION LIST BOOKMARK DATA", bookmarkData?.expandedItemId);

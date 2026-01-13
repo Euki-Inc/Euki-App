@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { AppRootShema } from '@/schemas/appRouterShemas';
 
 function cleanParams(obj: Record<string, any>) {
     const cleaned = Object.fromEntries(Object.entries(obj).filter(([_, v]) => v !== undefined));
@@ -129,15 +128,9 @@ export async function isBookmarkInStorage(bookmarkData: {
         });
 
         let found = false;
-        console.log("BOOKMARKS OBJ ", bookmarksObj);
-        console.log("Expanded Item Id ", bookmarkData.expandedItemId);
-        
         const normalizedRoute = normalizeRoute(String(bookmarkData.route));
         
-        Object.keys(bookmarksObj).forEach((key) => {
-            console.log("Compare 5 ", bookmarkData.route);
-            console.log("KEY ", key);
-            
+        Object.keys(bookmarksObj).forEach((key) => {            
             if (typeof key !== 'string') {
                 return; // Skip non-string keys
             }
@@ -162,7 +155,6 @@ export async function isBookmarkInStorage(bookmarkData: {
                 
                 if (bookmarkData.expandedItemId == null) {
                     // No expandedItemId - just compare params
-                    console.log("Compare ", JSON.stringify(cleanedParamsFromStorage), JSON.stringify(cleanedParams));
                     if (JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams)) {
                         found = true;
                         console.log('✅ Bookmark found (without expandedItemId)');
@@ -171,10 +163,6 @@ export async function isBookmarkInStorage(bookmarkData: {
                     // Compare both params and expandedItemId
                     const expandedItemIdStr = String(bookmarkData.expandedItemId);
                     const expandedItemIdFromKey = parsed.expandedItemId ?? 'null';
-                    
-                    console.log("Compare 2 ", JSON.stringify(cleanedParamsFromStorage),
-                        JSON.stringify(cleanedParams),
-                        expandedItemIdFromKey === expandedItemIdStr);
                     
                     if (
                         JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams) &&
@@ -205,6 +193,7 @@ export async function toggleBookmarkInStorage(
         route: keyof any;
         expandedItemId?: string;
         params?: Record<string, any>;
+        fromBookmark?: boolean;
     },
     isBookmarked: boolean,
     fromFullPage?: boolean
@@ -275,6 +264,7 @@ export async function toggleBookmarkInStorage(
                 route: bookmarkData.route,
                 expandedItemId: fromFullPage ? undefined : (bookmarkData.expandedItemId ?? null),
                 params: bookmarkData.params,
+                fromBookmark: bookmarkData.fromBookmark,
                 timestamp: Date.now(),
             };
         } else {

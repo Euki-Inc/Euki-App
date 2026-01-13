@@ -6,8 +6,9 @@ import React from 'react';
 
 const STITypesDetailPage = () => {
   const { type } = useGlobalSearchParams();
+  console.log("STI TYPES DETAIL PAGE TYPE", type)
   const data = stiList.find(sti => sti.title === type);
-
+  console.log("STI TYPES DETAIL PAGE DATA", data)
     return (
         <STIDetailPage data={data} />
     )

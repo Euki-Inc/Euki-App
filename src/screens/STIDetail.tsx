@@ -3,6 +3,7 @@ import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import Colors from '@/src/components/styles/colors';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
+import { useGlobalSearchParams } from 'expo-router';
 import React, { useRef } from 'react';
 import { Image, Platform, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 
@@ -22,6 +23,7 @@ interface STIDetailProps {
 
 const STIDetailPage= ({ data }: { data: any }) => {
     const scrollViewRef = useRef<ScrollView>(null);
+    const routeParams = useGlobalSearchParams();
     //   const { title, backTitle, content, mainImage, items } = route.params;
 //   const routeParams = route.params as { fromBookmark?: boolean; expandedItemId?: string };
     console.log("STI detail page ", data)
@@ -68,9 +70,9 @@ const STIDetailPage= ({ data }: { data: any }) => {
       <HeaderWithBookmark 
         title={getTranslation("back_button")}
         bookmarkData={{
-          title: data.title,
+          title: data?.title,
           description: data.content,
-          route: '/(tabs)/info/[categories]/sti/sti-detail',
+          route: `/(tabs)/info/[categories]/stis/sti-types/${data?.title}`,
           params: data
         }}
       />
@@ -109,7 +111,8 @@ const STIDetailPage= ({ data }: { data: any }) => {
             bookmarkData={{
               title: data.title,
               description: data.content,
-              route: 'STIDetail',
+              route: `/(tabs)/info/[categories]/stis/sti-types/${data.title}`,
+              fromBookmark: routeParams.fromBookmark as string === 'true' ? true : false,
               params: {
                 title: data.title,
                 backTitle: data.backTitle,
