@@ -10,7 +10,13 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.euki.rn"
+      "bundleIdentifier": "com.euki.rn",
+      "infoPlist": {
+        "CFBundleLocalizations": [
+          "en",
+          "es"
+        ]
+      }
     },
     "android": {
       "package": "com.kollectivemobile.euki.",
@@ -42,18 +48,31 @@
         }
       ],
       [
-        "expo-localization", 
-          {
-            "supportedLocales": {
-              "ios": ["en", "es"],
-              "android": ["en", "es"]
-            }
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "en",
+              "es"
+            ],
+            "android": [
+              "en",
+              "es"
+            ]
           }
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "97aa33e9-c466-4f17-97e9-91e8f1590191"
+      }
+    },
+    "owner": "euki-app"
   }
 }
