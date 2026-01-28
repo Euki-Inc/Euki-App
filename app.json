@@ -14,12 +14,15 @@
       "infoPlist": {
         "CFBundleLocalizations": [
           "en",
+          "es",
+          "en",
           "es"
-        ]
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.kollectivemobile.euki.",
+      "package": "com.kollectivemobile.euki",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./src/assets/images/android-icon-foreground.png",
@@ -38,7 +41,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./src/assets/images/splash-icon.png",
+          "image": "./src/assets/images/eukiIcon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
