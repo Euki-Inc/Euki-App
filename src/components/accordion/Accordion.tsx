@@ -1,14 +1,12 @@
 import { Text } from '@/src/components/CustomText';
+
+import { HtmlRender } from '@/src/components/HtmlReader';
 import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
+import { getTranslation } from '@/src/translations/getTranslation';
+import { isBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
-// import { LocalizationContext } from '@/components/ui/Translations';
-// import { getTranslation } from '@/utils/translations';
-// import { AppRootShema } from '@/schemas/appRouterShemas';
-import { HtmlRender } from '@/src/components/HtmlReader';
-import { getTranslation } from '@/src/translations/getTranslation';
-import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 
 interface ExpandableItemProps {
     title: string;
@@ -83,35 +81,11 @@ const ExpandableItem = ({
                 params: bookmarkData.params,
                 expandedItemId: id,
             });
-            console.log("ACCORDION check bookmark", exists);
             setIsBookmarked(exists);
         };
         checkBookmark();
     }, [bookmarkData]);
 
-    const handleBookmarkToggle = async () => {
-        if (!bookmarkData) {
-            console.error('❌ No se puede guardar bookmark sin datosxxx', {
-                title,
-                bookmarkData,
-            });
-            return;
-        }
-        try {
-            const bookmarkDataToSend = {
-                title: title,
-                description: content as string,
-                route: bookmarkData.route + "?expandedItemId=" + id + "&fromBookmark=true",
-                params: bookmarkData.params,
-                expandedItemId: id,
-                fromBookmark: true
-            };
-            const newIsBookmarked = await toggleBookmarkInStorage(bookmarkDataToSend, isBookmarked);
-            setIsBookmarked(newIsBookmarked);
-        } catch (error) {
-            console.error('❌ Error al manejar bookmark:', error);
-        }
-    };
 
     return (
         <View ref={viewRef} style={styles.fullWidth}>
@@ -129,22 +103,7 @@ const ExpandableItem = ({
                         {getTranslation(title)}
                     </Text>
                 </View>
-                {isExpanded ? (
-                    <Pressable
-                        style={styles.bookmarkButton}
-                        hitSlop={8}
-                        onPress={handleBookmarkToggle}
-                    >
-                        <Icon
-                            path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                            size={24}
-                            color={isBookmarked ? '#614FC2' : '#614FC2'}
-                            fill={isBookmarked ? '#614FC2' : 'none'}
-                            strokeWidth={isBookmarked ? 0 : 2}
-                        />
-                    </Pressable>
-                ) : (
-                    <Icon path={IconPaths.down} size={20} color="#4A3880" />
+                {!isExpanded && (<Icon path={IconPaths.down} size={20} color="#4A3880" />
                 )}
             </Pressable>
             {isExpanded && content && (

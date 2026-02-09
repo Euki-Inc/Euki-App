@@ -1,7 +1,8 @@
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
-import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
+import { getTranslation } from '@/src/translations/getTranslation';
+import { isBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 import { useNavigation } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -20,9 +21,9 @@ interface HeaderWithBookmarkProps {
         fromBookmark?: boolean;
     };
     onBookmarkPress?: (isBookmarked: boolean) => void;
+    onDonePress?: () => void;
     hideBackButton?: boolean;
     showDoneInstead?: boolean;
-    onDonePress?: () => void;
     hideBookmarkButton?: boolean;
     centerTitle?: string;
     fromSurvey?: boolean;
@@ -58,33 +59,6 @@ export const HeaderWithBookmark: React.FC<any> = ({
         checkBookmark();
     }, [bookmarkData]);
 
-    const handleBookmarkToggle = async () => {
-        if (!bookmarkData) {
-            console.error('❌ No se puede guardar bookmark sin datos', {
-                title,
-                bookmarkData,
-            });
-            return;
-        }
-        try {
-            const newIsBookmarked = await toggleBookmarkInStorage(bookmarkData, isBookmarked, true);
-            setIsBookmarked(newIsBookmarked);
-            if (onBookmarkPress) {
-                onBookmarkPress(newIsBookmarked);
-            }
-        } catch (error) {
-            console.error('❌ Error al manejar bookmark:', error);
-        }
-    };
-
-    const handleDonePress = () => {
-        if (onDonePress) {
-            onDonePress();
-        } else {
-            navigation.goBack();
-        }
-    };
-
     return (
         <>
             <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
@@ -108,7 +82,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
                         ]}
                     >
                         <Text style={styles.titleText} numberOfLines={1} ellipsizeMode="tail">
-                            Back
+                            {getTranslation("back_button")}
                         </Text>
                     </Pressable>
                 </View>
@@ -122,36 +96,6 @@ export const HeaderWithBookmark: React.FC<any> = ({
                             {centerTitle}
                         </Text>
                     )}
-                </View>
-
-                <View style={[styles.headerRight, !centerTitle && { flex: 0.5 }]}>
-                    {!hideBookmarkButton &&
-                        (showDoneInstead ? (
-                            <Pressable
-                                style={styles.doneButton}
-                                hitSlop={8}
-                                onPress={handleDonePress}
-                            >
-                                <Text style={styles.doneText}>DONE</Text>
-                            </Pressable>
-                        ) : (
-                            <Pressable
-                                style={styles.bookmarkButton}
-                                hitSlop={8}
-                                onPress={handleBookmarkToggle}
-                            >
-                                <Icon
-                                    path={
-                                        isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark
-                                    }
-                                    width={28}
-                                    height={24}
-                                    color={'#614FC2'}
-                                    fill={isBookmarked ? '#614FC2' : 'none'}
-                                    strokeWidth={isBookmarked ? 0 : 2}
-                                />
-                            </Pressable>
-                        ))}
                 </View>
             </View>
         </>

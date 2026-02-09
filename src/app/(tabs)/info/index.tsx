@@ -1,8 +1,6 @@
 import { ShapeIcon } from '@/src/assets/images/svg/ShapeIcon';
 import { Button } from '@/src/components/button';
-import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
-import { IconPaths } from '@/src/constants/iconPaths';
 import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
@@ -953,17 +951,6 @@ export default function InfoScreen() {
                             });
                         })()}
                     </View>
-                    <Pressable style={styles.favoritesContainer} onPress={handleFavoritesPress}>
-                        <Icon
-                            path={IconPaths.bookmark}
-                            width={28}
-                            height={24}
-                            color={'#614FC2'}
-                            fill={'none'}
-                            strokeWidth={2}
-                        />
-                        <Text style={styles.favoritesText}>{getTranslation('bookmarks')}</Text>
-                    </Pressable>
                     <View style={styles.buttonContainer}>
                         <Button
                             style={styles.button}

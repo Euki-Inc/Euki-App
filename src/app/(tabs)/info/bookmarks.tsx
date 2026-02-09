@@ -213,8 +213,6 @@ export default function BookmarksScreen() {
                         </Text>
                       </Pressable>
                     </View>
-                    
-                    {/* Contenido del bookmark */}
                     <Animated.View
                       style={[
                         styles.bookmarkCard,

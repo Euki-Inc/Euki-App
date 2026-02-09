@@ -2,8 +2,8 @@ import { Text } from '@/src/components/CustomText';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
-import { getTranslation, getCurrentLocale } from '@/src/translations/getTranslation';
 import React, { useEffect, useState } from 'react';
 import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 const { width: screenWidth } = Dimensions.get('window');
@@ -132,17 +132,7 @@ const AccordionSection = ({
         onPress={() => onExpand(id)}
       >
         <Text style={styles.title}>{ titleKey ? getTranslation(titleKey) : title}</Text>
-        {isExpanded ? (
-          <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
-            <Icon 
-                path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                size={24}
-                color={'#614FC2'}
-                fill={isBookmarked ? '#614FC2' : 'none'}
-                strokeWidth={isBookmarked ? 0 : 2}
-              />
-          </Pressable>
-        ) : (
+        {!isExpanded && (
           <Icon path={IconPaths.down} size={20} color="#614FC2" />
         )}
       </Pressable>
