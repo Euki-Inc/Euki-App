@@ -277,13 +277,8 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
                     onPress={() => {
                         if (foundLink) {
                             try {
-                                if (foundLink.params) {
-                                    router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${foundLink.url}');
-
-                                    // (navigation as any).navigate(foundLink.path, foundLink.params);
-                                } else {
-                                    router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${foundLink.url}');
-                                    // (navigation as any).navigate(foundLink.path);
+                                if(foundLink.path){
+                                    router.push(foundLink.path as any);
                                 }
                             } catch (error) {
                                 console.error('❌ Navigation error:', error);

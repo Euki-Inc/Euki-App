@@ -6,11 +6,11 @@ interface InternalLink {
 }
 
 export const INTERNAL_LINKS: InternalLink[] = [
-    { text: 'cuestionario', path: 'MenstruationSurvey' },
-    { text: 'quiz', path: 'MenstruationSurvey' },
+    { text: 'cuestionario', path: '/(tabs)/info/[categories]/menstruation/survey' },
+    { text: 'quiz', path: '/(tabs)/info/[categories]/menstruation/survey' },
     {
         text: 'symptoms',
-        path: 'SectionDetail',
+        path: '/(tabs)/info/[categories]/menstruation/symptom-management',
         params: {
             backTitle: 'symptom_management',
             description: 'symptom_management_content',
@@ -67,7 +67,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'síntomas del periodo',
-        path: 'SectionDetail',
+        path: '/(tabs)/info/[categories]/menstruation/symptom-management',
         params: {
             backTitle: 'symptom_management',
             description: 'symptom_management_content',
@@ -124,19 +124,19 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'how each type of contraception affects menstruation here',
-        path: 'ContraceptionInfo',
+        path: '/(tabs)/info/[categories]/contraception/method-info',
         isPhrase: true,
         params: { backTitle: 'back_button' },
     },
     {
         text: 'Puedes encontrar información más específica sobre cómo cada tipo de método anticonceptivo afecta a la menstruación aquí',
-        path: 'ContraceptionInfo',
+        path: '/(tabs)/info/[categories]/contraception/method-info',
         isPhrase: true,
         params: { backTitle: 'back_button' },
     },
     {
         text: 'throughout the full menstrual cycle here',
-        path: 'MenstrualCycle',
+        path: '/(tabs)/info/[categories]/menstruation/menstrual-cycle',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -149,7 +149,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'sucede en tu cuerpo a lo largo de todo tu ciclo menstrual completo aquí',
-        path: 'MenstrualCycle',
+        path: '/(tabs)/info/[categories]/menstruation/menstrual-cycle',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -162,7 +162,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'Symptom management resources',
-        path: 'SectionDetail',
+        path: '/(tabs)/info/[categories]/menstruation/symptom-management',
         params: {
             backTitle: 'symptom_management',
             description: 'symptom_management_content',
@@ -219,7 +219,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'recursos para el control de síntomas',
-        path: 'SectionDetail',
+        path: '/(tabs)/info/[categories]/menstruation/symptom-management',
         isPhrase: true,
         params: {
             backTitle: 'symptom_management',
@@ -277,7 +277,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'You can find tips for talking to a medical provider here',
-        path: 'SectionDetail',
+        path: '/(tabs)/info/[categories]/menstruation/faqs',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -364,7 +364,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'atención médica aquí',
-        path: 'SectionDetail',
+        path: '/(tabs)/info/[categories]/menstruation/faqs',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -451,19 +451,19 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'You can find more information on each method in the Contraception',
-        path: 'Contraception',
+        path: '/(tabs)/info/[categories]/contraception',
         isPhrase: true,
         params: { backTitle: 'back_button' },
     },
     {
         text: 'Puedes encontrar más información sobre cada método en la sección Anticonceptivos',
-        path: 'Contraception',
+        path: '/(tabs)/info/[categories]/contraception',
         isPhrase: true,
         params: { backTitle: 'back_button' },
     },
     {
         text: 'If you have more questions, check out the resources section',
-        path: 'ScreenInfo',
+        path: '/(tabs)/info/[categories]/abortion/resources',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -637,7 +637,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'Si tienes otras preguntas, visita la sección de recursos',
-        path: 'ScreenInfo',
+        path: '/(tabs)/info/[categories]/sexuality/resources',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -811,7 +811,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'abortion homepage',
-        path: 'AbortionTypes',
+        path: '/(tabs)/info/[categories]/abortion',
         params: {
             backTitle: 'back_button',
             description: 'abortion_types_content',
@@ -823,7 +823,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'la página de inicio de aborto',
-        path: 'AbortionTypes',
+        path: '/(tabs)/info/[categories]/abortion',
         params: {
             backTitle: 'back_button',
             description: 'abortion_types_content',
@@ -835,7 +835,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'Asegúrate de explorar la sección de recursos',
-        path: 'ScreenInfo',
+        path: '/(tabs)/info/[categories]/sexuality/resources',
         isPhrase: true,
         params: {
             backTitle: 'back_button',
@@ -909,7 +909,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'Make sure to check out the resources',
-        path: 'ScreenInfo',
+        path: '/(tabs)/info/[categories]/sexuality/resources',
         isPhrase: true,
         params: {
             backTitle: 'back_button',

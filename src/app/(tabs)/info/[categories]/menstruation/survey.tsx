@@ -1,7 +1,6 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Dimensions,
@@ -12,8 +11,6 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-
-type Props = NativeStackScreenProps<any, 'MenstruationSurvey'>;
 
 interface ProductType {
   id: string;
@@ -36,7 +33,7 @@ interface QuestionType {
 
 const CHECK_PATH = "M5 13l4 4L19 7";
 
-const MenstruationSurvey = ({ navigation }: Props) => {
+const MenstruationSurvey = ({ navigation }: any) => {
   const windowWidth = Dimensions.get('window').width;
   const flatListRef = useRef<FlatList>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -467,8 +464,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={i18n.t('back_button')}
-        centerTitle={i18n.t('quiz')}
+        title={getTranslation('back_button')}
+        centerTitle={getTranslation('quiz')}
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
