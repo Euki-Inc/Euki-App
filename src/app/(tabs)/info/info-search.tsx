@@ -1,12 +1,14 @@
 import { SearchIcon } from '@/src/assets/images/svg/SearchIcon';
 import { INFO_SECTION_SEARCH_DATA } from '@/src/data/info-search-data';
-import { getTranslation } from '@/src/translations/getTranslation';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
-import { Alert, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, FlatList, InteractionManager, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-        
+
+const SEARCH_DEBOUNCE_MS = 300;
+
 interface SearchDataItem {
     id: string;
     titleKey: string;
@@ -17,40 +19,98 @@ interface SearchDataItem {
     timestamp?: number;
   }
 
+interface SearchIndexEntry {
+  item: SearchDataItem;
+  title: string;
+  description: string;
+  titleLower: string;
+  descriptionLower: string;
+}
+
+function buildSearchIndex(): SearchIndexEntry[] {
+  return INFO_SECTION_SEARCH_DATA.map((item) => {
+    const title = getTranslation(item.titleKey) || '';
+    const description = getTranslation(item.descriptionKey) || '';
+    return {
+      item,
+      title,
+      description,
+      titleLower: title.toLowerCase(),
+      descriptionLower: description.toLowerCase(),
+    };
+  });
+}
+
 export default function InfoSearchScreen() {
     const [query, setQuery] = useState('');
     const [results, setResults] = useState<SearchDataItem[]>([]);
     const [jsonOutput, setJsonOutput] = useState('');
-  
+    const [searchIndex, setSearchIndex] = useState<SearchIndexEntry[] | null>(null);
+    const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const locale = getCurrentLocale();
+
+    // Build search index once on mount and when locale changes (no getTranslation in search loop).
+    useEffect(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        const index = buildSearchIndex();
+        setSearchIndex(index);
+      });
+      return () => task.cancel();
+    }, [locale]);
+
     // Function to clean text removing HTML tags and content between <>
     const cleanText = (text: string) => {
       if (!text) return '';
-      // Remove HTML tags and content between <>
       return text.replace(/<[^>]*>/g, '').trim();
     };
-  
-    const handleSearch = (text: string) => {
+
+    const runFilter = useCallback((text: string) => {
+      const trimmed = text.trim();
+      if (!searchIndex || trimmed === '') {
+        setResults([]);
+        return;
+      }
+      const lower = trimmed.toLowerCase();
+      const filtered = searchIndex
+        .map((entry) => {
+          const inTitle = entry.titleLower.includes(lower);
+          const inDescription = entry.descriptionLower.includes(lower);
+          const score = (inTitle ? 2 : 0) + (inDescription ? 1 : 0);
+          return score > 0 ? { entry, score } : null;
+        })
+        .filter((x): x is { entry: SearchIndexEntry; score: number } => x !== null)
+        .sort((a, b) => b.score - a.score)
+        .map(({ entry }) => entry.item);
+      setResults(filtered);
+    }, [searchIndex]);
+
+    const handleSearch = useCallback((text: string) => {
       setQuery(text);
+      if (debounceRef.current) clearTimeout(debounceRef.current);
       if (text.trim() === '') {
         setResults([]);
-      } else {
-        const filtered = INFO_SECTION_SEARCH_DATA
-          .map(item => {
-            const title = getTranslation(item.titleKey) || '';
-            const description = getTranslation(item.descriptionKey) || '';
-            const inTitle = title.toLowerCase().includes(text.toLowerCase());
-            const inDescription = description.toLowerCase().includes(text.toLowerCase());
-            let score = 0;
-            if (inTitle) score += 2;
-            if (inDescription) score += 1;
-            return score > 0 ? { ...item, score } : null;
-          })
-          .filter((item): item is (SearchDataItem & { score: number }) => item !== null)
-          .sort((a, b) => b.score - a.score)
-          .map(({ score, ...rest }) => rest);
-        setResults(filtered);
+        return;
       }
-    };
+      if (!searchIndex) {
+        // Index not ready yet; run filter when it's ready
+        return;
+      }
+      debounceRef.current = setTimeout(() => {
+        debounceRef.current = null;
+        runFilter(text);
+      }, SEARCH_DEBOUNCE_MS);
+    }, [searchIndex, runFilter]);
+
+    useEffect(() => {
+      return () => {
+        if (debounceRef.current) clearTimeout(debounceRef.current);
+      };
+    }, []);
+
+    // When index becomes ready and user already has a query, run search once.
+    useEffect(() => {
+      if (searchIndex && query.trim()) runFilter(query);
+    }, [searchIndex]); // Intentionally not depending on query/runFilter to avoid re-running on every keystroke
   
     const generateSearchDataFromBookmarks = async () => {
       const bookmarksRaw = await AsyncStorage.getItem('euki-bookmarks');
@@ -74,25 +134,25 @@ export default function InfoSearchScreen() {
   
     const renderItem = ({ item, index }: any) => {
       const title = getTranslation(item.titleKey);
-      const description = getTranslation(item.descriptionKey);
+      const description = item.descriptionKey ? getTranslation(item.descriptionKey) : '';
       const hasDescription = !!description;
       const isLast = index === results.length - 1;
   
       const handleItemPress = () => {
         if (item.route) {
-            //TODO: HERE ADD LOGIC to store searched items in State management Zustand
-          console.log('🚀 Navegando a:', item.route);
-          console.log('🚀 Parámetros:', {
-            ...item.params,
-            headerTitle: item.params?.headerTitle || title,
-            backTitle: 'back_button',
-            mainImage: item.params?.mainImage,
-            expandedItemId: item.expandedItemId?.toString() || null,
-            fromBookmark: true
-          } );
+          const params: Record<string, string> = {
+            fromBookmark: 'true',
+            ...(item.expandedItemId != null && { expandedItemId: String(item.expandedItemId) }),
+            ...(item.params?.headerTitle != null && { headerTitle: String(item.params.headerTitle) }),
+            ...(item.params?.backTitle != null && { backTitle: String(item.params.backTitle) }),
+            ...(item.params?.description != null && { description: String(item.params.description) }),
+            ...(item.params?.mainImage != null && { mainImage: String(item.params.mainImage) }),
+          };
 
-          console.log('ROUTE from info-search:', item);
-          router.push(item.route);
+          router.push({
+            pathname: item.route as any,
+            params,
+          });
         }
       };
   
@@ -100,7 +160,7 @@ export default function InfoSearchScreen() {
         <TouchableOpacity
           style={[
             styles.resultItem,
-            { height: 140, justifyContent: 'center' },
+            { height: 'auto', justifyContent: 'center' },
             isLast && { borderBottomWidth: 0.5, borderBottomColor: '#000' }
           ]}
           onPress={handleItemPress}
@@ -127,30 +187,7 @@ export default function InfoSearchScreen() {
   
     return (
       <SafeAreaProvider style={styles.container}>
-        {/* <TouchableOpacity
-          style={{ backgroundColor: '#4A3880', padding: 10, margin: 10, borderRadius: 8 }}
-          onPress={generateSearchDataFromBookmarks}
-        >
-          <Text style={{ color: 'white', textAlign: 'center' }}>Generar DATA para InfoSectionSearchData.ts</Text>
-        </TouchableOpacity> */}
-        {/* {jsonOutput.length > 0 && (
-          <TextInput
-            style={{
-              height: 300,
-              borderColor: '#4A3880',
-              borderWidth: 1,
-              margin: 10,
-              padding: 10,
-              color: '#333',
-              backgroundColor: '#fafafa',
-              fontSize: 13,
-            }}
-            value={jsonOutput}
-            editable
-            multiline
-            selectTextOnFocus
-          />
-        )} */}
+
         <View style={styles.header}>
           <TouchableOpacity onPress={() => router.back()}>
             <Text style={styles.doneText}>{getTranslation('done').toUpperCase()}</Text>
@@ -171,7 +208,7 @@ export default function InfoSearchScreen() {
         <View style={styles.resultsListContainer}>
         <FlatList
           data={results}
-          keyExtractor={item => item.id}
+          keyExtractor={(item, index) => `${item.id}-${String(item.route ?? '')}-${index}`}
           renderItem={({ item, index }) => renderItem({ item, index })}
           contentContainerStyle={styles.resultsList}
           keyboardShouldPersistTaps="handled"

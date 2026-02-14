@@ -174,6 +174,44 @@ export const miscarriageData = {
         content: 'miscarriage_faqs_content',
         isExpandable: false,
         route: '/(tabs)/info/[categories]/miscarriage/miscarriage-faqs',
+        items: [
+          {
+            id: 1,
+            title: 'miscarriage_faqs_heading_1',
+            content: 'miscarriage_faqs_content_1',
+            isExpandable: true,
+          },
+          {
+            id: 2,
+            title: 'miscarriage_faqs_heading_2',
+            content: 'miscarriage_faqs_content_2',
+            isExpandable: true,
+          },
+          {
+            id: 3,
+            title: 'miscarriage_faqs_heading_3',
+            content: 'miscarriage_faqs_content_3',
+            isExpandable: true,
+          },
+          {
+            id: 4,
+            title: 'miscarriage_faqs_heading_4',
+            content: 'miscarriage_faqs_content_4',
+            isExpandable: true,
+          },
+          {
+            id: 5,
+            title: 'miscarriage_faqs_heading_5',
+            content: 'miscarriage_faqs_content_5',
+            isExpandable: true,
+          },
+          {
+            id: 6,
+            title: 'miscarriage_faqs_heading_6',
+            content: 'miscarriage_faqs_content_6',
+            isExpandable: true,
+          },
+        ],
         details: {
           headerTitle: 'miscarriage_faqs',
           backTitle: 'miscarriage',
@@ -185,44 +223,7 @@ export const miscarriageData = {
               url: 'https://www.miscarriageassociation.org.uk/'
             },
           ],
-          items: [
-            {
-              id: 1,
-              title: 'miscarriage_faqs_heading_1',
-              content: 'miscarriage_faqs_content_1',
-              isExpandable: true,
-            },
-            {
-              id: 2,
-              title: 'miscarriage_faqs_heading_2',
-              content: 'miscarriage_faqs_content_2',
-              isExpandable: true,
-            },
-            {
-              id: 3,
-              title: 'miscarriage_faqs_heading_3',
-              content: 'miscarriage_faqs_content_3',
-              isExpandable: true,
-            },
-            {
-              id: 4,
-              title: 'miscarriage_faqs_heading_4',
-              content: 'miscarriage_faqs_content_4',
-              isExpandable: true,
-            },
-            {
-              id: 5,
-              title: 'miscarriage_faqs_heading_5',
-              content: 'miscarriage_faqs_content_5',
-              isExpandable: true,
-            },
-            {
-              id: 6,
-              title: 'miscarriage_faqs_heading_6',
-              content: 'miscarriage_faqs_content_6',
-              isExpandable: true,
-            },
-          ]
+
         }
       },
       {

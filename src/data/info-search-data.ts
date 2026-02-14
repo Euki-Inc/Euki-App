@@ -507,7 +507,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "24",
     "titleKey": "reusable_pad",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -518,7 +518,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "25",
     "titleKey": "what_is_it_p",
     "descriptionKey": "what_is_it_reusable_pad_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=0",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -530,7 +530,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "26",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "reusable_pad_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=1",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -542,7 +542,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "27",
     "titleKey": "reusable_pad_content_3",
     "descriptionKey": "reusable_pad_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=2",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -554,7 +554,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "28",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "reusable_pad_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=3",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -566,7 +566,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "29",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "reusable_pad_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=4",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -578,7 +578,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "30",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "reusable_pad_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=5",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -590,7 +590,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "31",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "reusable_pad_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/1?expandedItemId=6",
     "params": {
       "productId": 1,
       "fromSearch": true
@@ -602,7 +602,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "32",
     "titleKey": "disposable_pad",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -613,7 +613,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "33",
     "titleKey": "what_is_it_p",
     "descriptionKey": "disposable_pad_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=0",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -625,7 +625,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "34",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "disposable_pad_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=1",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -637,7 +637,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "35",
     "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "disposable_pad_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=2",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -649,7 +649,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "36",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "disposable_pad_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=3",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -661,7 +661,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "37",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "disposable_pad_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=4",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -673,7 +673,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "38",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "disposable_pad_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=5",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -685,7 +685,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "39",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "disposable_pad_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/2?expandedItemId=6",
     "params": {
       "productId": 2,
       "fromSearch": true
@@ -697,7 +697,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "40",
     "titleKey": "tampon",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -708,7 +708,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "41",
     "titleKey": "what_is_it_p",
     "descriptionKey": "tampon_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=0",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -720,7 +720,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "42",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "tampon_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=1",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -732,7 +732,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "43",
     "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "tampon_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=2",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -744,7 +744,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "44",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "tampon_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=3",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -756,7 +756,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "45",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "tampon_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=4",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -768,7 +768,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "46",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "tampon_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=5",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -780,7 +780,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "47",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "tampon_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/3?expandedItemId=6",
     "params": {
       "productId": 3,
       "fromSearch": true
@@ -792,7 +792,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "48",
     "titleKey": "menstrual_cup",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -803,7 +803,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "49",
     "titleKey": "what_is_it_p",
     "descriptionKey": "menstrual_cup_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=0",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -815,7 +815,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "50",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "menstrual_cup_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=1",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -827,7 +827,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "51",
     "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "menstrual_cup_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=2",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -839,7 +839,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "52",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "menstrual_cup_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=3",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -851,7 +851,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "53",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "menstrual_cup_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=4",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -863,7 +863,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "54",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "menstrual_cup_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=5",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -875,7 +875,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "55",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "menstrual_cup_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/4?expandedItemId=6",
     "params": {
       "productId": 4,
       "fromSearch": true
@@ -887,7 +887,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "56",
     "titleKey": "menstrual_disc",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -898,7 +898,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "57",
     "titleKey": "what_is_it_p",
     "descriptionKey": "menstrual_disc_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=0",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -910,7 +910,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "58",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "menstrual_disc_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=1",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -922,7 +922,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "59",
     "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "menstrual_disc_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=2",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -934,7 +934,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "60",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "menstrual_disc_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=3",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -946,7 +946,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "61",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "menstrual_disc_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=4",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -958,7 +958,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "62",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "menstrual_disc_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=5",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -970,7 +970,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "63",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "menstrual_disc_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/5?expandedItemId=6",
     "params": {
       "productId": 5,
       "fromSearch": true
@@ -982,7 +982,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "64",
     "titleKey": "period_underwear",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -993,7 +993,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "65",
     "titleKey": "what_is_it_p",
     "descriptionKey": "period_underwear_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=0",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1005,7 +1005,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "66",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "period_underwear_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=1",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1017,7 +1017,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "67",
     "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "period_underwear_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=2",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1029,7 +1029,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "68",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "period_underwear_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=3",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1041,7 +1041,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "69",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "period_underwear_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=4",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1053,7 +1053,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "70",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "period_underwear_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=5",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1065,7 +1065,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "71",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "period_underwear_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/6?expandedItemId=6",
     "params": {
       "productId": 6,
       "fromSearch": true
@@ -1077,7 +1077,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "72",
     "titleKey": "liner",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1088,7 +1088,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "73",
     "titleKey": "what_is_it_p",
     "descriptionKey": "liner_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=0",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1100,7 +1100,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "74",
     "titleKey": "how_is_it_used_plural",
     "descriptionKey": "liner_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=1",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1112,7 +1112,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "75",
     "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "liner_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=2",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1124,7 +1124,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "76",
     "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "liner_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=3",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1136,7 +1136,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "77",
     "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "liner_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=4",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1148,7 +1148,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "78",
     "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "liner_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=5",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -1160,7 +1160,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "79",
     "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "liner_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/products/[productId]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/menstruation/products/7?expandedItemId=6",
     "params": {
       "productId": 7,
       "fromSearch": true
@@ -2910,7 +2910,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "106",
     "titleKey": "abortion",
     "descriptionKey": "knowledge_base_content",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+    "route": "/(tabs)/info/[categories]/abortion",
     "params": {
       "headerTitle": "knowledge_base_title",
       "backTitle": "back_button",
@@ -10446,7 +10446,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "content": [
             {}
           ],
-          "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+          "route": "/(tabs)/info/[categories]/contraception/unprotected-sex",
           "details": {
             "headerTitle": "i_had_unprotected_sex",
             "sectionTitle": "i_had_unprotected_sex",
@@ -12493,7 +12493,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "content": [
             {}
           ],
-          "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+          "route": "/(tabs)/info/[categories]/contraception/unprotected-sex",
           "details": {
             "headerTitle": "i_had_unprotected_sex",
             "sectionTitle": "i_had_unprotected_sex",
@@ -12700,7 +12700,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 1,
           "title": "learn_ec",
-          "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+          "route": "/(tabs)/info/[categories]/contraception",
           "params": {
             "headerTitle": "contraception",
             "backTitle": "back_button",
@@ -12760,7 +12760,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 2,
           "title": "stis",
-          "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+          "route": "/(tabs)/info/[categories]/stis",
           "params": {
             "headerTitle": "back_button",
             "backTitle": "back_button",
@@ -12777,7 +12777,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 2,
                 "title": "preventing_sti",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/stis/preventing-sti",
                 "routeParams": {
                   "headerTitle": "preventing_sti",
                   "backTitle": "back_button",
@@ -12790,7 +12790,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 3,
                 "title": "getting_tested",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/stis/getting-tested",
                 "routeParams": {
                   "headerTitle": "getting_tested",
                   "backTitle": "back_button",
@@ -12820,7 +12820,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 4,
                 "title": "talking_to_partner",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/stis/talking-to-partner",
                 "routeParams": {
                   "headerTitle": "talking_to_partner",
                   "backTitle": "back_button",
@@ -12833,7 +12833,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 5,
                 "title": "stis_faqs",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/stis/sti-faqs",
                 "routeParams": {
                   "headerTitle": "stis_faqs",
                   "backTitle": "back_button",
@@ -12899,7 +12899,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "concerned_pregnancy",
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/pregnancy/unsure",
           "params": {
             "headerTitle": "pregnancy_options",
             "backTitle": "back_button",
@@ -12910,7 +12910,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 1,
                 "title": "pregnancy_parenting",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/pregnancy/parenting",
                 "routeParams": {
                   "headerTitle": "pregnancy_parenting",
                   "backTitle": "back_button",
@@ -12936,7 +12936,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 2,
                 "title": "pregnancy_adoption",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/pregnancy/adoption",
                 "routeParams": {
                   "headerTitle": "pregnancy_adoption",
                   "backTitle": "back_button",
@@ -12978,7 +12978,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 3,
                 "title": "pregnancy_abortion",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/pregnancy/abortion",
                 "routeParams": {
                   "headerTitle": "pregnancy_abortion",
                   "backTitle": "back_button",
@@ -12990,7 +12990,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 4,
                 "title": "pregnancy_im_unsure",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/pregnancy/unsure",
                 "routeParams": {
                   "headerTitle": "pregnancy_im_unsure",
                   "backTitle": "back_button",
@@ -13012,7 +13012,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 5,
                 "title": "pregnancy_more_info",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/contraception/coercion",
                 "routeParams": {
                   "headerTitle": "pregnancy_more_info",
                   "backTitle": "back_button",
@@ -13031,7 +13031,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "265",
     "titleKey": "learn_ec",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "learn_ec",
       "backTitle": "back_button",
@@ -13093,7 +13093,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "266",
     "titleKey": "what_is_it",
     "descriptionKey": "learn_ec_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13156,7 +13156,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "267",
     "titleKey": "what_kinds_are_there",
     "descriptionKey": "learn_ec_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13219,7 +13219,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "268",
     "titleKey": "when_use_it",
     "descriptionKey": "learn_ec_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception?expandedId=2",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13282,7 +13282,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "269",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "learn_ec_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13345,7 +13345,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "270",
     "titleKey": "how_does_it_work",
     "descriptionKey": "learn_ec_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13408,7 +13408,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "271",
     "titleKey": "how_where_get_it",
     "descriptionKey": "learn_ec_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13471,7 +13471,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "272",
     "titleKey": "are_they_safe",
     "descriptionKey": "learn_ec_content_7",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -13534,7 +13534,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "273",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "learn_ec_content_8",
-    "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=7",
+    "route": "/(tabs)/info/[categories]/contraception/emergency-contraception",
     "params": {
       "headerTitle": "contraception",
       "backTitle": "back_button",
@@ -16526,7 +16526,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "347",
     "titleKey": "i_had_unprotected_sex",
     "descriptionKey": "stis_description",
-    "route": "/(tabs)/info/[categories]/contraception/i-had-unprotected-sex",
+    "route": "/(tabs)/info/[categories]/contraception/unprotected-sex",
     "params": {
       "headerTitle": "info_section_stis",
       "backTitle": "back_button",
