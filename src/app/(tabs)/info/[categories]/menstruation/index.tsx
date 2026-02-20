@@ -123,7 +123,7 @@ const MenstruationPage: React.FC = () => {
 
     return (
         <View style={styles.container}>
-            <HeaderWithBookmark title="Back" bookmarkData={getBookmarkData()} />
+            <HeaderWithBookmark title={getTranslation('back_button')} bookmarkData={getBookmarkData()} />
 
             <ScrollView
                 style={styles.scrollContainer}

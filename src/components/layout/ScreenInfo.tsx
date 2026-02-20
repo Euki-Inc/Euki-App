@@ -44,7 +44,6 @@ interface ScreenInfoParams {
 }
 
 export const ScreenInfoPage = ({data, fromBookmark}: {data: any, fromBookmark?: boolean}) => {
-  console.log("data ", data)
   const scrollViewRef = useRef<ScrollView>(null);
   const currentLocale = getCurrentLocale();
   const routeParams = useGlobalSearchParams();

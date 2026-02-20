@@ -1,6 +1,7 @@
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import { StyleSheet, TextInput, TextInputProps, View } from 'react-native';
+import { getTranslation } from '../translations/getTranslation';
 
 export type InputProps = TextInputProps & {
   variant?: 'default' | 'underline';
@@ -18,7 +19,7 @@ const Input = (props: InputProps) => {
       )}
 
       <TextInput
-        placeholder="Start writing your note..."
+        placeholder={getTranslation('start_writing_your_note')}
         placeholderTextColor={Colors.Gray2}
         style={[styles.input, style]}
         {...rest}

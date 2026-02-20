@@ -140,7 +140,7 @@ const SupportPage = () => {
 
   return (
     <View style={styles.container}>
-      <AppHeader navLink="welcome" title="Find care" />
+      <AppHeader navLink="welcome" title={getTranslation('findcare_button')} />
       <HeaderProviders onFilter={handleOnFilter} />
       <SectionList
         sections={allSupportsFilter}

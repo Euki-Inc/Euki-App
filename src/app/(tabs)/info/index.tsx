@@ -1008,7 +1008,7 @@ export default function InfoScreen() {
             >
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContent}>
-                        <Text style={styles.modalTitle}>Change Name</Text>
+                        <Text style={styles.modalTitle}>{getTranslation('change_name}')}</Text>
                         <TextInput
                             style={styles.input}
                             value={newCardName}

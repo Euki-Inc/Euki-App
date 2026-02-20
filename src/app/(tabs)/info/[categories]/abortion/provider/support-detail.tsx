@@ -73,7 +73,7 @@ const SupportDetailPage = () => {
           onOverlayClose={handleOnOverlayClose}
         />
       )}
-      <AppHeader title="Support" />
+      <AppHeader title={getTranslation('nav_bar_support')} />
       <ScrollView>
         <View style={styles.content}>
           <View style={[styles.header]}>
@@ -200,8 +200,6 @@ const CreateServices = (props: { services: any[] }) => {
     <View>
       <View style={styles.justifyBetween}>
         <View className="gap-2" style={[styles.inlineItems]}>
-          
-          {/* <Icon size={24} name={iconName} color={Colors.light.secondary} /> */}
           <Text>{title}</Text>
         </View>
       </View>
@@ -217,6 +215,7 @@ const CreateServices = (props: { services: any[] }) => {
       </View>
     </View>
   );
+
 
   const financialSupportServices = services.filter(service =>
     ['gasMoney', 'wageReplacement'].includes(service.key),
@@ -235,6 +234,7 @@ const CreateServices = (props: { services: any[] }) => {
       service.key,
     ),
   );
+
 
   const hasSupportServices =
     financialSupportServices.length > 0 ||

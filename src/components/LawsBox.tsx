@@ -3,24 +3,26 @@ import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
-import {
-    AbortionLawsData,
-    GestationalLimitsData,
-    WaitingPeriodsData,
-} from '@/src/types/abortionTypes';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { dateExtract } from '@/src/utils/datesHelper';
+
+import {
+  AbortionLawsData,
+  GestationalLimitsData,
+  WaitingPeriodsData,
+} from '@/src/types/abortionTypes';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
 import { useNavigation } from '@react-navigation/native';
-import { getTranslation } from '@/src/translations/getTranslation';
 import {
-    FC,
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
+  FC,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
 } from 'react';
 import { Linking, StyleSheet, TouchableOpacity, View } from 'react-native';
 import HTMLView from 'react-native-htmlview';
+
   
   type LawsBoxProps = {
     state: string;
@@ -28,12 +30,14 @@ import HTMLView from 'react-native-htmlview';
       legal: boolean;
     };
     fromZipCode?: boolean;
+    providerDateUpdated?: string;
   };
   
   const LawsBox: FC<LawsBoxProps> = ({
     state,
     telemedicine,
     fromZipCode = false,
+    providerDateUpdated,
   }) => {
     const navigation = useNavigation();
     const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
@@ -46,7 +50,8 @@ import HTMLView from 'react-native-htmlview';
       boolean | null
     >(null);
     const [dateUpdated, setDateUpdated] = useState<string | null>(null);
-  
+
+
     const { getByKey } = useLocalStorage();
     const isFetchingData = useRef(false);
     const fetchLawsData = useCallback(async () => {
@@ -96,7 +101,6 @@ import HTMLView from 'react-native-htmlview';
               week: data.banned_after_weeks_since_LMP,
               day: 0,
             });
-  
             setDateUpdated(dateExtract(data));
           } else {
             setLimit(null);
@@ -116,6 +120,7 @@ import HTMLView from 'react-native-htmlview';
                 data.parental_consent_required ||
                 false,
             );
+            console.log("minorsResult LAST UPDATED", minorsResult)
           } else {
             setParentConsentRequired(null);
           }
@@ -177,6 +182,7 @@ import HTMLView from 'react-native-htmlview';
         return getTranslation('some_legal_risks_viability');
       }
     };
+
   
     return (
       <View>
@@ -293,9 +299,9 @@ import HTMLView from 'react-native-htmlview';
           </View>
           <View style={styles.updateText}>
             <Text>
-              {dateUpdated != null
-                ? `Updated ${dateUpdated}`
-                : 'Updated: No information'}
+              {(dateUpdated != null || providerDateUpdated != null)
+                ? `${getTranslation('info_abortion_care_nav-providers_last_updated')} ${dateUpdated || providerDateUpdated}`
+                : getTranslation('info_abortion_care_nav-providers_last_updated_empty')}
             </Text>
           </View>
         </AlertBox>

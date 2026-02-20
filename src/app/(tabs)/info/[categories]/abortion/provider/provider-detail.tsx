@@ -39,11 +39,11 @@ import { LANGUAGE_API } from '@/src/constants/envConstants';
 import { USA_STATES } from '@/src/constants/states';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import { useGetProviderBySlug, useGetTeleProviderBySlug } from '@/src/services/providersService';
+import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { customRound } from '@/src/utils/datesHelper';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
 import { transformToPhoneNumber } from '@/src/utils/stringHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import HTMLView from 'react-native-htmlview';
@@ -115,7 +115,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
     locale:
       LANGUAGE_API[getCurrentLocale() as keyof typeof LANGUAGE_API],
   });
-  console.log("PROVIDER INFO ", data?.addressLink )
+  console.log("PROVIDER INFO ", data?.dateupdated )
   const stateFullName = USA_STATES[state as keyof typeof USA_STATES];
   const abortionCost = data?.maxCostPills ?? data?.costPills;
 
@@ -125,8 +125,6 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
     console.log("clinic.urlSlug ", clinic.urlSlug, urlSlug)
     return clinic.urlSlug === urlSlug; 
   });
-
-  
 
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
@@ -324,9 +322,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
             <View className="basis-11/12">
               <Text size={20}>{storedClinic?.name ?? data?.name}</Text>
               <Text>
-                {storedClinic?.providerType === 'teleProvider'
-                  ? getTranslation('online_provider')
-                  : storedClinic?.location ?? data?.location}
+                {getTranslation('online_provider')}
                 {typeof distance === 'number' &&
                   !isNaN(distance) &&
                   distance !== 99999 && (
@@ -351,6 +347,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           <View className="pt-5 mt-4">
             <LawsBox
               state={stateNameText}
+              providerDateUpdated={data?.dateupdated}
               telemedicine={
                 providerType !== 'provider'
                   ? { legal: data?.legalStatus === 'legal' }

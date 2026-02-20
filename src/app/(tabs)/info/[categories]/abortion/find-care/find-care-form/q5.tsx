@@ -46,7 +46,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
         <View>
           <Text style={[styles.bold, styles.weeks]}>
             {amountLabel}{' '}
-            {finalValue < 7 ? `Day${pluralLabel}` : `Week${pluralLabel}`}
+            {getTranslation(finalValue < 7 ? 'single_day' : 'single_week') + pluralLabel}
           </Text>
           <SliderButton
             onValueChange={onValueChange}
