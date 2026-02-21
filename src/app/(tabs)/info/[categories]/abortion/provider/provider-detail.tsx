@@ -115,14 +115,12 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
     locale:
       LANGUAGE_API[getCurrentLocale() as keyof typeof LANGUAGE_API],
   });
-  console.log("PROVIDER INFO ", data?.dateupdated )
   const stateFullName = USA_STATES[state as keyof typeof USA_STATES];
   const abortionCost = data?.maxCostPills ?? data?.costPills;
 
   const { dataStorage, getStoredData, getByKey } = useLocalStorage();
 
   const storedClinic = dataStorage?.providers?.clinics?.find((clinic: ProvidersItemSchema) => {
-    console.log("clinic.urlSlug ", clinic.urlSlug, urlSlug)
     return clinic.urlSlug === urlSlug; 
   });
 
@@ -137,9 +135,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
       }
 
       if (appState === 'active' && nextAppState.match(/inactive|background/)) {
-        console.log('La app pasó al segundo plano');
         if (Platform.OS === 'ios') {
-          console.log('handleAppStateChange yeah');
           setIsOverlayMapVisible(false);
           setIsOverlayCallVisible(false);
           setIsOverlayBrowserVisible(false);
@@ -162,7 +158,6 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
 
   useEffect(() => {
     // useCallback(() => {
-      console.log("USE EFFECT KEEP coming back ")
       getStoredData();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     // }, []),
@@ -257,7 +252,6 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
     checked: boolean,
   ) => {
     try {
-      console.log('handleDontShowAgain', overlayType, checked);
       if (checked) {
         await AsyncStorage.setItem(`dontShowOverlay:${overlayType}`, 'true');
       } else {

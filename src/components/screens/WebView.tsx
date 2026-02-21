@@ -1,15 +1,16 @@
-import { router, useGlobalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import {
-    ActivityIndicator,
-    Linking,
-    Platform,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Linking,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { WebView } from 'react-native-webview';
+
 
 
 
@@ -20,25 +21,21 @@ const WebViewPage = () => {
   const [isForbiddenError, setIsForbiddenError] = useState(false);
   const [webViewKey, setWebViewKey] = useState(0);
 
-  const { url } = useGlobalSearchParams();
-//   console.log("routeParams ", routeParams)
-//   const url = routeParams.url as string;
+  const { url, query } = useLocalSearchParams();
+  const queryAddress = String(query ?? '').replace(/[\s,]/g, '%');
+  const googleMapsUrl = url +"&query="+ queryAddress;
 
-  // Detectar si es un PDF (incluyendo URLs con parámetros de consulta)
-//   const routeParams = useGlobalSearchParams();
-//   const url = routeParams.url as string;
-//   const isPdfUrl = url.toLowerCase().includes('.pdf');
   const isPdfUrl = false;
   //TODO: comeback to pdf logic
 
   // Convertir URL de PDF para usar Google Docs Viewer en Android
-  const getPdfUrl = () => {
+  const getURL = () => {
     if (Platform.OS === 'android' && isPdfUrl) {
       // Usar Google Docs Viewer para mostrar PDFs inline en Android
       const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
       return googleDocsUrl;
     }
-    return url;
+    return googleMapsUrl;
   };
 
   const handleGoBack = () => {
@@ -121,7 +118,7 @@ const WebViewPage = () => {
               <Text style={styles.retryButtonText}>Reintentar</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.openExternalButton} onPress={() => {
-              Linking.openURL(url);
+              Linking.openURL(url + queryAddress as string);
             }}>
               <Text style={styles.openExternalButtonText}>Abrir en navegador</Text>
             </TouchableOpacity>
@@ -131,7 +128,7 @@ const WebViewPage = () => {
         <WebView
           incognito={true}
           key={webViewKey}
-          source={{ uri: getPdfUrl() }}
+          source={{ uri: getURL() }}
           onLoadStart={() => {
             setLoading(true);
             startLoadingTimeout();

@@ -10,7 +10,8 @@ const WelcomeFormPage = () => {
         router.push('/(tabs)/info/[categories]/abortion/find-care');    
       };
       const onNotNow = (): void => {
-        router.push('/(tabs)/info/[categories]/abortion/find-care');
+        router.push('/(tabs)/info/[categories]/abortion/provider');
+
       };
   return (
     <>
