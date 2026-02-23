@@ -1,6 +1,13 @@
 import Colors from '@/src/components/styles/colors';
 import { FC, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View, ViewProps } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  ViewProps,
+} from 'react-native';
 
 import useNotesLocalStorage from '@/src/hooks/useNotesLocalStorage';
 
@@ -58,8 +65,11 @@ const CreateNotes: FC<CreateNotesProps> = ({
 
   return (
     <Overlay onOverlayClose={handleOnOverlayClose} style={styles.overlayStyle}>
-      <View style={[style, styles.container]} {...rest}>
-        <View style={styles.headerContainer}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.keyboardAvoidingView}>
+        <View style={[style, styles.container]} {...rest}>
+          <View style={styles.headerContainer}>
           <Pressable onPress={handleOnOverlayClose}>
             <Text
               color={Colors.Gray2}
@@ -90,7 +100,8 @@ const CreateNotes: FC<CreateNotesProps> = ({
             {inputNoteValue.length}/{maxLength}
           </Text>
         </View>
-      </View>
+        </View>
+      </KeyboardAvoidingView>
     </Overlay>
   );
 };
@@ -99,13 +110,19 @@ const styles = StyleSheet.create({
   overlayStyle: {
     justifyContent: 'flex-end',
   },
+  keyboardAvoidingView: {
+    flex: 1,
+    width: '100%',
+    justifyContent: 'flex-end',
+  },
   container: {
     backgroundColor: Colors.white,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     padding: 12,
     width: '100%',
-    height: '20%'
+    minHeight: '20%',
+    maxHeight: '40%',
   },
   headerContainer: {
     flexDirection: 'row',

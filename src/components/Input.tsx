@@ -19,7 +19,7 @@ const Input = (props: InputProps) => {
       )}
 
       <TextInput
-        placeholder={getTranslation('start_writing_your_note')}
+        placeholder={getTranslation('notes_empty_state')}
         placeholderTextColor={Colors.Gray2}
         style={[styles.input, style]}
         {...rest}

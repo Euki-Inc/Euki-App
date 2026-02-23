@@ -300,8 +300,8 @@ import HTMLView from 'react-native-htmlview';
           <View style={styles.updateText}>
             <Text>
               {(dateUpdated != null || providerDateUpdated != null)
-                ? `${getTranslation('info_abortion_care_nav-providers_last_updated')} ${dateUpdated || providerDateUpdated}`
-                : getTranslation('info_abortion_care_nav-providers_last_updated_empty')}
+                ? `${getTranslation('Info-Abortion-CareNav-Providers_LastUpdated')} ${dateUpdated || providerDateUpdated}`
+                : getTranslation('Info-Abortion-CareNav-Providers_LastUpdatedEmpty')}
             </Text>
           </View>
         </AlertBox>
