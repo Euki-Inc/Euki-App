@@ -19,11 +19,12 @@
           "es"
         ],
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "buildNumber": "2"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 50,
+      "versionCode": 52,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./src/assets/images/favicon.png",

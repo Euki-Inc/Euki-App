@@ -77,13 +77,11 @@ const AccordionList = ({
     const screenWidth = Dimensions.get('window').width;
 
     useEffect(() => {
-        console.log("BOOKMARK DATA", bookmarkData);
         if (bookmarkData?.fromBookmark) {
-            console.log("HEREEE");
             setExpandedIndex({ isExpanded: true, id: bookmarkData?.expandedItemId || routeParams?.expandedItemId as string || '' });
         }
     }, [bookmarkData?.fromBookmark]);
-    console.log("ACCORDION LIST BOOKMARK DATA", bookmarkData?.expandedItemId);
+
     return (
         <View style={[styles.outerContainer, { width: screenWidth }]}>
             <ScrollView

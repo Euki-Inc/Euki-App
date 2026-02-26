@@ -173,7 +173,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
         if (stateName) {
           const userLocation = await getByKey('userLocation');
           const stateMatched = state === userLocation.state_name.toLowerCase()
-          setStateNameText(stateName[0]);
+          setStateNameText(stateName as string);
           return;
         }
       }

@@ -1,6 +1,7 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
 import { getTranslation } from '@/src/translations/getTranslation';
+import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Dimensions,
@@ -394,9 +395,7 @@ const MenstruationSurvey = ({ navigation }: any) => {
   };
 
   const handleProductPress = (productId: number) => {
-    //TODO: Add navigation to MenstrualProductDetail
-    // navigation.navigate('MenstrualProductDetail', { productId: productId, fromSurvey: true });
-    console.log('navigate to MenstrualProductDetail', productId);
+    router.push(`/(tabs)/info/[categories]/menstruation/products/${productId}`);
   };
 
   const resetSurvey = () => {

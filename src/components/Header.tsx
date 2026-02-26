@@ -12,7 +12,7 @@ import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
 import Colors from '@/src/components/styles/colors';
 import useUserDataLocalStorage from '@/src/hooks/useUserLocalStorage';
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { IconPaths } from '../constants/iconPaths';
 
 type AppHeaderProps = ViewProps & {
@@ -32,6 +32,8 @@ const AppHeader: FC<AppHeaderProps> = ({
   // const navigation = useNavigation<any>();
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
     useUserDataLocalStorage();
+    const currentRoute = usePathname();
+    const isFindCareForm = currentRoute.includes('/info/[categories]/abortion/find-care');
 
   const handleOnClick = (event: GestureResponderEvent) => {
     console.log(event);
@@ -52,7 +54,11 @@ const AppHeader: FC<AppHeaderProps> = ({
   };
 
   const goBack = async () => {
+    if (isFindCareForm) {
+      router.push('/(tabs)/info/[categories]/abortion');
+    } else {
     router.back();
+    }
   };
 
   return (

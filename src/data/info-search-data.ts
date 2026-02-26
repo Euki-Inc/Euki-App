@@ -2934,7 +2934,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 2,
           "title": "abortion_faqs",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
           "routeParams": {
             "headerTitle": "abortion_faqs",
             "backTitle": "back_button",
@@ -2945,7 +2945,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               {
                 "text": "recursos",
                 "internalRoute": {
-                  "route": "/(tabs)/info/[categories]/menstruation/resources",
+                  "route": "/(tabs)/info/[categories]/sexuality/resources",
                   "params": {
                     "headerTitle": "sexuality_resources",
                     "backTitle": "back_button",
@@ -3017,7 +3017,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 3,
           "title": "getting_care_clinic_title",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
           "routeParams": {
             "headerTitle": "getting_care_clinic_title",
             "backTitle": "back_button",
@@ -3082,7 +3082,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 4,
           "title": "telehealth",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/telehealth",
           "routeParams": {
             "headerTitle": "telehealth",
             "backTitle": "back_button",
@@ -3094,7 +3094,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 5,
           "title": "self_managed_abortion_title",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/self-managed-abortion",
           "routeParams": {
             "headerTitle": "self_managed_abortion_title",
             "backTitle": "back_button",
@@ -3124,7 +3124,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 6,
           "title": "abortion_stories_title",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
           "routeParams": {
             "headerTitle": "abortion_stories_title",
             "backTitle": "back_button",
@@ -3224,7 +3224,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 7,
           "title": "payment_abortion",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/payment",
           "routeParams": {
             "headerTitle": "payment_abortion",
             "backTitle": "back_button",
@@ -3285,7 +3285,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 8,
           "title": "post_abortion_care",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/aftercare",
           "routeParams": {
             "headerTitle": "post_abortion_care",
             "backTitle": "back_button",
@@ -3376,7 +3376,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 9,
           "title": "abortion_laws",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/abortion-laws",
           "routeParams": {
             "headerTitle": "abortion_laws",
             "backTitle": "back_button",
@@ -3461,7 +3461,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "id": 10,
           "title": "resources_title",
           "isExpandable": false,
-          "route": "/(tabs)/info/[categories]/menstruation/resources",
+          "route": "/(tabs)/info/[categories]/abortion/resources",
           "routeParams": {
             "headerTitle": "resources_title",
             "backTitle": "back_button",
@@ -3774,7 +3774,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "108",
     "titleKey": "medication_abortion_101_title",
     "descriptionKey": "medication_abortion_101_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/medication-abortion",
     "params": {
       "headerTitle": "medication_abortion_101_title",
       "backTitle": "back_button",
@@ -3880,7 +3880,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "111",
     "titleKey": "what_pills_look_like",
     "descriptionKey": "what_pills_look_like_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/medication-abortion",
     "params": {
       "headerTitle": "medication_abortion_101_title",
       "backTitle": "back_button",
@@ -3939,7 +3939,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "112",
     "titleKey": "what_will_be_like",
     "descriptionKey": "what_to_expect_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/medication-abortion",
     "params": {
       "headerTitle": "medication_abortion_101_title",
       "backTitle": "back_button",
@@ -3998,7 +3998,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "113",
     "titleKey": "when_seek_medical_help",
     "descriptionKey": "when_seek_care_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/medication-abortion",
     "params": {
       "headerTitle": "medication_abortion_101_title",
       "backTitle": "back_button",
@@ -4057,7 +4057,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "114",
     "titleKey": "suction_abortion_title",
     "descriptionKey": "suction_abortion_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/procedural-abortion",
     "params": {
       "headerTitle": "suction_abortion_title",
       "backTitle": "back_button",
@@ -4146,7 +4146,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "116",
     "titleKey": "what_will_be_like",
     "descriptionKey": "procedural_abortion_what will it be like_new combined",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/procedural-abortion",
     "params": {
       "headerTitle": "suction_abortion_title",
       "backTitle": "back_button",
@@ -4216,7 +4216,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "117",
     "titleKey": "suction_abortion_subheading_3",
     "descriptionKey": "suction_abortion_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/procedural-abortion",
     "params": {
       "headerTitle": "suction_abortion_title",
       "backTitle": "back_button",
@@ -4306,7 +4306,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "119",
     "titleKey": "abortion_faqs",
     "descriptionKey": "abortion_faqs_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4317,7 +4317,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -4393,7 +4393,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "120",
     "titleKey": "abortion_faqs_subheading_1",
     "descriptionKey": "abortion_faqs_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=1",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4404,7 +4404,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/abortion/medication-abortion",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -4481,7 +4481,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "121",
     "titleKey": "abortion_faqs_subheading_2",
     "descriptionKey": "abortion_faqs_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4569,7 +4569,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "122",
     "titleKey": "abortion_faqs_subheading_3",
     "descriptionKey": "abortion_faqs_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=2",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4580,7 +4580,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -4657,7 +4657,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "123",
     "titleKey": "abortion_faqs_subheading_4",
     "descriptionKey": "abortion_faqs_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=3",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4668,7 +4668,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "recursos",
           "internalRoute": {
-            "route": "/(tabs)/info/[categories]/menstruation/resources",
+            "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
             "params": {
               "headerTitle": "sexuality_resources",
               "backTitle": "back_button",
@@ -4745,7 +4745,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "124",
     "titleKey": "abortion_faqs_subheading_5",
     "descriptionKey": "abortion_faqs_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4833,7 +4833,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "125",
     "titleKey": "abortion_faqs_subheading_6",
     "descriptionKey": "abortion_faqs_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=5",
     "params": {
       "headerTitle": "abortion_faqs",
       "backTitle": "back_button",
@@ -4921,7 +4921,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "126",
     "titleKey": "getting_care_clinic_title",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/clinic-care",
     "params": {
       "headerTitle": "getting_care_clinic_title",
       "backTitle": "back_button",
@@ -4990,7 +4990,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "127",
     "titleKey": "getting_care_clinic_subheading_1",
     "descriptionKey": "getting_care_clinic_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/clinic-care",
     "params": {
       "headerTitle": "getting_care_clinic_title",
       "backTitle": "back_button",
@@ -5060,7 +5060,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "128",
     "titleKey": "getting_care_clinic_subheading_2",
     "descriptionKey": "getting_care_clinic_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/clinic-care",
     "params": {
       "headerTitle": "getting_care_clinic_title",
       "backTitle": "back_button",
@@ -5130,7 +5130,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "129",
     "titleKey": "getting_care_clinic_subheading_3",
     "descriptionKey": "getting_care_clinic_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/clinic-care?expandedItemId=2",
     "params": {
       "headerTitle": "getting_care_clinic_title",
       "backTitle": "back_button",
@@ -5200,7 +5200,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "130",
     "titleKey": "getting_care_clinic_subheading_4",
     "descriptionKey": "getting_care_clinic_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/abortion/clinic-care?expandedItemId=3",
     "params": {
       "headerTitle": "getting_care_clinic_title",
       "backTitle": "back_button",
@@ -5270,7 +5270,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "131",
     "titleKey": "getting_care_clinic_subheading_5",
     "descriptionKey": "getting_care_clinic_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/abortion/clinic-care?expandedItemId=4",
     "params": {
       "headerTitle": "getting_care_clinic_title",
       "backTitle": "back_button",
@@ -5340,7 +5340,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "132",
     "titleKey": "telehealth",
     "descriptionKey": "telehealth_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/telehealth",
     "params": {
       "headerTitle": "telehealth",
       "backTitle": "back_button",
@@ -5351,12 +5351,12 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "cardsTwo": false
     },
     "timestamp": 1751738698639
-  },
+  },  
   {
     "id": "133",
     "titleKey": "self_managed_abortion_title",
     "descriptionKey": "self_managed_abortion_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/self-managed-abortion",  
     "params": {
       "headerTitle": "self_managed_abortion_title",
       "backTitle": "back_button",
@@ -5390,7 +5390,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "134",
     "titleKey": "abortion_stories_title",
     "descriptionKey": "abortion_stories_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -5400,7 +5400,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "text": "internet",
           "url": "https://wetestify.org/"
-        },
+        },  
         {
           "text": "online",
           "url": "https://wetestify.org/"
@@ -5493,8 +5493,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "135",
     "titleKey": "abortion_story_1_title",
-    "descriptionKey": "abortion_story_1_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "descriptionKey": "abortion_story_1_content", 
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories?expandedItemId=0",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -5599,7 +5599,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "136",
     "titleKey": "abortion_story_3_title",
     "descriptionKey": "abortion_story_3_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories?expandedItemId=2",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -5704,7 +5704,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "137",
     "titleKey": "abortion_story_2_title",
     "descriptionKey": "abortion_story_2_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -5809,7 +5809,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "138",
     "titleKey": "abortion_story_4_title",
     "descriptionKey": "abortion_story_4_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -5914,7 +5914,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "139",
     "titleKey": "abortion_story_5_title",
     "descriptionKey": "abortion_story_5_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -6019,7 +6019,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "140",
     "titleKey": "abortion_story_6_title",
     "descriptionKey": "abortion_story_6_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-stories?expandedItemId=5",
     "params": {
       "headerTitle": "abortion_stories_title",
       "backTitle": "back_button",
@@ -6124,7 +6124,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "141",
     "titleKey": "payment_abortion",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/payment",
     "params": {
       "headerTitle": "payment_abortion",
       "backTitle": "back_button",
@@ -6189,7 +6189,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "142",
     "titleKey": "payment_subheading_1",
     "descriptionKey": "payment_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/payment",
     "params": {
       "headerTitle": "payment_abortion",
       "backTitle": "back_button",
@@ -6255,7 +6255,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "143",
     "titleKey": "payment_subheading_2",
     "descriptionKey": "payment_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/payment",
     "params": {
       "headerTitle": "payment_abortion",
       "backTitle": "back_button",
@@ -6321,7 +6321,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "144",
     "titleKey": "payment_subheading_3",
     "descriptionKey": "payment_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/payment?expandedItemId=2",
     "params": {
       "headerTitle": "payment_abortion",
       "backTitle": "back_button",
@@ -6387,7 +6387,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "145",
     "titleKey": "post_abortion_care",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/aftercare",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -6482,7 +6482,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "146",
     "titleKey": "post_abortion_subheading_1",
     "descriptionKey": "post_abortion_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/aftercare",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -6578,7 +6578,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "147",
     "titleKey": "post_abortion_subheading_2",
     "descriptionKey": "post_abortion_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/aftercare",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -6674,7 +6674,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "148",
     "titleKey": "post_abortion_subheading_3",
     "descriptionKey": "post_abortion_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+      "route": "/(tabs)/info/[categories]/abortion/aftercare?expandedItemId=2",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -6770,7 +6770,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "149",
     "titleKey": "post_abortion_subheading_4",
     "descriptionKey": "post_abortion_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/abortion/aftercare?expandedItemId=3",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -6866,7 +6866,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "150",
     "titleKey": "post_abortion_subheading_5",
     "descriptionKey": "post_abortion_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/abortion/aftercare?expandedItemId=4",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -6962,7 +6962,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "151",
     "titleKey": "post_abortion_subheading_6",
     "descriptionKey": "post_abortion_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/abortion/aftercare?expandedItemId=5",
     "params": {
       "headerTitle": "post_abortion_care",
       "backTitle": "back_button",
@@ -7058,7 +7058,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "152",
     "titleKey": "abortion_laws",
     "descriptionKey": "abortion_laws_content",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7147,7 +7147,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "153",
     "titleKey": "counseling requirements_dropdown",
     "descriptionKey": "counseling requirements_copy",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=0",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7237,7 +7237,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "154",
     "titleKey": "judicial bypass_dropdown",
     "descriptionKey": "judicial bypass_copy",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=1",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7327,7 +7327,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "155",
     "titleKey": "legal risk_dropdown",
     "descriptionKey": "Legal risk_copy",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=2",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7417,7 +7417,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "156",
     "titleKey": "Parental involvement laws_dropdown",
     "descriptionKey": "Parental involvement laws_copy",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=3",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7507,7 +7507,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "157",
     "titleKey": "waiting periods_dropdown",
     "descriptionKey": "waiting periods_copy",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=4",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7597,7 +7597,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "158",
     "titleKey": "shield laws_dropdown",
     "descriptionKey": "shield laws_copy",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=5",
     "params": {
       "headerTitle": "abortion_laws",
       "backTitle": "back_button",
@@ -7687,7 +7687,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "159",
     "titleKey": "resources_title",
     "descriptionKey": "resources_description",
-    "route": "/(tabs)/info/[categories]/menstruation/resources",
+    "route": "/(tabs)/info/[categories]/abortion/resources",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -7987,7 +7987,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "160",
     "titleKey": "resources_subheading_1",
     "descriptionKey": "resources_content_1",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/abortion/resources?expandedItemId=0",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -8288,7 +8288,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "161",
     "titleKey": "resources_subheading_2",
     "descriptionKey": "resources_content_2",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/abortion/resources?expandedItemId=1",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -8589,7 +8589,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "162",
     "titleKey": "resources_subheading_3",
     "descriptionKey": "resources_content_3",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/abortion/resources?expandedItemId=2",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -8890,7 +8890,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "163",
     "titleKey": "resources_subheading_4",
     "descriptionKey": "resources_content_4",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/abortion/resources?expandedItemId=3",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -9191,7 +9191,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "164",
     "titleKey": "resources_subheading_5",
     "descriptionKey": "resources_content_5",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/abortion/resources?expandedItemId=4",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -9492,7 +9492,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "165",
     "titleKey": "resources_subheading_6",
     "descriptionKey": "resources_content_6",
-    "route": "/(tabs)/info/[categories]/menstruation/resources?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/abortion/resources?expandedItemId=5",
     "params": {
       "headerTitle": "resources_title",
       "backTitle": "back_button",
@@ -10643,7 +10643,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "168",
     "titleKey": "iud",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10655,7 +10655,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "169",
     "titleKey": "what_is_it",
     "descriptionKey": "iud_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=0",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10668,7 +10668,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "170",
     "titleKey": "how_use_it",
     "descriptionKey": "iud_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=1",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10681,7 +10681,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "171",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "iud_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=2",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10694,7 +10694,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "172",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "iud_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=3",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10707,7 +10707,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "173",
     "titleKey": "how_where_get_it",
     "descriptionKey": "iud_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=4",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10720,7 +10720,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "174",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "iud_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=5",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10733,7 +10733,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "175",
     "titleKey": "more_information",
     "descriptionKey": "iud_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/1?expandedItemId=6",
     "params": {
       "methodId": 1,
       "backTitle": "back_button",
@@ -10746,7 +10746,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "176",
     "titleKey": "copper_uid",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10758,7 +10758,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "177",
     "titleKey": "what_is_it",
     "descriptionKey": "copper_uid_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=0",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10771,7 +10771,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "178",
     "titleKey": "how_use_it",
     "descriptionKey": "copper_uid_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=1",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10784,7 +10784,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "179",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "copper_uid_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=2",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10797,7 +10797,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "180",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "copper_uid_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=3",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10810,7 +10810,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "181",
     "titleKey": "how_where_get_it",
     "descriptionKey": "copper_uid_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=4",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10823,7 +10823,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "182",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "copper_uid_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=5",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10836,7 +10836,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "183",
     "titleKey": "more_information",
     "descriptionKey": "copper_uid_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/2?expandedItemId=6",
     "params": {
       "methodId": 2,
       "backTitle": "back_button",
@@ -10849,7 +10849,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "184",
     "titleKey": "implant",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10861,8 +10861,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "185",
     "titleKey": "what_is_it",
     "descriptionKey": "implant_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
-    "params": {
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=0",
+    "params": {   
       "methodId": 3,
       "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
@@ -10874,7 +10874,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "186",
     "titleKey": "how_use_it",
     "descriptionKey": "implant_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=1",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10887,7 +10887,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "187",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "implant_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=2",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10900,7 +10900,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "188",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "implant_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=3",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10913,7 +10913,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "189",
     "titleKey": "how_where_get_it",
     "descriptionKey": "implant_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=4",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10926,7 +10926,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "190",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "implant_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=5",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10939,7 +10939,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "191",
     "titleKey": "more_information",
     "descriptionKey": "implant_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/3?expandedItemId=6",
     "params": {
       "methodId": 3,
       "backTitle": "back_button",
@@ -10952,19 +10952,19 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "192",
     "titleKey": "shot",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
-    "timestamp": 1751738928855
+    "timestamp": 1751738928855  
   },
   {
     "id": "193",
     "titleKey": "what_is_it",
     "descriptionKey": "shot_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4?expandedItemId=0",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
@@ -10977,7 +10977,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "194",
     "titleKey": "how_use_it",
     "descriptionKey": "shot_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4?expandedItemId=1",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
@@ -10990,7 +10990,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "195",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "shot_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4?expandedItemId=2",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
@@ -11003,7 +11003,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "196",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "shot_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4?expandedItemId=3",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
@@ -11016,7 +11016,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "197",
     "titleKey": "how_where_get_it",
     "descriptionKey": "shot_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4?expandedItemId=4",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
@@ -11029,7 +11029,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "198",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "shot_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/4?expandedItemId=5",
     "params": {
       "methodId": 4,
       "backTitle": "back_button",
@@ -11040,9 +11040,9 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "200",
-    "titleKey": "patch",
+    "titleKey": "patch",    
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11054,7 +11054,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "201",
     "titleKey": "what_is_it",
     "descriptionKey": "patch_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=0",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11066,8 +11066,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "202",
     "titleKey": "how_use_it",
-    "descriptionKey": "patch_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "descriptionKey": "patch_content_2",    
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=1",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11080,7 +11080,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "203",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "patch_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=2",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11093,7 +11093,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "204",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "patch_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=3",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11106,7 +11106,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "205",
     "titleKey": "how_where_get_it",
     "descriptionKey": "patch_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=4",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11119,7 +11119,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "206",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "patch_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=5",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11132,7 +11132,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "207",
     "titleKey": "more_information",
     "descriptionKey": "patch_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/5?expandedItemId=6",
     "params": {
       "methodId": 5,
       "backTitle": "back_button",
@@ -11145,7 +11145,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "208",
     "titleKey": "pill",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11157,7 +11157,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "209",
     "titleKey": "what_is_it",
     "descriptionKey": "pill_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=0",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11170,7 +11170,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "210",
     "titleKey": "how_use_it",
     "descriptionKey": "pill_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=1",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11183,7 +11183,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "211",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "pill_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=2",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11196,7 +11196,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "212",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "pill_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=3",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11209,7 +11209,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "213",
     "titleKey": "how_where_get_it",
     "descriptionKey": "pill_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=4",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11222,7 +11222,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "214",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "pill_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=5",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11235,7 +11235,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "215",
     "titleKey": "more_information",
     "descriptionKey": "pill_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/6?expandedItemId=6",
     "params": {
       "methodId": 6,
       "backTitle": "back_button",
@@ -11248,9 +11248,9 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "216",
     "titleKey": "ring",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7",
     "params": {
-      "methodId": 7,
+      "methodId": 7,  
       "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
@@ -11258,9 +11258,9 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "217",
-    "titleKey": "what_is_it",
+    "titleKey": "what_is_it",   
     "descriptionKey": "ring_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=0",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11273,7 +11273,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "218",
     "titleKey": "how_use_it",
     "descriptionKey": "ring_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=1",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11286,7 +11286,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "219",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "ring_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=2",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11299,7 +11299,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "220",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "ring_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=3",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11312,7 +11312,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "221",
     "titleKey": "how_where_get_it",
     "descriptionKey": "ring_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=4",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11325,7 +11325,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "222",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "ring_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=5",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11338,7 +11338,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "223",
     "titleKey": "more_information",
     "descriptionKey": "ring_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/7?expandedItemId=6",
     "params": {
       "methodId": 7,
       "backTitle": "back_button",
@@ -11351,7 +11351,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "224",
     "titleKey": "other_barriers",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11363,7 +11363,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "225",
     "titleKey": "what_is_it",
     "descriptionKey": "other_barriers_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=0",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11376,7 +11376,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "226",
     "titleKey": "how_use_it",
     "descriptionKey": "other_barriers_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=1",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11389,7 +11389,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "227",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "other_barriers_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=2",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11402,7 +11402,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "228",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "other_barriers_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=3",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11415,7 +11415,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "229",
     "titleKey": "how_where_get_it",
     "descriptionKey": "other_barriers_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=4",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11428,7 +11428,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "230",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "other_barriers_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=5",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11441,7 +11441,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "231",
     "titleKey": "more_information",
     "descriptionKey": "other_barriers_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/8?expandedItemId=6",
     "params": {
       "methodId": 8,
       "backTitle": "back_button",
@@ -11454,7 +11454,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "232",
     "titleKey": "condom",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11466,7 +11466,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "233",
     "titleKey": "what_is_it",
     "descriptionKey": "condom_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=0",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11479,7 +11479,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "234",
     "titleKey": "how_use_it",
     "descriptionKey": "condom_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=1",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11492,7 +11492,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "235",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "condom_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=2",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11505,7 +11505,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "236",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "condom_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=3",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11518,7 +11518,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "237",
     "titleKey": "how_where_get_it",
     "descriptionKey": "condom_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=4",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11531,7 +11531,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "238",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "condom_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=5",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11544,7 +11544,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "239",
     "titleKey": "more_information",
     "descriptionKey": "condom_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/9?expandedItemId=6",
     "params": {
       "methodId": 9,
       "backTitle": "back_button",
@@ -11557,7 +11557,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "240",
     "titleKey": "pull_out",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11569,7 +11569,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "241",
     "titleKey": "what_is_it",
     "descriptionKey": "pull_out_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10?expandedItemId=0",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11582,7 +11582,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "242",
     "titleKey": "how_use_it",
     "descriptionKey": "pull_out_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10?expandedItemId=1",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11595,7 +11595,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "243",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "pull_out_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10?expandedItemId=2",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11608,7 +11608,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "244",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "pull_out_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10?expandedItemId=3",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11621,7 +11621,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "245",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "pull_out_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10?expandedItemId=4",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11634,7 +11634,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "246",
     "titleKey": "more_information",
     "descriptionKey": "pull_out_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/10?expandedItemId=5",
     "params": {
       "methodId": 10,
       "backTitle": "back_button",
@@ -11647,7 +11647,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "247",
     "titleKey": "tubes_tied",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11659,7 +11659,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "248",
     "titleKey": "what_is_it",
     "descriptionKey": "tubes_tied_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=0",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11668,11 +11668,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "expandedItemId": "0",
     "timestamp": 1751739524532
   },
-  {
+  { 
     "id": "249",
     "titleKey": "how_use_it",
     "descriptionKey": "tubes_tied_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=1",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11685,7 +11685,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "250",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "tubes_tied_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=2",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11698,7 +11698,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "251",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "tubes_tied_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=3",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11711,7 +11711,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "252",
     "titleKey": "how_where_get_it",
     "descriptionKey": "tubes_tied_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=4",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11724,7 +11724,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "253",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "tubes_tied_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=5",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11737,7 +11737,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "254",
     "titleKey": "more_information",
     "descriptionKey": "tubes_tied_content_7",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=6",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/11?expandedItemId=6",
     "params": {
       "methodId": 11,
       "backTitle": "back_button",
@@ -11750,7 +11750,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "255",
     "titleKey": "rhythm",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -11762,7 +11762,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "256",
     "titleKey": "what_is_it",
     "descriptionKey": "rhythm_content_1",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12?expandedItemId=0",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -11775,7 +11775,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "257",
     "titleKey": "how_use_it",
     "descriptionKey": "rhythm_content_2",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12?expandedItemId=1",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -11788,7 +11788,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "258",
     "titleKey": "pregnancy_prevention_effectiveness",
     "descriptionKey": "rhythm_content_3",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12?expandedItemId=2",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -11801,7 +11801,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "259",
     "titleKey": "positive_negative_effect",
     "descriptionKey": "rhythm_content_4",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=3",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12?expandedItemId=3",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -11814,7 +11814,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "260",
     "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "rhythm_content_5",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=4",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12?expandedItemId=4",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -11827,7 +11827,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "261",
     "titleKey": "more_information",
     "descriptionKey": "rhythm_content_6",
-    "route": "/(tabs)/info/[categories]/contraception/compare-methods/[method]?expandedItemId=5",
+    "route": "/(tabs)/info/[categories]/contraception/compare-methods/12?expandedItemId=5",
     "params": {
       "methodId": 12,
       "backTitle": "back_button",
@@ -12871,7 +12871,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "id": 6,
                 "title": "sexuality_resources",
                 "isExpandable": false,
-                "route": "/(tabs)/info/[categories]/menstruation/resources",
+                "route": "/(tabs)/info/[categories]/sexuality/resources",
                 "routeParams": {
                   "headerTitle": "sexuality_resources",
                   "backTitle": "back_button",
@@ -16287,7 +16287,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "339",
     "titleKey": "preparing_for_clinic",
     "descriptionKey": "",
-    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic",
+    "route": "/(tabs)/info/[categories]/contraception/preparing-for-clinic",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16322,7 +16322,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "340",
     "titleKey": "prepare_clinic_heading_1",
     "descriptionKey": "prepare_clinic_content_1",
-    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic?expandedItemId=0",
+    "route": "/(tabs)/info/[categories]/contraception/preparing-for-clinic?expandedItemId=0",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16358,7 +16358,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "341",
     "titleKey": "prepare_clinic_heading_2",
     "descriptionKey": "prepare_clinic_content_2",
-    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic?expandedItemId=1",
+    "route": "/(tabs)/info/[categories]/contraception/preparing-for-clinic?expandedItemId=1",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",
@@ -16394,7 +16394,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "id": "342",
     "titleKey": "prepare_clinic_heading_3",
     "descriptionKey": "prepare_clinic_content_3",
-    "route": "/(tabs)/info/[categories]/pregnancy/preparing-for-clinic?expandedItemId=2",
+    "route": "/(tabs)/info/[categories]/contraception/preparing-for-clinic?expandedItemId=2",
     "params": {
       "headerTitle": "preparing_for_clinic",
       "backTitle": "back_button",

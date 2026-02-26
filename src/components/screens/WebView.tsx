@@ -23,7 +23,8 @@ const WebViewPage = () => {
 
   const { url, query } = useLocalSearchParams();
   const queryAddress = String(query ?? '').replace(/[\s,]/g, '%');
-  const googleMapsUrl = url +"&query="+ queryAddress;
+  const webviewUrl = query ? url +"&query="+ queryAddress : url;
+
 
   const isPdfUrl = false;
   //TODO: comeback to pdf logic
@@ -35,7 +36,7 @@ const WebViewPage = () => {
       const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
       return googleDocsUrl;
     }
-    return googleMapsUrl;
+    return webviewUrl;
   };
 
   const handleGoBack = () => {
