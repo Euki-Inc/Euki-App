@@ -22,8 +22,11 @@ const WebViewPage = () => {
   const [webViewKey, setWebViewKey] = useState(0);
 
   const { url, query } = useLocalSearchParams();
-  const queryAddress = String(query ?? '').replace(/[\s,]/g, '%');
-  const webviewUrl = query ? url +"&query="+ queryAddress : url;
+  const urlStr = Array.isArray(url) ? url[0] : (url ?? '');
+  const queryStr = Array.isArray(query) ? query[0] : (query ?? '');
+  const httpsUrl = urlStr.startsWith('http://') ? urlStr.replace('http://', 'https://') : urlStr;
+  const queryAddress = queryStr.replace(/[\s,]/g, '%');
+  const webviewUrl = queryStr ? urlStr + '&query=' + queryAddress : httpsUrl;
 
 
   const isPdfUrl = false;
@@ -33,9 +36,11 @@ const WebViewPage = () => {
   const getURL = () => {
     if (Platform.OS === 'android' && isPdfUrl) {
       // Usar Google Docs Viewer para mostrar PDFs inline en Android
-      const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+      const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(httpsUrl)}&embedded=true`;
       return googleDocsUrl;
     }
+
+    console.log('webviewUrl', webviewUrl);
     return webviewUrl;
   };
 
@@ -100,7 +105,7 @@ const WebViewPage = () => {
             </Text>
             <Text style={styles.errorSubtext}>
               {isForbiddenError ? (
-                `Este sitio web (${url}) ha bloqueado el acceso desde la aplicación.\n\n` +
+                `Este sitio web (${httpsUrl}) ha bloqueado el acceso desde la aplicación.\n\n` +
                 'Esto es común en sitios que:\n' +
                 '• Detectan aplicaciones móviles\n' +
                 '• Tienen protección anti-bot\n' +
@@ -119,7 +124,7 @@ const WebViewPage = () => {
               <Text style={styles.retryButtonText}>Reintentar</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.openExternalButton} onPress={() => {
-              Linking.openURL(url + queryAddress as string);
+              Linking.openURL(webviewUrl);
             }}>
               <Text style={styles.openExternalButtonText}>Abrir en navegador</Text>
             </TouchableOpacity>

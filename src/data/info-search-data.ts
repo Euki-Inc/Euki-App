@@ -2945,7 +2945,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               {
                 "text": "recursos",
                 "internalRoute": {
-                  "route": "/(tabs)/info/[categories]/sexuality/resources",
+                  "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
                   "params": {
                     "headerTitle": "sexuality_resources",
                     "backTitle": "back_button",

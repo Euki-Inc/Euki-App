@@ -637,7 +637,7 @@ export const INTERNAL_LINKS: InternalLink[] = [
     },
     {
         text: 'Si tienes otras preguntas, visita la sección de recursos',
-        path: '/(tabs)/info/[categories]/sexuality/resources',
+        path: '/(tabs)/info/[categories]/abortion/resources',
         isPhrase: true,
         params: {
             backTitle: 'back_button',

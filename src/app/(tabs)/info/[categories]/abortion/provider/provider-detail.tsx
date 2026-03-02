@@ -171,9 +171,11 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           return;
         }
         if (stateName) {
+          const stateNameStr = Array.isArray(stateName) ? stateName[0] ?? '' : (stateName ?? '');
           const userLocation = await getByKey('userLocation');
-          const stateMatched = state === userLocation.state_name.toLowerCase()
-          setStateNameText(stateName as string);
+          const statesArray = stateNameStr.split(',');
+          
+          setStateNameText(statesArray[0]);
           return;
         }
       }
