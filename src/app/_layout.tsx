@@ -12,9 +12,9 @@ import {
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
+import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
-import { SQLiteProvider } from 'expo-sqlite';
 
 export const unstable_settings = {
     anchor: '(tabs)',
@@ -24,6 +24,10 @@ const queryClient = new QueryClient();
 
 export default function RootLayout() {
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
+    // const docPath = Paths.document.uri;
+    // const dbPath = `${docPath}calendar.db`;
+    // const file = new File(docPath + 'calendar.db');
+    // console.log("FILE INFO", file.info());
     // const [currentScreen, setCurrentScreen] = useState<string>('');
 
     useEffect(() => {
@@ -40,6 +44,10 @@ export default function RootLayout() {
 
 
     useEffect(() => {
+        (async () => {
+            await findEukiDataFile()
+        })();
+
         const loadInitialData = async () => { 
             try {
                 console.log('loading initial data');
@@ -52,14 +60,6 @@ export default function RootLayout() {
 
                 // ✅ Only load missing data (getWaitingPeriods)
                 const loadPromises: Promise<void>[] = [];
-                console.log(
-                    'waitingPeriods ',
-                    waitingPeriods,
-                    'policyMinors ',
-                    policyMinors,
-                    'gestationalLimits ',
-                    gestationalLimits
-                );
                 if (waitingPeriods === undefined || waitingPeriods === null) {
                     loadPromises.push(
                         getWaitingPeriods().then((data) => saveWithKey('waitingPeriods', data))
@@ -99,7 +99,8 @@ export default function RootLayout() {
     return (
         
         <SafeAreaProvider>
-            <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/assets/zipcode.db')}}>
+            {/* <SQLiteProvider databaseName='calendar.db' directory={docPath}> */}
+            {/* <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/assets/zipcode.db')}}> */}
                 <QueryClientProvider client={queryClient}>
                     <Stack>
                         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -108,7 +109,7 @@ export default function RootLayout() {
                         backgroundColor={Colors.Gray1}
                     />
                 </QueryClientProvider>
-            </SQLiteProvider>
+            {/* </SQLiteProvider> */}
         </SafeAreaProvider>
     );
 }
