@@ -2,6 +2,7 @@ import { Directory, Paths } from 'expo-file-system';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect } from 'react';
 import { Calendar } from 'react-native-calendars';
+import { Button } from '../design-system/Button';
 
 export const CalendarComponent = () => {    
 
@@ -84,19 +85,27 @@ useEffect(() => {
 }, [db]);
 
 return (
-<Calendar
-  markingType={'multi-dot'}
-  markedDates={{
-    '2026-02-25': {dots: [vacation, massage, workout, workout, workout, workout, workout, workout], selected: true, selectedColor: 'red'},
-    '2026-02-25': {dots: [massage, workout], disabled: true},
-    '2026-02-25': {dots: [massage, workout], disabled: true},
+  <>
+  <Calendar
+    markingType={'multi-dot'}
+    markedDates={{
+      '2026-02-25': {dots: [vacation, massage, workout, workout, workout, workout, workout, workout], selected: true, selectedColor: 'red'},
+      '2026-02-25': {dots: [massage, workout], disabled: true},
+      '2026-02-25': {dots: [massage, workout], disabled: true},
 
-    '2026-02-25': {dots: [massage, workout], disabled: true},
+      '2026-02-25': {dots: [massage, workout], disabled: true},
 
-    '2026-03-01': {dots: [massage, workout], disabled: true}
+      '2026-03-01': {dots: [massage, workout], disabled: true}
 
-  }}
-/>)
+    }}
+  />
+<Button
+  label="Track now"
+  // variant="secondary"
+  onPress={() => {}}
+  disabled={true}
+/>
+</>)
 }
 const decodeBlob = (blob: any) => {
   if (!blob) return null;
