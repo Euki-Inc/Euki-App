@@ -6,12 +6,16 @@ import React from 'react';
 
 export default function TabLayout() {
     return (
-        <Tabs tabBar={(props) => <NavBar {...props} screenOptions={{ headerShown: false }}/>}>
-            <Tabs.Screen name="index" options={{ title: 'Cycle' }} />
+        <Tabs
+            initialRouteName="index"
+            tabBar={(props) => <NavBar {...props} />}
+            screenOptions={{ headerShown: false }}
+        >
+            <Tabs.Screen name="index" options={{ title: 'Home' }} />
             <Tabs.Screen name="calendar" options={{ title: 'Calendar' }} />
-            <Tabs.Screen name="track" options={{ title: 'Track' }} />
+            <Tabs.Screen name="insights" options={{ title: 'Insights' }} />
             <Tabs.Screen name="info" options={{ title: 'Info', headerShown: false }} />
-            <Tabs.Screen name="privacy" options={{ title: 'Privacy' }} />
+            <Tabs.Screen name="more" options={{ title: 'More' }} />
         </Tabs>
     );
 }

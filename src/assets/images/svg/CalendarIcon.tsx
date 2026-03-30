@@ -1,23 +1,25 @@
-import { Path, Rect, Svg } from 'react-native-svg';
+import { lightColors } from '@/src/theme/colors';
+import { Line, Rect, Svg } from 'react-native-svg';
 
 export const CalendarIcon = ({ isActive }: { isActive: boolean }) => {
+    const color = isActive ? lightColors.secondary : lightColors.black;
     return (
-        <Svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <Rect x="6" y="3" width="2" height="4" rx="1" fill={isActive ? '#018464' : '#39CD8E'} />
+        <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
             <Rect
-                x="16"
-                y="3"
-                width="2"
-                height="4"
-                rx="1"
-                fill={isActive ? '#018464' : '#39CD8E'}
+                x={4}
+                y={4.66663}
+                width={16}
+                height={15}
+                rx={0.5}
+                stroke={color}
+                strokeWidth={2}
+                fill="none"
             />
-            <Path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M4 5C3.44772 5 3 5.44772 3 6V19C3 19.5523 3.44772 20 4 20H20C20.5523 20 21 19.5523 21 19V6C21 5.44772 20.5523 5 20 5H4ZM5.99997 18C5.44769 18 4.99997 17.5523 4.99997 17V14V11C4.99997 10.4477 5.44769 10 5.99997 10H18C18.5523 10 19 10.4477 19 11V14V17C19 17.5523 18.5523 18 18 18H5.99997Z"
-                fill={isActive ? '#018464' : '#39CD8E'}
-            />
+            <Rect x={3} y={5} width={18} height={4} fill={color} />
+            <Line x1={7} y1={3} x2={7} y2={4} stroke={color} strokeWidth={2} strokeLinecap="round" />
+            <Line x1={17} y1={3} x2={17} y2={4} stroke={color} strokeWidth={2} strokeLinecap="round" />
+            <Rect x={16} y={12} width={2} height={2} rx={0.5} fill={color} />
+            <Rect x={13} y={12} width={2} height={2} rx={0.5} fill={color} />
         </Svg>
     );
 };

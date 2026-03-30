@@ -773,7 +773,7 @@ export default function InfoScreen() {
     };
 
     return (
-        <>
+        <>     
             <View style={styles.mainContainer}>
                 <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
                     <View style={styles.logo}></View>

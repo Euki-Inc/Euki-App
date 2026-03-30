@@ -1,11 +1,15 @@
 import { Stack } from 'expo-router';
+import { SQLiteProvider } from 'expo-sqlite';
 import React from 'react';
 
 export default function InfoLayout() {
     return (
+        <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/assets/zipcode.db')}}>
         <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" options={{ title: 'Info' }} />
             <Stack.Screen name="info-search" options={{ title: 'Info Search' }} />
         </Stack>
+        </SQLiteProvider>
     );
 }
+
