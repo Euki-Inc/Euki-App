@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
-export default function TrackScreen() {
+export default function MoreScreen() {
     return (
         <View>
-            <Text>TrackScreen</Text>
+            <Text>MoreScreen</Text>
         </View>
     );
 }

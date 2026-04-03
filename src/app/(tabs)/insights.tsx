@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
-export default function PrivacyScreen() {
+export default function InsightsScreen() {
     return (
         <View>
-            <Text>PrivacyScreen</Text>
+            <Text>InsightsScreen</Text>
         </View>
     );
 }

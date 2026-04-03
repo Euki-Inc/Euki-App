@@ -31,9 +31,9 @@ const NavIcon = ({ isActive, routeName }: { isActive: boolean; routeName: TabRou
     const icons: Record<TabRouteName, React.ReactElement> = {
         index: <CycleIcon isActive={isActive} />,
         calendar: <CalendarIcon isActive={isActive} />,
-        track: <InsightsTabIcon isActive={isActive} />,
+        insights: <InsightsTabIcon isActive={isActive} />,
         info: <InfoIcon isActive={isActive} />,
-        privacy: <MoreTabIcon isActive={isActive} />,
+        more: <MoreTabIcon isActive={isActive} />,
     };
     return icons[routeName];
 };

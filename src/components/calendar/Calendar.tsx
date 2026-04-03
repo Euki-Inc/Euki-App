@@ -1,14 +1,19 @@
 import { Directory, Paths } from 'expo-file-system';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
 import { Calendar } from 'react-native-calendars';
+import ExpandableAccordion from '../accordion/ExpandableAccordion';
 import { Button } from '../design-system/Button';
+import OverlayV2 from '../Overlay/OverlayV2';
 
 export const CalendarComponent = () => {    
 
 const vacation = {key: 'vacation', color: 'red', selectedDotColor: 'blue'};
 const massage = {key: 'massage', color: 'blue', selectedDotColor: 'blue'};
 const workout = {key: 'workout', color: 'green'};
+
+const [overlayVisible, setOverlayVisible] = useState(false);
 
 const db = useSQLiteContext();
 const coreDataEpoch = 978307200;
@@ -102,9 +107,20 @@ return (
 <Button
   label="Track now"
   // variant="secondary"
-  onPress={() => {}}
-  disabled={true}
+  onPress={() => {setOverlayVisible(!overlayVisible); console.log('overlayVisible', overlayVisible)}}
+  disabled={false}
 />
+<OverlayV2 visible={overlayVisible} onClose={() => setOverlayVisible(false)}>
+  <View>
+    <ExpandableAccordion title="Bleeding" ><Text>Bleeding</Text></ExpandableAccordion>
+    <ExpandableAccordion title="Emotions" ><Text>Emotions</Text></ExpandableAccordion>
+    <ExpandableAccordion title="Body" ><Text>Body</Text></ExpandableAccordion>
+    <ExpandableAccordion title="Sexual Activity" ><Text>Sexual Activity</Text></ExpandableAccordion>
+    <ExpandableAccordion title="Contraception" ><Text>Contraception</Text></ExpandableAccordion>
+    <ExpandableAccordion title="Tests" ><Text>Tests</Text></ExpandableAccordion>
+    <ExpandableAccordion title="Notes" ><Text>Notes</Text></ExpandableAccordion>
+    </View>
+</OverlayV2>
 </>)
 }
 const decodeBlob = (blob: any) => {
