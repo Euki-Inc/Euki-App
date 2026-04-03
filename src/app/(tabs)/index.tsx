@@ -1,10 +1,11 @@
+import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
 
 export default function CycleScreen() {
     return (
-        <View>
-            <Text>CycleScreen</Text>
-        </View>
+        <HeaderLayout title="Home"  reminderButton={true} appointmentButton={true}>
+            <Text>Home Screen</Text>
+        </HeaderLayout>
     );
 }
