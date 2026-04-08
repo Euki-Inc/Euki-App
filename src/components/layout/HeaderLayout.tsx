@@ -5,7 +5,7 @@ import { ReminderIcon } from '@/src/components/icons/ReminderIcon';
 import Colors from '@/src/components/styles/colors';
 import { router } from 'expo-router';
 import React, { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export type HeaderLayoutProps = {
@@ -17,10 +17,6 @@ export type HeaderLayoutProps = {
     onBackPress?: () => void;
     onReminderPress?: () => void;
     onAppointmentPress?: () => void;
-    style?: ViewStyle;
-    innerStyle?: ViewStyle;
-    headerBarStyle?: ViewStyle;
-    contentStyle?: ViewStyle;
 };
 
 /**
@@ -36,10 +32,6 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
     onBackPress,
     onReminderPress,
     onAppointmentPress,
-    headerBarStyle,
-    innerStyle,
-    contentStyle,
-    style,
 }) => {
     const insets = useSafeAreaInsets();
 
@@ -48,9 +40,9 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
     const handleBack = onBackPress ?? (() => router.back());
 
     return (
-        <View style={[styles.root, { paddingTop: insets.top }, style]}>
-            <View style={[styles.inner, innerStyle]}>
-                <View style={[styles.headerBar, headerBarStyle]}>
+        <View style={[styles.root, { paddingTop: insets.top }]}>
+            <View style={styles.inner}>
+                <View style={[styles.headerBar]}>
                     <View style={styles.leftAnchor}>
                         {backButton ? (
                             <Pressable onPress={handleBack} hitSlop={8} accessibilityRole="button">
@@ -100,7 +92,7 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
                     </View>
                 </View>
 
-                <View style={[styles.content, contentStyle]}>{children}</View>
+                <View style={styles.content}>{children}</View>
             </View>
         </View>
     );
@@ -122,6 +114,7 @@ const styles = StyleSheet.create({
         minHeight: HEADER_MIN_HEIGHT,
         justifyContent: 'center',
         alignSelf: 'stretch',
+        paddingVertical: 16,
     },
     leftAnchor: {
         position: 'absolute',
@@ -139,6 +132,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 120,
+        // paddingVertical: 16,
     },
     title: {
         textAlign: 'center',
