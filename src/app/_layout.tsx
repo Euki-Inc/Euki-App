@@ -24,11 +24,6 @@ const queryClient = new QueryClient();
 
 export default function RootLayout() {
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
-    // const docPath = Paths.document.uri;
-    // const dbPath = `${docPath}calendar.db`;
-    // const file = new File(docPath + 'calendar.db');
-    // console.log("FILE INFO", file.info());
-    // const [currentScreen, setCurrentScreen] = useState<string>('');
 
     useEffect(() => {
         (async () => {
@@ -43,6 +38,7 @@ export default function RootLayout() {
     }, [dataStorage, removeStorage]);                                                                        
 
 
+    // When app is launched, check if data from older version is still in the sandbox and import
     useEffect(() => {
         (async () => {
             await findEukiDataFile()

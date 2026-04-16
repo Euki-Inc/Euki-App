@@ -7,6 +7,11 @@ import Svg, {
   SvgProps,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
@@ -30,14 +35,11 @@ const LABEL_D =
 
 export type PMSIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const PMSIcon: React.FC<PMSIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const PMSIcon: React.FC<PMSIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -57,6 +59,12 @@ export const PMSIcon: React.FC<PMSIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path d={FACE_D} fill="#A16749" />
       <Path
         d={HAIR_D}
@@ -108,6 +116,12 @@ export const PMSIcon: React.FC<PMSIconProps> = ({
           <Stop offset="1" stopColor="#FF635E" stopOpacity={0} />
         </LinearGradient>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

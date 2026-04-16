@@ -75,6 +75,10 @@ export function SwipableTiles({
   const { width: windowWidth } = useWindowDimensions();
   const sidePad = Math.max(0, (windowWidth - CARD_WIDTH) / 2);
 
+  const listRef = useRef<FlatList<SwipableTileData>>(null);
+  /** After tiles load, scroll once so the latest date (last tile) is centered */
+  const initialScrollToEndDoneRef = useRef(false);
+
   const [centeredIndex, setCenteredIndex] = useState(0);
   const onCenteredIndexChangeRef = useRef(onCenteredIndexChange);
   useEffect(() => {
@@ -82,7 +86,30 @@ export function SwipableTiles({
   }, [onCenteredIndexChange]);
 
   useEffect(() => {
-    setCenteredIndex(i => Math.min(i, Math.max(0, tiles.length - 1)));
+    if (tiles.length === 0) {
+      initialScrollToEndDoneRef.current = false;
+      setCenteredIndex(0);
+      return;
+    }
+    setCenteredIndex(i => Math.min(i, tiles.length - 1));
+  }, [tiles.length]);
+
+  useEffect(() => {
+    initialScrollToEndDoneRef.current = false;
+  }, [listKey]);
+
+  const handleContentSizeChange = useCallback(() => {
+    if (tiles.length === 0 || initialScrollToEndDoneRef.current) {
+      return;
+    }
+    initialScrollToEndDoneRef.current = true;
+    const last = tiles.length - 1;
+    const offset = last * TILE_STRIDE;
+    setCenteredIndex(last);
+    onCenteredIndexChangeRef.current?.(last);
+    requestAnimationFrame(() => {
+      listRef.current?.scrollToOffset({ offset, animated: false });
+    });
   }, [tiles.length]);
 
   const syncIndexFromOffset = useCallback(
@@ -142,6 +169,7 @@ export function SwipableTiles({
   return (
     <View style={[styles.viewport, { height: CARD_HEIGHT }]}>
       <FlatList
+        ref={listRef}
         key={listKey}
         data={tiles}
         keyExtractor={item => item.id}
@@ -154,6 +182,7 @@ export function SwipableTiles({
         bounces={tiles.length > 1}
         getItemLayout={getItemLayout}
         contentContainerStyle={contentContainerStyle}
+        onContentSizeChange={handleContentSizeChange}
         onScroll={handleScroll}
         onMomentumScrollEnd={handleMomentumEnd}
         scrollEventThrottle={16}
@@ -166,6 +195,7 @@ export function SwipableTiles({
 const styles = StyleSheet.create({
   viewport: {
     width: '100%',
+    marginTop: 16,
     overflow: 'hidden',
   },
   listContent: {

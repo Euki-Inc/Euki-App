@@ -3,19 +3,21 @@ import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { SPERMICIDE_LABEL_PATH } from './SpermicideLabelPath';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
 export type SpermicideIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const SpermicideIcon: React.FC<SpermicideIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const SpermicideIcon: React.FC<SpermicideIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =
@@ -34,6 +36,12 @@ export const SpermicideIcon: React.FC<SpermicideIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.4104 79.708C40.1029 78.1933 32.0822 74.3944 25.8592 67.2475C24.5724 65.772 24.0173 64.1937 23.0252 62.5908C22.1853 61.2281 21.0949 60.0369 20.2059 58.7232C17.0232 54.0125 14.3022 47.4 13.9387 41.6452C13.4623 34.0964 17.2 26.6015 20.702 20.1212C21.6057 18.4497 22.1804 17.7438 23.2953 16.2929C25.9034 12.8959 28.8062 6.06274 33.2708 4.59219C35.1225 3.97946 35.8298 3.64614 37.5636 2.85694C46.5125 -1.20669 58.3397 0.0481857 67.5834 2.4893C74.2779 4.25887 77.942 7.78329 82.7357 12.3665C85.1866 14.7145 86.8615 16.7439 88.4479 19.7683C93.782 29.9445 95.4224 40.8756 92.3772 52.0763C88.1434 67.6446 71.1934 78.86 55.5401 80.0168C53.4913 80.4907 51.4663 80.0431 49.4104 79.708Z"
         fill="#5ED4FF"
@@ -71,6 +79,12 @@ export const SpermicideIcon: React.FC<SpermicideIconProps> = ({
         fill="white"
       />
       <Path d={SPERMICIDE_LABEL_PATH} fill="#45359D" />
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

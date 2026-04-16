@@ -26,6 +26,7 @@ export const fontFamily = {
   export const fontWeight = {
     regular: '400',
     medium: '500',
+  mediumPlus: '510',
     semibold: '600',
     bold: '700',
   };

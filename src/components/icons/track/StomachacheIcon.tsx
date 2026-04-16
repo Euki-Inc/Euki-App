@@ -10,6 +10,11 @@ import Svg, {
   SvgProps,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 114;
 
@@ -17,14 +22,11 @@ const FILTER0_ID = 'stomachacheIcon_filter0';
 
 export type StomachacheIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const StomachacheIcon: React.FC<StomachacheIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const StomachacheIcon: React.FC<StomachacheIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -44,6 +46,12 @@ export const StomachacheIcon: React.FC<StomachacheIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.5132 79.6855C40.2057 78.1708 32.185 74.3719 25.962 67.225C24.6751 65.7495 24.1201 64.1711 23.128 62.5682C22.2881 61.2055 21.1977 60.0144 20.3087 58.7007C17.126 53.99 14.4049 47.3775 14.0415 41.6227C13.5651 34.0739 17.3028 26.579 20.8048 20.0987C21.7085 18.4272 22.2832 17.7214 23.3981 16.2704C26.0062 12.8734 28.9089 6.04028 33.3736 4.56973C35.2253 3.957 35.9325 3.62367 37.6663 2.83448C46.6153 -1.22914 58.4425 0.0257249 67.6861 2.46684C74.3807 4.2364 78.0447 7.76082 82.8385 12.344C85.2894 14.692 86.9642 16.7214 88.5507 19.7458C93.8847 29.922 95.5252 40.8531 92.48 52.0538C88.2461 67.622 71.2962 78.8374 55.6428 79.9943C53.5941 80.4681 51.5691 80.0206 49.5132 79.6855Z"
         fill="#A16749"
@@ -142,6 +150,12 @@ export const StomachacheIcon: React.FC<StomachacheIconProps> = ({
           />
         </Filter>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

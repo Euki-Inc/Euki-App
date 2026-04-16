@@ -10,6 +10,11 @@ import Svg, {
   SvgProps,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
@@ -18,14 +23,11 @@ const FILTER1_ID = 'analSexIcon_filter1';
 
 export type AnalSexIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const AnalSexIcon: React.FC<AnalSexIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const AnalSexIcon: React.FC<AnalSexIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -45,6 +47,12 @@ export const AnalSexIcon: React.FC<AnalSexIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.7131 79.4853C40.4056 77.9706 32.3849 74.1717 26.1619 67.0248C24.8751 65.5494 24.3201 63.971 23.3279 62.3681C22.488 61.0054 21.3977 59.8142 20.5087 58.5005C17.3259 53.7899 14.6049 47.1773 14.2414 41.4225C13.765 33.8737 17.5027 26.3788 21.0047 19.8986C21.9085 18.227 22.4831 17.5212 23.5981 16.0702C26.2061 12.6733 29.1089 5.84009 33.5736 4.36953C35.4252 3.7568 36.1325 3.42348 37.8663 2.63428C46.8153 -1.42934 58.6425 -0.174471 67.8861 2.26665C74.5806 4.03621 78.2447 7.56063 83.0385 12.1439C85.4894 14.4918 87.1642 16.5212 88.7507 19.5456C94.0847 29.7218 95.7252 40.6529 92.68 51.8536C88.4461 67.4219 71.4961 78.6373 55.8428 79.7941C53.794 80.268 51.7691 79.8205 49.7131 79.4853Z"
         fill="#777777"
@@ -171,6 +179,12 @@ export const AnalSexIcon: React.FC<AnalSexIconProps> = ({
           />
         </Filter>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

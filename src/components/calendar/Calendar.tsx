@@ -228,3 +228,4 @@ const bleedingLabel = (v: any) => ({ '-1': 'none', '0': 'spotting', '1': 'light'
 const pillLabel = (v: any) => ({ '-1': 'not tracked', '0': 'not taken', '1': 'taken' }[String(v)] ?? v);
 const testLabel = (v: any) => ({ '-1': 'not tracked', '0': 'negative', '1': 'positive' }[String(v)] ?? v);
 const iudLabel = (v: any) => ({ '-1': 'not tracked', '0': 'no', '1': 'yes' }[String(v)] ?? v);
+

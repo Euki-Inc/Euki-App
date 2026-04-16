@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     },
     inner: {
         flex: 1,
-        paddingHorizontal: 16,
+        // paddingHorizontal: 16,
         gap: 10,
     },
     headerBar: {
@@ -153,6 +153,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 12,
+        paddingRight: 16,
     },
     content: {
         flex: 1,

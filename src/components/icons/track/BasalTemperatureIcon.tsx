@@ -11,6 +11,11 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
@@ -28,14 +33,11 @@ const THERMOMETER_OUTLINE_D =
 
 export type BasalTemperatureIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -55,6 +57,12 @@ export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path d={FACE_D} fill="#A16749" />
       <G filter={`url(#${FILTER0_ID})`}>
         <Path d={MERCURY_D} fill="#FF544F" fillOpacity={0.8} />
@@ -139,6 +147,12 @@ export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({
           />
         </Filter>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

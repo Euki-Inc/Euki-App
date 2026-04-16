@@ -10,6 +10,11 @@ import Svg, {
   SvgProps,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
@@ -18,14 +23,11 @@ const FILTER1_ID = 'energeticIcon_filter1';
 
 export type EnergeticIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const EnergeticIcon: React.FC<EnergeticIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const EnergeticIcon: React.FC<EnergeticIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -45,6 +47,12 @@ export const EnergeticIcon: React.FC<EnergeticIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.5129 79.4853C40.2054 77.9707 32.1848 74.1717 25.9617 67.0248C24.6749 65.5494 24.1199 63.971 23.1277 62.3681C22.2878 61.0054 21.1975 59.8142 20.3085 58.5005C17.1257 53.7899 14.4047 47.1773 14.0412 41.4225C13.5648 33.8737 17.3026 26.3788 20.8045 19.8986C21.7083 18.227 22.2829 17.5212 23.3979 16.0702C26.0059 12.6733 28.9087 5.84009 33.3734 4.36953C35.225 3.7568 35.9323 3.42348 37.6661 2.63428C46.6151 -1.42934 58.4423 -0.174471 67.6859 2.26665C74.3805 4.03621 78.0445 7.56063 82.8383 12.1439C85.2892 14.4918 86.964 16.5212 88.5505 19.5456C93.8845 29.7218 95.525 40.653 92.4798 51.8537C88.246 67.4219 71.296 78.6373 55.6426 79.7941C53.5939 80.268 51.5689 79.8205 49.5129 79.4853Z"
         fill="#FFBF38"
@@ -171,6 +179,12 @@ export const EnergeticIcon: React.FC<EnergeticIconProps> = ({
           <FeGaussianBlur stdDeviation={0.8} result="energeticIcon_blur1" />
         </Filter>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

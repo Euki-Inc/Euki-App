@@ -3,19 +3,21 @@ import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { PILL_MISSED_LABEL_PATH } from './PillMissedLabelPath';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
 export type PillMissedIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const PillMissedIcon: React.FC<PillMissedIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const PillMissedIcon: React.FC<PillMissedIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -35,6 +37,12 @@ export const PillMissedIcon: React.FC<PillMissedIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.5127 79.4853C40.2052 77.9707 32.1845 74.1717 25.9615 67.0248C24.6746 65.5494 24.1196 63.971 23.1275 62.3681C22.2876 61.0054 21.1972 59.8142 20.3082 58.5005C17.1255 53.7899 14.4045 47.1773 14.041 41.4225C13.5646 33.8737 17.3023 26.3788 20.8043 19.8986C21.708 18.227 22.2827 17.5212 23.3976 16.0702C26.0057 12.6733 28.9085 5.84009 33.3731 4.36953C35.2248 3.7568 35.9321 3.42348 37.6659 2.63428C46.6148 -1.42934 58.442 -0.174471 67.6857 2.26665C74.3802 4.03621 78.0443 7.56063 82.838 12.1439C85.2889 14.4918 86.9638 16.5212 88.5502 19.5456C93.8843 29.7218 95.5247 40.653 92.4795 51.8537C88.2457 67.4219 71.2957 78.6373 55.6424 79.7941C53.5936 80.268 51.5686 79.8205 49.5127 79.4853Z"
         fill="#5ED4FF"
@@ -88,6 +96,12 @@ export const PillMissedIcon: React.FC<PillMissedIconProps> = ({
         strokeLinecap="round"
       />
       <Path d={PILL_MISSED_LABEL_PATH} fill="#45359D" />
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

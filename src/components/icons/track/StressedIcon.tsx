@@ -10,6 +10,11 @@ import Svg, {
   SvgProps,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
@@ -17,14 +22,11 @@ const FILTER0_ID = 'stressedIcon_filter0';
 
 export type StressedIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const StressedIcon: React.FC<StressedIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const StressedIcon: React.FC<StressedIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -44,6 +46,12 @@ export const StressedIcon: React.FC<StressedIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.5132 79.4856C40.2057 77.9709 32.185 74.172 25.962 67.0251C24.6751 65.5496 24.1201 63.9712 23.128 62.3683C22.2881 61.0056 21.1977 59.8145 20.3087 58.5008C17.126 53.7901 14.4049 47.1775 14.0415 41.4228C13.5651 33.874 17.3028 26.379 20.8048 19.8988C21.7085 18.2273 22.2832 17.5214 23.3981 16.0705C26.0062 12.6735 28.9089 5.84033 33.3736 4.36978C35.2253 3.75705 35.9326 3.42372 37.6664 2.63453C46.6153 -1.4291 58.4425 -0.174226 67.6862 2.26689C74.3807 4.03645 78.0448 7.56088 82.8385 12.1441C85.2894 14.4921 86.9643 16.5214 88.5507 19.5459C93.8847 29.7221 95.5252 40.6532 92.48 51.8539C88.2462 67.4221 71.2962 78.6375 55.6429 79.7944C53.5941 80.2683 51.5691 79.8207 49.5132 79.4856Z"
         fill="#FFBF38"
@@ -249,6 +257,12 @@ export const StressedIcon: React.FC<StressedIconProps> = ({
           <FeGaussianBlur stdDeviation={3.33333} result="stressedIcon_blur0" />
         </Filter>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };

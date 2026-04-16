@@ -7,6 +7,11 @@ import Svg, {
   SvgProps,
 } from 'react-native-svg';
 
+import {
+  TrackIconNumberBadge,
+  TrackIconSelectedRing,
+} from './TrackIconDecorations';
+
 const VIEWBOX_W = 108;
 const VIEWBOX_H = 113;
 
@@ -14,14 +19,11 @@ const PAINT0_ID = 'feverIcon_paint0';
 
 export type FeverIconProps = SvgProps & {
   size?: number;
+  number?: number;
+  selected?: boolean;
 };
 
-export const FeverIcon: React.FC<FeverIconProps> = ({
-  size,
-  width,
-  height,
-  ...props
-}) => {
+export const FeverIcon: React.FC<FeverIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
@@ -41,6 +43,12 @@ export const FeverIcon: React.FC<FeverIconProps> = ({
       fill="none"
       {...props}
     >
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <Path
         d="M49.5127 79.4853C40.2052 77.9706 32.1845 74.1717 25.9615 67.0248C24.6746 65.5493 24.1196 63.9709 23.1275 62.368C22.2876 61.0053 21.1972 59.8142 20.3082 58.5005C17.1255 53.7898 14.4045 47.1773 14.041 41.4225C13.5646 33.8737 17.3023 26.3788 20.8043 19.8985C21.708 18.227 22.2827 17.5212 23.3976 16.0702C26.0057 12.6732 28.9084 5.84008 33.3731 4.36953C35.2248 3.7568 35.9321 3.42348 37.6659 2.63428C46.6148 -1.42934 58.442 -0.17447 67.6856 2.26664C74.3802 4.03621 78.0442 7.56063 82.838 12.1438C85.2889 14.4918 86.9637 16.5212 88.5502 19.5456C93.8842 29.7218 95.5247 40.6529 92.4795 51.8536C88.2457 67.4218 71.2957 78.6372 55.6424 79.7941C53.5936 80.2679 51.5686 79.8204 49.5127 79.4853Z"
         fill={`url(#${PAINT0_ID})`}
@@ -122,6 +130,12 @@ export const FeverIcon: React.FC<FeverIconProps> = ({
           <Stop offset={0.764423} stopColor="#A16749" />
         </RadialGradient>
       </Defs>
+      <TrackIconNumberBadge
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        number={number}
+      />
+
     </Svg>
   );
 };
