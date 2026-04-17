@@ -2,8 +2,7 @@ import { NotYetTrackedIcon } from '@/src/components/icons/track/NotYetTrackedIco
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import React from 'react';
-import { Alert, StyleSheet, Text, TextStyle, View } from 'react-native';
-import { Button } from './design-system/Button';
+import { StyleSheet, Text, TextStyle, View } from 'react-native';
 
 const MESSAGE = "You haven't tracked anything yet.";
 
@@ -18,9 +17,7 @@ export const NotYetTrackedEmptyState: React.FC = () => {
           <NotYetTrackedIcon size={120} />
         </View>
       </View>
-      <View style={[styles.buttonBar, { paddingBottom: 22 }]}>
-        <Button label="Track now" onPress={() => Alert.alert('Track now')} />
-      </View>
+
     </View>
   );
 };
@@ -35,10 +32,6 @@ const styles = StyleSheet.create({
   },
   top: {
     flex: 1,
-    width: '100%',
-    alignItems: 'center',
-  },
-  buttonBar: {
     width: '100%',
     alignItems: 'center',
   },

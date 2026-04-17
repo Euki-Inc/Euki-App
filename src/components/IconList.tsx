@@ -451,6 +451,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-start',
+    marginBottom: 24,
   },
   cell: {
     flexDirection: 'column',

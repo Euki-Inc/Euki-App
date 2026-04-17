@@ -22,7 +22,7 @@ export interface CalendarDay {
 export interface Appointment {
   title: string;
   location: string;
-  date: string | null; // ISO string
+  date: string; // ISO string
   id?: string;
   alertOption?: number;
 }

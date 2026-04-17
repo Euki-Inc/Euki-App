@@ -196,6 +196,7 @@ const styles = StyleSheet.create({
   viewport: {
     width: '100%',
     marginTop: 16,
+    marginBottom: 16,
     overflow: 'hidden',
   },
   listContent: {

@@ -58,3 +58,27 @@ export const calculateGestationalAge = (
     return undefined;
   }
 };
+
+/** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → `Tue, Apr 14  3:00pm` in local time. */
+export function formatAppointmentDateTime(isoUtc: string): string {
+  const d = new Date(isoUtc);
+  if (Number.isNaN(d.getTime())) {
+    return '';
+  }
+
+  const datePart = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(d);
+
+  const timeRaw = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(d);
+
+  const timePart = timeRaw.replace(/\s*(AM|PM)$/i, (_, ap: string) => ap.toLowerCase());
+
+  return `${datePart}  ${timePart}`;
+}
