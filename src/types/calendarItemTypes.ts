@@ -8,6 +8,8 @@ export type ContraceptionPatchStatus = 'new' | 'removed';
 
 export interface CalendarDay {
   date: string;
+  isBleeding: boolean;
+  isPredictedBleedingDay: boolean;
  
   bleeding?: BleedingSection;
   emotions?: EmotionCounts;

@@ -1,6 +1,7 @@
 import { BloodIcon } from '@/src/components/icons/BloodIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, lineHeight } from '@/src/theme/fonts';
+import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -25,6 +26,8 @@ export type SwipableTileData = {
   date: string;
   /** Shown after the bleeding icon; omit to hide the bottom row */
   nextPeriodDate?: string;
+  isBleeding?: boolean;
+  isPredictedBleedingDay?: boolean;
 };
 
 export type SwipableTilesProps = {
@@ -37,11 +40,38 @@ export type SwipableTilesProps = {
 
 type TileCardProps = {
   item: SwipableTileData;
-  isFocused: boolean;
+  isToday: boolean;
 };
 
-function TileCard({ item, isFocused }: TileCardProps) {
-  const borderColor = isFocused ? lightColors.primary : lightColors.primaryLighter;
+const PREDICTED_BLEEDING_TODAY_BORDER = '#EDB2BE';
+
+function getBorderColor({
+  isToday,
+  isBleeding,
+  isPredictedBleedingDay,
+}: {
+  isToday: boolean;
+  isBleeding: boolean;
+  isPredictedBleedingDay: boolean;
+}): string {
+  if (isBleeding) {
+    return lightColors.blededingColor;
+  }
+  if (isToday && isPredictedBleedingDay) {
+    return PREDICTED_BLEEDING_TODAY_BORDER;
+  }
+  if (isToday) {
+    return lightColors.primary;
+  }
+  return lightColors.primaryLighter;
+}
+
+function TileCard({ item, isToday }: TileCardProps) {
+  const borderColor = getBorderColor({
+    isToday,
+    isBleeding: item.isBleeding === true,
+    isPredictedBleedingDay: item.isPredictedBleedingDay === true,
+  });
   const showNext = item.nextPeriodDate != null && item.nextPeriodDate !== '';
 
   return (
@@ -153,13 +183,15 @@ export function SwipableTiles({
     [sidePad],
   );
 
+  const todayIsoDate = useMemo(() => getTodayIsoDate(), []);
+
   const renderItem: ListRenderItem<SwipableTileData> = useCallback(
-    ({ item, index }) => (
+    ({ item }) => (
       <View style={styles.tileSlot}>
-        <TileCard item={item} isFocused={index === centeredIndex} />
+        <TileCard item={item} isToday={item.id === todayIsoDate} />
       </View>
     ),
-    [centeredIndex],
+    [todayIsoDate],
   );
 
   if (tiles.length === 0) {
@@ -225,8 +257,7 @@ const styles = StyleSheet.create({
   },
   cardInner: {
     alignSelf: 'stretch',
-    height: 142,
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'center',
   },
   topBlock: {

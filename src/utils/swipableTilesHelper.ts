@@ -43,5 +43,7 @@ export function mapLatest10DaysToSwipableTileData(
     cycleDayLabel: `Cycle day ${index + 1}`,
     date: dateWithWeekdayFormatter.format(parseIsoDate(day.date)),
     nextPeriodDate,
+    isBleeding: day.isBleeding,
+    isPredictedBleedingDay: day.isPredictedBleedingDay,
   }));
 }

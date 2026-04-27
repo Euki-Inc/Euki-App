@@ -5,7 +5,7 @@ import { ReminderIcon } from '@/src/components/icons/ReminderIcon';
 import Colors from '@/src/components/styles/colors';
 import { router } from 'expo-router';
 import React, { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export type HeaderLayoutProps = {
@@ -40,7 +40,7 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
     const handleBack = onBackPress ?? (() => router.back());
 
     return (
-        <View style={[styles.root, { paddingTop: insets.top }]}>
+        <View style={[styles.root, { paddingTop: insets.top + (Platform.OS === 'android' ? 10 : 0) }]}>
             <View style={styles.inner}>
                 <View style={[styles.headerBar]}>
                     <View style={styles.leftAnchor}>
@@ -71,20 +71,20 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
                             <View style={styles.rightActions}>
                                 {reminderButton ? (
                                     <Pressable
-                                        onPress={onReminderPress}
-                                        hitSlop={8}
-                                        accessibilityRole="button"
-                                    >
-                                        <ReminderIcon size={24} />
-                                    </Pressable>
-                                ) : null}
-                                {appointmentButton ? (
-                                    <Pressable
                                         onPress={onAppointmentPress}
                                         hitSlop={8}
                                         accessibilityRole="button"
                                     >
                                         <AppointmentIcon size={24} />
+                                    </Pressable>
+                                ) : null}
+                                {appointmentButton ? (
+                                    <Pressable
+                                        onPress={onReminderPress}
+                                        hitSlop={8}
+                                        accessibilityRole="button"
+                                    >
+                                        <ReminderIcon size={24} />
                                     </Pressable>
                                 ) : null}
                             </View>

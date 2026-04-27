@@ -11,8 +11,8 @@ import {
   type EmotionKey,
   type SexualActivityOtherKey,
 } from '@/src/types/calendarItemTypes';
-import React, { useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { LayoutChangeEvent, StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { SvgProps } from 'react-native-svg';
 
 import * as T from '@/src/components/icons/track';
@@ -39,8 +39,8 @@ const SLOT_DESIGN_H = 113;
 const GRID_COLUMNS = 3;
 
 /** Vertical inset (~18pt at ~390pt ref). */
-const VIEWPORT_MARGIN_RATIO = 18 / 390;
-const VIEWPORT_MARGIN_MIN = 12;
+export const VIEWPORT_MARGIN_RATIO = 23 / 390;
+export const VIEWPORT_MARGIN_MIN = 12;
 
 /** Horizontal inset — smaller than vertical so the grid can use more width. */
 const VIEWPORT_MARGIN_H_RATIO = 10 / 390;
@@ -392,6 +392,13 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
   const { width: vw, height: vh } = useWindowDimensions();
   const entries = useMemo(() => calendarDayToIconEntries(day), [day]);
 
+  /** Measured width of the grid's actual container (accounts for parent padding). */
+  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null);
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    setMeasuredWidth(prev => (prev === w ? prev : w));
+  };
+
   const edgeMarginV = Math.max(
     VIEWPORT_MARGIN_MIN,
     Math.round(Math.min(vw, vh) * VIEWPORT_MARGIN_RATIO),
@@ -407,8 +414,12 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
     Math.round(Math.min(vw, vh) * GRID_GAP_RATIO),
   );
 
-  /** Full-width grid: 3×108 + gaps + margins often > viewport → was wrapping to 2 columns. */
-  const contentWidth = Math.max(0, vw - 2 * edgeMarginH);
+  /**
+   * Size slots to the actual container width so the grid always fits 3 columns,
+   * even when a parent applies additional horizontal padding.
+   */
+  const baseWidth = measuredWidth ?? vw;
+  const contentWidth = Math.max(0, baseWidth - 2 * edgeMarginH);
   const innerForSlots = Math.max(0, contentWidth - (GRID_COLUMNS - 1) * gridGap);
   const slotW = Math.max(
     1,
@@ -417,31 +428,34 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
   const slotH = Math.round((slotW * SLOT_DESIGN_H) / SLOT_DESIGN_W);
 
   if (entries.length === 0) {
-    return null;
+    return <View onLayout={handleLayout} />;
   }
 
   return (
-    <View
-      style={[
-        styles.grid,
-        {
-          marginVertical: edgeMarginV,
-          marginHorizontal: edgeMarginH,
-          columnGap: gridGap,
-          rowGap: gridGap,
-        },
-      ]}
-    >
-      {entries.map(({ key, label, Icon, number, selected }) => (
-        <View
-          key={key}
-          style={[styles.cell, { width: slotW, height: slotH }]}
-          accessibilityLabel={label}
-          accessibilityRole="image"
-        >
-          <Icon size={slotW} number={number} selected={selected} />
-        </View>
-      ))}
+    <View onLayout={handleLayout}>
+      <View
+        style={[
+          styles.grid,
+          {
+            marginTop: edgeMarginV,
+            marginBottom: 0,
+            marginHorizontal: edgeMarginH,
+            columnGap: gridGap,
+            rowGap: gridGap,
+          },
+        ]}
+      >
+        {entries.map(({ key, label, Icon, number, selected }) => (
+          <View
+            key={key}
+            style={[styles.cell, { width: slotW, height: slotH }]}
+            accessibilityLabel={label}
+            accessibilityRole="image"
+          >
+            <Icon size={slotW} number={number} selected={selected} />
+          </View>
+        ))}
+      </View>
     </View>
   );
 };

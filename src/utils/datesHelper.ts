@@ -59,6 +59,15 @@ export const calculateGestationalAge = (
   }
 };
 
+/** Today's date in local time formatted as `YYYY-MM-DD`. */
+export function getTodayIsoDate(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 /** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → `Tue, Apr 14  3:00pm` in local time. */
 export function formatAppointmentDateTime(isoUtc: string): string {
   const d = new Date(isoUtc);

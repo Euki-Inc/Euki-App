@@ -108,18 +108,29 @@ function makeTests(i: number): TestsSection {
 /** Today (index 0) through 10 days ago — 11 `CalendarDay` rows with varied sections */
 export const CalendarData: CalendarDay[] = Array.from({ length: 11 }, (_, i) => {
   const date = isoDateDaysFromToday(i);
+  const bleedingSize = bleedingSizes[i % bleedingSizes.length];
+  const includeBleeding = i % 6 !== 5;
+  const bloodClots = includeBleeding ? (i % 2 === 0 ? 'small' : 'large') : undefined;
+  const isPredictedBleedingDay = i === 2 || i === 9;
   // Untracked days: only `date` + `note` (included in first 10 for home swipe strip)
   if (i === 3 || i === 7) {
-    return { date, note: null };
+    return {
+      date,
+      note: null,
+      isBleeding: false,
+      isPredictedBleedingDay,
+    };
   }
   const day: CalendarDay = {
     date,
     note: i % 4 === 0 ? `Test note for ${date}` : null,
-    ...(i % 6 !== 5
+    isBleeding: (includeBleeding && bleedingSize !== 'none') || bloodClots !== undefined,
+    isPredictedBleedingDay,
+    ...(includeBleeding
       ? {
           bleeding: {
-            size: bleedingSizes[i % bleedingSizes.length],
-            bloodClots: i % 2 === 0 ? 'small' : 'large',
+            size: bleedingSize,
+            bloodClots,
             productsUsed: bleedingProducts({
               tampon: i % 2 === 0 ? 2 : 0,
               liner: i % 3 === 0 ? 1 : 0,

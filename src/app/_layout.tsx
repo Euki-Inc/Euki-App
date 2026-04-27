@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 //TODO: Add Localization provider
-import Colors from '@/src/components/styles/colors';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import {
     getGestationalLimits,
@@ -102,7 +101,7 @@ export default function RootLayout() {
                         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                     </Stack>
                     <StatusBar   
-                        backgroundColor={Colors.Gray1}
+                        style="dark"
                     />
                 </QueryClientProvider>
             {/* </SQLiteProvider> */}

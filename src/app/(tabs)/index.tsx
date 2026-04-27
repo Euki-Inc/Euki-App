@@ -33,6 +33,7 @@ export default function HomeScreen() {
 
   useEffect(() => {
     setLatest10Days(CalendarData);
+    console.log('CalendarData', CalendarData);
   }, []);
 
   useEffect(() => {
@@ -69,7 +70,7 @@ export default function HomeScreen() {
           ) : null}
         </View>
         )}
-              <View style={[styles.buttonBar, { paddingBottom: 22 }]}>
+        <View style={[styles.buttonBar, { paddingBottom: 22 }]}>
         <Button label="Track now" onPress={() => Alert.alert('Track now')} />
       </View>
       </ScrollView>
@@ -107,8 +108,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   buttonBar: {
+    marginTop: 24,
     width: '100%',
     alignItems: 'center',
   },
-});
-
+}); 
