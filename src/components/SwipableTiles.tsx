@@ -43,8 +43,6 @@ type TileCardProps = {
   isToday: boolean;
 };
 
-const PREDICTED_BLEEDING_TODAY_BORDER = '#EDB2BE';
-
 function getBorderColor({
   isToday,
   isBleeding,
@@ -58,7 +56,7 @@ function getBorderColor({
     return lightColors.blededingColor;
   }
   if (isToday && isPredictedBleedingDay) {
-    return PREDICTED_BLEEDING_TODAY_BORDER;
+    return lightColors.bleedingPredictedColor;
   }
   if (isToday) {
     return lightColors.primary;

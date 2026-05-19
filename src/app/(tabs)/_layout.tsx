@@ -1,6 +1,7 @@
 // import { Tabs } from 'expo-router';
 // import { TabList, Tabs, TabSlot } from 'expo-router/ui';
 import { NavBar } from '@/src/components/navTab/NavBar';
+import { lightColors } from '@/src/theme/colors';
 import { Tabs } from 'expo-router';
 import React from 'react';
 
@@ -9,7 +10,11 @@ export default function TabLayout() {
         <Tabs
             initialRouteName="index"
             tabBar={(props) => <NavBar {...props} />}
-            screenOptions={{ headerShown: false }}
+            screenOptions={{
+                headerShown: false,
+                lazy: true,
+                sceneStyle: { backgroundColor: lightColors.white },
+            }}
         >
             <Tabs.Screen name="index" options={{ title: 'Home' }} />
             <Tabs.Screen name="calendar" options={{ title: 'Calendar' }} />

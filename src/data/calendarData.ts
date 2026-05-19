@@ -17,6 +17,10 @@ import {
   SEXUAL_ACTIVITY_OTHER_KEYS,
 } from '@/src/types/calendarItemTypes';
 
+/** 3 weeks from today, inclusive 5-day predicted period window */
+const PREDICTED_BLEEDING_START_DAYS_FROM_TODAY = 21;
+const PREDICTED_BLEEDING_DAY_COUNT = 5;
+
 function allFalse<K extends string>(keys: readonly K[]): Record<K, boolean> {
   return Object.fromEntries(keys.map((k) => [k, false])) as Record<K, boolean>;
 }
@@ -25,15 +29,26 @@ function allZero<K extends string>(keys: readonly K[]): Record<K, number> {
   return Object.fromEntries(keys.map((k) => [k, 0])) as Record<K, number>;
 }
 
-function isoDateDaysFromToday(daysAgo: number): string {
+/** Negative = past, 0 = today, positive = future */
+function isoDateFromToday(daysFromToday: number): string {
   const d = new Date();
   d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() - daysAgo);
+  d.setDate(d.getDate() + daysFromToday);
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
+
+function buildPredictedBleedingDateSet(): Set<string> {
+  return new Set(
+    Array.from({ length: PREDICTED_BLEEDING_DAY_COUNT }, (_, i) =>
+      isoDateFromToday(PREDICTED_BLEEDING_START_DAYS_FROM_TODAY + i),
+    ),
+  );
+}
+
+const predictedBleedingDates = buildPredictedBleedingDateSet();
 
 function bleedingProducts(partial: Partial<BleedingProductCounts>): BleedingProductCounts {
   return { ...allZero(BLEEDING_PRODUCT_KEYS), ...partial };
@@ -105,14 +120,26 @@ function makeTests(i: number): TestsSection {
   };
 }
 
-/** Today (index 0) through 10 days ago — 11 `CalendarDay` rows with varied sections */
-export const CalendarData: CalendarDay[] = Array.from({ length: 11 }, (_, i) => {
-  const date = isoDateDaysFromToday(i);
+function makePredictedBleedingStub(daysFromToday: number): CalendarDay {
+  const date = isoDateFromToday(daysFromToday);
+  return {
+    date,
+    note: null,
+    isBleeding: false,
+    isPredictedBleedingDay: true,
+  };
+}
+
+/** Today through 10 days ago, plus future predicted-period stubs */
+function makeCalendarDay(daysFromToday: number): CalendarDay {
+  const date = isoDateFromToday(daysFromToday);
+  const isToday = daysFromToday === 0;
+  const i = -daysFromToday;
   const bleedingSize = bleedingSizes[i % bleedingSizes.length];
-  const includeBleeding = i % 6 !== 5;
+  const includeBleeding = !isToday && i % 6 !== 5;
   const bloodClots = includeBleeding ? (i % 2 === 0 ? 'small' : 'large') : undefined;
-  const isPredictedBleedingDay = i === 2 || i === 9;
-  // Untracked days: only `date` + `note` (included in first 10 for home swipe strip)
+  const isPredictedBleedingDay = !isToday && predictedBleedingDates.has(date);
+
   if (i === 3 || i === 7) {
     return {
       date,
@@ -121,10 +148,13 @@ export const CalendarData: CalendarDay[] = Array.from({ length: 11 }, (_, i) => 
       isPredictedBleedingDay,
     };
   }
-  const day: CalendarDay = {
+
+  return {
     date,
     note: i % 4 === 0 ? `Test note for ${date}` : null,
-    isBleeding: (includeBleeding && bleedingSize !== 'none') || bloodClots !== undefined,
+    isBleeding:
+      !isToday &&
+      ((includeBleeding && bleedingSize !== 'none') || bloodClots !== undefined),
     isPredictedBleedingDay,
     ...(includeBleeding
       ? {
@@ -178,7 +208,15 @@ export const CalendarData: CalendarDay[] = Array.from({ length: 11 }, (_, i) => 
     ...(i % 9 !== 7 ? { contraception: makeContraception(i) } : {}),
     ...(i % 10 !== 9 ? { tests: makeTests(i) } : {}),
   };
+}
 
-  return day;
-});
+const recentDays = Array.from({ length: 11 }, (_, idx) => makeCalendarDay(-idx));
 
+const predictedBleedingFutureDays = Array.from(
+  { length: PREDICTED_BLEEDING_DAY_COUNT },
+  (_, i) => makePredictedBleedingStub(PREDICTED_BLEEDING_START_DAYS_FROM_TODAY + i),
+);
+
+export const CalendarData: CalendarDay[] = [...recentDays, ...predictedBleedingFutureDays].sort(
+  (a, b) => a.date.localeCompare(b.date),
+);

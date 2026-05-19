@@ -1,8 +1,10 @@
-import { CalendarComponent } from '@/src/components/calendar/Calendar';
+import CalendarList from '@/src/components/calendar/CalendarList';
+import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { Paths } from 'expo-file-system';
 import { SQLiteProvider } from 'expo-sqlite';
 import React from 'react';
-import { View } from 'react-native';
+
+ 
 
 export default function CalendarScreen() {
   const docPath = Paths.document.uri;
@@ -11,10 +13,9 @@ export default function CalendarScreen() {
     return (
         // <SQLiteProvider databaseName={`${Paths.document.uri}calendar.db`}>
         <SQLiteProvider databaseName='Euki.sqlite' directory={coreDataDir}>
-
-            <View>
-            <CalendarComponent />
-            </View>
+            <HeaderLayout title="Calendar" reminderButton={true} appointmentButton={true}>
+                <CalendarList />
+            </HeaderLayout>
         </SQLiteProvider>
     );
 }

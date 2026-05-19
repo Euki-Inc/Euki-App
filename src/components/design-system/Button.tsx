@@ -88,8 +88,7 @@ export function Button({
 const styles = StyleSheet.create({
   root: {
     height: 40,
-    width: 'auto',
-    paddingHorizontal: 80,
+    paddingHorizontal: spacing['2xl'],
     borderRadius: 9999,
     justifyContent: 'center',
     alignItems: 'center',

@@ -2,9 +2,8 @@ import type {
   Appointment,
   BleedingSize,
   ContraceptionPatchStatus,
-  IUDStatus,
   PillStatus,
-  TestResult,
+  TestResult
 } from './calendarItemTypes';
 
 // --- Nested UI / app model (map from flat `CalendarItem` at boundaries) ---
@@ -46,7 +45,6 @@ export interface ContraceptionSection {
   pill: PillStatus;
   patch: ContraceptionPatchStatus;
   ring: ContraceptionPatchStatus;
-  iud: IUDStatus;
   implant: ContraceptionPatchStatus;
   shot: boolean;
   dailyOther: BarrierAndDailyMethodCounts;
@@ -121,6 +119,7 @@ export type CalendarDayMeta = {
 };
 
 /** Nested shape for UI and domain logic; map from/to `CalendarItem` at storage boundaries */
+// CalendarDay[] 0 index would have oldest date and last index would have most recent date
 export interface CalendarDay {
   date: string;
   meta?: CalendarDayMeta;

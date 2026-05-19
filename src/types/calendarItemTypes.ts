@@ -21,6 +21,20 @@ export interface CalendarDay {
   note: string | null;
 }
 
+/** Same shape as `react-native-calendars` multi-dot entries (`key` + `color`). */
+export type CalendarMarkedDot = { key: string; color: string };
+
+/** Marked date entry: multi-dot row + optional period strip (`react-native-calendars` period props). */
+export type CalendarMarkedDay = {
+  dots?: CalendarMarkedDot[];
+  startingDay?: boolean;
+  endingDay?: boolean;
+  color?: string;
+  textColor?: string;
+  disabled?: boolean;
+  selected?: boolean;
+};
+
 export interface Appointment {
   title: string;
   location: string;
@@ -149,8 +163,8 @@ export interface CalendarItem {
   pk?: number; // not sure what this is
   ent?: number; // not sure what this is
   opt?: number; // not sure what this is
-  date: string; //ios comes back in timestamp format 1772352000000 and we convert to "Sat Mar 21 2026"
-  note: string | null;
+  date: string; //KEEP ios comes back in timestamp format 1772352000000 and we convert to "Sat Mar 21 2026"
+  note: string | null //KEEP;
 
   // Bleeding
   bleedingSize: BleedingSize; //android 0, 1, 2, 3 // ios none, spotting, light, medium, heavy

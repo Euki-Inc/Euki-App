@@ -1,6 +1,7 @@
 import { ShapeIcon } from '@/src/assets/images/svg/ShapeIcon';
 import { Button } from '@/src/components/button';
 import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
@@ -1045,7 +1046,7 @@ export default function InfoScreen() {
 const styles = StyleSheet.create({
     mainContainer: {
         flex: 1,
-        backgroundColor: '#f0f6f5',
+        backgroundColor: lightColors.white,
     },
     appBarIOS: {
         marginTop: 60,
@@ -1055,7 +1056,7 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: 10,
-        backgroundColor: '#f1f7f6',
+        backgroundColor: lightColors.white,
         elevation: 8,
         borderBottomWidth: 1,
         borderBottomColor: '#000000',
@@ -1067,7 +1068,7 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingHorizontal: 10,
-        backgroundColor: '#f1f7f6',
+        backgroundColor: lightColors.white,
         elevation: 8,
         borderBottomWidth: 0.75,
         borderBottomColor: '#000000',

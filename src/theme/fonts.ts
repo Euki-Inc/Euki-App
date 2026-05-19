@@ -9,7 +9,7 @@ export const fontFamily = {
     xs: 12,
     sm: 14,
     md: 16,
-    lg: 20,
+    lg: 18,
     xl: 24,
     '2xl': 32,
   };

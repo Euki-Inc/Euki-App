@@ -1,10 +1,18 @@
+import { lightColors } from '@/src/theme/colors';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function MoreScreen() {
     return (
-        <View>
+        <View style={styles.screen}>
             <Text>MoreScreen</Text>
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+        backgroundColor: lightColors.white,
+    },
+});

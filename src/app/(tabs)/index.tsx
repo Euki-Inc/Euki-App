@@ -43,12 +43,11 @@ export default function HomeScreen() {
 
   return (
     <HeaderLayout title="Home" reminderButton={true} appointmentButton={true}>
-      <SwipableTiles
-        tiles={tiles}
-        onCenteredIndexChange={setCenteredIndex}
-      />
-
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <SwipableTiles
+          tiles={tiles}
+          onCenteredIndexChange={setCenteredIndex}
+        />
         {isCalendarDayUntracked(centeredDay) ? (
           <NotYetTrackedEmptyState />
         ) : (
@@ -82,9 +81,11 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
+    backgroundColor: lightColors.white,
   },
   scrollContent: {
     flexGrow: 1,
+    backgroundColor: lightColors.white,
   },
   trackedLabelContainer: {
     paddingHorizontal: 16,

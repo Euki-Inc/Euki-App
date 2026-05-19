@@ -20,7 +20,7 @@ export const lightColors = {
     appointmentColor: '#234AB8',
     ovulationFillColor: '#FFD8CF',
     ovulationColor: '#FFD8CF',
-    bleedingPredictedColor: '#FFD8CF',
+    bleedingPredictedColor: '#EDB2BE',
     gray: '#FFD8CF'
   };
 
