@@ -1,4 +1,5 @@
 import {
+    CUSTOM_DEFAULT,
     CUSTOM_SELECTED,
     CUSTOM_TODAY,
     DOT_GRID_COLUMNS,
@@ -9,7 +10,7 @@ import {
 } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
 import React, { memo } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import BasicDay, { type BasicDayProps } from 'react-native-calendars/src/calendar/day/basic';
 import PeriodDay from 'react-native-calendars/src/calendar/day/period';
 
@@ -98,6 +99,7 @@ function DayComponentInner(props: DayComponentProps) {
     const isDisabled = typeof m.disabled !== 'undefined' ? m.disabled : state === 'disabled';
     const isInactive = typeof m.inactive !== 'undefined' ? m.inactive : state === 'inactive';
     const usesBleedingPeriod = usesBleedingPeriodMarking(marking);
+    const showSelectedOverlay = usesBleedingPeriod && isSelected;
     const showDefaultRing =
         !usesBleedingPeriod &&
         !isSelected &&
@@ -110,6 +112,8 @@ function DayComponentInner(props: DayComponentProps) {
             ? CUSTOM_SELECTED
             : !usesBleedingPeriod && isToday
               ? CUSTOM_TODAY
+              : showDefaultRing
+                ? CUSTOM_DEFAULT
               : undefined;
     const mergedMarking = designCustom
         ? {
@@ -138,17 +142,36 @@ function DayComponentInner(props: DayComponentProps) {
         dotRows.push(cappedDots.slice(start, start + DOT_GRID_COLUMNS));
     }
 
-    const markingForInnerDay =
+    const innerMarking =
         dotsToShow.length > 0
             ? { ...mergedMarking, marked: false, dotColor: undefined, dots: undefined }
             : mergedMarking;
+    const markingForInnerDay = showSelectedOverlay
+        ? { ...innerMarking, selected: false }
+        : innerMarking;
 
     const DayInner = usesBleedingPeriod ? PeriodDay : BasicDay;
+    const dayString = dateToString(date);
+    const dayNumber = dayString ? String(Number(dayString.split('-')[2])) : '';
 
     return (
-        <View style={[dayComponentStyles.cell, usesBleedingPeriod ? dayComponentStyles.periodCell : null]}>
+        <View
+            style={[dayComponentStyles.cell, usesBleedingPeriod ? dayComponentStyles.periodCell : null]}
+        >
             {showDefaultRing ? <View style={dayComponentStyles.ring} pointerEvents="none" /> : null}
-            <DayInner {...rest} marking={markingForInnerDay} state={state} date={dateToString(date)} />
+            <DayInner
+                {...rest}
+                marking={markingForInnerDay}
+                state={showSelectedOverlay ? undefined : state}
+                date={dayString}
+            />
+            {showSelectedOverlay ? (
+                <View style={dayComponentStyles.selectedOverlayContainer} pointerEvents="none">
+                    <View style={dayComponentStyles.selectedOverlay}>
+                        <Text style={dayComponentStyles.selectedOverlayText}>{dayNumber}</Text>
+                    </View>
+                </View>
+            ) : null}
             {dotRows.length > 0 ? (
                 <View style={dayComponentStyles.dotsGrid} pointerEvents="none">
                     {dotRows.map((row, rowIndex) => (
@@ -159,21 +182,12 @@ function DayComponentInner(props: DayComponentProps) {
                                 rowIndex > 0 ? { marginTop: DOT_GRID_ROW_GAP } : null,
                             ]}
                         >
-                            {Array.from({ length: DOT_GRID_COLUMNS }, (_, colIndex) => {
-                                const dot = row[colIndex];
-                                return (
-                                    <View key={`slot-${rowIndex}-${colIndex}`} style={dayComponentStyles.dotSlot}>
-                                        {dot ? (
-                                            <View
-                                                style={[
-                                                    dayComponentStyles.dotBelow,
-                                                    { backgroundColor: dot.color },
-                                                ]}
-                                            />
-                                        ) : null}
-                                    </View>
-                                );
-                            })}
+                            {row.map((dot, colIndex) => (
+                                <View
+                                    key={`dot-${rowIndex}-${colIndex}`}
+                                    style={[dayComponentStyles.dotBelow, { backgroundColor: dot.color }]}
+                                />
+                            ))}
                         </View>
                     ))}
                 </View>

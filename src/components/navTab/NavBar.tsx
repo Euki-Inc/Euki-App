@@ -28,7 +28,7 @@ export const NavBar = ({ state, navigation }: any) => {
     };
 
     return (
-        <View style={[styles.wrapper, { paddingBottom: Math.min(insets.bottom, spacing.sm) }]}>
+        <View style={[styles.wrapper, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
             <View style={styles.inner}>
                 <View style={styles.row}>
                     {state.routes.map((route: RouteType, index: number) => (

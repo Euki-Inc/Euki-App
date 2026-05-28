@@ -1,5 +1,6 @@
-import en from "@/src/lib/lang/en.json";
-import es from "@/src/lib/lang/es.json";
+import en from "@/src/lib/lang/2026en.json";
+import es from "@/src/lib/lang/2026es.json";
+
 import { getLocales } from "expo-localization";
 import { I18n } from "i18n-js";
 

@@ -12,35 +12,35 @@ interface SearchDataItem {
 export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "1",
-    "titleKey": "menstruation_period",
-    "descriptionKey": "menstruation_content",
+    "titleKey": "Info-Menstruation_MenstruationHeader",
+    "descriptionKey": "Info-Menstruation_MenstruationContent",
     "route": "/(tabs)/info/[categories]/menstruation",
     "params": {
-      "headerTitle": "menstruation_period",
+      "headerTitle": "Info-Menstruation_MenstruationHeader",
       "backTitle": "back_button",
       "mainImage": "11",
-      "description": "menstruation_content",
+      "description": "Info-Menstruation_MenstruationContent",
       "sections": [
         {
           "id": 1,
-          "title": "menstrual_cycle_101",
+          "title": "Info-Menstruation-Accordions_Cycle101Title",
           "content": [
             {}
           ],
           "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle",
-          "titleKey": "menstrual_cycle_101",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Title",
           "contentKey": [
             {}
           ]
         },
         {
           "id": 2,
-          "title": "first_period_to_last_period",
+          "title": "Info-Menstruation-Accordions_FirstToLastTitle",
           "content": [
             {}
           ],
           "route": "/(tabs)/info/[categories]/menstruation/first-last-period",
-          "titleKey": "first_period_to_last_period",
+          "titleKey": "Info-Menstruation-Accordions_FirstToLastTitle",
           "contentKey": [
             {}
           ]
@@ -69,33 +69,33 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "symptom_management",
+          "title": "Info-Menstruation-Accordions_SymptomManagementTitle",
           "content": [
             {}
           ],
-          "titleKey": "symptom_management",
+          "titleKey": "Info-Menstruation-Accordions_SymptomManagementTitle",
           "contentKey": [
             {}
           ]
         },
         {
           "id": 6,
-          "title": "menstruation_related_disorders",
+          "title": "Info-Menstruation-Accordions_DisordersTitle",
           "content": [
             {}
           ],
-          "titleKey": "menstruation_related_disorders",
+          "titleKey": "Info-Menstruation-Accordions_DisordersTitle",
           "contentKey": [
             {}
           ]
         },
         {
           "id": 7,
-          "title": "menstruation_faqs_title",
+          "title": "Info-Menstruation-Accordions_MenstruationFAQsTitle",
           "content": [
             {}
           ],
-          "titleKey": "menstruation_faqs_title",
+          "titleKey": "Info-Menstruation-Accordions_MenstruationFAQsTitle",
           "contentKey": [
             {}
           ]
@@ -117,97 +117,97 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "2",
-    "titleKey": "menstrual_cycle_101",
-    "descriptionKey": "menstrual_cycle_101_content",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Title",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "timestamp": 1751738007437
   },
   {
     "id": "3",
-    "titleKey": "know_your_body",
-    "descriptionKey": "know_your_body_content",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion1",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Subaccordion1Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=0",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "0",
     "timestamp": 1751738009739
   },
   {
     "id": "4",
-    "titleKey": "ovulation",
-    "descriptionKey": "ovulation_content",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion2",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Subaccordion2Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=1",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "1",
     "timestamp": 1751738014262
   },
   {
     "id": "5",
-    "titleKey": "menstruation",
-    "descriptionKey": "menstruation_period_content",
+    "titleKey": "Info-Menstruation_MenstruationCardLabel",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Subaccordion3Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=2",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "2",
     "timestamp": 1751738017125
   },
   {
     "id": "6",
-    "titleKey": "how_does_birth_control_affect_my_cycle",
-    "descriptionKey": "how_does_birth_control_affect_my_cycle_content",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion4",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Subaccordion4Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=3",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "3",
     "timestamp": 1751738020524
   },
   {
     "id": "7",
-    "titleKey": "what_is_a_regular_period",
-    "descriptionKey": "what_is_a_regular_period_content",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=4",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "4",
     "timestamp": 1751738026291
   },
   {
     "id": "8",
-    "titleKey": "what_happens_during_a_period",
-    "descriptionKey": "what_happens_during_a_period_content",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion6",
+    "descriptionKey": "Info-Menstruation-Accordions_Cycle101Subaccordion6Content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=5",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "5",
     "timestamp": 1751738028442
@@ -218,58 +218,58 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "mental_and_emotional_health_content",
     "route": "/(tabs)/info/[categories]/menstruation/menstrual-cycle?expandedItemId=6",
     "params": {
-      "headerTitle": "menstrual_cycle_101",
+      "headerTitle": "Info-Menstruation-Accordions_Cycle101Title",
       "backTitle": "back_button",
       "mainImage": 20,
-      "description": "menstrual_cycle_101_content"
+      "description": "Info-Menstruation-Accordions_Cycle101Content"
     },
     "expandedItemId": "6",
     "timestamp": 1751738030676
   },
   {
     "id": "10",
-    "titleKey": "first_period_to_last_period",
-    "descriptionKey": "first_period_to_last_period_content",
+    "titleKey": "Info-Menstruation-Accordions_FirstToLastTitle",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastContent",
     "route": "/(tabs)/info/[categories]/menstruation/first-last-period",
     "params": {
-      "headerTitle": "first_period_to_last_period",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastTitle",
       "backTitle": "back_button",
       "mainImage": 11,
-      "description": "first_period_to_last_period_content"
+      "description": "Info-Menstruation-Accordions_FirstToLastContent"
     },
     "timestamp": 1751738043189
   },
   {
     "id": "11",
-    "titleKey": "menarche",
-    "descriptionKey": "menarche_content",
+    "titleKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content",
     "route": "/(tabs)/info/[categories]/menstruation/menarquia",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menarquia",
       "backTitle": "back_button",
-      "headerTitle": "menarche",
-      "description": "menarche_content",
-      "title": "menarche",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard1Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard1Title",
       "mainImage": 60,
-      "translationKey": "menarche",
-      "descriptionKey": "menarche_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content"
     },
     "timestamp": 1751738045494
   },
   {
     "id": "12",
     "titleKey": "how_to_prepare",
-    "descriptionKey": "menarche_content_1",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Subaccordion1Content",
     "route": "/(tabs)/info/[categories]/menstruation/menarquia?expandedItemId=1",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menarquia",
       "backTitle": "back_button",
-      "headerTitle": "menarche",
-      "description": "menarche_content",
-      "title": "menarche",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard1Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard1Title",
       "mainImage": 60,
-      "translationKey": "menarche",
-      "descriptionKey": "menarche_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content"
     },
     "expandedItemId": "1",
     "timestamp": 1751738048126
@@ -277,17 +277,17 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "13",
     "titleKey": "whats_it_mean",
-    "descriptionKey": "menarche_content_2",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Subaccordion2Content",
     "route": "/(tabs)/info/[categories]/menstruation/menarquia?expandedItemId=2",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menarquia",
       "backTitle": "back_button",
-      "headerTitle": "menarche",
-      "description": "menarche_content",
-      "title": "menarche",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard1Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard1Title",
       "mainImage": 60,
-      "translationKey": "menarche",
-      "descriptionKey": "menarche_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content"
     },
     "expandedItemId": "2",
     "timestamp": 1751738052363
@@ -295,17 +295,17 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "14",
     "titleKey": "common_misconceptions",
-    "descriptionKey": "menarche_content_3",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Subaccordion3Content",
     "route": "/(tabs)/info/[categories]/menstruation/menarquia?expandedItemId=3",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menarquia",
       "backTitle": "back_button",
-      "headerTitle": "menarche",
-      "description": "menarche_content",
-      "title": "menarche",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard1Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard1Title",
       "mainImage": 60,
-      "translationKey": "menarche",
-      "descriptionKey": "menarche_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content"
     },
     "expandedItemId": "3",
     "timestamp": 1751738054631
@@ -313,70 +313,70 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "15",
     "titleKey": "how_to_find_support",
-    "descriptionKey": "menarche_content_4",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Subaccordion4Content",
     "route": "/(tabs)/info/[categories]/menstruation/menarquia?expandedItemId=4",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menarquia",
       "backTitle": "back_button",
-      "headerTitle": "menarche",
-      "description": "menarche_content",
-      "title": "menarche",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard1Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard1Title",
       "mainImage": 60,
-      "translationKey": "menarche",
-      "descriptionKey": "menarche_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content"
     },
     "expandedItemId": "4",
     "timestamp": 1751738058533
   },
   {
     "id": "16",
-    "titleKey": "first_period_stories",
-    "descriptionKey": "menarche_content_5",
+    "titleKey": "Info-Menstruation-Accordions_FirstToLastCard1Subaccordion5",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Subaccordion5Content",
     "route": "/(tabs)/info/[categories]/menstruation/menarquia?expandedItemId=5",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menarquia",
       "backTitle": "back_button",
-      "headerTitle": "menarche",
-      "description": "menarche_content",
-      "title": "menarche",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard1Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard1Title",
       "mainImage": 60,
-      "translationKey": "menarche",
-      "descriptionKey": "menarche_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard1Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard1Content"
     },
     "expandedItemId": "5",
     "timestamp": 1751738060877
   },
   {
     "id": "17",
-    "titleKey": "menopause",
-    "descriptionKey": "menopause_content",
+    "titleKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content",
     "route": "/(tabs)/info/[categories]/menstruation/menopause",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menopause",
       "backTitle": "back_button",
-      "headerTitle": "menopause",
-      "description": "menopause_content",
-      "title": "menopause",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard2Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard2Title",
       "mainImage": 61,
-      "translationKey": "menopause",
-      "descriptionKey": "menopause_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content"
     },
     "timestamp": 1751738067803
   },
   {
     "id": "18",
     "titleKey": "what_is_it_p",
-    "descriptionKey": "menopause_content_1",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Subaccordion1Content",
     "route": "/(tabs)/info/[categories]/menstruation/menopause?expandedItemId=1",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menopause",
       "backTitle": "back_button",
-      "headerTitle": "menopause",
-      "description": "menopause_content",
-      "title": "menopause",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard2Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard2Title",
       "mainImage": 61,
-      "translationKey": "menopause",
-      "descriptionKey": "menopause_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content"
     },
     "expandedItemId": "1",
     "timestamp": 1751738069904
@@ -384,35 +384,35 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "19",
     "titleKey": "symptoms_bold_1",
-    "descriptionKey": "menopause_content_2",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Subaccordion2Content",
     "route": "/(tabs)/info/[categories]/menstruation/menopause?expandedItemId=2",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menopause",
       "backTitle": "back_button",
-      "headerTitle": "menopause",
-      "description": "menopause_content",
-      "title": "menopause",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard2Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard2Title",
       "mainImage": 61,
-      "translationKey": "menopause",
-      "descriptionKey": "menopause_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content"
     },
     "expandedItemId": "2",
     "timestamp": 1751738074517
   },
   {
     "id": "20",
-    "titleKey": "symptom_management",
-    "descriptionKey": "menopause_content_3",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementTitle",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Subaccordion3Content",
     "route": "/(tabs)/info/[categories]/menstruation/menopause?expandedItemId=3",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menopause",
       "backTitle": "back_button",
-      "headerTitle": "menopause",
-      "description": "menopause_content",
-      "title": "menopause",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard2Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard2Title",
       "mainImage": 61,
-      "translationKey": "menopause",
-      "descriptionKey": "menopause_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content"
     },
     "expandedItemId": "3",
     "timestamp": 1751738076474
@@ -420,17 +420,17 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "21",
     "titleKey": "common_misconceptions",
-    "descriptionKey": "menopause_content_4",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Subaccordion4Content",
     "route": "/(tabs)/info/[categories]/menstruation/menopause?expandedItemId=4",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menopause",
       "backTitle": "back_button",
-      "headerTitle": "menopause",
-      "description": "menopause_content",
-      "title": "menopause",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard2Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard2Title",
       "mainImage": 61,
-      "translationKey": "menopause",
-      "descriptionKey": "menopause_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content"
     },
     "expandedItemId": "4",
     "timestamp": 1751738081862
@@ -438,17 +438,17 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "22",
     "titleKey": "mental_health_impacts",
-    "descriptionKey": "menopause_content_5",
+    "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Subaccordion5Content",
     "route": "/(tabs)/info/[categories]/menstruation/menopause?expandedItemId=5",
     "params": {
       "route": "/(tabs)/info/[categories]/menstruation/menopause",
       "backTitle": "back_button",
-      "headerTitle": "menopause",
-      "description": "menopause_content",
-      "title": "menopause",
+      "headerTitle": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "description": "Info-Menstruation-Accordions_FirstToLastCard2Content",
+      "title": "Info-Menstruation-Accordions_FirstToLastCard2Title",
       "mainImage": 61,
-      "translationKey": "menopause",
-      "descriptionKey": "menopause_content"
+      "translationKey": "Info-Menstruation-Accordions_FirstToLastCard2Title",
+      "descriptionKey": "Info-Menstruation-Accordions_FirstToLastCard2Content"
     },
     "expandedItemId": "5",
     "timestamp": 1751738085989
@@ -466,37 +466,37 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "sections": [
         {
           "id": 1,
-          "title": "reusable_pad",
+          "title": "Info-Menstruation-Accordions-Products_ResuablePad",
           "content": ""
         },
         {
           "id": 2,
-          "title": "disposable_pad",
+          "title": "Info-Menstruation-Accordions-Products_DisposablePad",
           "content": ""
         },
         {
           "id": 3,
-          "title": "tampon",
+          "title": "Info-Menstruation-Accordions-Products_Tampon",
           "content": ""
         },
         {
           "id": 4,
-          "title": "menstrual_cup",
+          "title": "Info-Menstruation-Accordions-Products_MenstrualCup",
           "content": ""
         },
         {
           "id": 5,
-          "title": "menstrual_disc",
+          "title": "Info-Menstruation-Accordions-Products_MenstrualDisc",
           "content": ""
         },
         {
           "id": 6,
-          "title": "period_underwear",
+          "title": "Info-Menstruation-Accordions-Products_PeriodUnderwear",
           "content": ""
         },
         {
           "id": 7,
-          "title": "liner",
+          "title": "Info-Menstruation-Accordions-Products_Liner",
           "content": ""
         }
       ]
@@ -505,7 +505,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "24",
-    "titleKey": "reusable_pad",
+    "titleKey": "Info-Menstruation-Accordions-Products_ResuablePad",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/1",
     "params": {
@@ -600,7 +600,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "32",
-    "titleKey": "disposable_pad",
+    "titleKey": "Info-Menstruation-Accordions-Products_DisposablePad",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/2",
     "params": {
@@ -695,7 +695,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "40",
-    "titleKey": "tampon",
+    "titleKey": "Info-Menstruation-Accordions-Products_Tampon",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/3",
     "params": {
@@ -790,7 +790,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "48",
-    "titleKey": "menstrual_cup",
+    "titleKey": "Info-Menstruation-Accordions-Products_MenstrualCup",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/4",
     "params": {
@@ -885,7 +885,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "56",
-    "titleKey": "menstrual_disc",
+    "titleKey": "Info-Menstruation-Accordions-Products_MenstrualDisc",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/5",
     "params": {
@@ -980,7 +980,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "64",
-    "titleKey": "period_underwear",
+    "titleKey": "Info-Menstruation-Accordions-Products_PeriodUnderwear",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/6",
     "params": {
@@ -1075,7 +1075,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "72",
-    "titleKey": "liner",
+    "titleKey": "Info-Menstruation-Accordions-Products_Liner",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/7",
     "params": {
@@ -1170,61 +1170,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "80",
-    "titleKey": "symptom_management",
-    "descriptionKey": "symptom_management_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementTitle",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementContent",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
     "params": {
-      "headerTitle": "symptom_management",
+      "headerTitle": "Info-Menstruation-Accordions_SymptomManagementTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1233,61 +1233,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "81",
-    "titleKey": "bleeding_title",
-    "descriptionKey": "bleeding_title_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=0",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1297,61 +1297,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "82",
-    "titleKey": "social_stress_title",
-    "descriptionKey": "social_stress_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=1",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1361,61 +1361,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "83",
-    "titleKey": "cramps_title",
-    "descriptionKey": "cramps_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=2",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1425,61 +1425,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "84",
-    "titleKey": "other_pain_title",
-    "descriptionKey": "other_pain_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=3",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1489,61 +1489,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "85",
-    "titleKey": "bloating_and_other_gi_effects_title",
-    "descriptionKey": "bloating_and_other_gi_effects_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=4",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1553,61 +1553,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "86",
-    "titleKey": "nausea_and_fatigue_title",
-    "descriptionKey": "nausea_and_fatigue_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=5",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1617,61 +1617,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "87",
-    "titleKey": "mental_health_title",
-    "descriptionKey": "mental_health_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=6",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1681,61 +1681,61 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "88",
-    "titleKey": "dysphoria_title",
-    "descriptionKey": "dysphoria_content",
+    "titleKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+    "descriptionKey": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=7",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
-      "description": "symptom_management_content",
+      "description": "Info-Menstruation-Accordions_SymptomManagementContent",
       "items": [
         {
           "id": 1,
-          "title": "bleeding_title",
-          "content": "bleeding_title_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "social_stress_title",
-          "content": "social_stress_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "cramps_title",
-          "content": "cramps_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "other_pain_title",
-          "content": "other_pain_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "bloating_and_other_gi_effects_title",
-          "content": "bloating_and_other_gi_effects_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "nausea_and_fatigue_title",
-          "content": "nausea_and_fatigue_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion6Content",
           "isExpandable": true
         },
         {
           "id": 7,
-          "title": "mental_health_title",
-          "content": "mental_health_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion7Content",
           "isExpandable": true
         },
         {
           "id": 8,
-          "title": "dysphoria_title",
-          "content": "dysphoria_content",
+          "title": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8",
+          "content": "Info-Menstruation-Accordions_SymptomManagementSubaccordion8Content",
           "isExpandable": true
         }
       ]
@@ -1745,11 +1745,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "89",
-    "titleKey": "menstruation_related_disorders",
+    "titleKey": "Info-Menstruation-Accordions_DisordersTitle",
     "descriptionKey": "menstruation_related_disorders_content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
     "params": {
-      "headerTitle": "menstruation_related_disorders",
+      "headerTitle": "Info-Menstruation-Accordions_DisordersTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
@@ -1764,19 +1764,19 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "inherited_bleeding_disorders_title",
-          "content": "inherited_bleeding_disorders_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion2Content",
           "isExpandable": true,
-          "titleKey": "inherited_bleeding_disorders_title",
-          "contentKey": "inherited_bleeding_disorders_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion2Content"
         },
         {
           "id": 3,
-          "title": "endometriosis_title",
-          "content": "endometriosis_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion3Content",
           "isExpandable": true,
-          "titleKey": "endometriosis_title",
-          "contentKey": "endometriosis_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion3Content"
         },
         {
           "id": 4,
@@ -1796,7 +1796,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "polycystic_ovary_syndrome_pcos_content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=0",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
@@ -1811,19 +1811,19 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "inherited_bleeding_disorders_title",
-          "content": "inherited_bleeding_disorders_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion2Content",
           "isExpandable": true,
-          "titleKey": "inherited_bleeding_disorders_title",
-          "contentKey": "inherited_bleeding_disorders_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion2Content"
         },
         {
           "id": 3,
-          "title": "endometriosis_title",
-          "content": "endometriosis_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion3Content",
           "isExpandable": true,
-          "titleKey": "endometriosis_title",
-          "contentKey": "endometriosis_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion3Content"
         },
         {
           "id": 4,
@@ -1840,11 +1840,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "91",
-    "titleKey": "inherited_bleeding_disorders_title",
-    "descriptionKey": "inherited_bleeding_disorders_content",
+    "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+    "descriptionKey": "Info-Menstruation-Accordions_DisordersSubaccordion2Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=1",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
@@ -1859,19 +1859,19 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "inherited_bleeding_disorders_title",
-          "content": "inherited_bleeding_disorders_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion2Content",
           "isExpandable": true,
-          "titleKey": "inherited_bleeding_disorders_title",
-          "contentKey": "inherited_bleeding_disorders_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion2Content"
         },
         {
           "id": 3,
-          "title": "endometriosis_title",
-          "content": "endometriosis_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion3Content",
           "isExpandable": true,
-          "titleKey": "endometriosis_title",
-          "contentKey": "endometriosis_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion3Content"
         },
         {
           "id": 4,
@@ -1888,11 +1888,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "92",
-    "titleKey": "endometriosis_title",
-    "descriptionKey": "endometriosis_content",
+    "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+    "descriptionKey": "Info-Menstruation-Accordions_DisordersSubaccordion3Content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=2",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
@@ -1907,19 +1907,19 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "inherited_bleeding_disorders_title",
-          "content": "inherited_bleeding_disorders_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion2Content",
           "isExpandable": true,
-          "titleKey": "inherited_bleeding_disorders_title",
-          "contentKey": "inherited_bleeding_disorders_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion2Content"
         },
         {
           "id": 3,
-          "title": "endometriosis_title",
-          "content": "endometriosis_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion3Content",
           "isExpandable": true,
-          "titleKey": "endometriosis_title",
-          "contentKey": "endometriosis_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion3Content"
         },
         {
           "id": 4,
@@ -1940,7 +1940,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "pelvic_inflammatory_disease_pid_content",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=3",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
@@ -1955,19 +1955,19 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "inherited_bleeding_disorders_title",
-          "content": "inherited_bleeding_disorders_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion2Content",
           "isExpandable": true,
-          "titleKey": "inherited_bleeding_disorders_title",
-          "contentKey": "inherited_bleeding_disorders_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion2",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion2Content"
         },
         {
           "id": 3,
-          "title": "endometriosis_title",
-          "content": "endometriosis_content",
+          "title": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "content": "Info-Menstruation-Accordions_DisordersSubaccordion3Content",
           "isExpandable": true,
-          "titleKey": "endometriosis_title",
-          "contentKey": "endometriosis_content"
+          "titleKey": "Info-Menstruation-Accordions_DisordersSubaccordion3",
+          "contentKey": "Info-Menstruation-Accordions_DisordersSubaccordion3Content"
         },
         {
           "id": 4,
@@ -1984,11 +1984,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "94",
-    "titleKey": "menstruation_faqs",
+    "titleKey": "Info-Menstruation-Accordions_MenstruationFAQsTitle",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management",
     "params": {
-      "headerTitle": "menstruation_faqs",
+      "headerTitle": "Info-Menstruation-Accordions_MenstruationFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2027,10 +2027,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2075,7 +2075,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_1",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=0",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2114,10 +2114,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2163,7 +2163,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_2",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=1",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2202,10 +2202,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2251,7 +2251,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_3",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=2",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2290,10 +2290,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2339,7 +2339,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_4",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=3",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2378,10 +2378,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2423,11 +2423,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "99",
-    "titleKey": "menstruation_faqs_question_5",
+    "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
     "descriptionKey": "menstruation_faqs_answer_5",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=4",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2466,10 +2466,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2515,7 +2515,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_6",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=5",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2554,10 +2554,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2642,10 +2642,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2691,7 +2691,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_8",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=7",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2730,10 +2730,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2779,7 +2779,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_9",
     "route": "/(tabs)/info/[categories]/menstruation/symptom-management?expandedItemId=8",
     "params": {
-      "headerTitle": "menstruation",
+      "headerTitle": "Info-Menstruation_MenstruationCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
@@ -2818,10 +2818,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "menstruation_faqs_question_5",
+          "title": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "content": "menstruation_faqs_answer_5",
           "isExpandable": true,
-          "titleKey": "menstruation_faqs_question_5",
+          "titleKey": "Info-Menstruation-Accordions_Cycle101Subaccordion5",
           "contentKey": "menstruation_faqs_answer_5"
         },
         {
@@ -2896,11 +2896,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "105",
-    "titleKey": "abortion",
+    "titleKey": "Info-Abortion_AbortionCardLabel",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/abortion",
     "params": {
-      "headerTitle": "abortion",
+      "headerTitle": "Info-Abortion_AbortionCardLabel",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": ""
     },
@@ -2908,7 +2908,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "106",
-    "titleKey": "abortion",
+    "titleKey": "Info-Abortion_AbortionCardLabel",
     "descriptionKey": "knowledge_base_content",
     "route": "/(tabs)/info/[categories]/abortion",
     "params": {
@@ -2919,27 +2919,27 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_types",
+          "title": "Info-Abortion-Info-Accordions_AbortionTypesTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/abortion/abortion-types",
           "routeParams": {
-            "headerTitle": "abortion_types",
+            "headerTitle": "Info-Abortion-Info-Accordions_AbortionTypesTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
-            "description": "abortion_types_content",
+            "description": "Info-Abortion-Info-Accordions_AbortionTypesContent",
             "source": "Centers for Disease Control"
           }
         },
         {
           "id": 2,
-          "title": "abortion_faqs",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
           "routeParams": {
-            "headerTitle": "abortion_faqs",
+            "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
-            "description": "abortion_faqs_content",
+            "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
             "source": "Federación Nacional del Aborto",
             "links": [
               {
@@ -2976,38 +2976,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
             "items": [
               {
                 "id": 1,
-                "title": "abortion_faqs_subheading_1",
-                "content": "abortion_faqs_content_1",
+                "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+                "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
                 "isExpandable": true
               },
               {
                 "id": 2,
-                "title": "abortion_faqs_subheading_2",
-                "content": "abortion_faqs_content_2",
+                "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+                "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
                 "isExpandable": true
               },
               {
                 "id": 3,
-                "title": "abortion_faqs_subheading_3",
-                "content": "abortion_faqs_content_3",
+                "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+                "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
                 "isExpandable": true
               },
               {
                 "id": 4,
-                "title": "abortion_faqs_subheading_4",
-                "content": "abortion_faqs_content_4",
+                "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+                "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
                 "isExpandable": true
               },
               {
                 "id": 5,
-                "title": "abortion_faqs_subheading_5",
-                "content": "abortion_faqs_content_5",
+                "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+                "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
                 "isExpandable": true
               },
               {
                 "id": 6,
-                "title": "abortion_faqs_subheading_6",
-                "content": "abortion_faqs_content_6",
+                "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+                "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
                 "isExpandable": true
               }
             ]
@@ -3122,49 +3122,49 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 6,
-          "title": "abortion_stories_title",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
           "routeParams": {
-            "headerTitle": "abortion_stories_title",
+            "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
-            "description": "abortion_stories_content",
+            "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
             "items": [
               {
                 "id": 1,
-                "title": "abortion_story_1_title",
-                "content": "abortion_story_1_content",
+                "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+                "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
                 "isExpandable": true
               },
               {
                 "id": 2,
-                "title": "abortion_story_2_title",
-                "content": "abortion_story_2_content",
+                "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+                "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
                 "isExpandable": true
               },
               {
                 "id": 3,
-                "title": "abortion_story_3_title",
-                "content": "abortion_story_3_content",
+                "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+                "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
                 "isExpandable": true
               },
               {
                 "id": 4,
-                "title": "abortion_story_4_title",
-                "content": "abortion_story_4_content",
+                "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+                "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
                 "isExpandable": true
               },
               {
                 "id": 5,
-                "title": "abortion_story_5_title",
-                "content": "abortion_story_5_content",
+                "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+                "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
                 "isExpandable": true
               },
               {
                 "id": 6,
-                "title": "abortion_story_6_title",
-                "content": "abortion_story_6_content",
+                "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+                "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
                 "isExpandable": true
               }
             ],
@@ -3374,14 +3374,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 9,
-          "title": "abortion_laws",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/abortion/abortion-laws",
           "routeParams": {
-            "headerTitle": "abortion_laws",
+            "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
-            "description": "abortion_laws_content",
+            "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
             "source": "If/When/How",
             "items": [
               {
@@ -3399,13 +3399,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               {
                 "id": 3,
                 "title": "legal risk_dropdown",
-                "content": "Legal risk_copy",
+                "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
                 "isExpandable": true
               },
               {
                 "id": 4,
-                "title": "Parental involvement laws_dropdown",
-                "content": "Parental involvement laws_copy",
+                "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+                "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
                 "isExpandable": true
               },
               {
@@ -3759,14 +3759,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "107",
-    "titleKey": "abortion_types",
-    "descriptionKey": "abortion_types_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionTypesTitle",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionTypesContent",
     "route": "/(tabs)/info/[categories]/abortion/abortion-types",
     "params": {
-      "headerTitle": "abortion_types",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionTypesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_types_content"
+      "description": "Info-Abortion-Info-Accordions_AbortionTypesContent"
     },
     "timestamp": 1751738562916
   },
@@ -4304,14 +4304,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "119",
-    "titleKey": "abortion_faqs",
-    "descriptionKey": "abortion_faqs_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4349,38 +4349,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -4391,14 +4391,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "120",
-    "titleKey": "abortion_faqs_subheading_1",
-    "descriptionKey": "abortion_faqs_content_1",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=1",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4436,38 +4436,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -4479,14 +4479,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "121",
-    "titleKey": "abortion_faqs_subheading_2",
-    "descriptionKey": "abortion_faqs_content_2",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4524,38 +4524,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -4567,14 +4567,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "122",
-    "titleKey": "abortion_faqs_subheading_3",
-    "descriptionKey": "abortion_faqs_content_3",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=2",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4612,38 +4612,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -4655,14 +4655,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "123",
-    "titleKey": "abortion_faqs_subheading_4",
-    "descriptionKey": "abortion_faqs_content_4",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=3",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4700,38 +4700,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -4743,14 +4743,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "124",
-    "titleKey": "abortion_faqs_subheading_5",
-    "descriptionKey": "abortion_faqs_content_5",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4788,38 +4788,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -4831,14 +4831,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "125",
-    "titleKey": "abortion_faqs_subheading_6",
-    "descriptionKey": "abortion_faqs_content_6",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-faqs?expandedItemId=5",
     "params": {
-      "headerTitle": "abortion_faqs",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_faqs_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionFAQsContent",
       "source": "Federación Nacional del Aborto",
       "links": [
         {
@@ -4876,38 +4876,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_faqs_subheading_1",
-          "content": "abortion_faqs_content_1",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_faqs_subheading_2",
-          "content": "abortion_faqs_content_2",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_faqs_subheading_3",
-          "content": "abortion_faqs_content_3",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_faqs_subheading_4",
-          "content": "abortion_faqs_content_4",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_faqs_subheading_5",
-          "content": "abortion_faqs_content_5",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_faqs_subheading_6",
-          "content": "abortion_faqs_content_6",
+          "title": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -5388,14 +5388,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "134",
-    "titleKey": "abortion_stories_title",
-    "descriptionKey": "abortion_stories_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -5450,38 +5450,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -5492,14 +5492,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "135",
-    "titleKey": "abortion_story_1_title",
-    "descriptionKey": "abortion_story_1_content", 
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content", 
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories?expandedItemId=0",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -5554,38 +5554,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -5597,14 +5597,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "136",
-    "titleKey": "abortion_story_3_title",
-    "descriptionKey": "abortion_story_3_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories?expandedItemId=2",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -5659,38 +5659,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -5702,14 +5702,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "137",
-    "titleKey": "abortion_story_2_title",
-    "descriptionKey": "abortion_story_2_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -5764,38 +5764,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -5807,14 +5807,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "138",
-    "titleKey": "abortion_story_4_title",
-    "descriptionKey": "abortion_story_4_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -5869,38 +5869,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -5912,14 +5912,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "139",
-    "titleKey": "abortion_story_5_title",
-    "descriptionKey": "abortion_story_5_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -5974,38 +5974,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -6017,14 +6017,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "140",
-    "titleKey": "abortion_story_6_title",
-    "descriptionKey": "abortion_story_6_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-stories?expandedItemId=5",
     "params": {
-      "headerTitle": "abortion_stories_title",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionStoriesTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_stories_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionStoriesContent",
       "links": [
         {
           "text": "internet",
@@ -6079,38 +6079,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "abortion_story_1_title",
-          "content": "abortion_story_1_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "abortion_story_2_title",
-          "content": "abortion_story_2_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "abortion_story_3_title",
-          "content": "abortion_story_3_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "abortion_story_4_title",
-          "content": "abortion_story_4_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "abortion_story_5_title",
-          "content": "abortion_story_5_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content",
           "isExpandable": true
         },
         {
           "id": 6,
-          "title": "abortion_story_6_title",
-          "content": "abortion_story_6_content",
+          "title": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6",
+          "content": "Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content",
           "isExpandable": true
         }
       ],
@@ -7056,14 +7056,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "152",
-    "titleKey": "abortion_laws",
-    "descriptionKey": "abortion_laws_content",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionLawsContent",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7116,13 +7116,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -7149,10 +7149,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "counseling requirements_copy",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=0",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7205,13 +7205,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -7239,10 +7239,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "judicial bypass_copy",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=1",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7295,13 +7295,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -7326,13 +7326,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "155",
     "titleKey": "legal risk_dropdown",
-    "descriptionKey": "Legal risk_copy",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=2",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7385,13 +7385,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -7415,14 +7415,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "156",
-    "titleKey": "Parental involvement laws_dropdown",
-    "descriptionKey": "Parental involvement laws_copy",
+    "titleKey": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+    "descriptionKey": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=3",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7475,13 +7475,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -7509,10 +7509,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "waiting periods_copy",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=4",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7565,13 +7565,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -7599,10 +7599,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "shield laws_copy",
     "route": "/(tabs)/info/[categories]/abortion/abortion-laws?expandedItemId=5",
     "params": {
-      "headerTitle": "abortion_laws",
+      "headerTitle": "Info-Abortion-Info-Accordions_AbortionLawsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
-      "description": "abortion_laws_content",
+      "description": "Info-Abortion-Info-Accordions_AbortionLawsContent",
       "source": "If/When/How",
       "links": [
         {
@@ -7655,13 +7655,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 3,
           "title": "legal risk_dropdown",
-          "content": "Legal risk_copy",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "Parental involvement laws_dropdown",
-          "content": "Parental involvement laws_copy",
+          "title": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4",
+          "content": "Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content",
           "isExpandable": true
         },
         {
@@ -9804,7 +9804,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "sections": [
         {
           "id": 1,
-          "title": "compare_methods",
+          "title": "Info-Contraception-Accordions_CompareMethodsTitle",
           "content": [
             {}
           ],
@@ -10520,7 +10520,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 2,
-                "title": "stis",
+                "title": "Info-STIs_STIsHeader",
                 "content": "sti_short_info",
                 "isExpandable": false,
                 "image": {
@@ -10531,7 +10531,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                   "headerTitle": "back_button",
                   "sectionTitle": "concerned_sti_hiv",
                   "image": "@/assets/images/stisIcon.png",
-                  "description": "stis_description",
+                  "description": "Info-STIs_STIsContent",
                   "subSections": [
                     {
                       "id": 1,
@@ -10559,7 +10559,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 5,
-                      "title": "stis_faqs",
+                      "title": "Info-STIs-Accordions_STIsFAQsTitle",
                       "content": "sti_short_info",
                       "isExpandable": true
                     }
@@ -10594,7 +10594,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "talking_about_contraception",
+          "title": "Info-Contraception-Accordions_TalkingAboutContraceptionTitle",
           "content": [
             {}
           ],
@@ -10602,7 +10602,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 6,
-          "title": "coercion",
+          "title": "Info-Contraception-Accordions_CoercionTitle",
           "content": [
             {}
           ],
@@ -10610,7 +10610,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 7,
-          "title": "what_if_no_method_works",
+          "title": "Info-Contraception-Accordions_WhatIfTitle",
           "content": [
             {}
           ],
@@ -11851,7 +11851,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "sections": [
         {
           "id": 1,
-          "title": "compare_methods",
+          "title": "Info-Contraception-Accordions_CompareMethodsTitle",
           "content": [
             {}
           ],
@@ -12567,7 +12567,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 2,
-                "title": "stis",
+                "title": "Info-STIs_STIsHeader",
                 "content": "sti_short_info",
                 "isExpandable": false,
                 "image": {
@@ -12578,7 +12578,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                   "headerTitle": "back_button",
                   "sectionTitle": "concerned_sti_hiv",
                   "image": "@/assets/images/stisIcon.png",
-                  "description": "stis_description",
+                  "description": "Info-STIs_STIsContent",
                   "subSections": [
                     {
                       "id": 1,
@@ -12606,7 +12606,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 5,
-                      "title": "stis_faqs",
+                      "title": "Info-STIs-Accordions_STIsFAQsTitle",
                       "content": "sti_short_info",
                       "isExpandable": true
                     }
@@ -12641,7 +12641,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "talking_about_contraception",
+          "title": "Info-Contraception-Accordions_TalkingAboutContraceptionTitle",
           "content": [
             {}
           ],
@@ -12649,7 +12649,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 6,
-          "title": "coercion",
+          "title": "Info-Contraception-Accordions_CoercionTitle",
           "content": [
             {}
           ],
@@ -12657,7 +12657,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 7,
-          "title": "what_if_no_method_works",
+          "title": "Info-Contraception-Accordions_WhatIfTitle",
           "content": [
             {}
           ],
@@ -12759,13 +12759,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "stis",
+          "title": "Info-STIs_STIsHeader",
           "route": "/(tabs)/info/[categories]/stis",
           "params": {
             "headerTitle": "back_button",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/stisIcon.png",
-            "description": "stis_description",
+            "description": "Info-STIs_STIsContent",
             "items": [
               {
                 "id": 1,
@@ -12831,37 +12831,37 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 5,
-                "title": "stis_faqs",
+                "title": "Info-STIs-Accordions_STIsFAQsTitle",
                 "isExpandable": false,
                 "route": "/(tabs)/info/[categories]/stis/sti-faqs",
                 "routeParams": {
-                  "headerTitle": "stis_faqs",
+                  "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
                   "backTitle": "back_button",
                   "mainImage": "@/assets/images/stisIcon.png",
-                  "description": "stis_faqs_content",
+                  "description": "Info-STIs-Accordions_STIsFAQsContent",
                   "items": [
                     {
                       "id": 1,
-                      "title": "stis_faq_question_1",
-                      "content": "stis_faq_answer_1",
+                      "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+                      "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
                       "isExpandable": true
                     },
                     {
                       "id": 2,
-                      "title": "stis_faq_question_2",
-                      "content": "stis_faq_answer_2",
+                      "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+                      "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
                       "isExpandable": true
                     },
                     {
                       "id": 3,
-                      "title": "stis_faq_question_3",
-                      "content": "stis_faq_answer_3",
+                      "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+                      "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
                       "isExpandable": true
                     },
                     {
                       "id": 4,
-                      "title": "stis_faq_question_4",
-                      "content": "stis_faq_answer_4",
+                      "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+                      "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
                       "isExpandable": true
                     }
                   ]
@@ -12901,21 +12901,21 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "concerned_pregnancy",
           "route": "/(tabs)/info/[categories]/pregnancy/unsure",
           "params": {
-            "headerTitle": "pregnancy_options",
+            "headerTitle": "Info-Pregnancy_PregnancyHeader",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
-            "description": "pregnancy_options_content",
+            "description": "Info-Pregnancy_PregnancyContent",
             "items": [
               {
                 "id": 1,
-                "title": "pregnancy_parenting",
+                "title": "Info-Pregnancy-Accordions_ParentingTitle",
                 "isExpandable": false,
                 "route": "/(tabs)/info/[categories]/pregnancy/parenting",
                 "routeParams": {
-                  "headerTitle": "pregnancy_parenting",
+                  "headerTitle": "Info-Pregnancy-Accordions_ParentingTitle",
                   "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
-                  "description": "pregnancy_parenting_content",
+                  "description": "Info-Pregnancy-Accordions_ParentingContent",
                   "links": [
                     {
                       "text": "National Parenting Center",
@@ -12934,14 +12934,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 2,
-                "title": "pregnancy_adoption",
+                "title": "Info-Pregnancy-Accordions_AdoptionTitle",
                 "isExpandable": false,
                 "route": "/(tabs)/info/[categories]/pregnancy/adoption",
                 "routeParams": {
-                  "headerTitle": "pregnancy_adoption",
+                  "headerTitle": "Info-Pregnancy-Accordions_AdoptionTitle",
                   "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
-                  "description": "pregnancy_adoption_content",
+                  "description": "Info-Pregnancy-Accordions_AdoptionContent",
                   "links": [
                     {
                       "text": "Adoption Connection",
@@ -12976,26 +12976,26 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 3,
-                "title": "pregnancy_abortion",
+                "title": "Info-Pregnancy-Accordions_AbortionTitle",
                 "isExpandable": false,
                 "route": "/(tabs)/info/[categories]/pregnancy/abortion",
                 "routeParams": {
-                  "headerTitle": "pregnancy_abortion",
+                  "headerTitle": "Info-Pregnancy-Accordions_AbortionTitle",
                   "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
-                  "description": "pregnancy_abortion_content"
+                  "description": "Info-Pregnancy-Accordions_AbortionContent"
                 }
               },
               {
                 "id": 4,
-                "title": "pregnancy_im_unsure",
+                "title": "Info-Pregnancy-Accordions_UnsureTitle",
                 "isExpandable": false,
                 "route": "/(tabs)/info/[categories]/pregnancy/unsure",
                 "routeParams": {
-                  "headerTitle": "pregnancy_im_unsure",
+                  "headerTitle": "Info-Pregnancy-Accordions_UnsureTitle",
                   "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
-                  "description": "pregnancy_im_unsure_content",
+                  "description": "Info-Pregnancy-Accordions_UnsureContent",
                   "links": [
                     {
                       "text": "Pregnancy Options Workbook",
@@ -13010,14 +13010,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 5,
-                "title": "pregnancy_more_info",
+                "title": "Info-Pregnancy-Accordions_CoercionTitle",
                 "isExpandable": false,
                 "route": "/(tabs)/info/[categories]/contraception/coercion",
                 "routeParams": {
-                  "headerTitle": "pregnancy_more_info",
+                  "headerTitle": "Info-Pregnancy-Accordions_CoercionTitle",
                   "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
-                  "description": "pregnancy_more_info_content"
+                  "description": "Info-Pregnancy-Accordions_CoercionContent"
                 }
               }
             ]
@@ -13595,14 +13595,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "274",
-    "titleKey": "stis",
-    "descriptionKey": "stis_description",
+    "titleKey": "Info-STIs_STIsHeader",
+    "descriptionKey": "Info-STIs_STIsContent",
     "route": "/(tabs)/info/[categories]/stis",
     "params": {
-      "headerTitle": "stis",
+      "headerTitle": "Info-STIs_STIsHeader",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_description",
+      "description": "Info-STIs_STIsContent",
       "items": [
         {
           "id": 1,
@@ -13668,37 +13668,37 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "stis_faqs",
+          "title": "Info-STIs-Accordions_STIsFAQsTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/stis/sti-faqs",
           "routeParams": {
-            "headerTitle": "stis_faqs",
+            "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/stisIcon.png",
-            "description": "stis_faqs_content",
+            "description": "Info-STIs-Accordions_STIsFAQsContent",
             "items": [
               {
                 "id": 1,
-                "title": "stis_faq_question_1",
-                "content": "stis_faq_answer_1",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
                 "isExpandable": true
               },
               {
                 "id": 2,
-                "title": "stis_faq_question_2",
-                "content": "stis_faq_answer_2",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
                 "isExpandable": true
               },
               {
                 "id": 3,
-                "title": "stis_faq_question_3",
-                "content": "stis_faq_answer_3",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
                 "isExpandable": true
               },
               {
                 "id": 4,
-                "title": "stis_faq_question_4",
-                "content": "stis_faq_answer_4",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
                 "isExpandable": true
               }
             ]
@@ -15775,38 +15775,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "327",
-    "titleKey": "stis_faqs",
-    "descriptionKey": "stis_faqs_content",
+    "titleKey": "Info-STIs-Accordions_STIsFAQsTitle",
+    "descriptionKey": "Info-STIs-Accordions_STIsFAQsContent",
     "route": "/(tabs)/info/[categories]/stis/sti-faqs",
     "params": {
-      "headerTitle": "stis_faqs",
+      "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_faqs_content",
+      "description": "Info-STIs-Accordions_STIsFAQsContent",
       "boldTexts": [],
       "items": [
         {
           "id": 1,
-          "title": "stis_faq_question_1",
-          "content": "stis_faq_answer_1",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "stis_faq_question_2",
-          "content": "stis_faq_answer_2",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "stis_faq_question_3",
-          "content": "stis_faq_answer_3",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "stis_faq_question_4",
-          "content": "stis_faq_answer_4",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
           "isExpandable": true
         }
       ],
@@ -15817,38 +15817,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "328",
-    "titleKey": "stis_faq_question_1",
-    "descriptionKey": "stis_faq_answer_1",
+    "titleKey": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+    "descriptionKey": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
     "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=0",
     "params": {
-      "headerTitle": "stis_faqs",
+      "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_faqs_content",
+      "description": "Info-STIs-Accordions_STIsFAQsContent",
       "boldTexts": [],
       "items": [
         {
           "id": 1,
-          "title": "stis_faq_question_1",
-          "content": "stis_faq_answer_1",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "stis_faq_question_2",
-          "content": "stis_faq_answer_2",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "stis_faq_question_3",
-          "content": "stis_faq_answer_3",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "stis_faq_question_4",
-          "content": "stis_faq_answer_4",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
           "isExpandable": true
         }
       ],
@@ -15860,38 +15860,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "329",
-    "titleKey": "stis_faq_question_2",
-    "descriptionKey": "stis_faq_answer_2",
+    "titleKey": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+    "descriptionKey": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
     "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=1",
     "params": {
-      "headerTitle": "stis_faqs",
+      "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_faqs_content",
+      "description": "Info-STIs-Accordions_STIsFAQsContent",
       "boldTexts": [],
       "items": [
         {
           "id": 1,
-          "title": "stis_faq_question_1",
-          "content": "stis_faq_answer_1",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "stis_faq_question_2",
-          "content": "stis_faq_answer_2",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "stis_faq_question_3",
-          "content": "stis_faq_answer_3",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "stis_faq_question_4",
-          "content": "stis_faq_answer_4",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
           "isExpandable": true
         }
       ],
@@ -15903,38 +15903,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "330",
-    "titleKey": "stis_faq_question_3",
-    "descriptionKey": "stis_faq_answer_3",
+    "titleKey": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+    "descriptionKey": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
     "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=2",
     "params": {
-      "headerTitle": "stis_faqs",
+      "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_faqs_content",
+      "description": "Info-STIs-Accordions_STIsFAQsContent",
       "boldTexts": [],
       "items": [
         {
           "id": 1,
-          "title": "stis_faq_question_1",
-          "content": "stis_faq_answer_1",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "stis_faq_question_2",
-          "content": "stis_faq_answer_2",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "stis_faq_question_3",
-          "content": "stis_faq_answer_3",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "stis_faq_question_4",
-          "content": "stis_faq_answer_4",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
           "isExpandable": true
         }
       ],
@@ -15946,38 +15946,38 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "331",
-    "titleKey": "stis_faq_question_4",
-    "descriptionKey": "stis_faq_answer_4",
+    "titleKey": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+    "descriptionKey": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
     "route": "/(tabs)/info/[categories]/stis/sti-faqs?expandedItemId=3",
     "params": {
-      "headerTitle": "stis_faqs",
+      "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_faqs_content",
+      "description": "Info-STIs-Accordions_STIsFAQsContent",
       "boldTexts": [],
       "items": [
         {
           "id": 1,
-          "title": "stis_faq_question_1",
-          "content": "stis_faq_answer_1",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "stis_faq_question_2",
-          "content": "stis_faq_answer_2",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "stis_faq_question_3",
-          "content": "stis_faq_answer_3",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "stis_faq_question_4",
-          "content": "stis_faq_answer_4",
+          "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+          "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
           "isExpandable": true
         }
       ],
@@ -16019,26 +16019,26 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "333",
-    "titleKey": "pregnancy_options",
-    "descriptionKey": "pregnancy_options_content",
+    "titleKey": "Info-Pregnancy_PregnancyHeader",
+    "descriptionKey": "Info-Pregnancy_PregnancyContent",
     "route": "/(tabs)/info/[categories]/pregnancy",
     "params": {
-      "headerTitle": "pregnancy_options",
+      "headerTitle": "Info-Pregnancy_PregnancyHeader",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
-      "description": "pregnancy_options_content",
+      "description": "Info-Pregnancy_PregnancyContent",
       "boldTexts": [],
       "items": [
         {
           "id": 1,
-          "title": "pregnancy_parenting",
+          "title": "Info-Pregnancy-Accordions_ParentingTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/pregnancy/parenting",
           "routeParams": {
-            "headerTitle": "pregnancy_parenting",
+            "headerTitle": "Info-Pregnancy-Accordions_ParentingTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
-            "description": "pregnancy_parenting_content",
+            "description": "Info-Pregnancy-Accordions_ParentingContent",
             "links": [
               {
                 "text": "National Parenting Center",
@@ -16057,14 +16057,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 2,
-          "title": "pregnancy_adoption",
+          "title": "Info-Pregnancy-Accordions_AdoptionTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/pregnancy/adoption",
           "routeParams": {
-            "headerTitle": "pregnancy_adoption",
+            "headerTitle": "Info-Pregnancy-Accordions_AdoptionTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
-            "description": "pregnancy_adoption_content",
+            "description": "Info-Pregnancy-Accordions_AdoptionContent",
             "links": [
               {
                 "text": "Adoption Connection",
@@ -16099,26 +16099,26 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 3,
-          "title": "pregnancy_abortion",
+          "title": "Info-Pregnancy-Accordions_AbortionTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/pregnancy/abortion",
           "routeParams": {
-            "headerTitle": "pregnancy_abortion",
+            "headerTitle": "Info-Pregnancy-Accordions_AbortionTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
-            "description": "pregnancy_abortion_content"
+            "description": "Info-Pregnancy-Accordions_AbortionContent"
           }
         },
         {
           "id": 4,
-          "title": "pregnancy_im_unsure",
+          "title": "Info-Pregnancy-Accordions_UnsureTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/pregnancy/unsure",
           "routeParams": {
-            "headerTitle": "pregnancy_im_unsure",
+            "headerTitle": "Info-Pregnancy-Accordions_UnsureTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
-            "description": "pregnancy_im_unsure_content",
+            "description": "Info-Pregnancy-Accordions_UnsureContent",
             "links": [
               {
                 "text": "Pregnancy Options Workbook",
@@ -16133,14 +16133,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "pregnancy_more_info",
+          "title": "Info-Pregnancy-Accordions_CoercionTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/pregnancy/more-info",
           "routeParams": {
-            "headerTitle": "pregnancy_more_info",
+            "headerTitle": "Info-Pregnancy-Accordions_CoercionTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
-            "description": "pregnancy_more_info_content"
+            "description": "Info-Pregnancy-Accordions_CoercionContent"
           }
         }
       ],
@@ -16151,14 +16151,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "334",
-    "titleKey": "pregnancy_parenting",
-    "descriptionKey": "pregnancy_parenting_content",
+    "titleKey": "Info-Pregnancy-Accordions_ParentingTitle",
+    "descriptionKey": "Info-Pregnancy-Accordions_ParentingContent",
     "route": "/(tabs)/info/[categories]/pregnancy/parenting",
     "params": {
-      "headerTitle": "pregnancy_parenting",
+      "headerTitle": "Info-Pregnancy-Accordions_ParentingTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
-      "description": "pregnancy_parenting_content",
+      "description": "Info-Pregnancy-Accordions_ParentingContent",
       "links": [
         {
           "text": "National Parenting Center",
@@ -16181,14 +16181,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "335",
-    "titleKey": "pregnancy_adoption",
-    "descriptionKey": "pregnancy_adoption_content",
+    "titleKey": "Info-Pregnancy-Accordions_AdoptionTitle",
+    "descriptionKey": "Info-Pregnancy-Accordions_AdoptionContent",
     "route": "/(tabs)/info/[categories]/pregnancy/adoption",
     "params": {
-      "headerTitle": "pregnancy_adoption",
+      "headerTitle": "Info-Pregnancy-Accordions_AdoptionTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
-      "description": "pregnancy_adoption_content",
+      "description": "Info-Pregnancy-Accordions_AdoptionContent",
       "links": [
         {
           "text": "Adoption Connection",
@@ -16227,14 +16227,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "336",
-    "titleKey": "pregnancy_abortion",
-    "descriptionKey": "pregnancy_abortion_content",
+    "titleKey": "Info-Pregnancy-Accordions_AbortionTitle",
+    "descriptionKey": "Info-Pregnancy-Accordions_AbortionContent",
     "route": "/(tabs)/info/[categories]/pregnancy/abortion",
     "params": {
-      "headerTitle": "pregnancy_abortion",
+      "headerTitle": "Info-Pregnancy-Accordions_AbortionTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
-      "description": "pregnancy_abortion_content",
+      "description": "Info-Pregnancy-Accordions_AbortionContent",
       "boldTexts": [],
       "cards": false,
       "cardsTwo": false
@@ -16243,14 +16243,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "337",
-    "titleKey": "pregnancy_im_unsure",
-    "descriptionKey": "pregnancy_im_unsure_content",
+    "titleKey": "Info-Pregnancy-Accordions_UnsureTitle",
+    "descriptionKey": "Info-Pregnancy-Accordions_UnsureContent",
     "route": "/(tabs)/info/[categories]/pregnancy/unsure",
     "params": {
-      "headerTitle": "pregnancy_im_unsure",
+      "headerTitle": "Info-Pregnancy-Accordions_UnsureTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
-      "description": "pregnancy_im_unsure_content",
+      "description": "Info-Pregnancy-Accordions_UnsureContent",
       "links": [
         {
           "text": "Pregnancy Options Workbook",
@@ -16269,14 +16269,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "338",
-    "titleKey": "pregnancy_more_info",
-    "descriptionKey": "pregnancy_more_info_content",
+    "titleKey": "Info-Pregnancy-Accordions_CoercionTitle",
+    "descriptionKey": "Info-Pregnancy-Accordions_CoercionContent",
     "route": "/(tabs)/info/[categories]/pregnancy/more-info",
     "params": {
-      "headerTitle": "pregnancy_more_info",
+      "headerTitle": "Info-Pregnancy-Accordions_CoercionTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
-      "description": "pregnancy_more_info_content",
+      "description": "Info-Pregnancy-Accordions_CoercionContent",
       "boldTexts": [],
       "cards": false,
       "cardsTwo": false
@@ -16428,14 +16428,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "343",
-    "titleKey": "talking_contraception_title",
-    "descriptionKey": "talking_contraception_content",
+    "titleKey": "Info-Contraception-Accordions_TalkingAboutContraceptionTitle",
+    "descriptionKey": "Info-Contraception-Accordions_TalkingAboutContraceptionContent",
     "route": "/(tabs)/info/[categories]/sexuality/talking-contraception",
     "params": {
-      "headerTitle": "talking_contraception_title",
+      "headerTitle": "Info-Contraception-Accordions_TalkingAboutContraceptionTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
-      "description": "talking_contraception_content",
+      "description": "Info-Contraception-Accordions_TalkingAboutContraceptionContent",
       "links": [
         {
           "text": "Bedsider",
@@ -16458,14 +16458,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "344",
-    "titleKey": "coercion_title",
-    "descriptionKey": "coercion_content",
+    "titleKey": "Info-Contraception-Accordions_CoercionTitle",
+    "descriptionKey": "Info-Contraception-Accordions_CoercionContent",
     "route": "/(tabs)/info/[categories]/sexuality/coercion",
     "params": {
-      "headerTitle": "coercion_title",
+      "headerTitle": "Info-Contraception-Accordions_CoercionTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
-      "description": "coercion_content",
+      "description": "Info-Contraception-Accordions_CoercionContent",
       "boldTexts": [],
       "cards": false,
       "cardsTwo": false
@@ -16474,14 +16474,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "345",
-    "titleKey": "what_if_no_method_works",
-    "descriptionKey": "what_if_no_method_works_content",
+    "titleKey": "Info-Contraception-Accordions_WhatIfTitle",
+    "descriptionKey": "Info-Contraception-Accordions_WhatIfContent",
     "route": "/(tabs)/info/[categories]/sexuality/what-if-no-method-works",
     "params": {
-      "headerTitle": "what_if_no_method_works",
+      "headerTitle": "Info-Contraception-Accordions_WhatIfTitle",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
-      "description": "what_if_no_method_works_content",
+      "description": "Info-Contraception-Accordions_WhatIfContent",
       "boldTexts": [],
       "cards": false,
       "cardsTwo": false
@@ -16525,13 +16525,13 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   {
     "id": "347",
     "titleKey": "i_had_unprotected_sex",
-    "descriptionKey": "stis_description",
+    "descriptionKey": "Info-STIs_STIsContent",
     "route": "/(tabs)/info/[categories]/contraception/unprotected-sex",
     "params": {
       "headerTitle": "info_section_stis",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
-      "description": "stis_description",
+      "description": "Info-STIs_STIsContent",
       "items": [
         {
           "id": 1,
@@ -16597,37 +16597,37 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 5,
-          "title": "stis_faqs",
+          "title": "Info-STIs-Accordions_STIsFAQsTitle",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/stis/sti-faqs",
           "routeParams": {
-            "headerTitle": "stis_faqs",
+            "headerTitle": "Info-STIs-Accordions_STIsFAQsTitle",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/stisIcon.png",
-            "description": "stis_faqs_content",
+            "description": "Info-STIs-Accordions_STIsFAQsContent",
             "items": [
               {
                 "id": 1,
-                "title": "stis_faq_question_1",
-                "content": "stis_faq_answer_1",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion1",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion1Content",
                 "isExpandable": true
               },
               {
                 "id": 2,
-                "title": "stis_faq_question_2",
-                "content": "stis_faq_answer_2",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion2",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion2Content",
                 "isExpandable": true
               },
               {
                 "id": 3,
-                "title": "stis_faq_question_3",
-                "content": "stis_faq_answer_3",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion3",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion3Content",
                 "isExpandable": true
               },
               {
                 "id": 4,
-                "title": "stis_faq_question_4",
-                "content": "stis_faq_answer_4",
+                "title": "Info-STIs-Accordions_STIsFAQsSubaccordion4",
+                "content": "Info-STIs-Accordions_STIsFAQsSubaccordion4Content",
                 "isExpandable": true
               }
             ]
@@ -16665,11 +16665,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "348",
-    "titleKey": "sexuality",
+    "titleKey": "Info-Sexuality_SexualityHeader",
     "descriptionKey": "sexuality_content",
     "route": "/(tabs)/info/[categories]/sexuality",
     "params": {
-      "headerTitle": "sexuality",
+      "headerTitle": "Info-Sexuality_SexualityHeader",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_content",
@@ -16677,15 +16677,15 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101",
-          "content": "sexuality_101_content",
+          "title": "Info-Sexuality-Accordions_Sexuality101Title",
+          "content": "Info-Sexuality-Accordions_Sexuality101Content",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/sexuality/sexuality-101",
           "routeParams": {
-            "headerTitle": "sexuality_101",
+            "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
-            "description": "sexuality_101_content",
+            "description": "Info-Sexuality-Accordions_Sexuality101Content",
             "links": [
               {
                 "text": "recursos",
@@ -16929,32 +16929,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
             "items": [
               {
                 "id": 1,
-                "title": "sexuality_101_heading_1",
-                "content": "sexuality_101_content_1",
+                "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+                "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
                 "isExpandable": true
               },
               {
                 "id": 2,
-                "title": "sexuality_101_heading_2",
-                "content": "sexuality_101_content_2",
+                "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+                "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
                 "isExpandable": true
               },
               {
                 "id": 3,
-                "title": "sexuality_101_heading_3",
-                "content": "sexuality_101_content_3",
+                "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+                "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
                 "isExpandable": true
               },
               {
                 "id": 4,
-                "title": "sexuality_101_heading_4",
-                "content": "sexuality_101_content_4",
+                "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+                "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
                 "isExpandable": true
               },
               {
                 "id": 5,
-                "title": "sexuality_101_heading_5",
-                "content": "sexuality_101_content_5",
+                "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+                "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
                 "isExpandable": true
               }
             ]
@@ -17135,14 +17135,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "349",
-    "titleKey": "sexuality_101",
-    "descriptionKey": "sexuality_101_content",
+    "titleKey": "Info-Sexuality-Accordions_Sexuality101Title",
+    "descriptionKey": "Info-Sexuality-Accordions_Sexuality101Content",
     "route": "/(tabs)/info/[categories]/sexuality/sexuality-101",
     "params": {
-      "headerTitle": "sexuality_101",
+      "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
-      "description": "sexuality_101_content",
+      "description": "Info-Sexuality-Accordions_Sexuality101Content",
       "links": [
         {
           "text": "recursos",
@@ -17387,32 +17387,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101_heading_1",
-          "content": "sexuality_101_content_1",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "sexuality_101_heading_2",
-          "content": "sexuality_101_content_2",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "sexuality_101_heading_3",
-          "content": "sexuality_101_content_3",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "sexuality_101_heading_4",
-          "content": "sexuality_101_content_4",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "sexuality_101_heading_5",
-          "content": "sexuality_101_content_5",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
           "isExpandable": true
         }
       ],
@@ -17423,14 +17423,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "350",
-    "titleKey": "sexuality_101_heading_1",
-    "descriptionKey": "sexuality_101_content_1",
+    "titleKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+    "descriptionKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
     "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=0",
     "params": {
-      "headerTitle": "sexuality_101",
+      "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
-      "description": "sexuality_101_content",
+      "description": "Info-Sexuality-Accordions_Sexuality101Content",
       "links": [
         {
           "text": "recursos",
@@ -17675,32 +17675,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101_heading_1",
-          "content": "sexuality_101_content_1",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "sexuality_101_heading_2",
-          "content": "sexuality_101_content_2",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "sexuality_101_heading_3",
-          "content": "sexuality_101_content_3",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "sexuality_101_heading_4",
-          "content": "sexuality_101_content_4",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "sexuality_101_heading_5",
-          "content": "sexuality_101_content_5",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
           "isExpandable": true
         }
       ],
@@ -17712,14 +17712,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "351",
-    "titleKey": "sexuality_101_heading_2",
-    "descriptionKey": "sexuality_101_content_2",
+    "titleKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+    "descriptionKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
     "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=1",
     "params": {
-      "headerTitle": "sexuality_101",
+      "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
-      "description": "sexuality_101_content",
+      "description": "Info-Sexuality-Accordions_Sexuality101Content",
       "links": [
         {
           "text": "recursos",
@@ -17964,32 +17964,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101_heading_1",
-          "content": "sexuality_101_content_1",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "sexuality_101_heading_2",
-          "content": "sexuality_101_content_2",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "sexuality_101_heading_3",
-          "content": "sexuality_101_content_3",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "sexuality_101_heading_4",
-          "content": "sexuality_101_content_4",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "sexuality_101_heading_5",
-          "content": "sexuality_101_content_5",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
           "isExpandable": true
         }
       ],
@@ -18001,14 +18001,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "352",
-    "titleKey": "sexuality_101_heading_3",
-    "descriptionKey": "sexuality_101_content_3",
+    "titleKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+    "descriptionKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
     "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=2",
     "params": {
-      "headerTitle": "sexuality_101",
+      "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
-      "description": "sexuality_101_content",
+      "description": "Info-Sexuality-Accordions_Sexuality101Content",
       "links": [
         {
           "text": "recursos",
@@ -18253,32 +18253,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101_heading_1",
-          "content": "sexuality_101_content_1",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "sexuality_101_heading_2",
-          "content": "sexuality_101_content_2",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "sexuality_101_heading_3",
-          "content": "sexuality_101_content_3",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "sexuality_101_heading_4",
-          "content": "sexuality_101_content_4",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "sexuality_101_heading_5",
-          "content": "sexuality_101_content_5",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
           "isExpandable": true
         }
       ],
@@ -18290,14 +18290,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "353",
-    "titleKey": "sexuality_101_heading_4",
-    "descriptionKey": "sexuality_101_content_4",
+    "titleKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+    "descriptionKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
     "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=3",
     "params": {
-      "headerTitle": "sexuality_101",
+      "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
-      "description": "sexuality_101_content",
+      "description": "Info-Sexuality-Accordions_Sexuality101Content",
       "links": [
         {
           "text": "recursos",
@@ -18542,32 +18542,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101_heading_1",
-          "content": "sexuality_101_content_1",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "sexuality_101_heading_2",
-          "content": "sexuality_101_content_2",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "sexuality_101_heading_3",
-          "content": "sexuality_101_content_3",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "sexuality_101_heading_4",
-          "content": "sexuality_101_content_4",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "sexuality_101_heading_5",
-          "content": "sexuality_101_content_5",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
           "isExpandable": true
         }
       ],
@@ -18579,14 +18579,14 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "354",
-    "titleKey": "sexuality_101_heading_5",
-    "descriptionKey": "sexuality_101_content_5",
+    "titleKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+    "descriptionKey": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
     "route": "/(tabs)/info/[categories]/sexuality/sexuality-101?expandedItemId=4",
     "params": {
-      "headerTitle": "sexuality_101",
+      "headerTitle": "Info-Sexuality-Accordions_Sexuality101Title",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
-      "description": "sexuality_101_content",
+      "description": "Info-Sexuality-Accordions_Sexuality101Content",
       "links": [
         {
           "text": "recursos",
@@ -18831,32 +18831,32 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "items": [
         {
           "id": 1,
-          "title": "sexuality_101_heading_1",
-          "content": "sexuality_101_content_1",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion1",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion1Content",
           "isExpandable": true
         },
         {
           "id": 2,
-          "title": "sexuality_101_heading_2",
-          "content": "sexuality_101_content_2",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion2",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion2Content",
           "isExpandable": true
         },
         {
           "id": 3,
-          "title": "sexuality_101_heading_3",
-          "content": "sexuality_101_content_3",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion3",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion3Content",
           "isExpandable": true
         },
         {
           "id": 4,
-          "title": "sexuality_101_heading_4",
-          "content": "sexuality_101_content_4",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion4",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion4Content",
           "isExpandable": true
         },
         {
           "id": 5,
-          "title": "sexuality_101_heading_5",
-          "content": "sexuality_101_content_5",
+          "title": "Info-Sexuality-Accordions_Sexuality101Subaccordion5",
+          "content": "Info-Sexuality-Accordions_Sexuality101Subaccordion5Content",
           "isExpandable": true
         }
       ],
@@ -18934,11 +18934,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "358",
-    "titleKey": "miscarriage",
+    "titleKey": "Info-Miscarriage_MiscarriageCardLabel",
     "descriptionKey": "miscarriage_content",
     "route": "/(tabs)/info/[categories]/miscarriage",
     "params": {
-      "headerTitle": "miscarriage",
+      "headerTitle": "Info-Miscarriage_MiscarriageCardLabel",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_content",
@@ -18947,7 +18947,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         {
           "id": 1,
           "title": "treatment_options",
-          "content": "sexuality_101_content",
+          "content": "Info-Sexuality-Accordions_Sexuality101Content",
           "isExpandable": false,
           "route": "/(tabs)/info/[categories]/sexuality/sexuality-101",
           "routeParams": {

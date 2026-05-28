@@ -9,16 +9,16 @@ const AbortionTypesPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={'nav_info'}
+        title={'Global-NavBar_InfoLabel'}
         bookmarkData={{
-          title: 'abortion_types',
-          description: 'abortion_types_content',
+          title: 'Info-Abortion-Info-Accordions_AbortionTypesTitle',
+          description: 'Info-Abortion-Info-Accordions_AbortionTypesContent',
           route: '/(tabs)/info/[categories]/abortion/abortion-types',
           params: {
-            headerTitle: 'abortion_types',
-            backTitle: 'nav_info',
+            headerTitle: 'Info-Abortion-Info-Accordions_AbortionTypesTitle',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
-            description: 'abortion_types_content'
+            description: 'Info-Abortion-Info-Accordions_AbortionTypesContent'
           }
         }}
       />
@@ -30,13 +30,13 @@ const AbortionTypesPage = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.scrollContent}>
-          <Text style={styles.title}>{ getTranslation('abortion_types')}</Text>
+          <Text style={styles.title}>{ getTranslation('Info-Abortion-Info-Accordions_AbortionTypesTitle')}</Text>
           <Image
             source={require('@/src/assets/images/abortion_sec_1.png')}
             style={styles.mainImage}
           />
           
-          <Text style={styles.description}>{getTranslation('abortion_types_content')}</Text>
+          <Text style={styles.description}>{getTranslation('Info-Abortion-Info-Accordions_AbortionTypesContent')}</Text>
           <View style={styles.cardsContainer}>
             <Pressable style={styles.card} onPress={() => router.push('/(tabs)/info/[categories]/abortion/medication-abortion')}>
               <Image

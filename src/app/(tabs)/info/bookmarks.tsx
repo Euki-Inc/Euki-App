@@ -158,7 +158,7 @@ export default function BookmarksScreen() {
     return (
         <View style={styles.container}>
           <HeaderWithBookmark 
-            title={getTranslation("nav_info")}
+            title={getTranslation("Global-NavBar_InfoLabel")}
             hideBackButton={false}
             hideBookmarkButton={true}
             bookmarkData={{

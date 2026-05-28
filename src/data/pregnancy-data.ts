@@ -1,19 +1,19 @@
 export const pregnancyData = {
-    title: 'pregnancy_options',
-      backTitle: 'nav_info',
+    title: 'Info-Pregnancy_PregnancyHeader',
+      backTitle: 'Global-NavBar_InfoLabel',
       mainImage: require('@/src/assets/images/pregnancyIcon.png'),
-      content: 'pregnancy_options_content',
+      content: 'Info-Pregnancy_PregnancyContent',
       items: [
         {
           id: 1,
-          title: 'pregnancy_parenting',
+          title: 'Info-Pregnancy-Accordions_ParentingTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/pregnancy/parenting',
           details: {
-              headerTitle: 'pregnancy_parenting',
-              backTitle: 'pregnancy_options',
+              headerTitle: 'Info-Pregnancy-Accordions_ParentingTitle',
+              backTitle: 'Info-Pregnancy_PregnancyHeader',
               mainImage: '@/src/assets/images/pregnancyIcon.png',
-              description: 'pregnancy_parenting_content',
+              description: 'Info-Pregnancy-Accordions_ParentingContent',
               links: [
                 {
                   text: 'National Parenting Center',
@@ -32,14 +32,14 @@ export const pregnancyData = {
         },
         {
           id: 2,
-          title: 'pregnancy_adoption',
+          title: 'Info-Pregnancy-Accordions_AdoptionTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/pregnancy/adoption',
           details: {
-            headerTitle: 'pregnancy_adoption',
-            backTitle: 'pregnancy_options',
+            headerTitle: 'Info-Pregnancy-Accordions_AdoptionTitle',
+            backTitle: 'Info-Pregnancy_PregnancyHeader',
             mainImage: '@/src/assets/images/pregnancyIcon.png',
-            description: 'pregnancy_adoption_content',
+            description: 'Info-Pregnancy-Accordions_AdoptionContent',
             links: [
               {
                 text: 'Adoption Connection',
@@ -74,26 +74,26 @@ export const pregnancyData = {
         },
         {
           id: 3,
-          title: 'pregnancy_abortion',
+          title: 'Info-Pregnancy-Accordions_AbortionTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/pregnancy/abortion',
           details: {
-            headerTitle: 'pregnancy_abortion',
-            backTitle: 'pregnancy_options',
+            headerTitle: 'Info-Pregnancy-Accordions_AbortionTitle',
+            backTitle: 'Info-Pregnancy_PregnancyHeader',
             mainImage: '@/src/assets/images/pregnancyIcon.png',
-            description: 'pregnancy_abortion_content',
+            description: 'Info-Pregnancy-Accordions_AbortionContent',
           }
         },
         {
           id: 4,
-          title: 'pregnancy_im_unsure',
+          title: 'Info-Pregnancy-Accordions_UnsureTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/pregnancy/unsure',
           details: {
-            headerTitle: 'pregnancy_im_unsure',
-            backTitle: 'pregnancy_options', 
+            headerTitle: 'Info-Pregnancy-Accordions_UnsureTitle',
+            backTitle: 'Info-Pregnancy_PregnancyHeader', 
             mainImage: '@/src/assets/images/pregnancyIcon.png',
-            description: 'pregnancy_im_unsure_content',
+            description: 'Info-Pregnancy-Accordions_UnsureContent',
             links: [
               {
                 text: 'Pregnancy Options Workbook',
@@ -108,14 +108,14 @@ export const pregnancyData = {
         },
         {
           id: 5,
-          title: 'pregnancy_more_info',
+          title: 'Info-Pregnancy-Accordions_CoercionTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/pregnancy/more-info',
           details: {
-            headerTitle: 'pregnancy_more_info',
-            backTitle: 'pregnancy_options',
+            headerTitle: 'Info-Pregnancy-Accordions_CoercionTitle',
+            backTitle: 'Info-Pregnancy_PregnancyHeader',
             mainImage: '@/src/assets/images/pregnancyIcon.png',
-            description: 'pregnancy_more_info_content',
+            description: 'Info-Pregnancy-Accordions_CoercionContent',
           }
         }
       ]

@@ -18,8 +18,8 @@ import { RootContext } from '@/src/context/rootContext';
 import { calculateGestationalAge } from '@/src/utils/datesHelper';
 
 import { DropdownComponent } from '@/src/components/Dropdown';
-import en from '@/src/lib/lang/en.json';
-import es from '@/src/lib/lang/es.json';
+import en from '@/src/lib/lang/2026en.json';
+import es from '@/src/lib/lang/2026es.json';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { getLocales } from 'expo-localization';
 import { I18n } from 'i18n-js';
@@ -131,10 +131,10 @@ const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
   const lastTrakedDate = useMemo(() => dayjs(latestBleedingTracking), [latestBleedingTracking]);
 
   const optionsSelect = useMemo(() => [
-    { label: i18n.t('less_than_6_wks'), value: '6' },
-    { label: i18n.t('6_to_10_wks'), value: '10' },
-    { label: i18n.t('10_to_12_wks'), value: '12' },
-    { label: i18n.t('more_than_12_wks'), value: '1000' },
+    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question1Option3Less6Weeks'), value: '6' },
+    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question1Option36Weeks10Weeks'), value: '10' },
+    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question1Option310Weeks12Weeks'), value: '12' },
+    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question1Option3More12Weeks'), value: '1000' },
   ], [i18n]);
 
   return (
@@ -144,9 +144,9 @@ const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
           isInlineIcon
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 22 }}
           labelProps={{ size: 20, lineHeight: 30 }}
-          label={i18n.t('carenav_question_2')}>
+          label={i18n.t('Info-Abortion-CareNav-Quiz_Question1')}>
           <Text className="mt-3" size={16}>
-            {i18n.t('carenav_question_2_tool_tip')}
+            {i18n.t('Info-Abortion-CareNav-Quiz_Question1Option1Tooltip')}
           </Text>
         </ExpandedText>
       </View>
@@ -187,7 +187,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
                   key: 'date',
                   label: (
                     <View className="items-center flex-row gap-2">
-                      <Text>{i18n.t('carenav_question_2_answer_2')}</Text>
+                      <Text>{i18n.t('Info-Abortion-CareNav-Quiz_Question1Option2')}</Text>
                       <Icon
                         size={20}
                         color={Colors.light.primary}
@@ -211,7 +211,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
               options={[
                 {
                   key: 'estimate',
-                  label: i18n.t('carenav_question_2_answer_3'),
+                  label: i18n.t('Info-Abortion-CareNav-Quiz_Question1Option3'),
                   value: 'estimate',
                 },
               ]}
@@ -246,7 +246,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
               )}
               {selectedRadioItem === 'estimate' && finalValue && (
                 <View className="mt-4" style={styles.paragraph}>
-                  <Text size={14}>{i18n.t('confirm_ga')}</Text>
+                  <Text size={14}>{i18n.t('Info-Abortion-CareNav-Quiz_Question1Option3AdditionalText')}</Text>
                 </View>
               )}
             </View>

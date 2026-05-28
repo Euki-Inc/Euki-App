@@ -527,7 +527,7 @@ export default function InfoScreen() {
                     const defaultItems = [
                         {
                             id: 1,
-                            title: getTranslation('menstruation'),
+                            title: getTranslation('Info-Menstruation_MenstruationCardLabel'),
                             imageUrl: require('@/src/assets/images/menstruacionIcon.png'),
                             color: '#FF6347',
                             isVisible: true,
@@ -535,7 +535,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 2,
-                            title: getTranslation('abortion'),
+                            title: getTranslation('Info-Abortion_AbortionCardLabel'),
                             imageUrl: require('@/src/assets/images/abortionIcon.png'),
                             color: '#90EE90',
                             isVisible: true,
@@ -551,7 +551,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 4,
-                            title: getTranslation('stis'),
+                            title: getTranslation('Info-STIs_STIsHeader'),
                             imageUrl: require('@/src/assets/images/stisIcon.png'),
                             color: '#32CD32',
                             isVisible: true,
@@ -559,7 +559,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 5,
-                            title: getTranslation('sexuality'),
+                            title: getTranslation('Info-Sexuality_SexualityHeader'),
                             imageUrl: require('@/src/assets/images/sexualityIcon.png'),
                             color: '#FFD700',
                             isVisible: true,
@@ -567,7 +567,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 6,
-                            title: getTranslation('pregnancy_options'),
+                            title: getTranslation('Info-Pregnancy_PregnancyHeader'),
                             imageUrl: require('@/src/assets/images/pregnancyIcon.png'),
                             color: '#1E90FF',
                             isVisible: true,
@@ -575,7 +575,7 @@ export default function InfoScreen() {
                         },
                         {
                             id: 7,
-                            title: getTranslation('miscarriage'),
+                            title: getTranslation('Info-Miscarriage_MiscarriageCardLabel'),
                             imageUrl: require('@/src/assets/images/miscarriageIcon.png'),
                             color: '#32CD32',
                             isVisible: true,
@@ -1009,7 +1009,7 @@ export default function InfoScreen() {
             >
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContent}>
-                        <Text style={styles.modalTitle}>{getTranslation('change_name')}</Text>
+                        <Text style={styles.modalTitle}>{getTranslation('Info_ChangeName')}</Text>
                         <TextInput
                             style={styles.input}
                             value={newCardName}

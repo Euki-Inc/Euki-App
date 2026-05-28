@@ -8,6 +8,7 @@ import { SwipableTileData, SwipableTiles } from '@/src/components/SwipableTiles'
 import { CalendarData } from '@/src/data/calendarData';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
@@ -42,7 +43,7 @@ export default function HomeScreen() {
 
 
   return (
-    <HeaderLayout title="Home" reminderButton={true} appointmentButton={true}>
+    <HeaderLayout title={getTranslation('Global-NavBar_HomeLabel')} reminderButton={true} appointmentButton={true}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <SwipableTiles
           tiles={tiles}
@@ -52,7 +53,7 @@ export default function HomeScreen() {
           <NotYetTrackedEmptyState />
         ) : (
           <View style={styles.trackedLabelContainer}>
-          <Text style={styles.trackedLabel}>You tracked:</Text>
+          <Text style={styles.trackedLabel}>{getTranslation('Home_YouTracked')}</Text>
           <IconList day={centeredDay!} />
           {latest10Days[centeredIndex].note && <NoteList note={latest10Days[centeredIndex].note} />}
           {latest10Days[centeredIndex].appointments?.length ? (
@@ -70,7 +71,7 @@ export default function HomeScreen() {
         </View>
         )}
         <View style={[styles.buttonBar, { paddingBottom: 22 }]}>
-        <Button label="Track now" onPress={() => Alert.alert('Track now')} />
+        <Button label={getTranslation('Home_TrackNowButton')} onPress={() => Alert.alert('Track now')} />
       </View>
       </ScrollView>
     </HeaderLayout>

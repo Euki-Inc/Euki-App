@@ -33,9 +33,9 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
           isInlineIcon
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 20 }}
           labelProps={{ size: 20, lineHeight: 30 }}
-          label={getTranslation('carenav_question_4')}>
+          label={getTranslation('Info-Abortion-CareNav-Quiz_Question3')}>
           <Text className="mt-3" size={16}>
-            {getTranslation('carenav_question_4_tool_tip')}
+            {getTranslation('Info-Abortion-CareNav-Quiz_Question3Tooltip')}
           </Text>
         </ExpandedText>
       </View>
@@ -47,12 +47,12 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
             options={[
               {
                 key: 'yes',
-                label: getTranslation('carenav_question_4_answer_1'),
+                label: getTranslation('Info-Abortion-CareNav-Quiz_Question3Option1'),
                 value: 'yes',
               },
               {
                 key: 'no',
-                label: getTranslation('carenav_question_4_answer_2'),
+                label: getTranslation('Info-Abortion-CareNav-Quiz_Question3Option2'),
                 value: 'no',
               },
             ]}

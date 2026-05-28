@@ -95,21 +95,21 @@ const BLEEDING_SIZE_LABELS: Record<Exclude<BleedingSize, 'none'>, string> = {
 const BLEEDING_PRODUCT_ICONS: Record<BleedingProductKey, TrackIconComponent> = {
   reusablePad: T.ReusablePadIcon,
   disposablePad: T.DisposablePadIcon,
-  tampon: T.TamponIcon,
+  'Info-Menstruation-Accordions-Products_Tampon': T.TamponIcon,
   menstrualCup: T.MenstrualCupIcon,
   menstrualDisc: T.MenstrualDiscIcon,
   periodUnderwear: T.PeriodUnderwearIcon,
-  liner: T.LinerIcon,
+  'Info-Menstruation-Accordions-Products_Liner': T.LinerIcon,
 };
 
 const BLEEDING_PRODUCT_LABELS: Record<BleedingProductKey, string> = {
   reusablePad: 'Reusable pad',
   disposablePad: 'Disposable pad',
-  tampon: 'Tampon',
+  'Info-Menstruation-Accordions-Products_Tampon': 'Tampon',
   menstrualCup: 'Menstrual cup',
   menstrualDisc: 'Menstrual disc',
   periodUnderwear: 'Period underwear',
-  liner: 'Liner',
+  'Info-Menstruation-Accordions-Products_Liner': 'Liner',
 };
 
 const EMOTION_ICONS: Record<EmotionKey, TrackIconComponent> = {

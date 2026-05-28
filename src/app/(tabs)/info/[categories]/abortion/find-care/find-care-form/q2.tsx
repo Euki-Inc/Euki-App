@@ -238,7 +238,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>{getTranslation('carenav_question_3')}</Text>
+        <Text size={20}>{getTranslation('Info-Abortion-CareNav-Quiz_Question2')}</Text>
       </View>
       <ScrollView 
         style={styles.scrollView}

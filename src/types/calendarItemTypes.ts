@@ -47,11 +47,11 @@ export interface Appointment {
 export const BLEEDING_PRODUCT_KEYS = [
   'reusablePad',
   'disposablePad',
-  'tampon',
+  'Info-Menstruation-Accordions-Products_Tampon',
   'menstrualCup',
   'menstrualDisc',
   'periodUnderwear',
-  'liner',
+  'Info-Menstruation-Accordions-Products_Liner',
 ] as const;
 export type BleedingProductKey = (typeof BLEEDING_PRODUCT_KEYS)[number];
 export type BleedingProductCounts = Record<BleedingProductKey, number>;
@@ -145,7 +145,7 @@ export const BODY_SYMPTOM_KEYS = [
   'severePain',
   'stomachache',
   'tenderChest',
-  'ovulation',
+  'Info-Menstruation-Accordions_Cycle101Subaccordion2',
 ] as const;
 export type BodySymptomKey = (typeof BODY_SYMPTOM_KEYS)[number];
 export type BodySymptomCounts = Record<BodySymptomKey, boolean>;

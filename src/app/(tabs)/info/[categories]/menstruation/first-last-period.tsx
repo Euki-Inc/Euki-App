@@ -23,19 +23,19 @@ const FirstLastPeriod = () => {
 
   return (
     <MenstruationLayout
-      title={getTranslation("menstruation")}
-      sectionTitle={getTranslation("first_period_to_last_period")}
+      title={getTranslation("Info-Menstruation_MenstruationCardLabel")}
+      sectionTitle={getTranslation("Info-Menstruation-Accordions_FirstToLastTitle")}
       mainImage={require('@/src/assets/images/menstruacionIcon.png')}
-      description={getTranslation("first_period_to_last_period_content")}
+      description={getTranslation("Info-Menstruation-Accordions_FirstToLastContent")}
       bookmarkData={{
-        title: 'first_period_to_last_period',
-        description: 'first_period_to_last_period_content',
+        title: 'Info-Menstruation-Accordions_FirstToLastTitle',
+        description: 'Info-Menstruation-Accordions_FirstToLastContent',
         route: 'MenstruationPeriods',
         params: {
-          headerTitle: 'first_period_to_last_period',
-          backTitle: 'menstruation',
+          headerTitle: 'Info-Menstruation-Accordions_FirstToLastTitle',
+          backTitle: 'Info-Menstruation_MenstruationCardLabel',
           mainImage: require('@/src/assets/images/menstruacionIcon.png'),
-          description: 'first_period_to_last_period_content'
+          description: 'Info-Menstruation-Accordions_FirstToLastContent'
         }
       }}
     >
@@ -48,7 +48,7 @@ const FirstLastPeriod = () => {
             source={require('@/src/assets/images/menarquia.png')}
             style={styles.periodImage}
           />
-          <Text style={styles.periodTitle}>{getTranslation("menarche")}</Text>
+          <Text style={styles.periodTitle}>{getTranslation("Info-Menstruation-Accordions_FirstToLastCard1Title")}</Text>
         </Pressable>
 
         <Pressable 
@@ -59,7 +59,7 @@ const FirstLastPeriod = () => {
             source={require('@/src/assets/images/menopausia.png')}
             style={styles.periodImage}
           />
-          <Text style={styles.periodTitle}>{getTranslation("menopause")}</Text>
+          <Text style={styles.periodTitle}>{getTranslation("Info-Menstruation-Accordions_FirstToLastCard2Title")}</Text>
         </Pressable>
       </View>
     </MenstruationLayout>

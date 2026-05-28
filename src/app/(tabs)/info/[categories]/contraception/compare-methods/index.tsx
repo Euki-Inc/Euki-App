@@ -50,8 +50,8 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       id: 'q1',
       question: getTranslation('how_want_start_method'),
       options: [
-        { id: 'q1_1', text: getTranslation('pn_my_own') },
-        { id: 'q1_2', text: getTranslation('at_a_clinic') },
+        { id: 'q1_1', text: getTranslation('on_my_own') },
+        { id: 'q1_2', text: getTranslation('Info-Contraception-Accordions_CompareMethodsQuizQuestion1Answer2') },
         { id: 'q1_3', text: getTranslation('want_permanent_method') },
       ],
       selectedOption: null,
@@ -94,8 +94,8 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     question: getTranslation('what_side_effects_ok'),
       options: [
         { id: 'q5_1', text: getTranslation('lighter_period') },
-        { id: 'q5_2', text: getTranslation('heavier_period') },
-        { id: 'q5_3', text: getTranslation('weight_gain') },
+        { id: 'q5_2', text: getTranslation('Info-Contraception-Accordions_CompareMethodsQuizQuestion5Answer2') },
+        { id: 'q5_3', text: getTranslation('Info-Contraception-Accordions_CompareMethodsQuizQuestion5Answer3') },
         { id: 'q5_4', text: getTranslation('no_side_effects') },
       ],
       selectedOption: null,
@@ -104,8 +104,8 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       id: 'q6',
       question: getTranslation('how_stop_using_method'),
       options: [
-        { id: 'q1_1', text: getTranslation('pn_my_own') },
-        { id: 'q1_2', text: getTranslation('at_a_clinic') },
+        { id: 'q1_1', text: getTranslation('on_my_own') },
+        { id: 'q1_2', text: getTranslation('Info-Contraception-Accordions_CompareMethodsQuizQuestion1Answer2') },
         { id: 'q1_3', text: getTranslation('want_permanent_method') },
       ],
       selectedOption: null,

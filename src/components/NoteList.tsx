@@ -1,6 +1,7 @@
 import { lightColors } from '@/src/theme/colors';
 import React, { FC } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
+import { getTranslation } from '../translations/getTranslation';
 import { Text } from './CustomText';
 
 export type NoteListProps = ViewProps & {
@@ -17,7 +18,7 @@ export const NoteList: FC<NoteListProps> = ({ note }) => {
         </View>
         <View style={styles.content}>
           <Text style={styles.title} color={lightColors.black}>
-            Note
+            {getTranslation('note_button')}
           </Text>
         </View>
       </View>

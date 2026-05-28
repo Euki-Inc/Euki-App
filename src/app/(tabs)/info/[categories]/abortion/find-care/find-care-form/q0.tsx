@@ -24,11 +24,11 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <Text lineHeight={30} size={20}>
-          {getTranslation('carenav_question_1')}
+          {getTranslation('Info-Abortion-CareNav-Quiz_LaunchHeader')}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
-        <Text>{getTranslation('carenav_question_1_explanation')}</Text>
+        <Text>{getTranslation('Info-Abortion-CareNav-Quiz_LaunchDescription')}</Text>
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleNextClick}>

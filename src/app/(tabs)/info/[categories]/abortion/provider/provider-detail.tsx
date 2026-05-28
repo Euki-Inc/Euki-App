@@ -355,7 +355,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           {storedClinic && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
-                {getTranslation('abortion_services_header_provider_page')}
+                {getTranslation('Info-Abortion-CareNav-Providers_AbortionServicesHeader')}
               </Text>
               <View className="mt-3">
                 <CreateServices
@@ -461,7 +461,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                     onPress={() => handleToggleOverlay('call')}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
-                      {getTranslation('call_provider_button')}
+                      {getTranslation('Info-Abortion-CareNav-Providers_CallProviderButton')}
                     </Text>
                   </Button>
                 )}
@@ -539,7 +539,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
               {data?.about && (
                 <View className="mt-4">
                   <Text size={14} color={Colors.Gray2}>
-                    {getTranslation('about_provider_header')}
+                    {getTranslation('Info-Abortion-CareNav-Providers_AboutProviderHeader')}
                   </Text>
                   <Text>{data?.about}</Text>
                 </View>
@@ -631,7 +631,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           },
         }}
         secondaryAction={{
-          label: getTranslation('cancel').toLocaleUpperCase(),
+          label: getTranslation('Global_Cancel').toLocaleUpperCase(),
           onPress: () => setIsOverlayCallVisible(false),
         }}
         showCheckbox={true}

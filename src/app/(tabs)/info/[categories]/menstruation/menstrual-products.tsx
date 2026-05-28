@@ -69,7 +69,7 @@ const MenstrualProductsPage = () => {
       route: '/(tabs)/info/[categories]/menstruation/menstrual-products',
       params: {
         headerTitle: 'back_button',
-        backTitle: 'menstruation',
+        backTitle: 'Info-Menstruation_MenstruationCardLabel',
         mainImage: sectionData.image,
         description: '',
         translationKey: 'menstrual_products',
@@ -85,7 +85,7 @@ const MenstrualProductsPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation('menstruation')}
+        title={getTranslation('Info-Menstruation_MenstruationCardLabel')}
         bookmarkData={getBookmarkData()}
       />
 

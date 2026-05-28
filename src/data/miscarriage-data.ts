@@ -1,18 +1,18 @@
 export const miscarriageData = {
-    title: 'miscarriage',
-    backTitle: 'nav_info',
+    title: 'Info-Miscarriage_MiscarriageCardLabel',
+    backTitle: 'Global-NavBar_InfoLabel',
     mainImage: require('@/src/assets/images/miscarriageIcon.png'),
     content: 'miscarriage_content',
     items: [
       {
         id: 1,
         title: 'treatment_options',
-        content: 'sexuality_101_content',
+        content: 'Info-Sexuality-Accordions_Sexuality101Content',
         isExpandable: false,
         route: '/(tabs)/info/[categories]/miscarriage/treatment-options',
         details: {
           headerTitle: 'treatment_options',
-          backTitle: 'miscarriage',
+          backTitle: 'Info-Miscarriage_MiscarriageCardLabel',
           mainImage: '@/src/assets/images/sexualityIcon.png',
           description: 'treatment_options_content',
           boldTexts: [
@@ -33,7 +33,7 @@ export const miscarriageData = {
         route: '/(tabs)/info/[categories]/miscarriage/emotional-care',
         details: {
           headerTitle: 'emotional_care',
-          backTitle: 'miscarriage',
+          backTitle: 'Info-Miscarriage_MiscarriageCardLabel',
           mainImage: '@/src/assets/images/miscarriageIcon.png',
           description: 'emotional_care_content',
         }
@@ -130,7 +130,7 @@ export const miscarriageData = {
         details: {
           // description: 'shared_stories_content',
           headerTitle: 'shared_stories',
-          backTitle: 'miscarriage',
+          backTitle: 'Info-Miscarriage_MiscarriageCardLabel',
           image:  require('@/src/assets/images/miscarriageIcon.png'),
           links: [
             {
@@ -214,7 +214,7 @@ export const miscarriageData = {
         ],
         details: {
           headerTitle: 'miscarriage_faqs',
-          backTitle: 'miscarriage',
+          backTitle: 'Info-Miscarriage_MiscarriageCardLabel',
           image: require('@/src/assets/images/miscarriageIcon.png'),
           description: 'miscarriage_faqs_content',
           links: [
@@ -234,7 +234,7 @@ export const miscarriageData = {
         route: '/(tabs)/info/[categories]/miscarriage/resources',
         details: {
           headerTitle: 'resources',
-          backTitle: 'miscarriage',
+          backTitle: 'Info-Miscarriage_MiscarriageCardLabel',
           image: require('@/src/assets/images/miscarriageIcon.png'),
           description: 'miscarriage_resources_content',
           links: [

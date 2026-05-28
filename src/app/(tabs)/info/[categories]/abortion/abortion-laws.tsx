@@ -3,7 +3,7 @@ import { abortionData } from '@/src/data/abortion-data';
 import React from 'react';
 
 const AbortionLaws = () => {
-    const data = abortionData.details.subSections.find(section => section.title === "abortion_laws");
+    const data = abortionData.details.subSections.find(section => section.title === "Info-Abortion-Info-Accordions_AbortionLawsTitle");
     return (
         <ScreenInfoPage data={data} fromBookmark={true}/>
     )

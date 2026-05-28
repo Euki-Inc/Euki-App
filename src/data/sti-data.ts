@@ -332,19 +332,19 @@ export const stiList = [
   ];
 
 export const stiData = {
-    headerTitle: 'stis',
-    title: 'stis',
+    headerTitle: 'Info-STIs_STIsHeader',
+    title: 'Info-STIs_STIsHeader',
     content: 'sti_short_info',
     backTitle: 'i_had_unprotected_sex',
     isExpandable: false,
     mainImage: require('@/src/assets/images/stisIcon.png'),
     route: '/(tabs)/info/[categories]/stis',
-    description: 'stis_description',
+    description: 'Info-STIs_STIsContent',
     details : {
-      title: 'stis',
+      title: 'Info-STIs_STIsHeader',
       sectionTitle: 'concerned_sti_hiv',
       image: require('@/src/assets/images/stisIcon.png'),
-      description: 'stis_description',
+      description: 'Info-STIs_STIsContent',
       subSections: [
         {
           id: 1,
@@ -409,38 +409,38 @@ export const stiData = {
         },
         {
           id: 5,
-          title: 'stis_faqs',
-          content: 'stis_faqs_content',
+          title: 'Info-STIs-Accordions_STIsFAQsTitle',
+          content: 'Info-STIs-Accordions_STIsFAQsContent',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/stis/sti-faqs',
           routeParams: {
-            headerTitle: 'stis_faqs',
+            headerTitle: 'Info-STIs-Accordions_STIsFAQsTitle',
             backTitle: 'back_button',
             mainImage: require('@/src/assets/images/stisIcon.png'),
-            description: 'stis_faqs_content',
+            description: 'Info-STIs-Accordions_STIsFAQsContent',
             items: [
               {
                 id: 1,
-                title: 'stis_faq_question_1',
-                content: 'stis_faq_answer_1',
+                title: 'Info-STIs-Accordions_STIsFAQsSubaccordion1',
+                content: 'Info-STIs-Accordions_STIsFAQsSubaccordion1Content',
                 isExpandable: true
               },
               {
                 id: 2,
-                title: 'stis_faq_question_2',
-                content: 'stis_faq_answer_2',
+                title: 'Info-STIs-Accordions_STIsFAQsSubaccordion2',
+                content: 'Info-STIs-Accordions_STIsFAQsSubaccordion2Content',
                 isExpandable: true
               },
               {
                 id: 3,
-                title: 'stis_faq_question_3',
-                content: 'stis_faq_answer_3',
+                title: 'Info-STIs-Accordions_STIsFAQsSubaccordion3',
+                content: 'Info-STIs-Accordions_STIsFAQsSubaccordion3Content',
                 isExpandable: true
               },
               {
                 id: 4,
-                title: 'stis_faq_question_4',
-                content: 'stis_faq_answer_4',
+                title: 'Info-STIs-Accordions_STIsFAQsSubaccordion4',
+                content: 'Info-STIs-Accordions_STIsFAQsSubaccordion4Content',
                 isExpandable: true
               }
             ]

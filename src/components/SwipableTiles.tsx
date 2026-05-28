@@ -13,6 +13,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { getTranslation } from '../translations/getTranslation';
 
 const CARD_WIDTH = 240;
 const CARD_HEIGHT = 220;
@@ -83,7 +84,7 @@ function TileCard({ item, isToday }: TileCardProps) {
           {showNext && (
             <View style={styles.nextBlock}>
               <View style={styles.nextRow}>
-                <Text style={styles.nextText}>next</Text>
+                <Text style={styles.nextText}>{getTranslation('Home_NextPeriodDate')}</Text>
                 <BloodIcon />
                 <Text style={styles.nextText}>{item.nextPeriodDate}</Text>
               </View>

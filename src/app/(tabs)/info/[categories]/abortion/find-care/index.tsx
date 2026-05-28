@@ -167,7 +167,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   // ✅ Determine button text based on whether form is complete
   const buttonText = isFormComplete(userFormData) 
     ? getTranslation('see_results_button') 
-    : getTranslation('carenav_intro_button');
+    : getTranslation('Info-Abortion-CareNav_FindCareNowButton');
 
 
   return (
@@ -179,12 +179,12 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
       <ScrollView>
         <AppHeader
           navLink="backToNative"
-          title={getTranslation('abortion')}
+          title={getTranslation('Info-Abortion_AbortionCardLabel')}
           showBookMark={false}
         />
         <View style={styles.container}>
           <View className="flex-row justify-between">
-            <Text size={20}>{getTranslation('carenav_intro_header')}</Text>
+            <Text size={20}>{getTranslation('Info-Abortion-CareNav_Header1')}</Text>
           </View>
           <View style={styles.containerCenter}>
             <Image style={{ width: 216, height: 200 }} source={imageUrl} />
@@ -192,7 +192,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           <View>
             <HTMLView
               renderNode={RenderNodeSize16}
-              value={`<p>${getTranslation('carenav_intro_body_1')}</p>`}
+              value={`<p>${getTranslation('Info-Abortion-CareNav_Content1')}</p>`}
             />
           </View>
         </View>
@@ -206,18 +206,18 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
         <View style={styles.container}>
           <Text size={20} style={styles.paragraph}>
-            {getTranslation('carenav_intro_body_2')}
+            {getTranslation('Info-Abortion-CareNav_Header2')}
           </Text>
           <HTMLView
             renderNode={RenderNodeSize16}
-            value={`<p>${getTranslation('carenav_intro_body_3')}</p>`}
+            value={`<p>${getTranslation('Info-Abortion-CareNav_Content2')}</p>`}
           />
         </View>
 
         <View>
           <ExpandedText
             style={styles.expandedText}
-            label={getTranslation('carenav_intro_lower_level_header_1')}
+            label={getTranslation('Info-Abortion-CareNav_Accordion1')}
             labelProps={{
               weight: 700,
               color: Colors.light.primary,
@@ -228,7 +228,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             <HTMLView
               style={styles.HTMLView}
               renderNode={RenderNodeSize16}
-              value={`<p>${getTranslation('carenav_intro_lower_level_body_1')}</p>`}
+              value={`<p>${getTranslation('Info-Abortion-CareNav_Accordion1Content')}</p>`}
               onLinkPress={url => {
                 navigation.navigate('WebViewPage', {
                   url: url,
@@ -239,7 +239,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
           <ExpandedText
             style={styles.expandedText}
-            label={getTranslation('carenav_intro_lower_level_header_2')}
+            label={getTranslation('Info-Abortion-CareNav_Accordion2')}
             labelProps={{
               weight: 700,
               color: Colors.light.primary,
@@ -250,7 +250,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             <HTMLView
               style={styles.HTMLView}
               renderNode={RenderNodeSize16}
-              value={`<p>${getTranslation('carenav_intro_lower_level_body_2')}</p>`}
+              value={`<p>${getTranslation('Info-Abortion-CareNav_Accordion2Content')}</p>`}
               onLinkPress={url =>
                 navigation.navigate('WebViewPage', {
                   url: url,
@@ -261,7 +261,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
           <ExpandedText
             style={styles.expandedText}
-            label={getTranslation('carenav_intro_lower_level_header_3')}
+            label={getTranslation('Info-Abortion-CareNav_Accordion3')}
             labelProps={{
               weight: 700,
               color: Colors.light.primary,
@@ -272,7 +272,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             <HTMLView
               style={styles.HTMLView}
               renderNode={RenderNodeSize16}
-              value={`<p>${getTranslation('carenav_intro_lower_level_body_3')}</p>`}
+              value={`<p>${getTranslation('Info-Abortion-CareNav_Accordion3Content')}</p>`}
               onLinkPress={url =>
                 navigation.navigate('WebViewPage', {
                   url: url,

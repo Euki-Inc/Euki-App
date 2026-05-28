@@ -1,7 +1,30 @@
+import { DAY_SIZE, DOT_ROW_HEIGHT } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
+import { spacing } from '@/src/theme/spacing';
 import type { CalendarMarkedDot } from '@/src/types/calendarItemTypes';
 import { StyleSheet, TextStyle } from 'react-native';
+
+/** Must match `calendarTheme['stylesheet.calendar.main'].week.marginVertical`. */
+const WEEK_VERTICAL_MARGIN = 7;
+const MAX_WEEKS_IN_MONTH = 6;
+/** Month title + weekday header row. */
+const MONTH_HEADER_AREA_HEIGHT = 72;
+
+/**
+ * Fixed height for CalendarList scroll math (`getItemLayout`).
+ * Must be >= tallest rendered month or the list jumps after layout.
+ */
+export const CALENDAR_MONTH_HEIGHT =
+    16 +
+    MONTH_HEADER_AREA_HEIGHT +
+    MAX_WEEKS_IN_MONTH * (DAY_SIZE + DOT_ROW_HEIGHT + WEEK_VERTICAL_MARGIN * 2) +
+    16 +
+    1;
+
+/** Months before current month in CalendarList data (index of "today" month). */
+export const CALENDAR_PAST_SCROLL_RANGE = 24;
+export const CALENDAR_FUTURE_SCROLL_RANGE = 12;
 
 export const calendarTheme = {
     monthTextColor: lightColors.black,
@@ -47,6 +70,13 @@ export const appointmentsDot: CalendarMarkedDot = {
 };
 export const noteDot: CalendarMarkedDot = { key: 'note', color: lightColors.notesColor };
 
+export const calendarStyle = {
+    paddingTop: 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#DCDCDC',
+};
+
 export const containerStyle = StyleSheet.create({
     centered: {
         flex: 1,
@@ -61,5 +91,6 @@ export const containerStyle = StyleSheet.create({
     trackButton: {
         margin: 0,
         alignSelf: 'flex-start',
+        paddingHorizontal:  spacing['2xl'],
     },
 });

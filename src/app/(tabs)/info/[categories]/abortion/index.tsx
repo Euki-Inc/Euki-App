@@ -32,13 +32,13 @@ const AbortionSectionPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation('nav_info')}
+        title={getTranslation('Global-NavBar_InfoLabel')}
         bookmarkData={{
-          title: 'abortion',
+          title: 'Info-Abortion_AbortionCardLabel',
           description: '',
           route: '/(tabs)/info/[categories]/abortion',
           params: {
-            headerTitle: 'abortion',
+            headerTitle: 'Info-Abortion_AbortionCardLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
             description: ''
           }
@@ -52,7 +52,7 @@ const AbortionSectionPage = () => {
       >
         <View style={styles.content}>
           <View style={styles.titleContainer}>
-            <Text style={styles.title}>{getTranslation('abortion')}</Text>
+            <Text style={styles.title}>{getTranslation('Info-Abortion_AbortionCardLabel')}</Text>
           </View>
 
           <View style={{ alignItems: 'center' }}>
@@ -61,7 +61,7 @@ const AbortionSectionPage = () => {
                 source={require('@/src/assets/images/abortion_sec_0.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{getTranslation('carenav_intro_button')}</Text>
+              <Text style={styles.cardTitle}>{getTranslation('Info-Abortion-CareNav_FindCareNowButton')}</Text>
             </Pressable>
 
             <Pressable style={styles.card} onPress={handleInformationPress}>

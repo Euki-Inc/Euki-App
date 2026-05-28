@@ -130,7 +130,7 @@ const Filters: FC<FiltersProps> = props => {
       <View style={styles.header}>
         <Pressable onPress={handleOnCancel}>
           <Text fontVariant="medium" size={12}>
-            {getTranslation('cancel')}
+            {getTranslation('Global_Cancel')}
           </Text>
         </Pressable>
       </View>

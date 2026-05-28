@@ -154,7 +154,7 @@ import { router } from 'expo-router';
               style={styles.headerContainerActionsButton}
               onPress={handleCancel}>
               <Text style={styles.headerContainerActionsButtonLabel}>
-                {getTranslation('cancel').toLocaleUpperCase()}
+                {getTranslation('Global_Cancel').toLocaleUpperCase()}
               </Text>
             </Pressable>
           </View>

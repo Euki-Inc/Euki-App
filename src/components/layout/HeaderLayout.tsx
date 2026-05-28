@@ -116,8 +116,7 @@ const styles = StyleSheet.create({
         minHeight: HEADER_MIN_HEIGHT,
         justifyContent: 'center',
         alignSelf: 'stretch',
-        paddingTop: 0,
-        paddingBottom: 12,
+        paddingVertical: 16,
         backgroundColor: lightColors.white,
     },
     leftAnchor: {
@@ -136,7 +135,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 120,
-        marginBottom: 0,
+        paddingVertical: 16,
         backgroundColor: lightColors.white,
     },
     title: {

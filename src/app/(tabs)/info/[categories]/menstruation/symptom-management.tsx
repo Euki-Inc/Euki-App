@@ -3,7 +3,7 @@ import SectionDetailsScreen from '@/src/screens/SectionDetailsScreen/SectionDeta
 import React from 'react';
 
 const SymptomManagement = () => {
-    const data = menstruationData.sections.find(section => section.title === "symptom_management");
+    const data = menstruationData.sections.find(section => section.title === "Info-Menstruation-Accordions_SymptomManagementTitle");
     
     return (
         <SectionDetailsScreen data={data} />

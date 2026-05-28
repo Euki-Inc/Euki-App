@@ -3,6 +3,7 @@ import { fontFamily, fontSize, lineHeight } from '@/src/theme/fonts';
 import { StyleSheet, TextStyle } from 'react-native';
 
 export const DAY_SIZE = 36;
+export const SELECTED_DAY_SIZE = DAY_SIZE;
 
 /** Dot grid: 2 rows × 4 columns (max 8 dots) below the day circle. */
 export const DOT_GRID_COLUMNS = 4;
@@ -19,10 +20,10 @@ export const DOT_ROW_HEIGHT = 7 + 8 + DOT_GRID_ROW_GAP + 8;
 /** Stable references — avoids new object identity every render */
 export const CUSTOM_SELECTED = {
     container: {
-        width: DAY_SIZE,
-        height: DAY_SIZE,
+        width: SELECTED_DAY_SIZE,
+        height: SELECTED_DAY_SIZE,
         borderRadius: 25,
-        borderWidth: 3,
+        borderWidth: 4,
         borderColor: lightColors.primary,
         backgroundColor: lightColors.primary,
         alignItems: 'center' as const,
@@ -60,6 +61,23 @@ export const CUSTOM_TODAY = {
     },
 };
 
+export const CUSTOM_DEFAULT = {
+    container: {
+        width: DAY_SIZE,
+        height: DAY_SIZE,
+        alignItems: 'center' as const,
+        justifyContent: 'center' as const,
+    },
+    text: {
+        textAlign: 'center' as const,
+        fontFamily: fontFamily.regular,
+        fontSize: fontSize.md,
+        fontStyle: 'normal' as const,
+        fontWeight: '400' as TextStyle['fontWeight'],
+        lineHeight: lineHeight.md,
+    },
+};
+
 export const dayComponentStyles = StyleSheet.create({
     cell: {
         width: DAY_SIZE,
@@ -81,6 +99,34 @@ export const dayComponentStyles = StyleSheet.create({
         borderWidth: 2,
         borderColor: lightColors.primaryLightest,
     },
+    selectedOverlayContainer: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: DAY_SIZE,
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 3,
+        elevation: 3,
+    },
+    selectedOverlay: {
+        width: SELECTED_DAY_SIZE,
+        height: SELECTED_DAY_SIZE,
+        borderRadius: SELECTED_DAY_SIZE / 2,
+        backgroundColor: lightColors.primary,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    selectedOverlayText: {
+        color: lightColors.white,
+        textAlign: 'center',
+        fontFamily: fontFamily.regular,
+        fontSize: fontSize.md,
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: lineHeight.md,
+    },
     dotsGrid: {
         marginTop: 7,
         width: DAY_SIZE,
@@ -88,14 +134,9 @@ export const dayComponentStyles = StyleSheet.create({
     },
     dotsGridRow: {
         flexDirection: 'row',
-        width: DAY_SIZE,
-        alignItems: 'center',
-    },
-    dotSlot: {
-        flex: 1,
-        alignItems: 'center',
         justifyContent: 'center',
-        minWidth: 0,
+        alignItems: 'center',
+        gap: 2,
     },
     dotBelow: {
         width: 8,

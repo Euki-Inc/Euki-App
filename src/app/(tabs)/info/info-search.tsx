@@ -199,7 +199,7 @@ export default function InfoSearchScreen() {
             <SearchIcon />
             <TextInput
               style={styles.searchInput}
-              placeholder={getTranslation('search')}
+              placeholder={getTranslation('Info_SearchBarLabel')}
               value={query}
               onChangeText={handleSearch}
             />

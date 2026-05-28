@@ -12,9 +12,9 @@ type SectionType =
   | 'menstrual_cycle'
   | 'menarquia'
   | 'menopausia'
-  | 'symptom_management'
-  | 'menstruation_related_disorders'
-  | 'menstruation_faqs'
+  | 'Info-Menstruation-Accordions_SymptomManagementTitle'
+  | 'Info-Menstruation-Accordions_DisordersTitle'
+  | 'Info-Menstruation-Accordions_MenstruationFAQsTitle'
   | 'resources';
 
 interface MenstruationSectionPageProps {
@@ -64,20 +64,20 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
         if (!subSection || !subSection.details || !subSection.details.subSections) return null;
         
         return {
-          title: getTranslation('menstruation'),
-          sectionTitle: getTranslation('menarche'),
+          title: getTranslation('Info-Menstruation_MenstruationCardLabel'),
+          sectionTitle: getTranslation('Info-Menstruation-Accordions_FirstToLastCard1Title'),
           mainImage: require('@/src/assets/images/menarquia.png'),
-          description: getTranslation('menarche_content'),
+          description: getTranslation('Info-Menstruation-Accordions_FirstToLastCard1Content'),
           sections: subSection.details.subSections,
           customBookmarkParams: {
             route: 'Menarquia',
-            backTitle: 'first_period_to_last_period',
-            headerTitle: 'menarche',
-            description: 'menarche_content',
-            title: 'menarche',
+            backTitle: 'Info-Menstruation-Accordions_FirstToLastTitle',
+            headerTitle: 'Info-Menstruation-Accordions_FirstToLastCard1Title',
+            description: 'Info-Menstruation-Accordions_FirstToLastCard1Content',
+            title: 'Info-Menstruation-Accordions_FirstToLastCard1Title',
             mainImage: require('@/src/assets/images/menarquia.png'),
-            translationKey: 'menarche',
-            descriptionKey: 'menarche_content'
+            translationKey: 'Info-Menstruation-Accordions_FirstToLastCard1Title',
+            descriptionKey: 'Info-Menstruation-Accordions_FirstToLastCard1Content'
           }
         };
       }
@@ -89,45 +89,45 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
         if (!subSection || !subSection.details || !subSection.details.subSections) return null;
         
         return {
-          title: getTranslation('menstruation'),
-          sectionTitle: getTranslation('menopause'),
+          title: getTranslation('Info-Menstruation_MenstruationCardLabel'),
+          sectionTitle: getTranslation('Info-Menstruation-Accordions_FirstToLastCard2Title'),
           mainImage: require('@/src/assets/images/menopausia.png'),
-          description: getTranslation('menopause_content'),
+          description: getTranslation('Info-Menstruation-Accordions_FirstToLastCard2Content'),
           sections: subSection.details.subSections,
           customBookmarkParams: {
             route: 'Menopausia',
-            backTitle: 'first_period_to_last_period',
-            headerTitle: 'menopause',
-            description: 'menopause_content',
-            title: 'menopause',
+            backTitle: 'Info-Menstruation-Accordions_FirstToLastTitle',
+            headerTitle: 'Info-Menstruation-Accordions_FirstToLastCard2Title',
+            description: 'Info-Menstruation-Accordions_FirstToLastCard2Content',
+            title: 'Info-Menstruation-Accordions_FirstToLastCard2Title',
             mainImage: require('@/src/assets/images/menopausia.png'),
-            translationKey: 'menopause',
-            descriptionKey: 'menopause_content'
+            translationKey: 'Info-Menstruation-Accordions_FirstToLastCard2Title',
+            descriptionKey: 'Info-Menstruation-Accordions_FirstToLastCard2Content'
           }
         };
       }
-      case 'symptom_management':
+      case 'Info-Menstruation-Accordions_SymptomManagementTitle':
         const symptomData = menstruationData.sections[4].details!;
         return {
-          title: getTranslation('menstruation'),
+          title: getTranslation('Info-Menstruation_MenstruationCardLabel'),
           sectionTitle: getTranslation(menstruationData.sections[4].title),
           mainImage: symptomData.image,
-          description: getTranslation('symptom_management_content'),
+          description: getTranslation('Info-Menstruation-Accordions_SymptomManagementContent'),
           sections: symptomData.subSections || []
         };
-      case 'menstruation_related_disorders':
+      case 'Info-Menstruation-Accordions_DisordersTitle':
         const disordersData = menstruationData.sections[5].details!;
         return {
-          title: getTranslation('menstruation'),
+          title: getTranslation('Info-Menstruation_MenstruationCardLabel'),
           sectionTitle: getTranslation(menstruationData.sections[5].title),
           mainImage: disordersData.image,
           description: getTranslation('menstruation_related_disorders_content'),
           sections: disordersData.subSections || []
         };
-      case 'menstruation_faqs':
+      case 'Info-Menstruation-Accordions_MenstruationFAQsTitle':
         const faqsData = menstruationData.sections[6].details!;
         return {
-          title: getTranslation('menstruation'),
+          title: getTranslation('Info-Menstruation_MenstruationCardLabel'),
           sectionTitle: getTranslation(menstruationData.sections[6].title),
           mainImage: faqsData.image,
           description: '',
@@ -156,12 +156,12 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
 
     return (
       <ExpandableSectionsLayout
-        title={ getTranslation('menstruation_period')}
+        title={ getTranslation('Info-Menstruation_MenstruationHeader')}
         sectionTitle={getTranslation(menstruationData.sections[0].title)}
         mainImage={cycleData.image}
         description={getTranslation(cycleData.description || '')}
         sections={sections}
-        backTitle="menstruation"
+        backTitle="Info-Menstruation_MenstruationCardLabel"
         source=""
         bookmarkData={{
           title: menstruationData.sections[0].title,
@@ -169,7 +169,7 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
           route: 'MenstrualCycle',
           params: {
             headerTitle: menstruationData.sections[0].title,
-            backTitle: 'menstruation',
+            backTitle: 'Info-Menstruation_MenstruationCardLabel',
             mainImage: cycleData.image,
             description: cycleData.description || '',
           },
@@ -192,7 +192,7 @@ const MenstruationSectionPage = ({ type }: MenstruationSectionPageProps) => {
 
     return (
       <ResourcesLayout
-        title={ getTranslation('menstruation')}
+        title={ getTranslation('Info-Menstruation_MenstruationCardLabel')}
         sectionTitle={getTranslation(menstruationData.sections[7].title)}
         mainImage={resourcesData.image}
         description={getTranslation('menstruation_resources_content')}

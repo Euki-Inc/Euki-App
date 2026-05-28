@@ -1,17 +1,17 @@
 export type AbortionKeys =
-    | 'abortion_types'
-    | 'abortion_faqs'
+    | 'Info-Abortion-Info-Accordions_AbortionTypesTitle'
+    | 'Info-Abortion-Info-Accordions_AbortionFAQsTitle'
     | 'getting_care_clinic'
     | 'telehealth'
     | 'self_managed_abortion'
     | 'abortion_stories'
     | 'payment_abortion'
-    | 'abortion_laws'
+    | 'Info-Abortion-Info-Accordions_AbortionLawsTitle'
     | 'resources';
 
 export const abortionData = {
     title: 'knowledge_base_title',
-    backTitle: 'abortion',
+    backTitle: 'Info-Abortion_AbortionCardLabel',
     mainImage: '@/src/assets/images/abortion_sec_1.png',
     description: 'knowledge_base_content',
     route: '/(tabs)/info/[categories]/abortion/information',
@@ -22,25 +22,25 @@ export const abortionData = {
       subSections: [
         {
           id: 1,
-          title: 'abortion_types',
+          title: 'Info-Abortion-Info-Accordions_AbortionTypesTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/abortion/abortion-types',
             routeParams: {
-              headerTitle: 'abortion_types',
-              backTitle: 'nav_info',
+              headerTitle: 'Info-Abortion-Info-Accordions_AbortionTypesTitle',
+              backTitle: 'Global-NavBar_InfoLabel',
               mainImage: '@/src/assets/images/abortion_sec_1.png',
-              description: 'abortion_types_content',
+              description: 'Info-Abortion-Info-Accordions_AbortionTypesContent',
               source: 'Centers for Disease Control',
             }
         },
         {
           id: 2,
-          title: 'abortion_faqs',
+          title: 'Info-Abortion-Info-Accordions_AbortionFAQsTitle',
           isExpandable: false,
           details: {
-            headerTitle: 'abortion_faqs',
+            headerTitle: 'Info-Abortion-Info-Accordions_AbortionFAQsTitle',
             image: require('@/src/assets/images/abortion_sec_1.png'),
-            description: 'abortion_faqs_content',
+            description: 'Info-Abortion-Info-Accordions_AbortionFAQsContent',
             source: 'National Abortion Federation', // TODO: Add translation
             links: [
               {
@@ -51,40 +51,40 @@ export const abortionData = {
           items: [
             {
               id: 1,
-              title: 'abortion_faqs_subheading_1',
-              content: 'abortion_faqs_content_1',
+              title: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1',
+              content: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion1Content',
               isExpandable: true,
             },
             {
               id: 2,
-              title: 'abortion_faqs_subheading_2',
-              content: 'abortion_faqs_content_2',
+              title: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2',
+              content: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion2Content',
               isExpandable: true,
             },
             {
               id: 3,
-              title: 'abortion_faqs_subheading_3',
-              content: 'abortion_faqs_content_3',
+              title: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3',
+              content: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion3Content',
               isExpandable: true,
             },
             {
               id: 4,
-              title: 'abortion_faqs_subheading_4',
-              content: 'abortion_faqs_content_4',
+              title: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4',
+              content: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion4Content',
               isExpandable: true,
             },
 
             {
               id: 5,
-              title: 'abortion_faqs_subheading_5',
-              content: 'abortion_faqs_content_5',
+              title: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5',
+              content: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion5Content',
               isExpandable: true,
             },
 
             {
               id: 6,
-              title: 'abortion_faqs_subheading_6',
-              content: 'abortion_faqs_content_6',
+              title: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6',
+              content: 'Info-Abortion-Info-Accordions_AbortionFAQsSubaccordion6Content',
               isExpandable: true,
             },
           ],
@@ -142,7 +142,7 @@ export const abortionData = {
           ],
           routeParams: {
             headerTitle: 'getting_care_clinic_title',
-            backTitle: 'abortion',
+            backTitle: 'Info-Abortion_AbortionCardLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
 
             links: [
@@ -190,7 +190,7 @@ export const abortionData = {
           route: '/(tabs)/info/[categories]/abortion/telehealth',
           routeParams: {
             headerTitle: 'telehealth',
-            backTitle: 'nav_info',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
             description: 'telehealth_content',
           }
@@ -228,20 +228,20 @@ export const abortionData = {
           },
           routeParams: {
             headerTitle: 'self_managed_abortion_title',
-            backTitle: 'nav_info',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
             description: 'self_managed_abortion_content',
           }
         },
         {
           id: 6,
-          title: 'abortion_stories_title',
+          title: 'Info-Abortion-Info-Accordions_AbortionStoriesTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/abortion/abortion-stories',
           details: {
-            headerTitle: 'abortion_stories_title',
+            headerTitle: 'Info-Abortion-Info-Accordions_AbortionStoriesTitle',
             image: require('@/src/assets/images/abortion_sec_1.png'),
-            description: 'abortion_stories_content',// TODO: Add translation
+            description: 'Info-Abortion-Info-Accordions_AbortionStoriesContent',// TODO: Add translation
             links: [
               {
                 text: 'internet',
@@ -298,47 +298,47 @@ export const abortionData = {
           items: [
             {
               id: 1,
-              title: 'abortion_story_1_title',
-              content: 'abortion_story_1_content',
+              title: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1',
+              content: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion1Content',
               isExpandable: true,
             },
             {
               id: 2,
-              title: 'abortion_story_2_title',
-              content: 'abortion_story_2_content',
+              title: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2',
+              content: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion2Content',
               isExpandable: true,
             },
             {
               id: 3,
-              title: 'abortion_story_3_title',
-              content: 'abortion_story_3_content',
+              title: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3',
+              content: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion3Content',
               isExpandable: true,
             },
             {
               id: 4,
-              title: 'abortion_story_4_title',
-              content: 'abortion_story_4_content',
+              title: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4',
+              content: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion4Content',
               isExpandable: true,
             },
             {
               id: 5,
-              title: 'abortion_story_5_title',
-              content: 'abortion_story_5_content',
+              title: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5',
+              content: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion5Content',
               isExpandable: true,
             },
             {
               id: 6,
-              title: 'abortion_story_6_title',
-              content: 'abortion_story_6_content',
+              title: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6',
+              content: 'Info-Abortion-Info-Accordions_AbortionStoriesSubaccordion6Content',
               isExpandable: true,
             },
 
           ],
           routeParams: {
-            headerTitle: 'abortion_stories_title',
-            backTitle: 'nav_info',
+            headerTitle: 'Info-Abortion-Info-Accordions_AbortionStoriesTitle',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
-            description: 'abortion_stories_content',
+            description: 'Info-Abortion-Info-Accordions_AbortionStoriesContent',
           }
         },
         {
@@ -402,7 +402,7 @@ export const abortionData = {
           },
           routeParams: {
             headerTitle: 'payment_abortion',
-            backTitle: 'nav_info',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/assets/images/abortion_sec_1.png',
           }
         },
@@ -498,19 +498,19 @@ export const abortionData = {
           ],
           routeParams: {
             headerTitle: 'post_abortion_care',
-            backTitle: 'nav_info',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/assets/images/abortion_sec_1.png',
           }
         },
         {
           id: 9,
-          title: 'abortion_laws',
+          title: 'Info-Abortion-Info-Accordions_AbortionLawsTitle',
           isExpandable: false,
           route: '/(tabs)/info/[categories]/abortion/abortion-laws',
           details: {
-            headerTitle: 'abortion_laws',
+            headerTitle: 'Info-Abortion-Info-Accordions_AbortionLawsTitle',
             image: require('@/src/assets/images/abortion_sec_1.png'),
-            description: 'abortion_laws_content',
+            description: 'Info-Abortion-Info-Accordions_AbortionLawsContent',
             links: [
               {
                 text: 'Center for Reproductive Rights',
@@ -562,13 +562,13 @@ export const abortionData = {
             {
               id: 3,
               title: 'legal risk_dropdown',
-              content: 'Legal risk_copy',
+              content: 'Info-Abortion-Info-Accordions_AbortionLawsSubaccordion3Content',
               isExpandable: true,
             },
             {
               id: 4,
-              title: 'Parental involvement laws_dropdown',
-              content: 'Parental involvement laws_copy',
+              title: 'Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4',
+              content: 'Info-Abortion-Info-Accordions_AbortionLawsSubaccordion4Content',
               isExpandable: true,
             },
             {
@@ -585,10 +585,10 @@ export const abortionData = {
             }
           ],
           routeParams: {
-            headerTitle: 'abortion_laws',
-            backTitle: 'nav_info',
+            headerTitle: 'Info-Abortion-Info-Accordions_AbortionLawsTitle',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/assets/images/abortion_sec_1.png',
-            description: 'abortion_laws_content',
+            description: 'Info-Abortion-Info-Accordions_AbortionLawsContent',
             source: 'If\/When\/How',
           }
         },
@@ -892,7 +892,7 @@ export const abortionData = {
           ],
           routeParams: {
             headerTitle: 'resources_title',
-            backTitle: 'nav_info',
+            backTitle: 'Global-NavBar_InfoLabel',
             mainImage: '@/src/assets/images/abortion_sec_1.png',
             description: 'resources_description',
           }
@@ -904,7 +904,7 @@ export const abortionData = {
 
   export const abortionTypesData = {
     headerTitle: 'medication_abortion_101_title',
-                backTitle: 'abortion_types',
+                backTitle: 'Info-Abortion-Info-Accordions_AbortionTypesTitle',
                 mainImage: '@/assets/images/medication_abortion.png',
                 description: 'medication_abortion_101_content',
                 cards: true,
@@ -960,7 +960,7 @@ export const abortionData = {
 
   export const proceduralAbortionData = {
     headerTitle: 'suction_abortion_title',
-                backTitle: 'abortion_types',
+                backTitle: 'Info-Abortion-Info-Accordions_AbortionTypesTitle',
                 mainImage: '@/assets/images/procedural_abortion.png',
                 description: 'suction_abortion_content',
                 source: 'NATIONAL ABORTION FEDERATION',

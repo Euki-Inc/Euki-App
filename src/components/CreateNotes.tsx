@@ -74,7 +74,7 @@ const CreateNotes: FC<CreateNotesProps> = ({
             <Text
               color={Colors.Gray2}
               style={styles.headerContainerActionsButtonLabel}>
-              { getTranslation('cancel') }
+              { getTranslation('Global_Cancel') }
             </Text>
           </Pressable>
           <Pressable onPress={handleAddNote}>

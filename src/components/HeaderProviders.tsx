@@ -129,7 +129,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
           color="white"
           className="items-end">
           <Text fontVariant="medium" color={Colors.black}>
-            {getTranslation('nav_bar_filter').toLocaleUpperCase()}
+            {getTranslation('Global-Filters_Header').toLocaleUpperCase()}
           </Text>
         </Button>
       </View>

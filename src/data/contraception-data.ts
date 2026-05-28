@@ -1,15 +1,15 @@
 export type ContraceptionKeys = 
   | 'contraception'
-  | 'coercion_title'
+  | 'Info-Contraception-Accordions_CoercionTitle'
   | 'contraception_content'
-  | 'compare_methods'
+  | 'Info-Contraception-Accordions_CompareMethodsTitle'
   | 'method_information'
   | 'i_had_unprotected_sex'
   | 'preparing_for_clinic'
-  | 'talking_about_contraception'
+  | 'Info-Contraception-Accordions_TalkingAboutContraceptionTitle'
   | 'learn_ec'
-  | 'coercion'
-  | 'what_if_no_method_works'
+  | 'Info-Contraception-Accordions_CoercionTitle'
+  | 'Info-Contraception-Accordions_WhatIfTitle'
   | 'resources'
   | 'iud'
   | 'copper_uid'
@@ -149,9 +149,9 @@ export type ContraceptionKeys =
   | 'preventing_sti'
   | 'getting_tested'
   | 'talking_to_partner'
-  | 'stis_faqs'
+  | 'Info-STIs-Accordions_STIsFAQsTitle'
   | 'sexuality_resources'
-  | 'stis_description'
+  | 'Info-STIs_STIsContent'
   | 'bacterial_vaginosis'
   | 'chlamydia'
   | 'herpes'
@@ -257,7 +257,7 @@ export const contraceptionData: {
     sections: [
       {
         id: 1,
-        title: 'compare_methods',
+        title: 'Info-Contraception-Accordions_CompareMethodsTitle',
         content: [{}],
         route: '/(tabs)/info/[categories]/contraception/compare-methods'
       },
@@ -971,7 +971,7 @@ export const contraceptionData: {
             },
             {
               id: 2,
-              title: 'stis',
+              title: 'Info-STIs_STIsHeader',
               content: 'sti_short_info',
               isExpandable: false,
               image: {
@@ -980,10 +980,10 @@ export const contraceptionData: {
               },
               route: '/(tabs)/info/[categories]/stis',
               details: {
-                title: 'stis',
+                title: 'Info-STIs_STIsHeader',
                 sectionTitle: 'concerned_sti_hiv',
                 image: require('@/src/assets/images/stisIcon.png'),
-                description: 'stis_description',
+                description: 'Info-STIs_STIsContent',
                 subSections: [
                   {
                     id: 1,
@@ -1037,34 +1037,34 @@ export const contraceptionData: {
                   },
                   {
                     id: 5,
-                    title: 'stis_faqs',
-                    content: 'stis_faqs_content',
+                    title: 'Info-STIs-Accordions_STIsFAQsTitle',
+                    content: 'Info-STIs-Accordions_STIsFAQsContent',
                     isExpandable: true,
                     mainImage: '@/assets/images/stisIcon.png',
-                    description: 'stis_faqs_content',
+                    description: 'Info-STIs-Accordions_STIsFAQsContent',
                     items: [
                                 {
                                   id: 1,
-                                  title: 'stis_faq_question_1',
-                                  content: 'stis_faq_answer_1',
+                                  title: 'Info-STIs-Accordions_STIsFAQsSubaccordion1',
+                                  content: 'Info-STIs-Accordions_STIsFAQsSubaccordion1Content',
                                   isExpandable: true
                                 },
                                 {
                                   id: 2,
-                                  title: 'stis_faq_question_2',
-                                  content: 'stis_faq_answer_2',
+                                  title: 'Info-STIs-Accordions_STIsFAQsSubaccordion2',
+                                  content: 'Info-STIs-Accordions_STIsFAQsSubaccordion2Content',
                                   isExpandable: true
                                 },
                                 {
                                   id: 3,
-                                  title: 'stis_faq_question_3',
-                                  content: 'stis_faq_answer_3',
+                                  title: 'Info-STIs-Accordions_STIsFAQsSubaccordion3',
+                                  content: 'Info-STIs-Accordions_STIsFAQsSubaccordion3Content',
                                   isExpandable: true
                                 },
                                 {
                                   id: 4,
-                                  title: 'stis_faq_question_4',
-                                  content: 'stis_faq_answer_4',
+                                  title: 'Info-STIs-Accordions_STIsFAQsSubaccordion4',
+                                  content: 'Info-STIs-Accordions_STIsFAQsSubaccordion4Content',
                                   isExpandable: true
                                 }
                               ]
@@ -1125,9 +1125,9 @@ export const contraceptionData: {
       },
       {
         id: 5,
-        title: 'talking_about_contraception',
+        title: 'Info-Contraception-Accordions_TalkingAboutContraceptionTitle',
         route: '/(tabs)/info/[categories]/contraception/taking-about-contraception',
-        content: 'talking_contraception_content',
+        content: 'Info-Contraception-Accordions_TalkingAboutContraceptionContent',
         mainImage: require('@/src/assets/images/contraceptionIcon.png'),
         details: {
           links: [
@@ -1148,17 +1148,17 @@ export const contraceptionData: {
       },
       {
         id: 6,
-        title: 'coercion_title',
-        content: 'coercion_content',
+        title: 'Info-Contraception-Accordions_CoercionTitle',
+        content: 'Info-Contraception-Accordions_CoercionContent',
         route: '/(tabs)/info/[categories]/contraception/coercion',
         mainImage: require('@/src/assets/images/contraceptionIcon.png'),
       },
       {
         id: 7,
-        title: 'what_if_no_method_works',
+        title: 'Info-Contraception-Accordions_WhatIfTitle',
         route: '/(tabs)/info/[categories]/contraception/what-if-no-method-works',
         mainImage: require('@/src/assets/images/contraceptionIcon.png'),
-        content: 'what_if_no_method_works_content',
+        content: 'Info-Contraception-Accordions_WhatIfContent',
       },
       {
         id: 8,

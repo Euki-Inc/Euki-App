@@ -162,8 +162,8 @@ function makeCalendarDay(daysFromToday: number): CalendarDay {
             size: bleedingSize,
             bloodClots,
             productsUsed: bleedingProducts({
-              tampon: i % 2 === 0 ? 2 : 0,
-              liner: i % 3 === 0 ? 1 : 0,
+              'Info-Menstruation-Accordions-Products_Tampon': i % 2 === 0 ? 2 : 0,
+              'Info-Menstruation-Accordions-Products_Liner': i % 3 === 0 ? 1 : 0,
               menstrualCup: i === 1 ? 1 : 0,
             }),
           },

@@ -1,19 +1,19 @@
 export const sexualityData = {
-    title: 'sexuality',
-    backTitle: 'nav_info',
+    title: 'Info-Sexuality_SexualityHeader',
+    backTitle: 'Global-NavBar_InfoLabel',
     mainImage: require('@/src/assets/images/sexualityIcon.png'),
     content: 'sexuality_content',
     items: [
       {
         id: 1,
-        title: 'sexuality_101',
-        content: 'sexuality_101_content',
+        title: 'Info-Sexuality-Accordions_Sexuality101Title',
+        content: 'Info-Sexuality-Accordions_Sexuality101Content',
         isExpandable: false,
         route: '/(tabs)/info/[categories]/sexuality/sexuality-101',
-          headerTitle: 'sexuality_101',
-          backTitle: 'sexuality',
+          headerTitle: 'Info-Sexuality-Accordions_Sexuality101Title',
+          backTitle: 'Info-Sexuality_SexualityHeader',
           mainImage: require('@/src/assets/images/sexualityIcon.png'),
-          description: 'sexuality_101_content',
+          description: 'Info-Sexuality-Accordions_Sexuality101Content',
           links: [
             {
               text: 'recursos',
@@ -257,32 +257,32 @@ export const sexualityData = {
           items: [
             {
               id: 1,
-              title: 'sexuality_101_heading_1',
-              content: 'sexuality_101_content_1',
+              title: 'Info-Sexuality-Accordions_Sexuality101Subaccordion1',
+              content: 'Info-Sexuality-Accordions_Sexuality101Subaccordion1Content',
               isExpandable: true,
             },
             {
               id: 2,
-              title: 'sexuality_101_heading_2',
-              content: 'sexuality_101_content_2',
+              title: 'Info-Sexuality-Accordions_Sexuality101Subaccordion2',
+              content: 'Info-Sexuality-Accordions_Sexuality101Subaccordion2Content',
               isExpandable: true,
             },
             {
               id: 3,
-              title: 'sexuality_101_heading_3',
-              content: 'sexuality_101_content_3',
+              title: 'Info-Sexuality-Accordions_Sexuality101Subaccordion3',
+              content: 'Info-Sexuality-Accordions_Sexuality101Subaccordion3Content',
               isExpandable: true,
             },
             {
               id: 4,
-              title: 'sexuality_101_heading_4',
-              content: 'sexuality_101_content_4',
+              title: 'Info-Sexuality-Accordions_Sexuality101Subaccordion4',
+              content: 'Info-Sexuality-Accordions_Sexuality101Subaccordion4Content',
               isExpandable: true,
             },
             {
               id: 5,
-              title: 'sexuality_101_heading_5',
-              content: 'sexuality_101_content_5',
+              title: 'Info-Sexuality-Accordions_Sexuality101Subaccordion5',
+              content: 'Info-Sexuality-Accordions_Sexuality101Subaccordion5Content',
               isExpandable: true,
             },
           ]
@@ -296,7 +296,7 @@ export const sexualityData = {
         details: {
         routeParams: {
           headerTitle: 'sexuality_consent',
-          backTitle: 'sexuality',
+          backTitle: 'Info-Sexuality_SexualityHeader',
           mainImage: '@/src/assets/images/sexualityIcon.png',
           description: 'sexuality_consent_content',
         }
@@ -310,7 +310,7 @@ export const sexualityData = {
         route: '/(tabs)/info/[categories]/sexuality/practicing-abstinence',
         details: {
           headerTitle: 'sexuality_practicing_abstinence',
-          backTitle: 'sexuality',
+          backTitle: 'Info-Sexuality_SexualityHeader',
           mainImage: '@/src/assets/images/sexualityIcon.png',
           description: 'sexuality_practicing_abstinence_content',
         }
@@ -323,7 +323,7 @@ export const sexualityData = {
         route: '/(tabs)/info/[categories]/sexuality/sex-life',
         details: {
           headerTitle: 'sexuality_improving_sex_life',
-          backTitle: 'sexuality',
+          backTitle: 'Info-Sexuality_SexualityHeader',
           mainImage: '@/src/assets/images/sexualityIcon.png',
           description: 'sexuality_improving_sex_life_content',
           links: [
@@ -374,7 +374,7 @@ export const sexualityData = {
         ],
         details: {
           headerTitle: 'resources',
-          backTitle: 'sexuality',
+          backTitle: 'Info-Sexuality_SexualityHeader',
           image: require('@/src/assets/images/sexualityIcon.png'),
           links: [
             {

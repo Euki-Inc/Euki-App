@@ -45,11 +45,11 @@ const MenstruationSurvey = ({ navigation }: any) => {
       id: 'q1',
       question: getTranslation('id_prefer_to_get_menstrual_products'),
       options: [
-        { id: 'q1_1', text: getTranslation('at_the_pharmacy') },
-        { id: 'q1_2', text: getTranslation('at_the_grocery_store') },
-        { id: 'q1_3', text: getTranslation('at_the_gas_station') },
+        { id: 'q1_1', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion1Answer1') },
+        { id: 'q1_2', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion1Answer2') },
+        { id: 'q1_3', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion1Answer3') },
         { id: 'q1_4', text: getTranslation('online') },
-        { id: 'q1_5', text: getTranslation('free_at_a_clinic') },
+        { id: 'q1_5', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion1Answer5') },
       ],
       selectedOption: null,
     },
@@ -57,9 +57,9 @@ const MenstruationSurvey = ({ navigation }: any) => {
       id: 'q2',
         question: getTranslation('id_prefer_to_pay'),
       options: [
-        { id: 'q2_1', text: getTranslation('about_5_10_per_month') },
-        { id: 'q2_2', text: getTranslation('about_15_20_per_month') },
-        { id: 'q2_3', text: getTranslation('about_20_50_one_time') },
+        { id: 'q2_1', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion2Answer1') },
+        { id: 'q2_2', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion2Answer2') },
+        { id: 'q2_3', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion2Answer3') },
       ],
       selectedOption: null,
     },
@@ -76,9 +76,9 @@ const MenstruationSurvey = ({ navigation }: any) => {
       id: 'q4',
       question: getTranslation('i_want_a_product_that_i_only_have_to_change_every'),
       options: [
-        { id: 'q4_1', text: getTranslation('two_four_hours') },
-        { id: 'q4_2', text: getTranslation('four_eight_hours') },
-        { id: 'q4_3', text: getTranslation('up_to_12_hours') },
+        { id: 'q4_1', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion4Answer1') },
+        { id: 'q4_2', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion4Answer2') },
+        { id: 'q4_3', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion4Answer3') },
       ],
       selectedOption: null,
     },
@@ -86,8 +86,8 @@ const MenstruationSurvey = ({ navigation }: any) => {
       id: 'q5',
         question: getTranslation('id_prefer_a_product_that_i_can'),
       options: [
-        { id: 'q5_1', text: getTranslation('wear_outside_of_my_body') },
-        { id: 'q5_2', text: getTranslation('insert_into_my_body') },
+        { id: 'q5_1', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion5Answer1') },
+        { id: 'q5_2', text: getTranslation('Info-Menstruation-Accordions_ProductQuizQuestion5Answer2') },
       ],
       selectedOption: null,
     },
@@ -95,57 +95,57 @@ const MenstruationSurvey = ({ navigation }: any) => {
 
   const [products, setProducts] = useState<ProductType[]>([
     {
-      id: 'reusable_pad',
+      id: 'Info-Menstruation-Accordions-Products_ResuablePad',
       id_number: 1,
-      name: getTranslation('reusable_pad'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_ResuablePad'),
       image: require('@/src/assets/images/menstraution_product1.png'),
       isSelected: false,
       isRecommended: false,
     },
     {
-      id: 'disposable_pad',
+      id: 'Info-Menstruation-Accordions-Products_DisposablePad',
       id_number: 2,
-      name: getTranslation('disposable_pad'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_DisposablePad'),
       image: require('@/src/assets/images/menstraution_product2.png'),
       isSelected: false,
       isRecommended: false,
     },
     {
-      id: 'tampon',
+      id: 'Info-Menstruation-Accordions-Products_Tampon',
       id_number: 3,
-      name: getTranslation('tampon'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_Tampon'),
       image: require('@/src/assets/images/menstraution_product3.png'),
       isSelected: false,
       isRecommended: false,
     },
     {
-      id: 'menstrual_cup',
+      id: 'Info-Menstruation-Accordions-Products_MenstrualCup',
       id_number: 4,
-      name: getTranslation('menstrual_cup'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_MenstrualCup'),
       image: require('@/src/assets/images/menstraution_product4.png'),
       isSelected: false,
       isRecommended: false,
     },
     {
-      id: 'menstrual_disc',
+      id: 'Info-Menstruation-Accordions-Products_MenstrualDisc',
       id_number: 5,
-      name: getTranslation('menstrual_disc'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_MenstrualDisc'),
       image: require('@/src/assets/images/menstraution_product5.png'),
       isSelected: false,
       isRecommended: false,
     },
     {
-      id: 'period_underwear',
+      id: 'Info-Menstruation-Accordions-Products_PeriodUnderwear',
       id_number: 6,
-      name: getTranslation('period_underwear'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_PeriodUnderwear'),
       image: require('@/src/assets/images/menstraution_product6.png'),
       isSelected: false,
       isRecommended: false,
     },
     {
-      id: 'liner',
+      id: 'Info-Menstruation-Accordions-Products_Liner',
       id_number: 7,
-      name: getTranslation('liner'),
+      name: getTranslation('Info-Menstruation-Accordions-Products_Liner'),
       image: require('@/src/assets/images/menstraution_product7.png'),
       isSelected: false,
       isRecommended: false,
@@ -158,7 +158,7 @@ const MenstruationSurvey = ({ navigation }: any) => {
     const introSlide = {
       id: 'intro',
       type: 'intro',
-      content: getTranslation('menstruation_quiz_instructions')
+      content: getTranslation('Info-Menstruation-Accordions_ProductQuizLaunch')
     };
     
     const questionSlides = questions.map(q => ({
@@ -238,21 +238,21 @@ const MenstruationSurvey = ({ navigation }: any) => {
         if (currentQuestion.id === 'q1') {
           if (currentQuestion.selectedOption === 'q1_1') {
             updatedProducts = updatedProducts.map(p => {
-              if (['disposable_pad', 'tampon', 'menstrual_cup', 'menstrual_disc', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_MenstrualCup', 'Info-Menstruation-Accordions-Products_MenstrualDisc', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q1_2') {
             updatedProducts = updatedProducts.map(p => {
-              if (['reusable_pad', 'disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_ResuablePad', 'Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q1_3') {
             updatedProducts = updatedProducts.map(p => {
-              if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
@@ -261,7 +261,7 @@ const MenstruationSurvey = ({ navigation }: any) => {
             updatedProducts = updatedProducts.map(p => ({...p, isRecommended: true}));
           } else if (currentQuestion.selectedOption === 'q1_5') {
             updatedProducts = updatedProducts.map(p => {
-              if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
@@ -272,21 +272,21 @@ const MenstruationSurvey = ({ navigation }: any) => {
         else if (currentQuestion.id === 'q2') {
           if (currentQuestion.selectedOption === 'q2_1') {
             updatedProducts = updatedProducts.map(p => {
-              if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q2_2') {
             updatedProducts = updatedProducts.map(p => {
-              if (['menstrual_disc'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_MenstrualDisc'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q2_3') {
             updatedProducts = updatedProducts.map(p => {
-              if (['reusable_pad', 'menstrual_cup', 'period_underwear'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_ResuablePad', 'Info-Menstruation-Accordions-Products_MenstrualCup', 'Info-Menstruation-Accordions-Products_PeriodUnderwear'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
@@ -297,14 +297,14 @@ const MenstruationSurvey = ({ navigation }: any) => {
         else if (currentQuestion.id === 'q3') {
           if (currentQuestion.selectedOption === 'q3_1') {
             updatedProducts = updatedProducts.map(p => {
-              if (['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_MenstrualCup', 'Info-Menstruation-Accordions-Products_MenstrualDisc'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q3_2') {
             updatedProducts = updatedProducts.map(p => {
-              if (['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_ResuablePad', 'Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_PeriodUnderwear', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
@@ -315,21 +315,21 @@ const MenstruationSurvey = ({ navigation }: any) => {
         else if (currentQuestion.id === 'q4') {
           if (currentQuestion.selectedOption === 'q4_1') {
             updatedProducts = updatedProducts.map(p => {
-              if (['reusable_pad', 'disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_ResuablePad', 'Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q4_2') {
             updatedProducts = updatedProducts.map(p => {
-              if (['tampon', 'period_underwear'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_PeriodUnderwear'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q4_3') {
             updatedProducts = updatedProducts.map(p => {
-              if (['menstrual_cup', 'menstrual_disc', 'period_underwear'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_MenstrualCup', 'Info-Menstruation-Accordions-Products_MenstrualDisc', 'Info-Menstruation-Accordions-Products_PeriodUnderwear'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
@@ -340,14 +340,14 @@ const MenstruationSurvey = ({ navigation }: any) => {
         else if (currentQuestion.id === 'q5') {
           if (currentQuestion.selectedOption === 'q5_1') {
             updatedProducts = updatedProducts.map(p => {
-              if (['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_ResuablePad', 'Info-Menstruation-Accordions-Products_DisposablePad', 'Info-Menstruation-Accordions-Products_PeriodUnderwear', 'Info-Menstruation-Accordions-Products_Liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q5_2') {
             updatedProducts = updatedProducts.map(p => {
-              if (['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id)) {
+              if (['Info-Menstruation-Accordions-Products_Tampon', 'Info-Menstruation-Accordions-Products_MenstrualCup', 'Info-Menstruation-Accordions-Products_MenstrualDisc'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};

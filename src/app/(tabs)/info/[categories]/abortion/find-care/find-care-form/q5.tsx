@@ -37,9 +37,9 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>{getTranslation('carenav_delete_results_header')}</Text>
+        <Text size={20}>{getTranslation('Info-Abortion-CareNav-Quiz_DeleteResultsHeader')}</Text>
         <Text style={styles.paragraph}>
-          {getTranslation('carenav_delete_results_copy')}
+          {getTranslation('Info-Abortion-CareNav-Quiz_DeleteResultsContent')}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>

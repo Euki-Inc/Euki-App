@@ -26,7 +26,7 @@ const ErrorModal: FC<ErrorModalProps> = ({
         />
         
         <Text style={styles.message}>
-          {getTranslation('error_loading_results')}
+          {getTranslation('Info-Abortion-CareNav_ErrorText')}
         </Text>
 
         <View style={styles.buttonContainer}>

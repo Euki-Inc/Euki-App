@@ -75,11 +75,11 @@ export const GetModelOfCareOptions = () => {
 
 export const GetDistanceOptions = () => {
   return [
-    { label: getTranslation('carenav_question_5_distance_25'), value: '25' },
-    { label: getTranslation('carenav_question_5_distance_50'), value: '50' },
-    { label: getTranslation('carenav_question_5_distance_100'), value: '100' },
-    { label: getTranslation('carenav_question_5_distance_250'), value: '250' },
-    { label: getTranslation('carenav_question_5_distance_500'), value: '500' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within25'), value: '25' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within50'), value: '50' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within100'), value: '100' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within250'), value: '250' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within500'), value: '500' },
   ];
 };
 
@@ -135,7 +135,7 @@ export const GetNotesOptions = () => {
       label: (
         <View style={styles.optionRow}>
           <PencilIcon />
-          <Text> {getTranslation('filter_notestaken_mynotes') } </Text>
+          <Text> {getTranslation('filter_header_my_notes') } </Text>
         </View>
       ),
       value: 'notes',

@@ -101,7 +101,7 @@ const MenstruationPage: React.FC = () => {
             route: '/(tabs)/info/[categories]/menstruation',
             params: {
                 headerTitle: title,
-                backTitle: 'nav_info',
+                backTitle: 'Global-NavBar_InfoLabel',
                 mainImage: serializeImage(menstruationData.introduction.image),
                 description,
                 sections: menstruationData.sections.map((section) => ({

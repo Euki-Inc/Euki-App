@@ -1,20 +1,26 @@
-import { DayComponent } from '@/src/components/calendar/DayComponent';
 import {
     appointmentsDot,
     bleedingDot,
     bodyDot,
+    CALENDAR_FUTURE_SCROLL_RANGE,
+    CALENDAR_MONTH_HEIGHT,
+    CALENDAR_PAST_SCROLL_RANGE,
+    calendarStyle,
     calendarTheme,
-    contraceptionDot,
     containerStyle,
+    contraceptionDot,
     emotionsDot,
     noteDot,
     sexualActivityDot,
     testsDot,
 } from '@/src/components/calendar/CalendarList.styles';
+import '@/src/components/calendar/calendarTranslations';
+import { DayComponent } from '@/src/components/calendar/DayComponent';
+import EukiCalendarList, { type EukiCalendarListRef } from '@/src/components/calendar/EukiCalendarList';
 import { Button } from '@/src/components/design-system/Button';
 import { CalendarData } from '@/src/data/calendarData';
-import { getTranslation } from '@/src/translations/getTranslation';
 import { lightColors } from '@/src/theme/colors';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type {
     BodySymptomCounts,
     CalendarDay,
@@ -26,11 +32,8 @@ import type {
     TestsSection,
 } from '@/src/types/calendarItemTypes';
 import { getDateFromIsoString, getFirstDayOfCurrentMonthIso } from '@/src/utils/datesHelper';
-import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Dimensions, InteractionManager, View } from 'react-native';
-import { CalendarList as RNCalendarList } from 'react-native-calendars';
-import type { CalendarListImperativeMethods } from 'react-native-calendars/src/calendar-list';
+import { Dimensions, View } from 'react-native';
 
 const hasEmotionActivity = (emotions?: EmotionCounts): boolean =>
     !!emotions && Object.values(emotions).some(Boolean);
@@ -193,7 +196,6 @@ function applyPeriodStreakMarks(
     }
 }
 
-//mapMarkedDatesFromCalendarData
 const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
     const sortedCalendarData = [...calendarData].sort(
         (a, b) => getDateFromIsoString(a.date).getTime() - getDateFromIsoString(b.date).getTime(),
@@ -266,45 +268,49 @@ const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
     return markedDates;
 };
 
+/** Computed once — CalendarData is static for this screen. */
+const BLEEDING_MARKED_DATES = mapMarkedDatesFromCalendarData(CalendarData);
+
+type VisibleMonth = { dateString?: string };
+
+function firstDayOfMonthIso(dateString: string): string {
+    return `${dateString.slice(0, 7)}-01`;
+}
+
 const CalendarList = () => {
-    const calendarWidth = Dimensions.get('window').width;
+    const calendarWidth = useMemo(() => Dimensions.get('window').width, []);
+    const calendarListRef = useRef<EukiCalendarListRef>(null);
+    const visibleMonthRef = useRef(getFirstDayOfCurrentMonthIso());
     const [selectedDate, setSelectedDate] = useState<string | undefined>();
-    const calendarListRef = useRef<CalendarListImperativeMethods | null>(null);
-    const didAlignToCurrentMonthRef = useRef(false);
 
     /** Stable anchor for list `current` / scroll (month strip for this mount). */
     const currentMonthAnchor = useMemo(() => getFirstDayOfCurrentMonthIso(), []);
 
-    const scrollToCurrentMonth = useCallback(() => {
-        calendarListRef.current?.scrollToMonth(getFirstDayOfCurrentMonthIso());
+    const handleVisibleMonthsChange = useCallback((months: VisibleMonth[]) => {
+        const dateString = months[0]?.dateString;
+        if (dateString) {
+            visibleMonthRef.current = firstDayOfMonthIso(dateString);
+        }
     }, []);
 
-    useFocusEffect(
-        useCallback(() => {
-            if (didAlignToCurrentMonthRef.current) {
-                return;
-            }
-            didAlignToCurrentMonthRef.current = true;
-            const frame = requestAnimationFrame(scrollToCurrentMonth);
-            const interactionTask = InteractionManager.runAfterInteractions(scrollToCurrentMonth);
-            return () => {
-                cancelAnimationFrame(frame);
-                interactionTask.cancel();
-            };
-        }, [scrollToCurrentMonth]),
-    );
+    const scrollToCurrentMonth = useCallback(() => {
+        const todayMonth = getFirstDayOfCurrentMonthIso();
+        if (visibleMonthRef.current === todayMonth) {
+            return;
+        }
+        visibleMonthRef.current = todayMonth;
+        calendarListRef.current?.scrollToMonth(todayMonth);
+    }, []);
 
     const markedDates = useMemo(() => {
-        const bleedingMarkedDates = mapMarkedDatesFromCalendarData(CalendarData);
-
         if (!selectedDate) {
-            return bleedingMarkedDates;
+            return BLEEDING_MARKED_DATES;
         }
 
         return {
-            ...bleedingMarkedDates,
+            ...BLEEDING_MARKED_DATES,
             [selectedDate]: {
-                ...(bleedingMarkedDates[selectedDate] ?? {}),
+                ...(BLEEDING_MARKED_DATES[selectedDate] ?? {}),
                 selected: true,
             },
         };
@@ -312,30 +318,33 @@ const CalendarList = () => {
 
     return (
         <View style={containerStyle.centered}>
-            <RNCalendarList
+            <EukiCalendarList
                 ref={calendarListRef}
                 current={currentMonthAnchor}
                 markingType="custom"
                 dayComponent={DayComponent}
                 markedDates={markedDates}
+                onVisibleMonthsChange={handleVisibleMonthsChange}
                 onDayPress={day => {
                     setSelectedDate(day.dateString);
                 }}
-                pastScrollRange={12}
-                futureScrollRange={12}
+                pastScrollRange={CALENDAR_PAST_SCROLL_RANGE}
+                futureScrollRange={CALENDAR_FUTURE_SCROLL_RANGE}
                 scrollEnabled={true}
                 showScrollIndicator={true}
-                calendarHeight={540}
+                animateScroll={false}
                 calendarWidth={calendarWidth}
+                calendarHeight={CALENDAR_MONTH_HEIGHT}
                 monthFormat={'MMM yyyy'}
                 hideArrows={true}
                 hideExtraDays={true}
+                calendarStyle={calendarStyle}
                 theme={calendarTheme}
             />
             <View style={containerStyle.trackButtonContainer} pointerEvents="box-none">
                 <Button
                     variant="secondary"
-                    label={getTranslation('today')}
+                    label={getTranslation('Calendar_TodayButton')}
                     onPress={scrollToCurrentMonth}
                     style={containerStyle.trackButton}
                 />

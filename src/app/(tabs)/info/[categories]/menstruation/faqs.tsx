@@ -4,7 +4,7 @@ import React from 'react';
 
 
 const Faqs = () => {
-    const data = menstruationData.sections.find(section => section.title === "menstruation_faqs_title");
+    const data = menstruationData.sections.find(section => section.title === "Info-Menstruation-Accordions_MenstruationFAQsTitle");
     return (
         <SectionDetailsScreen data={data}  />
     )

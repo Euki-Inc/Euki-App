@@ -74,7 +74,7 @@ const AppHeader: FC<AppHeaderProps> = ({
           onPress={e => {
             handleOnClick(e);
           }}>
-          {/* <Icon color={Colors.light.primary} size={25} name="search" /> */}
+          {/* <Icon color={Colors.light.primary} size={25} name="Info_SearchBarLabel" /> */}
         </Pressable>
         {showBookMark && (
           <Pressable

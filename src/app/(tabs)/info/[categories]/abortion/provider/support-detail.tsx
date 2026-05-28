@@ -124,7 +124,7 @@ const SupportDetailPage = () => {
                     linkingUrl={transformToPhoneNumber(data.helplinePhone)}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
-                      {getTranslation('call_provider_button')}
+                      {getTranslation('Info-Abortion-CareNav-Providers_CallProviderButton')}
                     </Text>
                   </Button>
                 )}

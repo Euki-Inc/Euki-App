@@ -187,7 +187,7 @@ import HTMLView from 'react-native-htmlview';
     return (
       <View>
         {fromZipCode && (
-          <Text>{getTranslation('carenav_question_2_restrictions')}</Text>
+          <Text>{getTranslation('Info-Abortion-CareNav-Quiz_Question2Restrictions')}</Text>
         )}
         <AlertBox className="mt-5" title={getTitleText()}>
           {telemedicine && !telemedicine.legal && (

@@ -1,5 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, lineHeight } from '@/src/theme/fonts';
+import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
 import React, { ReactNode } from 'react';
 import {
@@ -88,7 +88,8 @@ export function Button({
 const styles = StyleSheet.create({
   root: {
     height: 40,
-    paddingHorizontal: spacing['2xl'],
+    width: 'auto',
+    paddingHorizontal: 80,
     borderRadius: 9999,
     justifyContent: 'center',
     alignItems: 'center',
@@ -131,17 +132,15 @@ const textStyles = StyleSheet.create({
     color: lightColors.white,
     fontSize: fontSize.md,
     lineHeight: lineHeight.md,
-    fontFamily: fontFamily.regular,
-    // SF Pro rounded / CSS 590 — RN types omit this weight
-    fontWeight: '590' as TextStyle['fontWeight'],
+    fontFamily: fontFamily.semibold,
+    fontWeight: fontWeight.semibold as TextStyle['fontWeight']
   },
   labelSecondary: {
     color: lightColors.primaryDarker,
     fontSize: fontSize.md,
     lineHeight: lineHeight.md,
-    fontFamily: fontFamily.regular,
-    // SF Pro rounded / CSS 590 — RN types omit this weight
-    fontWeight: '590' as TextStyle['fontWeight'],
+    fontFamily: fontFamily.semibold,
+    fontWeight: fontWeight.semibold as TextStyle['fontWeight']
   },
   labelSecondaryDisabled: {
     color: lightColors.disabledColor,

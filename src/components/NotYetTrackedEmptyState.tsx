@@ -3,15 +3,15 @@ import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import React from 'react';
 import { StyleSheet, Text, TextStyle, View } from 'react-native';
+import { getTranslation } from '../translations/getTranslation';
 
-const MESSAGE = "You haven't tracked anything yet.";
 
 export const NotYetTrackedEmptyState: React.FC = () => {
   return (
-    <View style={styles.root} accessibilityLabel={MESSAGE}>
+    <View style={styles.root} accessibilityLabel={getTranslation('Home_YouHaventTracked')}>
       <View style={styles.top}>
         <View style={styles.messageBox}>
-          <Text style={styles.message}>{MESSAGE}</Text>
+          <Text style={styles.message}>{getTranslation('Home_YouHaventTracked')}</Text>
         </View>
         <View style={[styles.iconWrap, styles.iconTilt]}>
           <NotYetTrackedIcon size={120} />
