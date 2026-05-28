@@ -6,7 +6,7 @@ import Colors from '@/src/components/styles/colors';
 import { lightColors } from '@/src/theme/colors';
 import { router } from 'expo-router';
 import React, { ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export type HeaderLayoutProps = {
@@ -41,7 +41,7 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
     const handleBack = onBackPress ?? (() => router.back());
 
     return (
-        <View style={[styles.root, { paddingTop: Platform.OS === 'android' ? 10 : 0 }]}>
+        <View style={[styles.root, { paddingTop: insets.top }]}>
             <View style={styles.inner}>
                 <View style={[styles.headerBar]}>
                     <View style={styles.leftAnchor}>
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
         minHeight: HEADER_MIN_HEIGHT,
         justifyContent: 'center',
         alignSelf: 'stretch',
-        paddingVertical: 16,
+        paddingBottom: 16,
         backgroundColor: lightColors.white,
     },
     leftAnchor: {
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 120,
-        paddingVertical: 16,
+        
         backgroundColor: lightColors.white,
     },
     title: {
