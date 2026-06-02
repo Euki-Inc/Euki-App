@@ -65,8 +65,8 @@ const DOT_DEFS: readonly {
     dot: CalendarMarkedDot;
     include: (day: CalendarDay, bleedingCycle: boolean) => boolean;
 }[] = [
-        { dot: emotionsDot, include: (day) => hasEmotionActivity(day.emotions) },
         { dot: bleedingDot, include: (_day, bleedingCycle) => bleedingCycle },
+        { dot: emotionsDot, include: (day) => hasEmotionActivity(day.emotions) },
         {
             dot: bodyDot,
             include: (day) => hasBodyActivity(day.body),

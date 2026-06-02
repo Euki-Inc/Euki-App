@@ -23,7 +23,7 @@ export const CUSTOM_SELECTED = {
         width: SELECTED_DAY_SIZE,
         height: SELECTED_DAY_SIZE,
         borderRadius: 25,
-        borderWidth: 4,
+        borderWidth: 2,
         borderColor: lightColors.primary,
         backgroundColor: lightColors.primary,
         alignItems: 'center' as const,

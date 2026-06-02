@@ -10,7 +10,7 @@ import {
 } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
 import React, { memo } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import BasicDay, { type BasicDayProps } from 'react-native-calendars/src/calendar/day/basic';
 import PeriodDay from 'react-native-calendars/src/calendar/day/period';
 
@@ -99,7 +99,7 @@ function DayComponentInner(props: DayComponentProps) {
     const isDisabled = typeof m.disabled !== 'undefined' ? m.disabled : state === 'disabled';
     const isInactive = typeof m.inactive !== 'undefined' ? m.inactive : state === 'inactive';
     const usesBleedingPeriod = usesBleedingPeriodMarking(marking);
-    const showSelectedOverlay = usesBleedingPeriod && isSelected;
+    const suppressSelectedOnPeriod = usesBleedingPeriod && isSelected;
     const showDefaultRing =
         !usesBleedingPeriod &&
         !isSelected &&
@@ -146,13 +146,12 @@ function DayComponentInner(props: DayComponentProps) {
         dotsToShow.length > 0
             ? { ...mergedMarking, marked: false, dotColor: undefined, dots: undefined }
             : mergedMarking;
-    const markingForInnerDay = showSelectedOverlay
+    const markingForInnerDay = suppressSelectedOnPeriod
         ? { ...innerMarking, selected: false }
         : innerMarking;
 
     const DayInner = usesBleedingPeriod ? PeriodDay : BasicDay;
     const dayString = dateToString(date);
-    const dayNumber = dayString ? String(Number(dayString.split('-')[2])) : '';
 
     return (
         <View
@@ -162,16 +161,9 @@ function DayComponentInner(props: DayComponentProps) {
             <DayInner
                 {...rest}
                 marking={markingForInnerDay}
-                state={showSelectedOverlay ? undefined : state}
+                state={suppressSelectedOnPeriod ? undefined : state}
                 date={dayString}
             />
-            {showSelectedOverlay ? (
-                <View style={dayComponentStyles.selectedOverlayContainer} pointerEvents="none">
-                    <View style={dayComponentStyles.selectedOverlay}>
-                        <Text style={dayComponentStyles.selectedOverlayText}>{dayNumber}</Text>
-                    </View>
-                </View>
-            ) : null}
             {dotRows.length > 0 ? (
                 <View style={dayComponentStyles.dotsGrid} pointerEvents="none">
                     {dotRows.map((row, rowIndex) => (

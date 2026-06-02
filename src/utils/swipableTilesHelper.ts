@@ -36,9 +36,8 @@ export function mapLatest10DaysToSwipableTileData(
   latest10Days: CalendarDay[],
 ): SwipableTileData[] {
   const nextPeriodDate = estimateNextPeriodDate(latest10Days);
-  const chronologicalDays = [...latest10Days].sort((a, b) => a.date.localeCompare(b.date));
 
-  return chronologicalDays.map((day, index) => ({
+  return latest10Days.map((day, index) => ({
     id: day.date,
     cycleDayLabel: `Cycle day ${index + 1}`,
     date: dateWithWeekdayFormatter.format(parseIsoDate(day.date)),

@@ -11,6 +11,7 @@ import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts'
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
+import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
@@ -33,8 +34,13 @@ export default function HomeScreen() {
   }, [tiles, centeredIndex, latest10Days]);
 
   useEffect(() => {
-    setLatest10Days(CalendarData);
-    console.log('CalendarData', CalendarData);
+    const todayIso = getTodayIsoDate();
+    const daysFromTodayBack = [...CalendarData]
+      .filter(day => day.date <= todayIso)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 10);
+    setLatest10Days(daysFromTodayBack);
+    setCenteredIndex(Math.max(0, daysFromTodayBack.length - 1));
   }, []);
 
   useEffect(() => {
@@ -55,11 +61,11 @@ export default function HomeScreen() {
           <View style={styles.trackedLabelContainer}>
           <Text style={styles.trackedLabel}>{getTranslation('Home_YouTracked')}</Text>
           <IconList day={centeredDay!} />
-          {latest10Days[centeredIndex].note && <NoteList note={latest10Days[centeredIndex].note} />}
-          {latest10Days[centeredIndex].appointments?.length ? (
+          {centeredDay?.note && <NoteList note={centeredDay.note} />}
+          {centeredDay?.appointments?.length ? (
             <View>
               <View style={styles.separator} />
-              {latest10Days[centeredIndex].appointments!.map(appointment => (
+              {centeredDay.appointments.map(appointment => (
                 <AppointmentCard
                   key={appointment.id}
                   title={appointment.title}

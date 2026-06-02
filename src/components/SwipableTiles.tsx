@@ -103,10 +103,7 @@ export function SwipableTiles({
 }: SwipableTilesProps) {
   const { width: windowWidth } = useWindowDimensions();
   const sidePad = Math.max(0, (windowWidth - CARD_WIDTH) / 2);
-
   const listRef = useRef<FlatList<SwipableTileData>>(null);
-  /** After tiles load, scroll once so the latest date (last tile) is centered */
-  const initialScrollToEndDoneRef = useRef(false);
 
   const [centeredIndex, setCenteredIndex] = useState(0);
   const onCenteredIndexChangeRef = useRef(onCenteredIndexChange);
@@ -116,30 +113,20 @@ export function SwipableTiles({
 
   useEffect(() => {
     if (tiles.length === 0) {
-      initialScrollToEndDoneRef.current = false;
       setCenteredIndex(0);
       return;
     }
-    setCenteredIndex(i => Math.min(i, tiles.length - 1));
+    // Start on the last tile (today in ascending data order).
+    const last = tiles.length - 1;
+    setCenteredIndex(last);
+    requestAnimationFrame(() => {
+      listRef.current?.scrollToOffset({ offset: last * TILE_STRIDE, animated: false });
+    });
   }, [tiles.length]);
 
   useEffect(() => {
-    initialScrollToEndDoneRef.current = false;
-  }, [listKey]);
-
-  const handleContentSizeChange = useCallback(() => {
-    if (tiles.length === 0 || initialScrollToEndDoneRef.current) {
-      return;
-    }
-    initialScrollToEndDoneRef.current = true;
-    const last = tiles.length - 1;
-    const offset = last * TILE_STRIDE;
-    setCenteredIndex(last);
-    onCenteredIndexChangeRef.current?.(last);
-    requestAnimationFrame(() => {
-      listRef.current?.scrollToOffset({ offset, animated: false });
-    });
-  }, [tiles.length]);
+    onCenteredIndexChangeRef.current?.(centeredIndex);
+  }, [centeredIndex]);
 
   const syncIndexFromOffset = useCallback(
     (offsetX: number) => {
@@ -213,7 +200,6 @@ export function SwipableTiles({
         bounces={tiles.length > 1}
         getItemLayout={getItemLayout}
         contentContainerStyle={contentContainerStyle}
-        onContentSizeChange={handleContentSizeChange}
         onScroll={handleScroll}
         onMomentumScrollEnd={handleMomentumEnd}
         scrollEventThrottle={16}

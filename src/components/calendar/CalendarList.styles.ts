@@ -1,4 +1,4 @@
-import { DAY_SIZE, DOT_ROW_HEIGHT } from '@/src/components/calendar/DayComponent.styles';
+import { DAY_SIZE } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
@@ -10,16 +10,18 @@ const WEEK_VERTICAL_MARGIN = 7;
 const MAX_WEEKS_IN_MONTH = 6;
 /** Month title + weekday header row. */
 const MONTH_HEADER_AREA_HEIGHT = 72;
+const MONTH_SECTION_PADDING_TOP = 28;
+const MONTH_SECTION_PADDING_BOTTOM = 16;
 
 /**
  * Fixed height for CalendarList scroll math (`getItemLayout`).
  * Must be >= tallest rendered month or the list jumps after layout.
  */
 export const CALENDAR_MONTH_HEIGHT =
-    16 +
+    // MONTH_SECTION_PADDING_TOP +
     MONTH_HEADER_AREA_HEIGHT +
-    MAX_WEEKS_IN_MONTH * (DAY_SIZE + DOT_ROW_HEIGHT + WEEK_VERTICAL_MARGIN * 2) +
-    16 +
+    MAX_WEEKS_IN_MONTH * (DAY_SIZE  + WEEK_VERTICAL_MARGIN * 2) +
+    // MONTH_SECTION_PADDING_BOTTOM +
     1;
 
 /** Months before current month in CalendarList data (index of "today" month). */
@@ -71,8 +73,8 @@ export const appointmentsDot: CalendarMarkedDot = {
 export const noteDot: CalendarMarkedDot = { key: 'note', color: lightColors.notesColor };
 
 export const calendarStyle = {
-    paddingTop: 16,
-    paddingBottom: 16,
+    paddingTop: MONTH_SECTION_PADDING_TOP,
+    paddingBottom: MONTH_SECTION_PADDING_BOTTOM,
     borderBottomWidth: 1,
     borderBottomColor: '#DCDCDC',
 };
