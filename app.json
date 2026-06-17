@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.euki.rn",
+      "bundleIdentifier": "com.euki",
       "infoPlist": {
         "CFBundleLocalizations": [
           "en",
@@ -20,11 +20,11 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "9"
+      "buildNumber": "13"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 56,
+      "versionCode": 59,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./src/assets/images/favicon.png",
