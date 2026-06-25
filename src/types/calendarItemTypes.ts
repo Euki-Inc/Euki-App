@@ -47,17 +47,20 @@ export interface Appointment {
 export const BLEEDING_PRODUCT_KEYS = [
   'reusablePad',
   'disposablePad',
-  'Info-Menstruation-Accordions-Products_Tampon',
+  'tampon',
   'menstrualCup',
   'menstrualDisc',
   'periodUnderwear',
-  'Info-Menstruation-Accordions-Products_Liner',
+  'liner',
 ] as const;
 export type BleedingProductKey = (typeof BLEEDING_PRODUCT_KEYS)[number];
 export type BleedingProductCounts = Record<BleedingProductKey, number>;
 
-/** [smallClots, bigClots] — align with native `bloodClotsCounter` when present */
-export type BloodClotCounts = 'small' | 'large';
+/** Counts of small and large blood clots; each value is capped at 10. */
+export interface BloodClotCounts {
+  small: number;
+  large: number;
+}
 
 export interface BleedingSection {
   size?: BleedingSize;
@@ -85,7 +88,7 @@ export interface ContraceptionSection {
   patch: ContraceptionPatchStatus;
   ring: ContraceptionPatchStatus;
   shot: boolean;
-  includeCycleSummary: boolean; //ASK CC
+  includeCycleSummary: boolean;
 }
 
 /** Length 6 — matches native `contraceptionSexualOtherCounter`; confirm sixth slot with backend */

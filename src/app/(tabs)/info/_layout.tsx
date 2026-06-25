@@ -5,7 +5,7 @@ import React from 'react';
 
 export default function InfoLayout() {
     return (
-        <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/assets/zipcode.db')}}>
+        <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/storage/zipcode.db')}}>
         <Stack
             screenOptions={{
                 headerShown: false,

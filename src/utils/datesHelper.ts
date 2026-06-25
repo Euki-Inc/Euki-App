@@ -81,6 +81,31 @@ export function getFirstDayOfCurrentMonthIso(): string {
   return `${year}-${month}-01`;
 }
 
+/**
+ * Normalises any legacy date value to an ISO 8601 string ("YYYY-MM-DD").
+ *
+ * Legacy sources produce two formats:
+ *  - iOS Core Data / Android SQLite: Unix timestamp in milliseconds, e.g. 1772352000000
+ *  - Some intermediate representations: human-readable strings like "Sat Mar 21 2026"
+ *
+ * Only "YYYY-MM-DD" is lexicographically sortable in SQLite, which is required
+ * for BETWEEN and ORDER BY queries in calendarQueries.ts to work correctly.
+ */
+export const toISODate = (raw: string | number): string => {
+  const asNumber = typeof raw === 'number' ? raw : Number(raw);
+
+  if (!isNaN(asNumber) && asNumber > 1_000_000_000) {
+    return new Date(asNumber).toISOString().slice(0, 10);
+  }
+
+  const parsed = new Date(String(raw));
+  if (!isNaN(parsed.getTime())) {
+    return parsed.toISOString().slice(0, 10);
+  }
+
+  throw new Error(`toISODate: cannot parse date value "${raw}"`);
+};
+
 /** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → `Tue, Apr 14  3:00pm` in local time. */
 export function formatAppointmentDateTime(isoUtc: string): string {
   const d = new Date(isoUtc);

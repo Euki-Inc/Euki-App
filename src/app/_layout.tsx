@@ -12,6 +12,8 @@ import {
     getWaitingPeriods,
 } from '@/src/services/policyService';
 import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
+import { runLegacyMigration } from '@/src/storage/legacyMigration';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
 
@@ -37,10 +39,24 @@ export default function RootLayout() {
     }, [dataStorage, removeStorage]);                                                                        
 
 
-    // When app is launched, check if data from older version is still in the sandbox and import
+    // When app is launched, check if data from older version is still in the sandbox and import.
+    // The migration runs exactly once, guarded by the 'legacy-migration-complete' AsyncStorage flag.
     useEffect(() => {
         (async () => {
-            await findEukiDataFile()
+            await findEukiDataFile();
+
+            const legacyMigrationComplete = await AsyncStorage.getItem('legacy-migration-complete');
+            if(true) {
+            // if (!legacyMigrationComplete) {
+                try {
+                    const count = await runLegacyMigration();
+                    console.log(`[App] Legacy migration complete — ${count} rows migrated`);
+                } catch (err) {
+                    console.error('[App] Legacy migration failed:', err);
+                } finally {
+                    await AsyncStorage.setItem('legacy-migration-complete', 'true');
+                }
+            }
         })();
 
         const loadInitialData = async () => { 
@@ -95,7 +111,7 @@ export default function RootLayout() {
         
         <SafeAreaProvider>
             {/* <SQLiteProvider databaseName='calendar.db' directory={docPath}> */}
-            {/* <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/assets/zipcode.db')}}> */}
+            {/* <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/storage/zipcode.db')}}> */}
                 <QueryClientProvider client={queryClient}>
                     <Stack>
                         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

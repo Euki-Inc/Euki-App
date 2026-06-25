@@ -1,0 +1,10 @@
+{
+  "name": "bplist-decoder",
+  "version": "1.0.0",
+  "description": "Native binary plist decoder for iOS using NSKeyedUnarchiver",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo-modules-core": "*"
+  }
+}
