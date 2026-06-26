@@ -9,6 +9,7 @@ import type {
   Appointment,
   BarrierAndDailyMethodCounts,
   BleedingProductCounts,
+  BleedingProductKey,
   BleedingSize,
   BloodClotCounts,
   BodySymptomCounts,
@@ -90,15 +91,17 @@ const IOS_TEST_LABEL: Record<string, TestResult | undefined> = {
 export const iosTestResult = (v: unknown): TestResult | undefined =>
   IOS_TEST_LABEL[String(v)];
 
+// iOS ZCONTRACEPTIONIUD: -1 = not set, 0 = new, 1 = checked, 2 = removed
 const IOS_IUD_LABEL: Record<string, IUDStatus> = {
-  '-1': 'removed',
   '0': 'new',
   '1': 'checked',
   '2': 'removed',
 };
 
-export const iosIudStatus = (v: unknown): IUDStatus =>
-  IOS_IUD_LABEL[String(v)] ?? 'removed';
+export const iosIudStatus = (v: unknown): IUDStatus | undefined => {
+  if (v == null || String(v) === '-1') return undefined;
+  return IOS_IUD_LABEL[String(v)];
+};
 
 // iOS ZCONTRACEPTIONPATCH / RING / IMPLANT: -1 = not set, 0 = new, 1 = removed
 const IOS_PATCH_LABEL: Record<string, ContraceptionPatchStatus> = {
@@ -106,8 +109,10 @@ const IOS_PATCH_LABEL: Record<string, ContraceptionPatchStatus> = {
   '1': 'removed',
 };
 
-export const iosPatchStatus = (v: unknown): ContraceptionPatchStatus =>
-  IOS_PATCH_LABEL[String(v)] ?? 'removed';
+export const iosPatchStatus = (v: unknown): ContraceptionPatchStatus | undefined => {
+  if (v == null || String(v) === '-1') return undefined;
+  return IOS_PATCH_LABEL[String(v)];
+};
 
 // Android stores 0 = new, 1 = removed
 export const androidPatchStatus = (v: unknown): ContraceptionPatchStatus =>
@@ -234,6 +239,7 @@ const IOS_BODY_NAME_TO_KEY: Record<string, string> = {
   stomachache: 'stomachache',
   'tender chest': 'tenderChest',
   breast: 'tenderChest',
+  ovulat: 'ovulation',
 };
 
 export const iosBodyBlobToBodyCounts = (blob: unknown): BodySymptomCounts | undefined => {
@@ -275,20 +281,42 @@ export const androidBodyJsonToBodyCounts = (json: unknown): BodySymptomCounts | 
 };
 
 // ── Bleeding products counter blob → BleedingProductCounts ───────────────────
+//
+// iOS product array (7 slots, empirically verified):
+//   [0]=disposablePad  [1]=liner  [2]=tampon  [3]=menstrualCup
+//   [4]=periodUnderwear  [5]=reusablePad  [6]=menstrualDisc
+//
+// Android product array (7 slots, from legacy CalendarItem comment):
+//   [0]=reusablePad  [1]=disposablePad  [2]=tampon  [3]=menstrualCup
+//   [4]=menstrualDisc  [5]=periodUnderwear  [6]=liner
 
-export const iosBleedingProductsToCount = (blob: unknown): BleedingProductCounts => {
-  const arr = iosCounterBlobToArray(blob, BLEEDING_PRODUCT_KEYS.length);
-  return BLEEDING_PRODUCT_KEYS.reduce((acc, key, i) => {
-    acc[key] = arr[i] ?? 0;
+const IOS_PRODUCT_MAP: BleedingProductKey[] = [
+  'disposablePad', 'liner', 'tampon', 'menstrualCup', 'periodUnderwear', 'reusablePad', 'menstrualDisc',
+];
+
+const ANDROID_PRODUCT_MAP: BleedingProductKey[] = [
+  'reusablePad', 'disposablePad', 'tampon', 'menstrualCup', 'menstrualDisc', 'periodUnderwear', 'liner',
+];
+
+const arrayToProductCounts = (arr: number[], map: BleedingProductKey[]): BleedingProductCounts => {
+  const base = BLEEDING_PRODUCT_KEYS.reduce((acc, key) => {
+    acc[key] = 0;
     return acc;
   }, {} as BleedingProductCounts);
+  for (let i = 0; i < map.length; i++) {
+    const key = map[i];
+    if (key) base[key] = (base[key] ?? 0) + (arr[i] ?? 0);
+  }
+  return base;
+};
+
+export const iosBleedingProductsToCount = (blob: unknown): BleedingProductCounts => {
+  const arr = iosCounterBlobToArray(blob, IOS_PRODUCT_MAP.length);
+  return arrayToProductCounts(arr, IOS_PRODUCT_MAP);
 };
 
 export const androidBleedingProductsToCount = (raw: number[]): BleedingProductCounts =>
-  BLEEDING_PRODUCT_KEYS.reduce((acc, key, i) => {
-    acc[key] = raw[i] ?? 0;
-    return acc;
-  }, {} as BleedingProductCounts);
+  arrayToProductCounts(raw, ANDROID_PRODUCT_MAP);
 
 // ── Blood clots ───────────────────────────────────────────────────────────────
 // iOS: counter blob with 2 slots [smallClots, bigClots]
@@ -441,7 +469,7 @@ const extractBplistStrings = (blob: unknown): string[] => {
 
 // Strings that are structural NSKeyedArchiver noise, not user-entered appointment data.
 const APPOINTMENT_STRUCTURAL = new Set([
-  '$null', 'bplist00', 'NSKeyedArchiver', 'root', 'NS.objects',
+  '$null', 'bplist00', 'NSKeyedArchiver', 'root', 'NS.objects', 'NS.time',
   '$version', '$archiver', '$top', '$objects',
   'alertShown', 'location', 'id', 'title', 'date', 'alertOption',
   'Euki.Appointment', 'NSObject', 'NSArray', 'NSMutableArray',
@@ -481,9 +509,7 @@ export const parseIosAppointments = (blob: unknown): Appointment[] => {
   if (!strings.includes('alertShown')) return [];
 
   // Filter structural / class-name strings and UUIDs (the appointment id field).
-  // Euki.Appointment encodes its properties in this order:
-  //   alertShown → location → id → title → date → alertOption
-  // so the location value appears in the $objects table before the title value.
+  // Euki.Appointment encodes title before location in the $objects table.
   const values = strings.filter(
     (s) =>
       s.length > 0 &&
@@ -495,14 +521,23 @@ export const parseIosAppointments = (blob: unknown): Appointment[] => {
   if (values.length === 0) return [];
 
   const date = parseAppointmentDate(blob);
-  // values[0] = location (encoded first), values[1] = title (encoded after)
-  return [
-    {
-      title: values.length >= 2 ? (values[1] ?? '') : (values[0] ?? ''),
-      location: values.length >= 2 ? (values[0] ?? '') : '',
-      date: date ?? new Date().toISOString(),
-    },
-  ];
+  const isoDate = date ?? new Date().toISOString();
+
+  // Euki.Appointment encodes title first, then location.
+  // For N appointments the values array is [title0, loc0, title1, loc1, ...].
+  const appointments: Appointment[] = [];
+  for (let i = 0; i + 1 < values.length; i += 2) {
+    appointments.push({
+      title: values[i] ?? '',
+      location: values[i + 1] ?? '',
+      date: isoDate,
+    });
+  }
+  // Odd trailing value is a lone title with no location.
+  if (values.length % 2 !== 0) {
+    appointments.push({ title: values[values.length - 1] ?? '', location: '', date: isoDate });
+  }
+  return appointments;
 };
 
 // ── Decoded bplist array → typed CalendarDay section objects ─────────────────
@@ -563,20 +598,15 @@ export const decodedArrayToBodyCounts = (decoded: unknown): BodySymptomCounts | 
 };
 
 /**
- * Fixed-length count array (7 slots) → BleedingProductCounts.
- * Positions match BLEEDING_PRODUCT_KEYS order.
- * e.g. [1, 0, 0, 0, 0, 0, 5] → reusablePad=1, liner=5
+ * Fixed-length count array (7 iOS slots) → BleedingProductCounts.
+ * Uses IOS_PRODUCT_MAP: [disposablePad, liner, tampon, menstrualCup, reusablePad, reusablePad, menstrualDisc].
+ * Positions 4 (periodUnderwear) and 5 (reusablePad) both accumulate into reusablePad.
  */
 export const decodedArrayToBleedingProducts = (decoded: unknown): BleedingProductCounts => {
-  const base = BLEEDING_PRODUCT_KEYS.reduce((acc, key) => {
-    acc[key] = 0;
-    return acc;
-  }, {} as BleedingProductCounts);
-  if (!Array.isArray(decoded)) return base;
-  for (let i = 0; i < BLEEDING_PRODUCT_KEYS.length; i++) {
-    base[BLEEDING_PRODUCT_KEYS[i]] = Number(decoded[i] ?? 0);
+  if (!Array.isArray(decoded)) {
+    return BLEEDING_PRODUCT_KEYS.reduce((acc, key) => { acc[key] = 0; return acc; }, {} as BleedingProductCounts);
   }
-  return base;
+  return arrayToProductCounts(decoded.map(Number), IOS_PRODUCT_MAP);
 };
 
 /**

@@ -45,13 +45,13 @@ export interface Appointment {
 
 
 export const BLEEDING_PRODUCT_KEYS = [
-  'reusablePad',
   'disposablePad',
+  'liner',
   'tampon',
   'menstrualCup',
-  'menstrualDisc',
+  'reusablePad',
   'periodUnderwear',
-  'liner',
+  'menstrualDisc',
 ] as const;
 export type BleedingProductKey = (typeof BLEEDING_PRODUCT_KEYS)[number];
 export type BleedingProductCounts = Record<BleedingProductKey, number>;
@@ -81,12 +81,12 @@ export type BarrierAndDailyMethodKey = (typeof BARRIER_AND_DAILY_METHOD_KEYS)[nu
 export type BarrierAndDailyMethodCounts = Record<BarrierAndDailyMethodKey, boolean>;
 
 export interface ContraceptionSection {
-  pill: PillStatus;
-  dailyOther: BarrierAndDailyMethodCounts;
-  iud: IUDStatus;
-  implant: ContraceptionPatchStatus;
-  patch: ContraceptionPatchStatus;
-  ring: ContraceptionPatchStatus;
+  pill?: PillStatus;
+  dailyOther?: BarrierAndDailyMethodCounts;
+  iud?: IUDStatus;
+  implant?: ContraceptionPatchStatus;
+  patch?: ContraceptionPatchStatus;
+  ring?: ContraceptionPatchStatus;
   shot: boolean;
   includeCycleSummary: boolean;
 }
@@ -148,7 +148,7 @@ export const BODY_SYMPTOM_KEYS = [
   'severePain',
   'stomachache',
   'tenderChest',
-  'Info-Menstruation-Accordions_Cycle101Subaccordion2',
+  'ovulation',
 ] as const;
 export type BodySymptomKey = (typeof BODY_SYMPTOM_KEYS)[number];
 export type BodySymptomCounts = Record<BodySymptomKey, boolean>;
@@ -172,7 +172,7 @@ export interface CalendarItem {
   // Bleeding
   bleedingSize: BleedingSize; //android 0, 1, 2, 3 // ios none, spotting, light, medium, heavy
   bloodClotsCounter?: number[]; // for android [1,1] for small clots and big clots // CHECK FOR IOS
-  bleedingProductsUsed: number[]; // array lenghth of 7 -> reusable pad, disposablepad, tampon, menstrual cup, menstrual disc, period underwear, liner // CHECK FOR IOS
+  bleedingProductsUsed: number[]; // iOS order (7): disposablePad, liner, tampon, menstrualCup, periodUnderwear(→reusablePad), reusablePad, menstrualDisc; Android order: reusablePad, disposablePad, tampon, menstrualCup, menstrualDisc, periodUnderwear(→reusablePad), liner
 
   // Contraception
   contraceptionPill: PillStatus; // ***for android 0 for taken,have to check what value for not taken or double
@@ -197,6 +197,6 @@ export interface CalendarItem {
 
   // Other
   emotions: number[]; // android "[0,1,2,3,4,5,6,7,8]" -> calm, stressed, unmotivated, sad, happy, irritable, angry, energetic, horny
-  body: number[] | null; //"[0,1,2,3,4,5,6,7,8,9,10,11,12,13]" or null-> acne, bloating, cramps, cravings, discharge, fatigue, fever, headache, itchiness, nausea, severe pain, stomachache, tender chest, ovulation
+  body: number[] | null; // active indices: 0=acne,1=bloating,2=cramps,3=cravings,4=discharge,5=fatigue,6=fever,7=headache,8=itchiness,9=nausea,10=severePain,11=stomachache,12=tenderChest,13=ovulation
   appointments: Appointment[];
 }

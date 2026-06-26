@@ -11,11 +11,10 @@ import type {
 export const BLEEDING_PRODUCT_KEYS = [
   'reusablePad',
   'disposablePad',
-  'Info-Menstruation-Accordions-Products_Tampon',
+  'tampon',
   'menstrualCup',
   'menstrualDisc',
   'periodUnderwear',
-  'Info-Menstruation-Accordions-Products_Liner',
 ] as const;
 export type BleedingProductKey = (typeof BLEEDING_PRODUCT_KEYS)[number];
 export type BleedingProductCounts = Record<BleedingProductKey, number>;
@@ -43,9 +42,9 @@ export type BarrierAndDailyMethodCounts = Record<BarrierAndDailyMethodKey, numbe
 
 export interface ContraceptionSection {
   pill: PillStatus;
-  patch: ContraceptionPatchStatus;
-  ring: ContraceptionPatchStatus;
-  implant: ContraceptionPatchStatus;
+  patch?: ContraceptionPatchStatus;
+  ring?: ContraceptionPatchStatus;
+  implant?: ContraceptionPatchStatus;
   shot: boolean;
   dailyOther: BarrierAndDailyMethodCounts;
   includeCycleSummary: boolean;
@@ -107,7 +106,7 @@ export const BODY_SYMPTOM_KEYS = [
   'severePain',
   'stomachache',
   'tenderChest',
-  'Info-Menstruation-Accordions_Cycle101Subaccordion2',
+  'ovulation',
 ] as const;
 export type BodySymptomKey = (typeof BODY_SYMPTOM_KEYS)[number];
 export type BodySymptomCounts = Record<BodySymptomKey, number>;

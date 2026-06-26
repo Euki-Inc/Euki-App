@@ -63,22 +63,26 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
     : undefined;
 
   // Contraception
-  // iOS stores shot as 0 = given, -1 = not given (opposite of boolean > 0)
-  const pill      = LegacyParsers.iosPillStatus(row.ZCONTRACEPTIONPILL);
-  const iud       = LegacyParsers.iosIudStatus(row.ZCONTRACEPTIONIUD);
+  // iOS iud/patch/ring/implant: -1 or NULL = not set → omit from output entirely.
+  // ZCONTRACEPTIONSHOTV2: 0 = shot given (true), -1 or NULL = not given (false).
+  const pill       = LegacyParsers.iosPillStatus(row.ZCONTRACEPTIONPILL);
+  const iud        = LegacyParsers.iosIudStatus(row.ZCONTRACEPTIONIUD);
+  const implant    = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONIMPLANT);
+  const patch      = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONPATCH);
+  const ring       = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONRING);
   const dailyOther = LegacyParsers.decodedArrayToDailyOther(dailyOtherDecoded);
-  const shot      = row.ZCONTRACEPTIONSHOT >= 0;
-  const hasContraception = pill !== 'not taken' || iud !== 'removed' ||
-    Object.values(dailyOther).some(Boolean) || shot ||
-    row.ZCONTRACEPTIONPATCH >= 0 || row.ZCONTRACEPTIONRING >= 0 || row.ZCONTRACEPTIONIMPLANT >= 0;
+  const shot       = row.ZCONTRACEPTIONSHOTV2 === 0;
+  const hasContraception = pill !== 'not taken' || iud !== undefined ||
+    implant !== undefined || patch !== undefined || ring !== undefined ||
+    Object.values(dailyOther).some(Boolean) || shot;
   const contraception: ContraceptionSection | undefined = hasContraception
     ? {
         pill,
         dailyOther,
-        iud,
-        implant: LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONIMPLANT),
-        patch: LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONPATCH),
-        ring: LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONRING),
+        ...(iud !== undefined ? { iud } : {}),
+        ...(implant !== undefined ? { implant } : {}),
+        ...(patch !== undefined ? { patch } : {}),
+        ...(ring !== undefined ? { ring } : {}),
         shot,
         includeCycleSummary: row.ZINCLUDECYCLESUMMARY > 0,
       }
@@ -218,7 +222,7 @@ export const migrateIosLegacyData = async (): Promise<number> => {
       Z_PK, ZDATE, ZNOTE, ZBLEEDINGSIZE, ZBLEEDINGCLOTSCOUNTER,
       ZBLEEDINGPRODUCTSCOUNTER, ZEMOTIONS, ZBODY, ZAPPOINTMENTS,
       ZCONTRACEPTIONPILL, ZCONTRACEPTIONPATCH, ZCONTRACEPTIONRING,
-      ZCONTRACEPTIONIUD, ZCONTRACEPTIONIMPLANT, ZCONTRACEPTIONSHOT,
+      ZCONTRACEPTIONIUD, ZCONTRACEPTIONIMPLANT, ZCONTRACEPTIONSHOTV2,
       ZCONTRACEPTIONDAILYOTHER, ZINCLUDECYCLESUMMARY,
       ZSEXUALOTHERCOUNTER, ZSEXUALPROTECTIONPREGNANCYCOUNTER,
       ZSEXUALPROTECTIONSTICOUNTER, ZTESTPREGNANCY, ZTESTSTI
@@ -230,6 +234,7 @@ export const migrateIosLegacyData = async (): Promise<number> => {
   const days: CalendarDay[] = [];
   for (const row of rows) {
     console.log('ZBODY ', row.ZBODY);
+    console.log(`[Migration] Z_PK=${row.Z_PK} SHOTV2 raw:`, row.ZCONTRACEPTIONSHOTV2);
     console.log(`[Migration] iOS converting row Z_PK=${row.Z_PK} ZDATE=${row.ZDATE}`, {
       ...row,
       ZEMOTIONS:                          decodeBplist(row.ZEMOTIONS),
