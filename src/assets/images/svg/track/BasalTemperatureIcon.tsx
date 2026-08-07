@@ -8,12 +8,11 @@ import Svg, {
   G,
   Path,
   SvgProps,
-  Text as SvgText,
 } from 'react-native-svg';
 
 import {
-  TrackIconNumberBadge,
   TrackIconSelectedRing,
+  TrackIconValueBadge,
 } from './TrackIconDecorations';
 
 const VIEWBOX_W = 108;
@@ -104,26 +103,6 @@ export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({ size
         strokeWidth={2}
         strokeLinecap="round"
       />
-      <SvgText
-        x={54}
-        y={100}
-        fill="#45359D"
-        fontSize={8.25}
-        fontWeight="600"
-        textAnchor="middle"
-      >
-        BASAL
-      </SvgText>
-      <SvgText
-        x={54}
-        y={108}
-        fill="#45359D"
-        fontSize={8.25}
-        fontWeight="600"
-        textAnchor="middle"
-      >
-        TEMP
-      </SvgText>
       <Defs>
         <Filter
           id={FILTER0_ID}
@@ -147,10 +126,10 @@ export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({ size
           />
         </Filter>
       </Defs>
-      <TrackIconNumberBadge
+      <TrackIconValueBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}
-        number={number}
+        value={number}
       />
 
     </Svg>

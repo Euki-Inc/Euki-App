@@ -54,7 +54,7 @@ function getBorderColor({
   isPredictedBleedingDay: boolean;
 }): string {
   if (isBleeding) {
-    return lightColors.blededingColor;
+    return lightColors.bleedingColor;
   }
   if (isToday && isPredictedBleedingDay) {
     return lightColors.bleedingPredictedColor;

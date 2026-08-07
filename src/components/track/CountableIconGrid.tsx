@@ -1,0 +1,233 @@
+import { lightColors } from '@/src/theme/colors';
+import { fontFamily, fontWeight } from '@/src/theme/fonts';
+import type { TrackIconComponent } from '@/src/types/TrackIconTypes';
+import React, { useState } from 'react';
+import {
+  LayoutChangeEvent,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+
+// ─── Selected chrome geometry (from design SVG, 109×115 artboard) ─────────────
+// Full circle ring (stroke) around the icon, then a solid purple pill overlapping
+// the lower portion of that ring:
+//   ring:  centre ~(54, 42), r≈39, strokeWidth 6  → outer diameter ≈ 84
+//   pill:  x≈12, y=56, width=84, height=28, rx=14
+// Our icons use a 108×113 artboard; ratios below map that design onto slotW.
+// ──────────────────────────────────────────────────────────────────────────────
+
+const SLOT_DESIGN_W = 108;
+/** Unselected: clip SVG wordmark; show only the face art (~top 80% of artboard). */
+const UNSELECTED_CLIP_RATIO = 80 / 108;
+/** Selected: clip just below the pill so baked-in SVG wordmarks stay hidden. */
+const SELECTED_CLIP_RATIO = 88 / 108;
+/** Pill width = ring outer diameter (84 / 108). */
+const PILL_W_RATIO = 84 / 108;
+/** Pill height (28 / 108). */
+const PILL_H_RATIO = 28 / 108;
+/** Pill top offset from icon top (56 / 108). */
+const PILL_TOP_RATIO = 56 / 108;
+const LABEL_AREA_H = 32;
+const GRID_COLUMNS = 3;
+const GRID_GAP_RATIO = 12 / 390;
+const GRID_GAP_MIN = 10;
+
+export type CountableIconGridItem = {
+  key: string;
+  Icon: TrackIconComponent;
+  label: string;
+  count: number;
+};
+
+export type CountableIconGridProps = {
+  items: CountableIconGridItem[];
+  onIncrement: (key: string) => void;
+  onDecrement: (key: string) => void;
+};
+
+/**
+ * Grid where tapping an unselected icon sets count to 1.
+ * Selected chrome: full purple ring (via Icon `selected`) with a same-width
+ * purple pill overlapping the bottom of the ring (− / count / +).
+ */
+export const CountableIconGrid = ({
+  items,
+  onIncrement,
+  onDecrement,
+}: CountableIconGridProps) => {
+  const { width: vw, height: vh } = useWindowDimensions();
+  const [containerWidth, setContainerWidth] = useState<number | null>(null);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    setContainerWidth((prev) => (prev === w ? prev : w));
+  };
+
+  const gridGap = Math.max(
+    GRID_GAP_MIN,
+    Math.round(Math.min(vw, vh) * GRID_GAP_RATIO),
+  );
+  const baseWidth = containerWidth ?? vw;
+  const innerForSlots = Math.max(0, baseWidth - (GRID_COLUMNS - 1) * gridGap);
+  const slotW = Math.max(
+    1,
+    Math.min(SLOT_DESIGN_W, Math.floor(innerForSlots / GRID_COLUMNS)),
+  );
+
+  const unselectedH = Math.round(slotW * UNSELECTED_CLIP_RATIO);
+  const selectedClipH = Math.round(slotW * SELECTED_CLIP_RATIO);
+  const pillW = Math.round(slotW * PILL_W_RATIO);
+  const pillH = Math.round(slotW * PILL_H_RATIO);
+  const pillTop = Math.round(slotW * PILL_TOP_RATIO);
+  const chromeH = Math.max(selectedClipH, pillTop + pillH);
+  const slotH = Math.max(chromeH, unselectedH) + LABEL_AREA_H;
+
+  return (
+    <View onLayout={handleLayout}>
+      <View style={[styles.grid, { columnGap: gridGap, rowGap: gridGap }]}>
+        {items.map(({ key, Icon, label, count }) => {
+          const selected = count > 0;
+          return (
+            <View key={key} style={[styles.cell, { width: slotW, height: slotH }]}>
+              <Pressable
+                style={[
+                  styles.iconPressable,
+                  { width: slotW, height: selected ? chromeH : unselectedH },
+                ]}
+                onPress={() => onIncrement(key)}
+                accessibilityRole="button"
+                accessibilityLabel={label}
+                accessibilityState={{ selected }}>
+                {selected ? (
+                  <View style={[styles.chrome, { width: slotW, height: chromeH }]}>
+                    {/* Full icon + TrackIconSelectedRing; clip hides baked-in wordmark */}
+                    <View
+                      style={[
+                        styles.illustrationClip,
+                        { width: slotW, height: selectedClipH },
+                      ]}>
+                      <Icon size={slotW} selected />
+                    </View>
+                    {/* Pill overlays lower portion of the ring (design y=56, h=28) */}
+                    <View
+                      style={[
+                        styles.pill,
+                        {
+                          width: pillW,
+                          height: pillH,
+                          top: pillTop,
+                          borderRadius: pillH / 2,
+                        },
+                      ]}>
+                      <Pressable
+                        onPress={() => onDecrement(key)}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Decrease ${label}`}
+                        style={styles.pillHit}>
+                        <Text style={styles.pillBtn}>−</Text>
+                      </Pressable>
+                      <Text style={styles.pillCount}>{count}</Text>
+                      <Pressable
+                        onPress={() => onIncrement(key)}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Increase ${label}`}
+                        style={styles.pillHit}>
+                        <Text style={styles.pillBtn}>+</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                ) : (
+                  <View style={[styles.clip, { width: slotW, height: unselectedH }]}>
+                    <Icon size={slotW} selected={false} />
+                  </View>
+                )}
+              </Pressable>
+              <Text
+                style={[styles.label, { height: LABEL_AREA_H - 2 }]}
+                numberOfLines={2}
+                ellipsizeMode="tail">
+                {label}
+              </Text>
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-start',
+    paddingVertical: 8,
+  },
+  cell: {
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    flexShrink: 0,
+  },
+  iconPressable: {
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+  },
+  chrome: {
+    alignItems: 'center',
+  },
+  illustrationClip: {
+    overflow: 'hidden',
+    alignItems: 'center',
+  },
+  clip: {
+    overflow: 'hidden',
+    alignItems: 'center',
+  },
+  pill: {
+    position: 'absolute',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: lightColors.primary,
+    paddingHorizontal: 14,
+    zIndex: 2,
+  },
+  pillHit: {
+    minWidth: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pillBtn: {
+    color: lightColors.white,
+    fontSize: 17,
+    fontWeight: '600',
+    lineHeight: 24,
+    textAlign: 'center',
+  },
+  pillCount: {
+    color: lightColors.white,
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 24,
+    minWidth: 18,
+    textAlign: 'center',
+  },
+  label: {
+    marginTop: 4,
+    width: '100%',
+    textAlign: 'center',
+    color: lightColors.primaryDarker,
+    fontFamily: fontFamily.medium,
+    fontStyle: 'normal',
+    fontWeight: fontWeight.medium as '500',
+    fontSize: 12,
+    lineHeight: 14,
+  },
+});

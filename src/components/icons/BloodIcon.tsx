@@ -12,7 +12,7 @@ export type BloodIconProps = SvgProps & {
 
 export const BloodIcon: React.FC<BloodIconProps> = ({
   size = 16,
-  color = lightColors.bleedingIconColor,
+  color = lightColors.bleedingColor,
   ...props
 }) => (
   <Svg width={size} height={size} viewBox="0 0 16 16" fill="none" {...props}>

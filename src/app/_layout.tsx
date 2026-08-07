@@ -11,8 +11,9 @@ import {
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
+import { getAllCalendarDays } from '@/src/storage/calendarQueries';
 import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
-import { runLegacyMigration } from '@/src/storage/legacyMigration';
+import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
@@ -43,14 +44,23 @@ export default function RootLayout() {
     // The migration runs exactly once, guarded by the 'legacy-migration-complete' AsyncStorage flag.
     useEffect(() => {
         (async () => {
-            await findEukiDataFile();
-
             const legacyMigrationComplete = await AsyncStorage.getItem('legacy-migration-complete');
             if(true) {
             // if (!legacyMigrationComplete) {
                 try {
-                    const count = await runLegacyMigration();
+                    const count = await runLegacyCalendarDataMigration();
                     console.log(`[App] Legacy migration complete — ${count} rows migrated`);
+
+                    const savedDays = await getAllCalendarDays();
+                    console.log(
+                        `[App] SQLite verification — ${savedDays.length} row(s) in calendar.sqlite`,
+                    );
+                    for (const day of savedDays) {
+                        console.log(`[App] SQLite row date=${day.date}`, day);
+                    }
+
+                    //Finds decrypted user data (pincode, latest bleeding tracking date) and migrate to AsyncStorage.
+                    await findEukiDataFile();
                 } catch (err) {
                     console.error('[App] Legacy migration failed:', err);
                 } finally {

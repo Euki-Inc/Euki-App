@@ -1,4 +1,4 @@
-import { NotYetTrackedIcon } from '@/src/components/icons/track/NotYetTrackedIcon';
+import { NotYetTrackedIcon } from '@/src/assets/images/svg/track/NotYetTrackedIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import React from 'react';

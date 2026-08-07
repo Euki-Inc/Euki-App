@@ -5,7 +5,8 @@ import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import NoteList from '@/src/components/NoteList';
 import { NotYetTrackedEmptyState } from '@/src/components/NotYetTrackedEmptyState';
 import { SwipableTileData, SwipableTiles } from '@/src/components/SwipableTiles';
-import { CalendarData } from '@/src/data/calendarData';
+import { TrackModal } from '@/src/components/track/TrackModal';
+import { getLast30DaysWithGapsFilled } from '@/src/storage/calendarQueries';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
@@ -13,12 +14,13 @@ import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
-import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
 export default function HomeScreen() {
   const [latest10Days, setLatest10Days] = useState<CalendarDay[]>([]);
   const [centeredIndex, setCenteredIndex] = useState(0);
+  const [trackModalVisible, setTrackModalVisible] = useState(false);
   const tiles: SwipableTileData[] = useMemo(
     () => mapLatest10DaysToSwipableTileData(latest10Days),
     [latest10Days],
@@ -33,15 +35,27 @@ export default function HomeScreen() {
     return latest10Days.find(d => d.date === dateKey);
   }, [tiles, centeredIndex, latest10Days]);
 
-  useEffect(() => {
-    const todayIso = getTodayIsoDate();
-    const daysFromTodayBack = [...CalendarData]
-      .filter(day => day.date <= todayIso)
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .slice(0, 10);
-    setLatest10Days(daysFromTodayBack);
-    setCenteredIndex(Math.max(0, daysFromTodayBack.length - 1));
+  const trackDate = centeredDay?.date ?? getTodayIsoDate();
+
+  /**
+   * Reloads the last 30 days. When `preserveDate` is provided (e.g. after
+   * saving from a non-today date), keeps the view centered on that date
+   * instead of snapping back to today.
+   */
+  const loadLatest30Days = useCallback(async (preserveDate?: string) => {
+    const days = await getLast30DaysWithGapsFilled();
+    setLatest10Days(days);
+    if (preserveDate) {
+      const idx = days.findIndex(d => d.date === preserveDate);
+      setCenteredIndex(idx >= 0 ? idx : Math.max(0, days.length - 1));
+    } else {
+      setCenteredIndex(Math.max(0, days.length - 1));
+    }
   }, []);
+
+  useEffect(() => {
+    loadLatest30Days();
+  }, [loadLatest30Days]);
 
   useEffect(() => {
     setCenteredIndex(i => Math.min(i, Math.max(0, tiles.length - 1)));
@@ -77,9 +91,20 @@ export default function HomeScreen() {
         </View>
         )}
         <View style={[styles.buttonBar, { paddingBottom: 22 }]}>
-        <Button label={getTranslation('Home_TrackNowButton')} onPress={() => Alert.alert('Track now')} />
+        <Button
+          label={getTranslation('Home_TrackNowButton')}
+          onPress={() => setTrackModalVisible(true)}
+        />
       </View>
       </ScrollView>
+      {trackModalVisible ? (
+        <TrackModal
+          visible={trackModalVisible}
+          date={trackDate}
+          onClose={() => setTrackModalVisible(false)}
+          onSaved={() => loadLatest30Days(trackDate)}
+        />
+      ) : null}
     </HeaderLayout>
   );
 }

@@ -8,6 +8,8 @@ import type {
   SexualActivitySection,
   TestsSection,
 } from '@/src/types/calendarItemTypes';
+import { fillDateGaps } from '@/src/utils/calendarDayHelpers';
+import { getFirstDayOfMonthYearsAgo, getIsoDateDaysAgo, getIsoDateMonthsAhead, getTodayIsoDate } from '@/src/utils/datesHelper';
 import * as SQLite from 'expo-sqlite';
 import type { RawCalendarDayRow } from './calendarTypes';
 
@@ -145,6 +147,40 @@ export const getAllCalendarDays = async (): Promise<CalendarDay[]> => {
   );
   return rows.map(parseRow);
 };
+
+/**
+ * Returns all CalendarDay rows visible in the Calendar tab:
+ * from the first of the month 2 years ago through 12 months ahead of today,
+ * matching the calendar's pastScrollRange (24) and futureScrollRange (12).
+ * Sorted oldest-first.
+ */
+export const getCalendarViewDays = async (): Promise<CalendarDay[]> => {
+  return getCalendarDaysInRange(getFirstDayOfMonthYearsAgo(2), getIsoDateMonthsAhead(12));
+};
+
+/**
+ * Returns all CalendarDay rows from the first of the month 2 years ago through
+ * today, sorted oldest-first.  e.g. on 2026-07-24 the window starts at 2024-07-01.
+ * This is the default window loaded when the Calendar tab mounts.
+ */
+export const getLastTwoYearsCalendarDays = async (): Promise<CalendarDay[]> => {
+  return getCalendarDaysInRange(getFirstDayOfMonthYearsAgo(2), getTodayIsoDate());
+};
+
+/**
+ * Returns a dense, gap-free array of the last 30 days (today inclusive),
+ * sorted oldest-first.  Any date that has no row in the database is filled
+ * with a stub CalendarDay (date only, all sections absent) so UI components
+ * like SwipableTiles always receive a contiguous sequence of 30 entries.
+ */
+export const getLast30DaysWithGapsFilled = async (): Promise<CalendarDay[]> => {
+  const today = getTodayIsoDate();
+  const start = getIsoDateDaysAgo(29); // 29 days back + today = 30 days total
+  const sparse = await getCalendarDaysInRange(start, today);
+  return fillDateGaps(sparse, start, today);
+};
+
+
 
 /**
  * Bulk-inserts an array of CalendarDay objects in a single transaction.

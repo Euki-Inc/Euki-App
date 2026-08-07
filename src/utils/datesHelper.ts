@@ -73,6 +73,18 @@ export function getTodayIsoDate(): string {
   return `${year}-${month}-${day}`;
 }
 
+/** First day of the month that is `years` before today (`YYYY-MM-01`). */
+export const getFirstDayOfMonthYearsAgo = (years: number): string =>
+  dayjs().subtract(years, 'year').startOf('month').format(YYYYMMDD);
+
+/** Date `days` before today in local time, formatted as `YYYY-MM-DD`. */
+export const getIsoDateDaysAgo = (days: number): string =>
+  dayjs().subtract(days, 'day').format(YYYYMMDD);
+
+/** Date `months` ahead of today in local time, formatted as `YYYY-MM-DD`. */
+export const getIsoDateMonthsAhead = (months: number): string =>
+  dayjs().add(months, 'month').format(YYYYMMDD);
+
 /** First calendar day of the current month in local time (`YYYY-MM-01`). */
 export function getFirstDayOfCurrentMonthIso(): string {
   const now = new Date();
@@ -104,6 +116,17 @@ export const toISODate = (raw: string | number): string => {
   }
 
   throw new Error(`toISODate: cannot parse date value "${raw}"`);
+};
+
+/** `YYYY-MM-DD` → `Monday, May 1` in local time (avoids UTC timezone shift). */
+export const formatDayViewDate = (isoDate: string): string => {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  return new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(date);
 };
 
 /** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → `Tue, Apr 14  3:00pm` in local time. */

@@ -6,15 +6,6 @@
  * - skips accessibility announcement on programmatic month changes
  * - avoids duplicate scroll on mount (initialScrollIndex already positions the list)
  */
-import constants from 'react-native-calendars/src/commons/constants';
-import { extractCalendarProps, extractHeaderProps } from 'react-native-calendars/src/componentUpdater';
-import CalendarListItem from 'react-native-calendars/src/calendar-list/item';
-import CalendarHeader from 'react-native-calendars/src/calendar/header/index';
-import { page, sameDate, sameMonth } from 'react-native-calendars/src/dateutils';
-import { useDidUpdate } from 'react-native-calendars/src/hooks';
-import { parseDate, toMarkingFormat, xdateToData } from 'react-native-calendars/src/interface';
-import styleConstructor from 'react-native-calendars/src/calendar-list/style';
-import type { CalendarListProps } from 'react-native-calendars/src/calendar-list';
 import type { CalendarMarkedDay } from '@/src/types/calendarItemTypes';
 import React, {
     forwardRef,
@@ -26,6 +17,15 @@ import React, {
     useState,
 } from 'react';
 import { AccessibilityInfo, FlatList, View } from 'react-native';
+import type { CalendarListProps } from 'react-native-calendars/src/calendar-list';
+import CalendarListItem from 'react-native-calendars/src/calendar-list/item';
+import styleConstructor from 'react-native-calendars/src/calendar-list/style';
+import CalendarHeader from 'react-native-calendars/src/calendar/header/index';
+import constants from 'react-native-calendars/src/commons/constants';
+import { extractCalendarProps, extractHeaderProps } from 'react-native-calendars/src/componentUpdater';
+import { page, sameDate, sameMonth } from 'react-native-calendars/src/dateutils';
+import { useDidUpdate } from 'react-native-calendars/src/hooks';
+import { parseDate, toMarkingFormat, xdateToData } from 'react-native-calendars/src/interface';
 
 const CALENDAR_WIDTH = constants.screenWidth;
 const CALENDAR_HEIGHT = 360;
@@ -53,8 +53,8 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
         headerStyle,
         onMonthChange,
         onVisibleMonthsChange,
-        pastScrollRange = 50,
-        futureScrollRange = 50,
+        pastScrollRange = 24,
+        futureScrollRange = 12,
         calendarHeight = CALENDAR_HEIGHT,
         calendarWidth = CALENDAR_WIDTH,
         calendarStyle,
@@ -415,6 +415,7 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
                 horizontal={horizontal}
                 keyboardShouldPersistTaps={keyboardShouldPersistTaps}
                 keyExtractor={keyExtractor}
+                extraData={markedDatesByMonth}
                 onEndReachedThreshold={onEndReachedThreshold}
                 onEndReached={onEndReached}
                 nestedScrollEnabled={nestedScrollEnabled}

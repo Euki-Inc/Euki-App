@@ -564,7 +564,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           color="lightPrimary">
           <PencilIcon />
           <Text size={16} fontVariant="medium" color={Colors.black}>
-            {getTranslation('note_button').toLocaleUpperCase()}
+            {getTranslation('Global_NoteButton').toLocaleUpperCase()}
           </Text>
         </Button>
       </View>

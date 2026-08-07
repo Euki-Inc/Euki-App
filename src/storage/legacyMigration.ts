@@ -52,13 +52,15 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
   const pregnancyArr = Array.isArray(pregnancyDecoded) ? pregnancyDecoded.map(Number) : [0, 0];
   const stiArr       = Array.isArray(stiDecoded) ? stiDecoded.map(Number) : [0, 0];
   const other        = LegacyParsers.decodedArrayToSexualOther(sexualDecoded);
-  const hasActivity  = Object.values(other).some((v) => v > 0) ||
-    pregnancyArr.some((v) => v > 0) || stiArr.some((v) => v > 0);
+  const hasOther     = Object.values(other).some((v) => v > 0);
+  const hasSti       = stiArr.some((v) => v > 0);
+  const hasActivity  = hasOther ||
+    pregnancyArr.some((v) => v > 0) || hasSti;
   const sexualActivity: SexualActivitySection | undefined = hasActivity
     ? {
-        other,
+        ...(hasOther ? { other } : {}),
         pregnancyProtection: { protected: pregnancyArr[0] ?? 0, unprotected: pregnancyArr[1] ?? 0 },
-        stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 },
+        ...(hasSti ? { stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 } } : {}),
       }
     : undefined;
 
@@ -71,14 +73,15 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
   const patch      = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONPATCH);
   const ring       = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONRING);
   const dailyOther = LegacyParsers.decodedArrayToDailyOther(dailyOtherDecoded);
+  const hasDailyOther = Object.values(dailyOther).some(Boolean);
   const shot       = row.ZCONTRACEPTIONSHOTV2 === 0;
   const hasContraception = pill !== 'not taken' || iud !== undefined ||
     implant !== undefined || patch !== undefined || ring !== undefined ||
-    Object.values(dailyOther).some(Boolean) || shot;
+    hasDailyOther || shot;
   const contraception: ContraceptionSection | undefined = hasContraception
     ? {
         pill,
-        dailyOther,
+        ...(hasDailyOther ? { dailyOther } : {}),
         ...(iud !== undefined ? { iud } : {}),
         ...(implant !== undefined ? { implant } : {}),
         ...(patch !== undefined ? { patch } : {}),
@@ -116,12 +119,12 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
 // ── Android CalendarItem row → CalendarDay ────────────────────────────────────
 
 const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
-  const bleedingSize = LegacyParsers.androidBleedingSize(row.bleedingSize);
+  const bleedingSize = LegacyParsers.androidBleedingSize(row.bleeding_size);
 
-  const clotsRaw = LegacyParsers.androidCounterJsonToArray(row.bloodClotsCounter, 2);
+  const clotsRaw = LegacyParsers.androidCounterJsonToArray(row.bleeding_clots_counter, 2);
   const bloodClots = LegacyParsers.bloodClotsFromArray(clotsRaw);
 
-  const productsRaw = LegacyParsers.androidCounterJsonToArray(row.bleedingProductsUsed, 7);
+  const productsRaw = LegacyParsers.androidCounterJsonToArray(row.bleeding_products_counter, 7);
   const productsUsed = LegacyParsers.androidBleedingProductsToCount(productsRaw);
 
   const hasBleedingData = bleedingSize !== 'none' || bloodClots != null ||
@@ -136,52 +139,63 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
 
   const body = LegacyParsers.androidBodyJsonToBodyCounts(row.body);
 
-  const sexualOtherArr = LegacyParsers.androidCounterJsonToArray(row.contraceptionSexualOtherCounter, 6);
-  const pregnancyArr = LegacyParsers.androidCounterJsonToArray(row.contraceptionSexualProtectionPregnancyCounter, 2);
-  const stiArr = LegacyParsers.androidCounterJsonToArray(row.contraceptionSexualProtectionSTICounter, 2);
-  const hasActivity = sexualOtherArr.some((v) => v > 0) ||
+  const sexualOtherArr = LegacyParsers.androidCounterJsonToArray(row.sexual_other_counter, 6);
+  const pregnancyArr = LegacyParsers.androidCounterJsonToArray(row.sexual_protection_pregnancy_counter, 2);
+  const stiArr = LegacyParsers.androidCounterJsonToArray(row.sexual_protection_sti_counter, 2);
+  const hasOther = sexualOtherArr.some((v) => v > 0);
+  const hasSti = stiArr.some((v) => v > 0);
+  const hasActivity = hasOther ||
     pregnancyArr.some((v) => v > 0) ||
-    stiArr.some((v) => v > 0);
+    hasSti;
 
   const sexualActivity: SexualActivitySection | undefined = hasActivity
     ? {
-        other: LegacyParsers.arrayToSexualOther(sexualOtherArr),
+        ...(hasOther ? { other: LegacyParsers.arrayToSexualOther(sexualOtherArr) } : {}),
         pregnancyProtection: { protected: pregnancyArr[0] ?? 0, unprotected: pregnancyArr[1] ?? 0 },
-        stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 },
+        ...(hasSti ? { stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 } } : {}),
       }
     : undefined;
 
-  const pill = (row.contraceptionPill as string) ?? 'not taken';
-  const iud = String(row.contraceptionIUD);
-  const dailyOther = LegacyParsers.androidDailyOtherIndicesToCounts(row.contraceptionDailyOther);
-  const hasContraception = pill !== 'not taken' || Number(row.contraceptionPatch) >= 0 ||
-    Number(row.contraceptionRing) >= 0 || Number(row.contraceptionImplant) >= 0 ||
-    Number(iud) >= 0 || row.contraceptionShot || Object.values(dailyOther).some(Boolean);
+  const pill     = LegacyParsers.androidPillStatus(row.contraception_pills);
+  const iud      = LegacyParsers.androidIudStatus(row.contraception_iud);
+  const implant  = LegacyParsers.androidPatchStatus(row.contraception_implant);
+  const patch    = LegacyParsers.androidPatchStatus(row.contraception_patch);
+  const ring     = LegacyParsers.androidPatchStatus(row.contraception_ring);
+  const dailyOther = LegacyParsers.androidDailyOtherIndicesToCounts(row.contraception_daily_other);
+  const hasDailyOther = Object.values(dailyOther).some(Boolean);
+  // 'SHOT' string means given; 0, '0', null, false mean not given
+  const shot = row.contraception_shot != null &&
+    row.contraception_shot !== false &&
+    row.contraception_shot !== 0 &&
+    row.contraception_shot !== '0';
 
-  const androidIudMap: Record<string, 'new' | 'checked' | 'removed'> = {
-    '0': 'new', '1': 'checked', '2': 'removed',
-  };
+  const hasContraception = pill !== 'not taken' ||
+    iud !== undefined || implant !== undefined || patch !== undefined || ring !== undefined ||
+    shot || hasDailyOther;
 
   const contraception: ContraceptionSection | undefined = hasContraception
     ? {
-        pill: pill as ContraceptionSection['pill'],
-        dailyOther,
-        iud: androidIudMap[iud] ?? 'removed',
-        implant: LegacyParsers.androidPatchStatus(row.contraceptionImplant),
-        patch: LegacyParsers.androidPatchStatus(row.contraceptionPatch),
-        ring: LegacyParsers.androidPatchStatus(row.contraceptionRing),
-        shot: Boolean(row.contraceptionShot),
-        includeCycleSummary: Boolean(row.contraceptionIncludeCycleSummary),
+        pill,
+        ...(hasDailyOther ? { dailyOther } : {}),
+        ...(iud !== undefined ? { iud } : {}),
+        ...(implant !== undefined ? { implant } : {}),
+        ...(patch !== undefined ? { patch } : {}),
+        ...(ring !== undefined ? { ring } : {}),
+        shot,
+        includeCycleSummary: Boolean(row.include_cycle_summary),
       }
     : undefined;
 
-  const androidTestMap: Record<string, 'negative' | 'positive'> = { '0': 'negative', '1': 'positive' };
-  const pregnancy = androidTestMap[String(row.contraceptionPregnancyTest)];
-  const sti = androidTestMap[String(row.contraceptionSTITest)];
+  // Android tests: 0 = positive, 1 = negative (per legacy CalendarItem comment)
+  const androidTestMap: Record<string, 'negative' | 'positive'> = { '0': 'positive', '1': 'negative' };
+  const pregnancy = androidTestMap[String(row.tests_pregnancy)];
+  const sti = androidTestMap[String(row.tests_sti)];
   const tests: TestsSection | undefined =
     pregnancy !== undefined || sti !== undefined
       ? { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) }
       : undefined;
+
+  const appointments = LegacyParsers.parseAndroidAppointments(row.appointments);
 
   return {
     date: toISODate(row.date),
@@ -194,7 +208,7 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
     ...(sexualActivity ? { sexualActivity } : {}),
     ...(contraception ? { contraception } : {}),
     ...(tests ? { tests } : {}),
-    appointments: [],
+    appointments,
   };
 };
 
@@ -233,8 +247,7 @@ export const migrateIosLegacyData = async (): Promise<number> => {
 
   const days: CalendarDay[] = [];
   for (const row of rows) {
-    console.log('ZBODY ', row.ZBODY);
-    console.log(`[Migration] Z_PK=${row.Z_PK} SHOTV2 raw:`, row.ZCONTRACEPTIONSHOTV2);
+    //Check rows
     console.log(`[Migration] iOS converting row Z_PK=${row.Z_PK} ZDATE=${row.ZDATE}`, {
       ...row,
       ZEMOTIONS:                          decodeBplist(row.ZEMOTIONS),
@@ -287,7 +300,9 @@ export const migrateAndroidLegacyData = async (): Promise<number> => {
   const days: CalendarDay[] = [];
   for (const row of rows) {
     try {
-      days.push(convertAndroidRow(row));
+      const day = convertAndroidRow(row);
+      console.log(`[Migration] Android converted  date=${row.date}`, day);
+      days.push(day);
     } catch (err) {
       console.warn(`[Migration] Skipping Android row date=${row.date}:`, err);
     }
@@ -302,7 +317,7 @@ export const migrateAndroidLegacyData = async (): Promise<number> => {
  * Entry point called from _layout.tsx on first launch.
  * Runs the platform-appropriate migration and returns total rows migrated.
  */
-export const runLegacyMigration = async (): Promise<number> => {
+export const runLegacyCalendarDataMigration = async (): Promise<number> => {
   if (Platform.OS === 'ios') {
     return migrateIosLegacyData();
   }

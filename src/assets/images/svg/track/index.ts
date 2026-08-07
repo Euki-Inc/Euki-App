@@ -71,6 +71,7 @@ export * from './SleepIssuesIcon';
 export * from './SmallClotsIcon';
 export * from './SpottingIcon';
 export * from './STIProtectionIcon';
+export * from './SeverePainIcon';
 export * from './SpermicideIcon';
 export * from './SpongeIcon';
 export * from './StomachacheIcon';

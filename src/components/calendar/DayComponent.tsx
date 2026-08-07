@@ -44,7 +44,7 @@ function usesBleedingPeriodMarking(marking: object | undefined): boolean {
     return Boolean(
         m.startingDay ||
             m.endingDay ||
-            m.color === lightColors.blededingColor ||
+            m.color === lightColors.bleedingColor ||
             m.color === lightColors.bleedingPredictedColor,
     );
 }

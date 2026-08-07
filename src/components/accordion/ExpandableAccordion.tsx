@@ -1,50 +1,23 @@
+import { CircleIcon } from '@/src/assets/images/svg/CircleIcon';
 import { Text } from '@/src/components/CustomText';
+import { Icon } from '@/src/components/Icons';
+import { InfoFillIcon } from '@/src/components/icons/InfoFillIcon';
+import { CategoryTooltip } from '@/src/components/track/CategoryTooltip';
 import { lightColors } from '@/src/theme/colors';
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
 import {
     LayoutAnimation,
     Platform,
     Pressable,
-    StyleSheet,
     UIManager,
     View,
     ViewStyle,
 } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-
-const CIRCLE_ICON_PATH =
-    'M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z';
-
-export type CircleIconProps = {
-    /** Primary ring color (e.g. section accent). */
-    accentColor: string;
-    size?: number;
-};
-
-export const CircleIcon = ({
-    accentColor,
-    size = 24,
-}: CircleIconProps) => (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-        <Path
-            d={CIRCLE_ICON_PATH}
-            stroke={accentColor}
-            strokeWidth={2}
-            fill="none"
-        />
-        <Path
-            d={CIRCLE_ICON_PATH}
-            stroke={lightColors.black}
-            strokeOpacity={0.2}
-            strokeWidth={2}
-            fill="none"
-        />
-    </Svg>
-);
+import { expandableAccordionStyles as styles } from './ExpandableAccordion.styles';
 
 /** Leading icon border / expanded chevron — uses semantic colors from theme. */
 export const EXPANDABLE_ACCENT_PRESETS = {
-    bleeding: lightColors.bleedingIconColor,
+    bleeding: lightColors.bleedingColor,
     emotions: lightColors.emotionsColor,
     body: lightColors.bodyColor,
     sexualActivity: lightColors.sexualActivity,
@@ -101,6 +74,12 @@ export type ExpandableAccordionProps = {
     accentColor?: string;
     /** Title color; default is theme `primaryDarker`. */
     titleColor?: string;
+    /** Localized label; falls back to `title` when omitted. */
+    displayTitle?: string;
+    /** Solid fill on the leading circle when the category has data. */
+    filled?: boolean;
+    /** i18n key for an inline info tooltip (Bleeding, Sexual Activity). */
+    tooltipKey?: string;
     /** Uncontrolled initial state */
     defaultExpanded?: boolean;
     /** Controlled expanded state */
@@ -116,6 +95,9 @@ const ExpandableAccordion = ({
     accentVariant,
     accentColor,
     titleColor = lightColors.primaryDarker,
+    displayTitle,
+    filled = false,
+    tooltipKey,
     defaultExpanded = false,
     expanded: expandedProp,
     onExpandedChange,
@@ -126,8 +108,10 @@ const ExpandableAccordion = ({
         accentVariant ?? TITLE_TO_ACCENT_VARIANT[title];
     const accent =
         accentColor ?? EXPANDABLE_ACCENT_PRESETS[resolvedVariant];
+    const label = displayTitle ?? title;
     const isControlled = expandedProp !== undefined;
     const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
+    const [tooltipVisible, setTooltipVisible] = useState(false);
     const expanded = isControlled ? expandedProp : internalExpanded;
 
     useEffect(() => {
@@ -135,6 +119,13 @@ const ExpandableAccordion = ({
             setInternalExpanded(defaultExpanded);
         }
     }, [defaultExpanded, isControlled]);
+
+    // Hide tooltip content when the accordion collapses.
+    useEffect(() => {
+        if (!expanded) {
+            setTooltipVisible(false);
+        }
+    }, [expanded]);
 
     const setExpanded = useCallback(
         (next: boolean) => {
@@ -151,6 +142,11 @@ const ExpandableAccordion = ({
         setExpanded(!expanded);
     };
 
+    const handleTooltipPress = () => {
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+        setTooltipVisible((prev) => !prev);
+    };
+
     return (
         <View style={[styles.root, style]} testID={testID}>
             <View style={styles.divider} />
@@ -161,15 +157,15 @@ const ExpandableAccordion = ({
                 ]}
                 onPress={handlePress}
                 accessibilityRole="button"
-                accessibilityLabel={title}
+                accessibilityLabel={label}
                 accessibilityState={{ expanded }}
                 accessibilityHint={
                     expanded ? 'Collapses section' : 'Expands section'
                 }>
-                <View style={styles.leadingSlot}>
-                    <CircleIcon accentColor={accent} size={24} />
-                </View>
-                <View style={styles.titleWrap}>
+                <View style={styles.headerContent}>
+                    <View style={styles.leadingSlot}>
+                        <CircleIcon accentColor={accent} size={24} filled={filled} />
+                    </View>
                     <Text
                         fontVariant="medium"
                         weight="600"
@@ -177,10 +173,35 @@ const ExpandableAccordion = ({
                         lineHeight={24}
                         style={styles.titleText}
                         color={titleColor}>
-                        {title}
+                        {label}
                     </Text>
+                    {expanded && tooltipKey ? (
+                        <Pressable
+                            style={styles.infoButton}
+                            onPress={handleTooltipPress}
+                            hitSlop={8}
+                            accessibilityRole="button"
+                            accessibilityLabel="More information"
+                            accessibilityState={{ expanded: tooltipVisible }}>
+                            {tooltipVisible ? (
+                                <InfoFillIcon size={20} />
+                            ) : (
+                                <Icon
+                                    name="info"
+                                    size={20}
+                                    color={lightColors.primary}
+                                    fill="none"
+                                />
+                            )}
+                        </Pressable>
+                    ) : null}
                 </View>
             </Pressable>
+            {expanded && tooltipVisible && tooltipKey ? (
+                <View style={styles.tooltipSlot}>
+                    <CategoryTooltip tooltipKey={tooltipKey} />
+                </View>
+            ) : null}
             {expanded ? (
                 <View style={styles.body}>{children}</View>
             ) : null}
@@ -188,50 +209,5 @@ const ExpandableAccordion = ({
         </View>
     );
 };
-
-const styles = StyleSheet.create({
-    root: {
-        width: '100%',
-        minHeight: 80,
-        backgroundColor: lightColors.white,
-    },
-    divider: {
-        height: StyleSheet.hairlineWidth,
-        minHeight: 1,
-        width: '100%',
-        backgroundColor: lightColors.primaryLighter,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingLeft: 16,
-        paddingVertical: 14,
-        gap: 10,
-        minHeight: 78,
-    },
-    headerPressed: {
-        opacity: 0.85,
-    },
-    leadingSlot: {
-        width: 24,
-        height: 24,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    titleWrap: {
-        flex: 1,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 4,
-    },
-    titleText: {
-        fontFamily: 'SFProText-Medium',
-    },
-    body: {
-        paddingHorizontal: 16,
-        paddingBottom: 16,
-        paddingTop: 0,
-    },
-});
 
 export default ExpandableAccordion;

@@ -18,7 +18,7 @@ export const NoteList: FC<NoteListProps> = ({ note }) => {
         </View>
         <View style={styles.content}>
           <Text style={styles.title} color={lightColors.black}>
-            {getTranslation('note_button')}
+            {getTranslation('Global_NoteButton')}
           </Text>
         </View>
       </View>

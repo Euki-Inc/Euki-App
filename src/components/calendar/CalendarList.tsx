@@ -18,7 +18,6 @@ import '@/src/components/calendar/calendarTranslations';
 import { DayComponent } from '@/src/components/calendar/DayComponent';
 import EukiCalendarList, { type EukiCalendarListRef } from '@/src/components/calendar/EukiCalendarList';
 import { Button } from '@/src/components/design-system/Button';
-import { CalendarData } from '@/src/data/calendarData';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type {
@@ -31,29 +30,45 @@ import type {
     SexualActivitySection,
     TestsSection,
 } from '@/src/types/calendarItemTypes';
-import { getDateFromIsoString, getFirstDayOfCurrentMonthIso } from '@/src/utils/datesHelper';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { hasBleedingActivity } from '@/src/utils/calendarDayHelpers';
+import { getDateFromIsoString, getFirstDayOfCurrentMonthIso, getTodayIsoDate } from '@/src/utils/datesHelper';
+import { useCallback, useMemo, useRef } from 'react';
 import { Dimensions, View } from 'react-native';
 
 const hasEmotionActivity = (emotions?: EmotionCounts): boolean =>
     !!emotions && Object.values(emotions).some(Boolean);
 
-const hasBodyActivity = (body?: BodySymptomCounts): boolean =>
-    !!body && Object.values(body).some(Boolean);
+const hasBodyActivity = (body?: BodySymptomCounts): boolean => {
+    if (!body) return false;
+    if (typeof body.basalTemperature === 'number' && body.basalTemperature > 0) return true;
+    return Object.entries(body).some(
+        ([key, val]) => key !== 'basalTemperature' && Boolean(val),
+    );
+};
 
 const hasSexualActivityLogged = (sa?: SexualActivitySection): boolean => {
     if (!sa) {
         return false;
     }
-    const otherLogged = Object.values(sa.other).some((n) => n > 0);
-    const pregLogged =
-        sa.pregnancyProtection.protected > 0 || sa.pregnancyProtection.unprotected > 0;
-    const stiLogged = sa.stiProtection.protected > 0 || sa.stiProtection.unprotected > 0;
+    const otherLogged = sa.other ? Object.values(sa.other).some((n) => n > 0) : false;
+    const pregLogged = sa.pregnancyProtection
+        ? sa.pregnancyProtection.protected > 0 || sa.pregnancyProtection.unprotected > 0
+        : false;
+    const stiLogged = sa.stiProtection
+        ? sa.stiProtection.protected > 0 || sa.stiProtection.unprotected > 0
+        : false;
     return otherLogged || pregLogged || stiLogged;
 };
 
 const hasContraceptionActivity = (c?: ContraceptionSection): boolean =>
-    !!c && (c.shot || Object.values(c.dailyOther).some(Boolean));
+    !!c &&
+    (c.shot ||
+        c.pill !== undefined ||
+        c.iud !== undefined ||
+        c.implant !== undefined ||
+        c.patch !== undefined ||
+        c.ring !== undefined ||
+        (c.dailyOther ? Object.values(c.dailyOther).some(Boolean) : false));
 
 const hasTestsLogged = (t?: TestsSection): boolean =>
     !!t && (t.ovulation !== undefined || t.pregnancy !== undefined || t.sti !== undefined);
@@ -65,7 +80,7 @@ const DOT_DEFS: readonly {
     dot: CalendarMarkedDot;
     include: (day: CalendarDay, bleedingCycle: boolean) => boolean;
 }[] = [
-        { dot: bleedingDot, include: (_day, bleedingCycle) => bleedingCycle },
+        { dot: bleedingDot, include: (day, bleedingCycle) => bleedingCycle || hasBleedingActivity(day) },
         { dot: emotionsDot, include: (day) => hasEmotionActivity(day.emotions) },
         {
             dot: bodyDot,
@@ -81,10 +96,15 @@ const DOT_DEFS: readonly {
         { dot: noteDot, include: (day) => hasNote(day.note) },
     ];
 
-function dotsForDay(day: CalendarDay, bleedingCycle: boolean): CalendarMarkedDot[] {
+function dotsForDay(day: CalendarDay, bleedingCycle: boolean, today: string): CalendarMarkedDot[] {
     const seen = new Set<string>();
     const dots: CalendarMarkedDot[] = [];
+    const isFuture = day.date > today;
     for (const { dot, include } of DOT_DEFS) {
+        // Future dates: only show the appointments dot
+        if (isFuture && dot.key !== appointmentsDot.key) {
+            continue;
+        }
         if (!include(day, bleedingCycle) || seen.has(dot.key)) {
             continue;
         }
@@ -197,6 +217,7 @@ function applyPeriodStreakMarks(
 }
 
 const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
+    const today = getTodayIsoDate();
     const sortedCalendarData = [...calendarData].sort(
         (a, b) => getDateFromIsoString(a.date).getTime() - getDateFromIsoString(b.date).getTime(),
     );
@@ -249,13 +270,13 @@ const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
                 index,
                 day,
                 currentDate,
-                lightColors.blededingColor,
+                lightColors.bleedingColor,
                 lightColors.white,
                 (d) => d.isBleeding,
             );
         }
 
-        const dots = dotsForDay(day, bleedingCycle);
+        const dots = dotsForDay(day, bleedingCycle, today);
         if (dots.length > 0) {
             mergeMarkedDay(markedDates, day.date, { dots });
         }
@@ -268,20 +289,22 @@ const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
     return markedDates;
 };
 
-/** Computed once — CalendarData is static for this screen. */
-const BLEEDING_MARKED_DATES = mapMarkedDatesFromCalendarData(CalendarData);
-
 type VisibleMonth = { dateString?: string };
 
 function firstDayOfMonthIso(dateString: string): string {
     return `${dateString.slice(0, 7)}-01`;
 }
 
-const CalendarList = () => {
+export interface CalendarListProps {
+    calendarDays: CalendarDay[];
+    selectedDate?: string;
+    onDayPress: (dateString: string) => void;
+}
+
+const CalendarList = ({ calendarDays, selectedDate, onDayPress }: CalendarListProps) => {
     const calendarWidth = useMemo(() => Dimensions.get('window').width, []);
     const calendarListRef = useRef<EukiCalendarListRef>(null);
     const visibleMonthRef = useRef(getFirstDayOfCurrentMonthIso());
-    const [selectedDate, setSelectedDate] = useState<string | undefined>();
 
     /** Stable anchor for list `current` / scroll (month strip for this mount). */
     const currentMonthAnchor = useMemo(() => getFirstDayOfCurrentMonthIso(), []);
@@ -302,19 +325,24 @@ const CalendarList = () => {
         calendarListRef.current?.scrollToMonth(todayMonth);
     }, []);
 
+    const baseMarkedDates = useMemo(
+        () => mapMarkedDatesFromCalendarData(calendarDays),
+        [calendarDays],
+    );
+
     const markedDates = useMemo(() => {
         if (!selectedDate) {
-            return BLEEDING_MARKED_DATES;
+            return baseMarkedDates;
         }
 
         return {
-            ...BLEEDING_MARKED_DATES,
+            ...baseMarkedDates,
             [selectedDate]: {
-                ...(BLEEDING_MARKED_DATES[selectedDate] ?? {}),
+                ...(baseMarkedDates[selectedDate] ?? {}),
                 selected: true,
             },
         };
-    }, [selectedDate]);
+    }, [baseMarkedDates, selectedDate]);
 
     return (
         <View style={containerStyle.centered}>
@@ -326,7 +354,7 @@ const CalendarList = () => {
                 markedDates={markedDates}
                 onVisibleMonthsChange={handleVisibleMonthsChange}
                 onDayPress={day => {
-                    setSelectedDate(day.dateString);
+                    onDayPress(day.dateString);
                 }}
                 pastScrollRange={CALENDAR_PAST_SCROLL_RANGE}
                 futureScrollRange={CALENDAR_FUTURE_SCROLL_RANGE}

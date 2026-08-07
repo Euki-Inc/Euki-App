@@ -109,9 +109,9 @@ export interface PregnancyProtectionCounts {
 }
 
 export interface SexualActivitySection {
-  other: SexualActivityOtherCounts;
+  other?: SexualActivityOtherCounts;
   pregnancyProtection: PregnancyProtectionCounts;
-  stiProtection: PregnancyProtectionCounts;
+  stiProtection?: PregnancyProtectionCounts;
 }
 
 export interface TestsSection {
@@ -119,6 +119,8 @@ export interface TestsSection {
   pregnancy?: TestResult;
   sti?: TestResult;
 }
+
+export const EMOTION_KEYS_V2 = ['moodswings', 'worried', 'anxious']
 
 export const EMOTION_KEYS = [
   'calm',
@@ -130,9 +132,21 @@ export const EMOTION_KEYS = [
   'angry',
   'energetic',
   'horny',
+  ...EMOTION_KEYS_V2,
 ] as const;
 export type EmotionKey = (typeof EMOTION_KEYS)[number];
 export type EmotionCounts = Record<EmotionKey, boolean>;
+
+export const BODY_SYMPTOM_KEYS_V2 = [
+  'basalTemperature',
+  'pms',
+  'backPain',
+  'jointPain',
+  'constipation',
+  'diarrhea',
+  'urinaryIssues',
+  'sleepIssues',
+] as const;
 
 export const BODY_SYMPTOM_KEYS = [
   'acne',
@@ -145,13 +159,32 @@ export const BODY_SYMPTOM_KEYS = [
   'headache',
   'itchiness',
   'nausea',
+  /** Kept for legacy migration / storage; hidden in TrackModal. */
   'severePain',
   'stomachache',
   'tenderChest',
   'ovulation',
+  ...BODY_SYMPTOM_KEYS_V2,
 ] as const;
 export type BodySymptomKey = (typeof BODY_SYMPTOM_KEYS)[number];
-export type BodySymptomCounts = Record<BodySymptomKey, boolean>;
+
+/** Body symptom keys that are boolean toggles (all except the numeric basalTemperature). */
+export type BodySymptomBoolKey = Exclude<BodySymptomKey, 'basalTemperature'>;
+
+/**
+ * Body symptom counts stored in CalendarDay.body.
+ * Most symptoms are boolean toggles; basalTemperature is an optional numeric
+ * measurement (e.g. 36.5°C / 97.7°F).
+ */
+export type BodySymptomCounts = Record<BodySymptomBoolKey, boolean> & {
+  basalTemperature?: number;
+};
+
+/** Body keys shown in TrackModal / IconList (omits deprecated `severePain`). */
+export const BODY_SYMPTOM_TRACK_KEYS = BODY_SYMPTOM_KEYS.filter(
+  (key): key is Exclude<BodySymptomKey, 'severePain'> => key !== 'severePain',
+);
+export type BodySymptomTrackKey = (typeof BODY_SYMPTOM_TRACK_KEYS)[number];
 
 export type CalendarDayMeta = {
   pk?: number;

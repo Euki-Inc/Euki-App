@@ -1,29 +1,32 @@
+import { lightColors } from '@/src/theme/colors';
+import { fontFamily, fontWeight } from '@/src/theme/fonts';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import {
   BARRIER_AND_DAILY_METHOD_KEYS,
   BLEEDING_PRODUCT_KEYS,
-  BODY_SYMPTOM_KEYS,
+  BODY_SYMPTOM_TRACK_KEYS,
   EMOTION_KEYS,
-  type BarrierAndDailyMethodKey,
-  type BleedingProductKey,
-  type BleedingSize,
-  type BodySymptomKey,
-  type EmotionKey,
-  type SexualActivityOtherKey,
 } from '@/src/types/calendarItemTypes';
 import React, { useMemo, useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, useWindowDimensions, View } from 'react-native';
-import type { SvgProps } from 'react-native-svg';
+import { LayoutChangeEvent, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import * as T from '@/src/components/icons/track';
-
-type TrackIconProps = SvgProps & {
-  size?: number;
-  number?: number;
-  selected?: boolean;
-};
-
-type TrackIconComponent = React.ComponentType<TrackIconProps>;
+import * as T from '@/src/assets/images/svg/track';
+import {
+  BARRIER_ICONS,
+  BARRIER_LABELS,
+  BLEEDING_PRODUCT_ICONS,
+  BLEEDING_PRODUCT_LABELS,
+  BLEEDING_SIZE_ICONS,
+  BLEEDING_SIZE_LABELS,
+  BODY_ICONS,
+  BODY_LABELS,
+  EMOTION_ICONS,
+  EMOTION_LABELS,
+  SEXUAL_OTHER_DISPLAY_ORDER,
+  SEXUAL_OTHER_ICONS,
+  SEXUAL_OTHER_LABELS,
+  type TrackIconComponent,
+} from '@/src/types/TrackIconTypes';
 
 type IconListEntry = {
   key: string;
@@ -31,7 +34,12 @@ type IconListEntry = {
   Icon: TrackIconComponent;
   number?: number;
   selected?: boolean;
+  /** Renders `label` as text below the icon (unlike most icons, whose wordmark is baked into the SVG). */
+  showLabel?: boolean;
 };
+
+/** Extra height reserved below each icon when any entry needs a visible text label. */
+const LABEL_AREA_H = 20;
 
 /** Design-time track artboard (108×113); actual slot scales down so 3 columns always fit. */
 const SLOT_DESIGN_W = 108;
@@ -49,146 +57,6 @@ const VIEWPORT_MARGIN_H_MIN = 8;
 /** Gaps between icon columns/rows (~12pt at ~390pt ref), matching grid mockup. */
 const GRID_GAP_RATIO = 12 / 390;
 const GRID_GAP_MIN = 10;
-
-/** Row order like the product reference: anal, oral, vaginal, masturbation, toys, orgasm */
-const SEXUAL_OTHER_DISPLAY_ORDER: SexualActivityOtherKey[] = [
-  'analSex',
-  'oralSex',
-  'penetrativeSex',
-  'masturbation',
-  'sexToys',
-  'orgasm',
-];
-
-const SEXUAL_OTHER_ICONS: Record<SexualActivityOtherKey, TrackIconComponent> = {
-  analSex: T.AnalSexIcon,
-  oralSex: T.OralSexIcon,
-  penetrativeSex: T.VaginalSexIcon,
-  masturbation: T.MasturbationIcon,
-  sexToys: T.SexToysIcon,
-  orgasm: T.OrgasmIcon,
-};
-
-const SEXUAL_OTHER_LABELS: Record<SexualActivityOtherKey, string> = {
-  analSex: 'Anal sex',
-  oralSex: 'Oral sex',
-  penetrativeSex: 'Vaginal sex',
-  masturbation: 'Masturbation',
-  sexToys: 'Sex toys',
-  orgasm: 'Orgasm',
-};
-
-const BLEEDING_SIZE_ICONS: Record<Exclude<BleedingSize, 'none'>, TrackIconComponent> = {
-  spotting: T.SpottingIcon,
-  light: T.LightFlowIcon,
-  medium: T.MediumFlowIcon,
-  heavy: T.HeavyFlowIcon,
-};
-
-const BLEEDING_SIZE_LABELS: Record<Exclude<BleedingSize, 'none'>, string> = {
-  spotting: 'Spotting',
-  light: 'Light flow',
-  medium: 'Medium flow',
-  heavy: 'Heavy flow',
-};
-
-const BLEEDING_PRODUCT_ICONS: Record<BleedingProductKey, TrackIconComponent> = {
-  reusablePad: T.ReusablePadIcon,
-  disposablePad: T.DisposablePadIcon,
-  'Info-Menstruation-Accordions-Products_Tampon': T.TamponIcon,
-  menstrualCup: T.MenstrualCupIcon,
-  menstrualDisc: T.MenstrualDiscIcon,
-  periodUnderwear: T.PeriodUnderwearIcon,
-  'Info-Menstruation-Accordions-Products_Liner': T.LinerIcon,
-};
-
-const BLEEDING_PRODUCT_LABELS: Record<BleedingProductKey, string> = {
-  reusablePad: 'Reusable pad',
-  disposablePad: 'Disposable pad',
-  'Info-Menstruation-Accordions-Products_Tampon': 'Tampon',
-  menstrualCup: 'Menstrual cup',
-  menstrualDisc: 'Menstrual disc',
-  periodUnderwear: 'Period underwear',
-  'Info-Menstruation-Accordions-Products_Liner': 'Liner',
-};
-
-const EMOTION_ICONS: Record<EmotionKey, TrackIconComponent> = {
-  calm: T.CalmIcon,
-  stressed: T.StressedIcon,
-  unmotivated: T.UnmotivatedIcon,
-  sad: T.SadIcon,
-  happy: T.HappyIcon,
-  irritable: T.IrritableIcon,
-  angry: T.AngryIcon,
-  energetic: T.EnergeticIcon,
-  horny: T.HornyIcon,
-};
-
-const EMOTION_LABELS: Record<EmotionKey, string> = {
-  calm: 'Calm',
-  stressed: 'Stressed',
-  unmotivated: 'Unmotivated',
-  sad: 'Sad',
-  happy: 'Happy',
-  irritable: 'Irritable',
-  angry: 'Angry',
-  energetic: 'Energetic',
-  horny: 'Horny',
-};
-
-const BODY_ICONS: Record<BodySymptomKey, TrackIconComponent> = {
-  acne: T.AcneIcon,
-  bloating: T.BloatingIcon,
-  cramps: T.CrampsIcon,
-  cravings: T.CravingsIcon,
-  discharge: T.DischargeIcon,
-  fatigue: T.FatigueIcon,
-  fever: T.FeverIcon,
-  headache: T.HeadacheIcon,
-  itchiness: T.ItchinessIcon,
-  nausea: T.NauseaIcon,
-  severePain: T.JointPainIcon,
-  stomachache: T.StomachacheIcon,
-  tenderChest: T.ChestTendernessIcon,
-  ovulation: T.OvulationIcon,
-};
-
-const BODY_LABELS: Record<BodySymptomKey, string> = {
-  acne: 'Acne',
-  bloating: 'Bloating',
-  cramps: 'Cramps',
-  cravings: 'Cravings',
-  discharge: 'Discharge',
-  fatigue: 'Fatigue',
-  fever: 'Fever',
-  headache: 'Headache',
-  itchiness: 'Itchiness',
-  nausea: 'Nausea',
-  severePain: 'Severe pain',
-  stomachache: 'Stomachache',
-  tenderChest: 'Chest tenderness',
-  ovulation: 'Ovulation',
-};
-
-const BARRIER_ICONS: Record<BarrierAndDailyMethodKey, TrackIconComponent> = {
-  condom: T.CondomIcon,
-  diaphragm: T.DiaphragmIcon,
-  cervicalCap: T.CervicalCapIcon,
-  sponge: T.SpongeIcon,
-  spermicide: T.SpermicideIcon,
-  pullOut: T.PulloutIcon,
-  emergencyContraception: T.EmergencyContraceptionIcon,
-};
-
-const BARRIER_LABELS: Record<BarrierAndDailyMethodKey, string> = {
-  condom: 'Condom',
-  diaphragm: 'Diaphragm',
-  cervicalCap: 'Cervical cap',
-  sponge: 'Sponge',
-  spermicide: 'Spermicide',
-  pullOut: 'Pull-out',
-  emergencyContraception: 'Emergency contraception',
-};
 
 function pushUnique(out: IconListEntry[], entry: IconListEntry) {
   if (!out.some((e) => e.key === entry.key)) {
@@ -212,17 +80,20 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         Icon,
       });
     }
-    if (bloodClots === 'small') {
+    if (bloodClots?.small && bloodClots.small > 0) {
       pushUnique(out, {
         key: 'bleeding-clots-small',
         label: 'Small clots',
         Icon: T.SmallClotsIcon,
+        number: bloodClots.small > 1 ? bloodClots.small : undefined,
       });
-    } else if (bloodClots === 'large') {
+    }
+    if (bloodClots?.large && bloodClots.large > 0) {
       pushUnique(out, {
         key: 'bleeding-clots-large',
         label: 'Large clots',
         Icon: T.BigClotsIcon,
+        number: bloodClots.large > 1 ? bloodClots.large : undefined,
       });
     }
     if (productsUsed) {
@@ -242,15 +113,17 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
 
   if (day.sexualActivity) {
     const { other, pregnancyProtection, stiProtection } = day.sexualActivity;
-    for (const key of SEXUAL_OTHER_DISPLAY_ORDER) {
-      const n = other[key];
-      if (n > 0) {
-        pushUnique(out, {
-          key: `sexual-other-${key}`,
-          label: SEXUAL_OTHER_LABELS[key],
-          Icon: SEXUAL_OTHER_ICONS[key],
-          number: n > 1 ? n : undefined,
-        });
+    if (other) {
+      for (const key of SEXUAL_OTHER_DISPLAY_ORDER) {
+        const n = other[key];
+        if (n > 0) {
+          pushUnique(out, {
+            key: `sexual-other-${key}`,
+            label: SEXUAL_OTHER_LABELS[key],
+            Icon: SEXUAL_OTHER_ICONS[key],
+            number: n > 1 ? n : undefined,
+          });
+        }
       }
     }
     if (pregnancyProtection.protected > 0) {
@@ -269,7 +142,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         number: pregnancyProtection.unprotected,
       });
     }
-    if (stiProtection.protected > 0) {
+    if (stiProtection?.protected && stiProtection.protected > 0) {
       pushUnique(out, {
         key: 'sexual-sti-protected',
         label: 'STI (protected)',
@@ -277,7 +150,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         number: stiProtection.protected,
       });
     }
-    if (stiProtection.unprotected > 0) {
+    if (stiProtection?.unprotected && stiProtection.unprotected > 0) {
       pushUnique(out, {
         key: 'sexual-sti-unprotected',
         label: 'STI (unprotected)',
@@ -300,8 +173,22 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
   }
 
   if (day.body) {
-    for (const key of BODY_SYMPTOM_KEYS) {
-      if (day.body[key]) {
+    for (const key of BODY_SYMPTOM_TRACK_KEYS) {
+      const val = day.body[key];
+      if (key === 'basalTemperature') {
+        if (typeof val === 'number' && val > 0) {
+          pushUnique(out, {
+            key: `body-${key}`,
+            label: BODY_LABELS[key],
+            Icon: BODY_ICONS[key],
+            number: val,
+            selected: true,
+            showLabel: true,
+          });
+        }
+        continue;
+      }
+      if (val) {
         pushUnique(out, {
           key: `body-${key}`,
           label: BODY_LABELS[key],
@@ -322,7 +209,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     }
 
     for (const key of BARRIER_AND_DAILY_METHOD_KEYS) {
-      if (c.dailyOther[key]) {
+      if (c.dailyOther?.[key]) {
         pushUnique(out, {
           key: `barrier-${key}`,
           label: BARRIER_LABELS[key],
@@ -425,7 +312,9 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
     1,
     Math.min(SLOT_DESIGN_W, Math.floor(innerForSlots / GRID_COLUMNS)),
   );
-  const slotH = Math.round((slotW * SLOT_DESIGN_H) / SLOT_DESIGN_W);
+  const baseSlotH = Math.round((slotW * SLOT_DESIGN_H) / SLOT_DESIGN_W);
+  const hasAnyLabel = entries.some((e) => e.showLabel);
+  const slotH = baseSlotH + (hasAnyLabel ? LABEL_AREA_H : 0);
 
   if (entries.length === 0) {
     return <View onLayout={handleLayout} />;
@@ -445,7 +334,7 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
           },
         ]}
       >
-        {entries.map(({ key, label, Icon, number, selected }) => (
+        {entries.map(({ key, label, Icon, number, selected, showLabel }) => (
           <View
             key={key}
             style={[styles.cell, { width: slotW, height: slotH }]}
@@ -453,6 +342,11 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
             accessibilityRole="image"
           >
             <Icon size={slotW} number={number} selected={selected} />
+            {showLabel ? (
+              <Text style={styles.entryLabel} numberOfLines={2} ellipsizeMode="tail">
+                {label}
+              </Text>
+            ) : null}
           </View>
         ))}
       </View>
@@ -465,12 +359,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-start',
-    marginBottom: 24,
+    // marginBottom: 24,
   },
   cell: {
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
     flexShrink: 0,
+  },
+  entryLabel: {
+    // marginTop: 4,
+    width: '100%',
+    textAlign: 'center',
+    color: lightColors.primaryDarker,
+    fontFamily: fontFamily.medium,
+    fontStyle: 'normal',
+    fontWeight: fontWeight.medium as '500',
+    fontSize: 12,
+    lineHeight: 14,
   },
 });

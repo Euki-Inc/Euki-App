@@ -30,6 +30,12 @@ import {
   SEXUAL_ACTIVITY_OTHER_KEYS,
 } from '@/src/types/calendarItemTypes';
 
+/** Bool-only body keys used when building legacy BodySymptomCounts (basalTemperature is numeric, absent in legacy data). */
+const BODY_BOOL_KEYS = BODY_SYMPTOM_KEYS.filter(
+  (k): k is Exclude<(typeof BODY_SYMPTOM_KEYS)[number], 'basalTemperature'> =>
+    k !== 'basalTemperature',
+);
+
 // ── Core Data epoch offset (seconds from 2001-01-01 to 1970-01-01) ──────────
 
 const CORE_DATA_EPOCH_OFFSET = 978307200;
@@ -114,9 +120,28 @@ export const iosPatchStatus = (v: unknown): ContraceptionPatchStatus | undefined
   return IOS_PATCH_LABEL[String(v)];
 };
 
-// Android stores 0 = new, 1 = removed
-export const androidPatchStatus = (v: unknown): ContraceptionPatchStatus =>
-  String(v) === '0' ? 'new' : 'removed';
+// Android pill: 0 = taken, 1 = not taken, 2 = double
+const ANDROID_PILL_MAP: Record<string, PillStatus> = {
+  '0': 'taken', '1': 'not taken', '2': 'double',
+};
+export const androidPillStatus = (v: unknown): PillStatus =>
+  ANDROID_PILL_MAP[String(v)] ?? 'not taken';
+
+// Android stores 0 = new, 1 = removed; -1 or null = not set
+export const androidPatchStatus = (v: unknown): ContraceptionPatchStatus | undefined => {
+  if (v == null || String(v) === '-1') return undefined;
+  return String(v) === '0' ? 'new' : 'removed';
+};
+
+// Android IUD: -1 or null = not set, 0 = new, 1 = checked, 2 = removed
+const ANDROID_IUD_MAP: Record<string, IUDStatus> = {
+  '0': 'new', '1': 'checked', '2': 'removed',
+};
+
+export const androidIudStatus = (v: unknown): IUDStatus | undefined => {
+  if (v == null || String(v) === '-1') return undefined;
+  return ANDROID_IUD_MAP[String(v)];
+};
 
 // ── Blob → printable ASCII strings ───────────────────────────────────────────
 
@@ -223,7 +248,7 @@ export const androidEmotionJsonToEmotionCounts = (json: unknown): EmotionCounts 
 
 // ── iOS body blob → BodySymptomCounts ────────────────────────────────────────
 
-const IOS_BODY_NAME_TO_KEY: Record<string, string> = {
+const IOS_BODY_NAME_TO_KEY: Record<string, BodySymptomKey> = {
   acne: 'acne',
   bloat: 'bloating',
   cramp: 'cramps',
@@ -253,7 +278,7 @@ export const iosBodyBlobToBodyCounts = (blob: unknown): BodySymptomCounts | unde
     }
   }
   if (activeKeys.size === 0) return undefined;
-  return BODY_SYMPTOM_KEYS.reduce((acc, key) => {
+  return BODY_BOOL_KEYS.reduce((acc, key) => {
     acc[key] = activeKeys.has(key);
     return acc;
   }, {} as BodySymptomCounts);
@@ -266,13 +291,13 @@ export const androidBodyJsonToBodyCounts = (json: unknown): BodySymptomCounts | 
   try {
     const parsed = typeof json === 'string' ? JSON.parse(json) : json;
     if (Array.isArray(parsed) && parsed.length > 0) {
-      const base = BODY_SYMPTOM_KEYS.reduce((acc, key) => {
+      const base = BODY_BOOL_KEYS.reduce((acc, key) => {
         acc[key] = false;
         return acc;
       }, {} as BodySymptomCounts);
       for (const i of parsed) {
         const key = BODY_SYMPTOM_KEYS[Number(i)];
-        if (key) base[key] = true;
+        if (key && key !== 'basalTemperature') base[key] = true;
       }
       return base;
     }
@@ -498,6 +523,30 @@ const parseAppointmentDate = (blob: unknown): string | null => {
   return null;
 };
 
+// ── Android appointments JSON → Appointment[] ────────────────────────────────
+// Android stores appointments as a JSON string array of objects with
+// mTitle, mLocation, mDate ("May 1, 2026 12:00:00 AM") fields.
+
+export const parseAndroidAppointments = (json: unknown): Appointment[] => {
+  if (!json) return [];
+  try {
+    const parsed = typeof json === 'string' ? JSON.parse(json) : json;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((item: Record<string, unknown>) => {
+        const title = String(item.mTitle ?? '');
+        const location = String(item.mLocation ?? '');
+        const dateStr = String(item.mDate ?? '');
+        const d = dateStr ? new Date(dateStr) : new Date();
+        const date = isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+        return { title, location, date };
+      })
+      .filter((a) => a.title.length > 0 || a.location.length > 0);
+  } catch {
+    return [];
+  }
+};
+
 export const parseIosAppointments = (blob: unknown): Appointment[] => {
   // Use the proper bplist string extractor so adjacent strings (e.g. "sample title"
   // immediately followed by "obgyn") are returned as separate entries rather than
@@ -578,7 +627,7 @@ export const decodedArrayToEmotionCounts = (decoded: unknown): EmotionCounts => 
  */
 export const decodedArrayToBodyCounts = (decoded: unknown): BodySymptomCounts | undefined => {
   if (!Array.isArray(decoded) || decoded.length === 0) return undefined;
-  const base = BODY_SYMPTOM_KEYS.reduce((acc, key) => {
+  const base = BODY_BOOL_KEYS.reduce((acc, key) => {
     acc[key] = false;
     return acc;
   }, {} as BodySymptomCounts);
@@ -590,9 +639,9 @@ export const decodedArrayToBodyCounts = (decoded: unknown): BodySymptomCounts | 
       const found = Object.entries(IOS_BODY_NAME_TO_KEY).find(([name]) => lower.includes(name));
       key = found ? (found[1] as BodySymptomKey) : undefined;
     } else {
-      key = BODY_SYMPTOM_KEYS[Number(val)] as BodySymptomKey | undefined;
+      key = BODY_SYMPTOM_KEYS[Number(val)];
     }
-    if (key) { base[key] = true; hasData = true; }
+    if (key && key !== 'basalTemperature') { base[key] = true; hasData = true; }
   }
   return hasData ? base : undefined;
 };

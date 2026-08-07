@@ -16,12 +16,12 @@ export const lightColors = {
     contraception: '#5ED4FF',
     bodyColor: '#B56D60',
     bleedingIconColor: '#D6252F',
-    blededingColor: '#C30027',
+    bleedingColor: '#C30017',
     appointmentColor: '#234AB8',
     ovulationFillColor: '#FFD8CF',
     ovulationColor: '#FFD8CF',
     bleedingPredictedColor: '#EDB2BE',
-    gray: '#FFD8CF'
+    gray: '#BDBDBD'
   };
 
 
