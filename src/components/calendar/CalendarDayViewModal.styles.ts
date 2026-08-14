@@ -15,14 +15,6 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
     paddingHorizontal: 0,
   },
-  handle: {
-    width: 40,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: lightColors.gray,
-    alignSelf: 'center',
-    marginBottom: 12,
-  },
   dateText: {
     textAlign: 'center',
     marginBottom: 8,

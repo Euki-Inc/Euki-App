@@ -4,10 +4,13 @@ import {
   type CountableIconGridItem,
 } from '@/src/components/track/CountableIconGrid';
 import { lightColors } from '@/src/theme/colors';
+import { getTranslation } from '@/src/translations/getTranslation';
 import {
+  SEXUAL_ACTIVITY_SECTION_LABELS,
   SEXUAL_OTHER_DISPLAY_ORDER,
   SEXUAL_OTHER_ICONS,
   SEXUAL_OTHER_LABELS,
+  SEXUAL_PROTECTION_LABELS,
 } from '@/src/types/TrackIconTypes';
 import type { SexualActivityOtherKey } from '@/src/types/calendarItemTypes';
 import type { TrackFormDraft } from '@/src/utils/calendarDayFormUtils';
@@ -38,7 +41,7 @@ export const SexualActivityContent = ({
       SEXUAL_OTHER_DISPLAY_ORDER.map((key) => ({
         key,
         Icon: SEXUAL_OTHER_ICONS[key],
-        label: SEXUAL_OTHER_LABELS[key],
+        label: getTranslation(SEXUAL_OTHER_LABELS[key]),
         count: sexualActivity.other[key],
       })),
     [sexualActivity.other],
@@ -49,13 +52,13 @@ export const SexualActivityContent = ({
       {
         key: 'protected',
         Icon: T.PregnancyProtectionIcon,
-        label: 'Pregnancy (protected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyProtected),
         count: sexualActivity.pregnancyProtection.protected,
       },
       {
         key: 'unprotected',
         Icon: T.PregnancyProtectionIcon,
-        label: 'Pregnancy (unprotected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyUnprotected),
         count: sexualActivity.pregnancyProtection.unprotected,
       },
     ],
@@ -67,13 +70,13 @@ export const SexualActivityContent = ({
       {
         key: 'protected',
         Icon: T.STIProtectionIcon,
-        label: 'STI (protected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiProtected),
         count: sexualActivity.stiProtection.protected,
       },
       {
         key: 'unprotected',
         Icon: T.NoSTIProtectionIcon,
-        label: 'STI (unprotected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiUnprotected),
         count: sexualActivity.stiProtection.unprotected,
       },
     ],
@@ -82,25 +85,27 @@ export const SexualActivityContent = ({
 
   return (
     <View>
-      {/* <Text style={styles.sectionLabel}>Activity</Text> */}
+      <Text style={styles.sectionLabel}>
+        {getTranslation(SEXUAL_ACTIVITY_SECTION_LABELS.sex)}
+      </Text>
       <CountableIconGrid
         items={activityItems}
         onIncrement={(k) => onIncrementOther(k as SexualActivityOtherKey)}
         onDecrement={(k) => onDecrementOther(k as SexualActivityOtherKey)}
       />
 
-      <Text style={styles.sectionLabel}>Protection</Text>
-      <CountableIconGrid
-        items={pregnancyItems}
-        onIncrement={(k) => onIncrementPregnancy(k as 'protected' | 'unprotected')}
-        onDecrement={(k) => onDecrementPregnancy(k as 'protected' | 'unprotected')}
-      />
-
-      {/* <Text style={styles.sectionLabel}>STI protection</Text> */}
+      <Text style={styles.sectionLabel}>
+        {getTranslation(SEXUAL_ACTIVITY_SECTION_LABELS.protection)}
+      </Text>
       <CountableIconGrid
         items={stiItems}
         onIncrement={(k) => onIncrementSti(k as 'protected' | 'unprotected')}
         onDecrement={(k) => onDecrementSti(k as 'protected' | 'unprotected')}
+      />
+      <CountableIconGrid
+        items={pregnancyItems}
+        onIncrement={(k) => onIncrementPregnancy(k as 'protected' | 'unprotected')}
+        onDecrement={(k) => onDecrementPregnancy(k as 'protected' | 'unprotected')}
       />
     </View>
   );

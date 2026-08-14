@@ -3,14 +3,9 @@ import { Directory, File, Paths } from 'expo-file-system';
 import * as SQLite from 'expo-sqlite';
 import { Platform } from 'react-native';
 
-import type {
-  BleedingSection,
-  CalendarDay,
-  ContraceptionSection,
-  SexualActivitySection,
-  TestsSection,
-} from '@/src/types/calendarItemTypes';
+import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import type { AndroidLegacyRow, IosLegacyRow } from '@/src/types/legacyDataTypes';
+import { normalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import { toISODate } from '@/src/utils/datesHelper';
 import { bulkUpsertCalendarDays } from './calendarQueries';
 import * as LegacyParsers from './legacyParsers';
@@ -31,41 +26,24 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
   const bleedingSize = LegacyParsers.iosBleedingSize(row.ZBLEEDINGSIZE);
   const productsUsed = LegacyParsers.decodedArrayToBleedingProducts(productsDecoded);
   const clotsArr = Array.isArray(clotsDecoded) ? clotsDecoded.map(Number) : [0, 0];
-  const bloodClots = LegacyParsers.bloodClotsFromArray(clotsArr);
-  const hasBleedingData = bleedingSize !== 'none' || bloodClots != null ||
-    Object.values(productsUsed).some((v) => v > 0);
-  const bleeding: BleedingSection | undefined = hasBleedingData
-    ? { size: bleedingSize, ...(bloodClots ? { bloodClots } : {}), productsUsed }
-    : undefined;
+  const bloodClots = LegacyParsers.bloodClotsFromArray(clotsArr) ?? { small: 0, large: 0 };
 
   // Emotions — iOS ZEMOTIONS is NSArray<NSNumber> (active indices, same as Android).
   // decodeBplist decodes it properly; falls back to all-false when module unavailable.
   const emotionsDecoded = decodeBplist(row.ZEMOTIONS);
   const emotions = LegacyParsers.decodedArrayToEmotionCounts(emotionsDecoded);
-  const hasEmotions = Object.values(emotions).some(Boolean);
 
   // Body — iOS ZBODY is NSArray<NSNumber> (active indices).
   const bodyDecoded = decodeBplist(row.ZBODY);
-  const body = LegacyParsers.decodedArrayToBodyCounts(bodyDecoded);
+  const body = LegacyParsers.decodedArrayToBodyCounts(bodyDecoded) ?? {};
 
   // Sexual Activity
   const pregnancyArr = Array.isArray(pregnancyDecoded) ? pregnancyDecoded.map(Number) : [0, 0];
   const stiArr       = Array.isArray(stiDecoded) ? stiDecoded.map(Number) : [0, 0];
   const other        = LegacyParsers.decodedArrayToSexualOther(sexualDecoded);
-  const hasOther     = Object.values(other).some((v) => v > 0);
-  const hasSti       = stiArr.some((v) => v > 0);
-  const hasActivity  = hasOther ||
-    pregnancyArr.some((v) => v > 0) || hasSti;
-  const sexualActivity: SexualActivitySection | undefined = hasActivity
-    ? {
-        ...(hasOther ? { other } : {}),
-        pregnancyProtection: { protected: pregnancyArr[0] ?? 0, unprotected: pregnancyArr[1] ?? 0 },
-        ...(hasSti ? { stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 } } : {}),
-      }
-    : undefined;
 
   // Contraception
-  // iOS iud/patch/ring/implant: -1 or NULL = not set → omit from output entirely.
+  // iOS iud/patch/ring/implant: -1 or NULL = not set → omitted by normalizeCalendarDay below.
   // ZCONTRACEPTIONSHOTV2: 0 = shot given (true), -1 or NULL = not given (false).
   const pill       = LegacyParsers.iosPillStatus(row.ZCONTRACEPTIONPILL);
   const iud        = LegacyParsers.iosIudStatus(row.ZCONTRACEPTIONIUD);
@@ -73,47 +51,42 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
   const patch      = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONPATCH);
   const ring       = LegacyParsers.iosPatchStatus(row.ZCONTRACEPTIONRING);
   const dailyOther = LegacyParsers.decodedArrayToDailyOther(dailyOtherDecoded);
-  const hasDailyOther = Object.values(dailyOther).some(Boolean);
   const shot       = row.ZCONTRACEPTIONSHOTV2 === 0;
-  const hasContraception = pill !== 'not taken' || iud !== undefined ||
-    implant !== undefined || patch !== undefined || ring !== undefined ||
-    hasDailyOther || shot;
-  const contraception: ContraceptionSection | undefined = hasContraception
-    ? {
-        pill,
-        ...(hasDailyOther ? { dailyOther } : {}),
-        ...(iud !== undefined ? { iud } : {}),
-        ...(implant !== undefined ? { implant } : {}),
-        ...(patch !== undefined ? { patch } : {}),
-        ...(ring !== undefined ? { ring } : {}),
-        shot,
-        includeCycleSummary: row.ZINCLUDECYCLESUMMARY > 0,
-      }
-    : undefined;
 
   // Tests (iOS: 0=positive, 1=negative — verified empirically)
   const pregnancy = LegacyParsers.iosTestResult(row.ZTESTPREGNANCY);
   const sti       = LegacyParsers.iosTestResult(row.ZTESTSTI);
-  const tests: TestsSection | undefined =
-    pregnancy !== undefined || sti !== undefined
-      ? { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) }
-      : undefined;
 
   const appointments = LegacyParsers.parseIosAppointments(row.ZAPPOINTMENTS);
 
-  return {
+  // normalizeCalendarDay() decides which sections/nested fields have no
+  // meaningful data and strips them — no manual "hasBleedingData" /
+  // "hasOther" / "hasDailyOther" checks needed here.
+  return normalizeCalendarDay({
     date: LegacyParsers.coreDataDateToIso(row.ZDATE),
     note: row.ZNOTE ?? null,
-    isBleeding: bleedingSize !== 'none',
     isPredictedBleedingDay: false,
-    ...(bleeding ? { bleeding } : {}),
-    ...(hasEmotions ? { emotions } : {}),
-    ...(body ? { body } : {}),
-    ...(sexualActivity ? { sexualActivity } : {}),
-    ...(contraception ? { contraception } : {}),
-    ...(tests ? { tests } : {}),
+    bleeding: { size: bleedingSize, bloodClots, productsUsed, isPeriodBleeding: bleedingSize !== 'none' },
+    emotions,
+    body,
+    sexualActivity: {
+      other,
+      pregnancyProtection: { protected: pregnancyArr[0] ?? 0, unprotected: pregnancyArr[1] ?? 0 },
+      stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 },
+    },
+    contraception: {
+      pill,
+      dailyOther,
+      ...(iud !== undefined ? { iud } : {}),
+      ...(implant !== undefined ? { implant } : {}),
+      ...(patch !== undefined ? { patch } : {}),
+      ...(ring !== undefined ? { ring } : {}),
+      shot,
+      includeCycleSummary: row.ZINCLUDECYCLESUMMARY > 0,
+    },
+    tests: { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) },
     appointments,
-  };
+  });
 };
 
 // ── Android CalendarItem row → CalendarDay ────────────────────────────────────
@@ -122,39 +95,17 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
   const bleedingSize = LegacyParsers.androidBleedingSize(row.bleeding_size);
 
   const clotsRaw = LegacyParsers.androidCounterJsonToArray(row.bleeding_clots_counter, 2);
-  const bloodClots = LegacyParsers.bloodClotsFromArray(clotsRaw);
+  const bloodClots = LegacyParsers.bloodClotsFromArray(clotsRaw) ?? { small: 0, large: 0 };
 
   const productsRaw = LegacyParsers.androidCounterJsonToArray(row.bleeding_products_counter, 7);
   const productsUsed = LegacyParsers.androidBleedingProductsToCount(productsRaw);
 
-  const hasBleedingData = bleedingSize !== 'none' || bloodClots != null ||
-    Object.values(productsUsed).some((v) => v > 0);
-
-  const bleeding: BleedingSection | undefined = hasBleedingData
-    ? { size: bleedingSize, ...(bloodClots ? { bloodClots } : {}), productsUsed }
-    : undefined;
-
   const emotions = LegacyParsers.androidEmotionJsonToEmotionCounts(row.emotions);
-  const hasEmotions = Object.values(emotions).some(Boolean);
-
-  const body = LegacyParsers.androidBodyJsonToBodyCounts(row.body);
+  const body = LegacyParsers.androidBodyJsonToBodyCounts(row.body) ?? {};
 
   const sexualOtherArr = LegacyParsers.androidCounterJsonToArray(row.sexual_other_counter, 6);
   const pregnancyArr = LegacyParsers.androidCounterJsonToArray(row.sexual_protection_pregnancy_counter, 2);
   const stiArr = LegacyParsers.androidCounterJsonToArray(row.sexual_protection_sti_counter, 2);
-  const hasOther = sexualOtherArr.some((v) => v > 0);
-  const hasSti = stiArr.some((v) => v > 0);
-  const hasActivity = hasOther ||
-    pregnancyArr.some((v) => v > 0) ||
-    hasSti;
-
-  const sexualActivity: SexualActivitySection | undefined = hasActivity
-    ? {
-        ...(hasOther ? { other: LegacyParsers.arrayToSexualOther(sexualOtherArr) } : {}),
-        pregnancyProtection: { protected: pregnancyArr[0] ?? 0, unprotected: pregnancyArr[1] ?? 0 },
-        ...(hasSti ? { stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 } } : {}),
-      }
-    : undefined;
 
   const pill     = LegacyParsers.androidPillStatus(row.contraception_pills);
   const iud      = LegacyParsers.androidIudStatus(row.contraception_iud);
@@ -162,54 +113,47 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
   const patch    = LegacyParsers.androidPatchStatus(row.contraception_patch);
   const ring     = LegacyParsers.androidPatchStatus(row.contraception_ring);
   const dailyOther = LegacyParsers.androidDailyOtherIndicesToCounts(row.contraception_daily_other);
-  const hasDailyOther = Object.values(dailyOther).some(Boolean);
   // 'SHOT' string means given; 0, '0', null, false mean not given
   const shot = row.contraception_shot != null &&
     row.contraception_shot !== false &&
     row.contraception_shot !== 0 &&
     row.contraception_shot !== '0';
 
-  const hasContraception = pill !== 'not taken' ||
-    iud !== undefined || implant !== undefined || patch !== undefined || ring !== undefined ||
-    shot || hasDailyOther;
-
-  const contraception: ContraceptionSection | undefined = hasContraception
-    ? {
-        pill,
-        ...(hasDailyOther ? { dailyOther } : {}),
-        ...(iud !== undefined ? { iud } : {}),
-        ...(implant !== undefined ? { implant } : {}),
-        ...(patch !== undefined ? { patch } : {}),
-        ...(ring !== undefined ? { ring } : {}),
-        shot,
-        includeCycleSummary: Boolean(row.include_cycle_summary),
-      }
-    : undefined;
-
   // Android tests: 0 = positive, 1 = negative (per legacy CalendarItem comment)
   const androidTestMap: Record<string, 'negative' | 'positive'> = { '0': 'positive', '1': 'negative' };
   const pregnancy = androidTestMap[String(row.tests_pregnancy)];
   const sti = androidTestMap[String(row.tests_sti)];
-  const tests: TestsSection | undefined =
-    pregnancy !== undefined || sti !== undefined
-      ? { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) }
-      : undefined;
 
   const appointments = LegacyParsers.parseAndroidAppointments(row.appointments);
 
-  return {
+  // normalizeCalendarDay() decides which sections/nested fields have no
+  // meaningful data and strips them — no manual "hasBleedingData" /
+  // "hasOther" / "hasDailyOther" checks needed here.
+  return normalizeCalendarDay({
     date: toISODate(row.date),
     note: row.note ?? null,
-    isBleeding: bleedingSize !== 'none',
     isPredictedBleedingDay: false,
-    ...(bleeding ? { bleeding } : {}),
-    ...(hasEmotions ? { emotions } : {}),
-    ...(body ? { body } : {}),
-    ...(sexualActivity ? { sexualActivity } : {}),
-    ...(contraception ? { contraception } : {}),
-    ...(tests ? { tests } : {}),
+    bleeding: { size: bleedingSize, bloodClots, productsUsed, isPeriodBleeding: bleedingSize !== 'none' },
+    emotions,
+    body,
+    sexualActivity: {
+      other: LegacyParsers.arrayToSexualOther(sexualOtherArr),
+      pregnancyProtection: { protected: pregnancyArr[0] ?? 0, unprotected: pregnancyArr[1] ?? 0 },
+      stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 },
+    },
+    contraception: {
+      pill,
+      dailyOther,
+      ...(iud !== undefined ? { iud } : {}),
+      ...(implant !== undefined ? { implant } : {}),
+      ...(patch !== undefined ? { patch } : {}),
+      ...(ring !== undefined ? { ring } : {}),
+      shot,
+      includeCycleSummary: Boolean(row.include_cycle_summary),
+    },
+    tests: { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) },
     appointments,
-  };
+  });
 };
 
 // ── Platform migration functions ──────────────────────────────────────────────

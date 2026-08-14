@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { getCalendarDayByDate, upsertCalendarDay } from '@/src/storage/calendarQueries';
+import { getIsTrackPeriodOn } from '@/src/storage/cycleSettingsStorage';
 import type {
   Appointment,
   BarrierAndDailyMethodKey,
   BleedingProductKey,
   BleedingSize,
-  BodySymptomKey,
+  BodySymptomBoolKey,
   CalendarDay,
   ContraceptionPatchStatus,
   EmotionKey,
@@ -20,6 +21,7 @@ import {
   clampBloodClotCount,
   clampCount,
   expandCalendarDayForForm,
+  hasBleedingFlowOrClots,
   hasDataInCategory,
   normalizeTrackFormDraft,
   type TrackFormDraft,
@@ -35,11 +37,33 @@ const setKey = <T, K extends keyof T>(obj: T, key: K, value: T[K]): T => ({
   [key]: value,
 });
 
+/** Resolve isBleeding when flow/clot selection changes. */
+const resolvePeriodBleedingFlag = (
+  bleeding: TrackFormDraft['bleeding'],
+  prevIsBleeding: boolean,
+  isTrackPeriodOn: boolean,
+  previousHadFlowOrClots: boolean,
+): boolean => {
+  const showCheckbox = hasBleedingFlowOrClots(bleeding);
+  if (!showCheckbox) {
+    return false;
+  }
+  if (!isTrackPeriodOn) {
+    return false;
+  }
+  // First time the checkbox appears → default checked.
+  if (!previousHadFlowOrClots) {
+    return true;
+  }
+  return prevIsBleeding;
+};
+
 //WHAT FORMAT IS DATE?
 export const useTrackForm = (date: string) => {
   const [formData, setFormData] = useState<TrackFormDraft>(() => expandCalendarDayForForm(date, null));
   const [loading, setLoading] = useState(true);
   const [userSubmit, setUserSubmit] = useState(false);
+  const [isTrackPeriodOn, setIsTrackPeriodOnState] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,9 +71,18 @@ export const useTrackForm = (date: string) => {
     const load = async () => {
       setLoading(true);
       try {
-        const existing = await getCalendarDayByDate(date);
+        const [existing, trackPeriodOn] = await Promise.all([
+          getCalendarDayByDate(date),
+          getIsTrackPeriodOn(),
+        ]);
         if (!cancelled) {
-          setFormData(expandCalendarDayForForm(date, existing));
+          setIsTrackPeriodOnState(trackPeriodOn);
+          const draft = expandCalendarDayForForm(date, existing);
+          // Track period off → period-bleeding flag cannot be on.
+          if (!trackPeriodOn) {
+            draft.isBleeding = false;
+          }
+          setFormData(draft);
         }
       } catch (err) {
         console.error('[useTrackForm] Failed to load calendar day:', err);
@@ -78,13 +111,31 @@ export const useTrackForm = (date: string) => {
     }));
   }, []);
 
+  const setPeriodBleeding = useCallback((checked: boolean) => {
+    setFormData((prev) => {
+      if (!isTrackPeriodOn) {
+        return { ...prev, isBleeding: false };
+      }
+      return { ...prev, isBleeding: checked };
+    });
+  }, [isTrackPeriodOn]);
+
   const setBleedingSize = useCallback((size: BleedingSize) => {
-    setFormData((prev) => ({
-      ...prev,
-      isBleeding: size !== 'none',
-      bleeding: { ...prev.bleeding, size },
-    }));
-  }, []);
+    setFormData((prev) => {
+      const previousHadFlowOrClots = hasBleedingFlowOrClots(prev.bleeding);
+      const bleeding = { ...prev.bleeding, size };
+      return {
+        ...prev,
+        bleeding,
+        isBleeding: resolvePeriodBleedingFlag(
+          bleeding,
+          prev.isBleeding,
+          isTrackPeriodOn,
+          previousHadFlowOrClots,
+        ),
+      };
+    });
+  }, [isTrackPeriodOn]);
 
   const setPill = useCallback((pill: PillStatus | undefined) => {
     setFormData((prev) => ({
@@ -95,32 +146,52 @@ export const useTrackForm = (date: string) => {
 
   // COUNT BEHAVIORS
   const incrementBloodClot = useCallback((type: 'small' | 'large') => {
-    setFormData((prev) => ({
-      ...prev,
-      bleeding: {
+    setFormData((prev) => {
+      const previousHadFlowOrClots = hasBleedingFlowOrClots(prev.bleeding);
+      const bleeding = {
         ...prev.bleeding,
         bloodClots: setKey(
           prev.bleeding.bloodClots,
           type,
           clampBloodClotCount(prev.bleeding.bloodClots[type] + 1),
         ),
-      },
-    }));
-  }, []);
+      };
+      return {
+        ...prev,
+        bleeding,
+        isBleeding: resolvePeriodBleedingFlag(
+          bleeding,
+          prev.isBleeding,
+          isTrackPeriodOn,
+          previousHadFlowOrClots,
+        ),
+      };
+    });
+  }, [isTrackPeriodOn]);
 
   const decrementBloodClot = useCallback((type: 'small' | 'large') => {
-    setFormData((prev) => ({
-      ...prev,
-      bleeding: {
+    setFormData((prev) => {
+      const previousHadFlowOrClots = hasBleedingFlowOrClots(prev.bleeding);
+      const bleeding = {
         ...prev.bleeding,
         bloodClots: setKey(
           prev.bleeding.bloodClots,
           type,
           clampBloodClotCount(prev.bleeding.bloodClots[type] - 1),
         ),
-      },
-    }));
-  }, []);
+      };
+      return {
+        ...prev,
+        bleeding,
+        isBleeding: resolvePeriodBleedingFlag(
+          bleeding,
+          prev.isBleeding,
+          isTrackPeriodOn,
+          previousHadFlowOrClots,
+        ),
+      };
+    });
+  }, [isTrackPeriodOn]);
 
   const incrementProduct = useCallback((key: BleedingProductKey) => {
     setFormData((prev) => ({
@@ -243,10 +314,10 @@ export const useTrackForm = (date: string) => {
     }));
   }, []);
 
-  const toggleBody = useCallback((key: BodySymptomKey) => {
+  const toggleBody = useCallback((key: BodySymptomBoolKey) => {
     setFormData((prev) => ({
       ...prev,
-      body: setKey(prev.body, key, !prev.body[key as keyof typeof prev.body]),
+      body: setKey(prev.body, key, !prev.body[key]),
     }));
   }, []);
 
@@ -254,6 +325,13 @@ export const useTrackForm = (date: string) => {
     setFormData((prev) => ({
       ...prev,
       body: { ...prev.body, basalTemperature: value },
+    }));
+  }, []);
+
+  const setFever = useCallback((value: number | undefined) => {
+    setFormData((prev) => ({
+      ...prev,
+      body: { ...prev.body, fever: value },
     }));
   }, []);
 
@@ -377,10 +455,12 @@ export const useTrackForm = (date: string) => {
     formData,
     loading,
     userSubmit,
+    isTrackPeriodOn,
     save,
     hasDataInCategory: categoryHasData,
     setNote,
     setBleedingSize,
+    setPeriodBleeding,
     incrementBloodClot,
     decrementBloodClot,
     incrementProduct,
@@ -388,6 +468,7 @@ export const useTrackForm = (date: string) => {
     toggleEmotion,
     toggleBody,
     setBasalTemperature,
+    setFever,
     incrementSexualOther,
     decrementSexualOther,
     incrementPregnancyProtection,

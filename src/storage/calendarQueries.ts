@@ -1,13 +1,5 @@
-import type {
-  Appointment,
-  BleedingSection,
-  BodySymptomCounts,
-  CalendarDay,
-  ContraceptionSection,
-  EmotionCounts,
-  SexualActivitySection,
-  TestsSection,
-} from '@/src/types/calendarItemTypes';
+import type { CalendarDay } from '@/src/types/calendarItemTypes';
+import { normalizeCalendarDay, safeNormalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import { fillDateGaps } from '@/src/utils/calendarDayHelpers';
 import { getFirstDayOfMonthYearsAgo, getIsoDateDaysAgo, getIsoDateMonthsAhead, getTodayIsoDate } from '@/src/utils/datesHelper';
 import * as SQLite from 'expo-sqlite';
@@ -55,24 +47,38 @@ const initCalendarSchema = async (db: SQLite.SQLiteDatabase): Promise<void> => {
 };
 
 // ── Row → CalendarDay ────────────────────────────────────────────────────────
+//
+// Every SQLite read runs through safeNormalizeCalendarDay() so a row with
+// malformed/legacy-shaped JSON (e.g. written by an earlier app version) is
+// logged and skipped instead of crashing the caller.
 
-const parseRow = (row: RawCalendarDayRow): CalendarDay => ({
-  date: row.date,
-  note: row.note,
-  isBleeding: row.isBleeding === 1,
-  isPredictedBleedingDay: row.isPredictedBleedingDay === 1,
-  bleeding: row.bleeding ? (JSON.parse(row.bleeding) as BleedingSection) : undefined,
-  emotions: row.emotions ? (JSON.parse(row.emotions) as EmotionCounts) : undefined,
-  body: row.body ? (JSON.parse(row.body) as BodySymptomCounts) : undefined,
-  sexualActivity: row.sexualActivity
-    ? (JSON.parse(row.sexualActivity) as SexualActivitySection)
-    : undefined,
-  contraception: row.contraception
-    ? (JSON.parse(row.contraception) as ContraceptionSection)
-    : undefined,
-  tests: row.tests ? (JSON.parse(row.tests) as TestsSection) : undefined,
-  appointments: row.appointments ? (JSON.parse(row.appointments) as Appointment[]) : [],
-});
+const parseRow = (row: RawCalendarDayRow): CalendarDay | null => {
+  try {
+    const rough = {
+      date: row.date,
+      note: row.note,
+      isBleeding: row.isBleeding === 1,
+      isPredictedBleedingDay: row.isPredictedBleedingDay === 1,
+      bleeding: row.bleeding ? JSON.parse(row.bleeding) : undefined,
+      emotions: row.emotions ? JSON.parse(row.emotions) : undefined,
+      body: row.body ? JSON.parse(row.body) : undefined,
+      sexualActivity: row.sexualActivity ? JSON.parse(row.sexualActivity) : undefined,
+      contraception: row.contraception ? JSON.parse(row.contraception) : undefined,
+      tests: row.tests ? JSON.parse(row.tests) : undefined,
+      appointments: row.appointments ? JSON.parse(row.appointments) : [],
+    };
+
+    const result = safeNormalizeCalendarDay(rough);
+    if (!result.success) {
+      console.warn(`[calendarQueries] Skipping malformed CalendarDay row date=${row.date}:`, result.error.message);
+      return null;
+    }
+    return result.data;
+  } catch (err) {
+    console.warn(`[calendarQueries] Failed to parse CalendarDay row date=${row.date}:`, err);
+    return null;
+  }
+};
 
 // ── CalendarDay → SQL params ─────────────────────────────────────────────────
 
@@ -107,15 +113,18 @@ export const getCalendarDayByDate = async (date: string): Promise<CalendarDay | 
 
 /**
  * Inserts or replaces the CalendarDay row for the given day's date.
+ * normalizeCalendarDay() is the final gate before every write — it throws on
+ * a genuinely invalid shape so bugs surface immediately at the save call site.
  */
 export const upsertCalendarDay = async (day: CalendarDay): Promise<void> => {
   const db = await openCalendarDb();
+  const normalized = normalizeCalendarDay(day);
   await db.runAsync(
     `INSERT OR REPLACE INTO CalendarDay
        (date, note, isBleeding, isPredictedBleedingDay,
         bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    serializeDay(day),
+    serializeDay(normalized),
   );
 };
 
@@ -133,7 +142,7 @@ export const getCalendarDaysInRange = async (
     'SELECT * FROM CalendarDay WHERE date BETWEEN ? AND ? ORDER BY date ASC',
     [startDate, endDate],
   );
-  return rows.map(parseRow);
+  return rows.map(parseRow).filter((day): day is CalendarDay => day !== null);
 };
 
 /**
@@ -145,7 +154,7 @@ export const getAllCalendarDays = async (): Promise<CalendarDay[]> => {
   const rows = await db.getAllAsync<RawCalendarDayRow>(
     'SELECT * FROM CalendarDay ORDER BY date ASC',
   );
-  return rows.map(parseRow);
+  return rows.map(parseRow).filter((day): day is CalendarDay => day !== null);
 };
 
 /**
@@ -185,18 +194,26 @@ export const getLast30DaysWithGapsFilled = async (): Promise<CalendarDay[]> => {
 /**
  * Bulk-inserts an array of CalendarDay objects in a single transaction.
  * Used by the legacy migration to write all migrated rows at once.
+ * Each day is re-validated defensively — a single malformed day (e.g. a
+ * legacy row that decoded to an unexpected shape) is logged and skipped
+ * rather than aborting the whole migration transaction.
  */
 export const bulkUpsertCalendarDays = async (days: CalendarDay[]): Promise<void> => {
   if (days.length === 0) return;
   const db = await openCalendarDb();
   await db.withTransactionAsync(async () => {
     for (const day of days) {
+      const result = safeNormalizeCalendarDay(day);
+      if (!result.success) {
+        console.warn(`[calendarQueries] Skipping malformed CalendarDay date=${day.date}:`, result.error.message);
+        continue;
+      }
       await db.runAsync(
         `INSERT OR REPLACE INTO CalendarDay
            (date, note, isBleeding, isPredictedBleedingDay,
             bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        serializeDay(day),
+        serializeDay(result.data),
       );
     }
   });

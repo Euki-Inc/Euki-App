@@ -26,6 +26,8 @@ export interface BleedingSection {
   size: BleedingSize;
   bloodClots?: BloodClotCounts;
   productsUsed: BleedingProductCounts;
+  /** True when "Period bleeding" checkbox was checked on save; omitted if no bleeding data. */
+  isPeriodBleeding?: boolean;
 }
 
 export const BARRIER_AND_DAILY_METHOD_KEYS = [

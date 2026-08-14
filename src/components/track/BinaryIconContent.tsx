@@ -1,4 +1,5 @@
 import { BinaryIconGrid, type BinaryIconGridItem } from '@/src/components/track/BinaryIconGrid';
+import { getTranslation } from '@/src/translations/getTranslation';
 import {
   BODY_ICONS,
   BODY_LABELS,
@@ -8,12 +9,18 @@ import {
   EMOTION_LABELS,
 } from '@/src/types/TrackIconTypes';
 import type {
+  BodySymptomBoolKey,
   BodySymptomCounts,
   BodySymptomKey,
+  BodySymptomNumericKey,
   EmotionCounts,
   EmotionKey,
 } from '@/src/types/calendarItemTypes';
+import { BODY_SYMPTOM_NUMERIC_KEYS } from '@/src/types/calendarItemTypes';
 import React, { useMemo } from 'react';
+
+const isBodyNumericKey = (key: string): key is BodySymptomNumericKey =>
+  (BODY_SYMPTOM_NUMERIC_KEYS as readonly string[]).includes(key);
 
 export type BinaryIconContentProps =
   | {
@@ -24,9 +31,9 @@ export type BinaryIconContentProps =
   | {
       variant: 'body';
       counts: BodySymptomCounts;
-      onToggle: (key: BodySymptomKey) => void;
-      /** Called when the user taps the basalTemperature icon. */
-      onOpenBasalInput: () => void;
+      onToggle: (key: BodySymptomBoolKey) => void;
+      /** Called when the user taps a numeric body icon (basal temp / fever). */
+      onOpenNumericInput: (key: BodySymptomNumericKey) => void;
     };
 
 export const BinaryIconContent = (props: BinaryIconContentProps) => {
@@ -35,19 +42,20 @@ export const BinaryIconContent = (props: BinaryIconContentProps) => {
       return EMOTION_KEYS.map((key) => ({
         key,
         Icon: EMOTION_ICONS[key],
-        label: EMOTION_LABELS[key],
+        label: getTranslation(EMOTION_LABELS[key]),
         selected: props.counts[key],
       }));
     }
     return BODY_SYMPTOM_TRACK_KEYS.map((key) => {
       const val = props.counts[key as BodySymptomKey];
-      const isBasalTemperature = key === 'basalTemperature';
+      const isNumeric = isBodyNumericKey(key);
+      const numericVal = isNumeric && typeof val === 'number' && val > 0 ? val : undefined;
       return {
         key,
         Icon: BODY_ICONS[key],
-        label: BODY_LABELS[key],
-        selected: isBasalTemperature ? typeof val === 'number' && val > 0 : (val as boolean),
-        number: isBasalTemperature && typeof val === 'number' && val > 0 ? val : undefined,
+        label: getTranslation(BODY_LABELS[key]),
+        selected: isNumeric ? numericVal !== undefined : Boolean(val),
+        number: numericVal,
       };
     });
   }, [props.variant, props.counts]);
@@ -57,11 +65,11 @@ export const BinaryIconContent = (props: BinaryIconContentProps) => {
       props.onToggle(key as EmotionKey);
       return;
     }
-    if (key === 'basalTemperature') {
-      props.onOpenBasalInput();
+    if (isBodyNumericKey(key)) {
+      props.onOpenNumericInput(key);
       return;
     }
-    props.onToggle(key as BodySymptomKey);
+    props.onToggle(key as BodySymptomBoolKey);
   };
 
   return <BinaryIconGrid items={items} onToggle={handleToggle} />;

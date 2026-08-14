@@ -2,6 +2,11 @@ import * as T from '@/src/assets/images/svg/track';
 import { BinaryIconGrid, type BinaryIconGridItem } from '@/src/components/track/BinaryIconGrid';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontWeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
+import {
+  TEST_RESULT_LABELS,
+  TEST_SECTION_LABELS,
+} from '@/src/types/TrackIconTypes';
 import type { TestResult, TestsSection } from '@/src/types/calendarItemTypes';
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -11,64 +16,57 @@ type TestKey = 'ovulation' | 'pregnancy' | 'sti';
 type TestOption = {
   testKey: TestKey;
   result: TestResult;
-  key: string;
-  label: string;
+  key: keyof typeof TEST_RESULT_LABELS;
 };
 
 type TestSection = {
-  title: string;
+  titleKey: string;
   options: TestOption[];
 };
 
 const TEST_SECTIONS: TestSection[] = [
   {
-    title: 'Ovulation',
+    titleKey: TEST_SECTION_LABELS.ovulation,
     options: [
       {
         testKey: 'ovulation',
         result: 'positive',
         key: 'ovulation-positive',
-        label: 'Positive ovulation test',
       },
       {
         testKey: 'ovulation',
         result: 'negative',
         key: 'ovulation-negative',
-        label: 'Negative ovulation test',
       },
     ],
   },
   {
-    title: 'Pregnancy',
+    titleKey: TEST_SECTION_LABELS.pregnancy,
     options: [
       {
         testKey: 'pregnancy',
         result: 'positive',
         key: 'pregnancy-positive',
-        label: 'Positive pregnancy test',
       },
       {
         testKey: 'pregnancy',
         result: 'negative',
         key: 'pregnancy-negative',
-        label: 'Negative pregnancy test',
       },
     ],
   },
   {
-    title: 'STI',
+    titleKey: TEST_SECTION_LABELS.sti,
     options: [
       {
         testKey: 'sti',
         result: 'positive',
         key: 'sti-positive',
-        label: 'Positive STI test',
       },
       {
         testKey: 'sti',
         result: 'negative',
         key: 'sti-negative',
-        label: 'Negative STI test',
       },
     ],
   },
@@ -94,12 +92,12 @@ export const TestsContent = ({ tests, onSetTestResult }: TestsContentProps) => {
   const sectionItems = useMemo(
     () =>
       TEST_SECTIONS.map((section) => ({
-        title: section.title,
+        title: getTranslation(section.titleKey),
         items: section.options.map(
-          ({ testKey, result, key, label }): BinaryIconGridItem => ({
+          ({ testKey, result, key }): BinaryIconGridItem => ({
             key,
             Icon: TEST_ICONS[key],
-            label,
+            label: getTranslation(TEST_RESULT_LABELS[key]),
             selected: tests[testKey] === result,
           }),
         ),

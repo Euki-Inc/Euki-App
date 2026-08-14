@@ -14,11 +14,13 @@ import {
 } from 'react-native';
 
 const MAX_LENGTH = 5;
-const ACCESSORY_ID = 'basal-temp-accessory';
+const ACCESSORY_ID = 'body-temp-accessory';
 
 export type BasalTemperatureInputProps = {
   visible: boolean;
   value: number | undefined;
+  /** Toolbar title — e.g. "Basal temperature" or "Fever". */
+  title?: string;
   onConfirm: (value: number | undefined) => void;
   onClose: () => void;
 };
@@ -36,6 +38,7 @@ export type BasalTemperatureInputProps = {
 export const BasalTemperatureInput = ({
   visible,
   value,
+  title = 'Basal temperature',
   onConfirm,
   onClose,
 }: BasalTemperatureInputProps) => {
@@ -94,7 +97,7 @@ export const BasalTemperatureInput = ({
       <Pressable style={styles.toolbarBtn} onPress={handleClear} accessibilityRole="button">
         <Text style={styles.actionText}>Clear</Text>
       </Pressable>
-      <Text style={styles.toolbarTitle}>Basal temperature</Text>
+      <Text style={styles.toolbarTitle}>{title}</Text>
       <Pressable style={styles.toolbarBtn} onPress={handleDone} accessibilityRole="button">
         <Text style={[styles.actionText, styles.doneAlign]}>Done</Text>
       </Pressable>
@@ -131,7 +134,7 @@ export const BasalTemperatureInput = ({
           keyboardType="decimal-pad"
           maxLength={MAX_LENGTH}
           blurOnSubmit={false}
-          accessibilityLabel="Basal temperature input"
+          accessibilityLabel={`${title} input`}
         />
 
         <InputAccessoryView nativeID={accessoryId}>
@@ -163,7 +166,7 @@ export const BasalTemperatureInput = ({
             textAlign="center"
             placeholder="0"
             placeholderTextColor={lightColors.gray}
-            accessibilityLabel="Basal temperature input"
+            accessibilityLabel={`${title} input`}
           />
           <View style={styles.underline} />
           <Text style={styles.charCount}>{text.length}/{MAX_LENGTH}</Text>

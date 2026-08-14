@@ -13,26 +13,17 @@ import {
 
 // ─── SVG artboard geometry (all values in SVG-coordinate space) ────────────────
 // Artboard:       108 × 113
-// TrackIconSelectedRing: 84 × 84, top-aligned (`verticalAlign="top"`, the default)
-//   → top=3, bottom=81 — matches the illustration itself, well clear of the
-//   wordmark-cover strip below.
-// Wordmarks:      ~y 94 – 113 (path-based text below the illustration circle)
+// TrackIconSelectedRing: ellipse path bottom y=81, strokeWidth 6 → outer ≈ y 84
+// Wordmarks:      start ~y 87.5 (path-based text baked into SVGs)
 //
-// Strategy:
-//   1. Clip the illustration at ILLUSTRATION_CLIP_Y (=101) so the ring (bottom≈81)
-//      is fully visible.  Corresponds to SVG y ≈ 105.7.
-//   2. Cover the bottom strip with a white overlay so baked-in SVG wordmarks are hidden.
-//      Test icons use two-line wordmarks starting ~SVG y 87.5 → WORDMARK_COVER_RATIO 0.15,
-//      covering ≈ y 86–101 — above the ring's bottom (81), so the cover never masks it.
+// Clip at the ring's outer bottom so wordmark tops never peek through, while
+// keeping icon→label spacing tight (same idea as CountableIconGrid).
 // ──────────────────────────────────────────────────────────────────────────────
 
 /** Matches the 108×113 artboard used by all track icons. */
 const SLOT_DESIGN_W = 108;
-/** Clip height in artboard-width units (108 = full width). Ring bottom ≈ SVG y 98.5 → need > 94.1. */
-const ILLUSTRATION_CLIP_Y = 101;
-/** White overlay height ratio (relative to slotW) that covers the revealed wordmark strip.
- * Test icons use two-line wordmarks starting ~SVG y 87.5; cover from ≈86 → ratio ≈ 0.14. */
-const WORDMARK_COVER_RATIO = 0.15;
+/** Clip height in artboard-width units — clears ring stroke, fully hides wordmarks. */
+const ILLUSTRATION_CLIP_Y = 84;
 const LABEL_AREA_H = 32;
 const DEFAULT_GRID_COLUMNS = 3;
 const GRID_GAP_RATIO = 12 / 390;
@@ -48,16 +39,23 @@ export type BinaryIconGridItem = {
 };
 
 export type BinaryIconGridProps = {
-  items: BinaryIconGridItem[];
   onToggle: (key: string) => void;
   /** Number of columns in the grid. Defaults to 3. */
   columns?: number;
+  /** Flat list of icons (wraps by `columns`). Ignored when `rows` is set. */
+  items?: BinaryIconGridItem[];
+  /**
+   * Explicit rows — each inner array is forced onto its own row (left-aligned),
+   * even if the previous row has empty columns.
+   */
+  rows?: BinaryIconGridItem[][];
 };
 
 export const BinaryIconGrid = ({
-  items,
+  items = [],
   onToggle,
   columns = DEFAULT_GRID_COLUMNS,
+  rows,
 }: BinaryIconGridProps) => {
   const { width: vw, height: vh } = useWindowDimensions();
   const [containerWidth, setContainerWidth] = useState<number | null>(null);
@@ -79,32 +77,39 @@ export const BinaryIconGrid = ({
     Math.min(SLOT_DESIGN_W, Math.floor(innerForSlots / columns)),
   );
   const illustrationH = Math.round((slotW * ILLUSTRATION_CLIP_Y) / SLOT_DESIGN_W);
-  const wordmarkCoverH = Math.ceil(slotW * WORDMARK_COVER_RATIO);
   const slotH = illustrationH + LABEL_AREA_H;
+
+  const renderCell = ({ key, Icon, label, selected, number }: BinaryIconGridItem) => (
+    <Pressable
+      key={key}
+      style={[styles.cell, { width: slotW, height: slotH }]}
+      onPress={() => onToggle(key)}
+      accessibilityRole="checkbox"
+      accessibilityLabel={label}
+      accessibilityState={{ checked: selected }}>
+      <View style={[styles.illustrationClip, { width: slotW, height: illustrationH }]}>
+        <Icon size={slotW} selected={selected} number={number} />
+      </View>
+      <Text
+        style={[styles.label, { height: LABEL_AREA_H - 2 }]}
+        numberOfLines={2}
+        ellipsizeMode="tail">
+        {label}
+      </Text>
+    </Pressable>
+  );
+
+  const rowGroups = rows ?? [items];
 
   return (
     <View onLayout={handleLayout}>
       <View style={[styles.grid, { columnGap: gridGap, rowGap: gridGap }]}>
-        {items.map(({ key, Icon, label, selected, number }) => (
-          <Pressable
-            key={key}
-            style={[styles.cell, { width: slotW, height: slotH }]}
-            onPress={() => onToggle(key)}
-            accessibilityRole="checkbox"
-            accessibilityLabel={label}
-            accessibilityState={{ checked: selected }}>
-            <View style={[styles.illustrationClip, { width: slotW, height: illustrationH }]}>
-              <Icon size={slotW} selected={selected} number={number} />
-              {/* White overlay masks the baked-in SVG wordmark strip at the bottom */}
-              <View style={[styles.wordmarkCover, { width: slotW, height: wordmarkCoverH }]} />
-            </View>
-            <Text
-              style={[styles.label, { height: LABEL_AREA_H - 2 }]}
-              numberOfLines={2}
-              ellipsizeMode="tail">
-              {label}
-            </Text>
-          </Pressable>
+        {rowGroups.map((row, rowIndex) => (
+          <React.Fragment key={`row-${rowIndex}`}>
+            {/* Full-width spacer forces the next icons onto a new flex row. */}
+            {rowIndex > 0 ? <View style={styles.rowBreak} /> : null}
+            {row.map(renderCell)}
+          </React.Fragment>
         ))}
       </View>
     </View>
@@ -118,6 +123,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     paddingVertical: 8,
   },
+  rowBreak: {
+    width: '100%',
+    height: 0,
+  },
   cell: {
     flexDirection: 'column',
     justifyContent: 'flex-start',
@@ -127,13 +136,8 @@ const styles = StyleSheet.create({
   illustrationClip: {
     overflow: 'hidden',
   },
-  wordmarkCover: {
-    position: 'absolute',
-    bottom: 0,
-    backgroundColor: lightColors.white,
-  },
   label: {
-    marginTop: 0,
+    marginTop: 4,
     width: '100%',
     textAlign: 'center',
     color: lightColors.primaryDarker,

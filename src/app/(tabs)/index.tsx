@@ -14,16 +14,17 @@ import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
 export default function HomeScreen() {
-  const [latest10Days, setLatest10Days] = useState<CalendarDay[]>([]);
+  const [latest30Days, setLatest30Days] = useState<CalendarDay[]>([]);
   const [centeredIndex, setCenteredIndex] = useState(0);
   const [trackModalVisible, setTrackModalVisible] = useState(false);
   const tiles: SwipableTileData[] = useMemo(
-    () => mapLatest10DaysToSwipableTileData(latest10Days),
-    [latest10Days],
+    () => mapLatest10DaysToSwipableTileData(latest30Days),
+    [latest30Days],
   );
 
   const centeredDay = useMemo(() => {
@@ -32,10 +33,12 @@ export default function HomeScreen() {
     }
     const idx = Math.min(Math.max(0, centeredIndex), tiles.length - 1);
     const dateKey = tiles[idx]?.id;
-    return latest10Days.find(d => d.date === dateKey);
-  }, [tiles, centeredIndex, latest10Days]);
+    return latest30Days.find(d => d.date === dateKey);
+  }, [tiles, centeredIndex, latest30Days]);
 
   const trackDate = centeredDay?.date ?? getTodayIsoDate();
+  const centeredDateRef = useRef<string | undefined>(undefined);
+  centeredDateRef.current = centeredDay?.date;
 
   /**
    * Reloads the last 30 days. When `preserveDate` is provided (e.g. after
@@ -44,7 +47,7 @@ export default function HomeScreen() {
    */
   const loadLatest30Days = useCallback(async (preserveDate?: string) => {
     const days = await getLast30DaysWithGapsFilled();
-    setLatest10Days(days);
+    setLatest30Days(days);
     if (preserveDate) {
       const idx = days.findIndex(d => d.date === preserveDate);
       setCenteredIndex(idx >= 0 ? idx : Math.max(0, days.length - 1));
@@ -53,9 +56,13 @@ export default function HomeScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    loadLatest30Days();
-  }, [loadLatest30Days]);
+  // Reload when Home gains focus (e.g. after tracking from Calendar), keeping
+  // the current centered date when one exists.
+  useFocusEffect(
+    useCallback(() => {
+      void loadLatest30Days(centeredDateRef.current);
+    }, [loadLatest30Days]),
+  );
 
   useEffect(() => {
     setCenteredIndex(i => Math.min(i, Math.max(0, tiles.length - 1)));

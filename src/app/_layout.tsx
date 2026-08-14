@@ -12,6 +12,7 @@ import {
     getWaitingPeriods,
 } from '@/src/services/policyService';
 import { getAllCalendarDays } from '@/src/storage/calendarQueries';
+import { loadCycleSettings } from '@/src/storage/cycleSettingsStorage';
 import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
 import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -72,6 +73,9 @@ export default function RootLayout() {
         const loadInitialData = async () => { 
             try {
                 console.log('loading initial data');
+                // Default cycle prefs to true on first launch only (never overwrite false).
+                await loadCycleSettings();
+
                 // ✅ Perform all queries in parallel to reduce loading time
                 const [waitingPeriods, policyMinors, gestationalLimits] = await Promise.all([
                     getByKey('waitingPeriods'),

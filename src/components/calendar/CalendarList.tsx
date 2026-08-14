@@ -41,8 +41,9 @@ const hasEmotionActivity = (emotions?: EmotionCounts): boolean =>
 const hasBodyActivity = (body?: BodySymptomCounts): boolean => {
     if (!body) return false;
     if (typeof body.basalTemperature === 'number' && body.basalTemperature > 0) return true;
+    if (typeof body.fever === 'number' && body.fever > 0) return true;
     return Object.entries(body).some(
-        ([key, val]) => key !== 'basalTemperature' && Boolean(val),
+        ([key, val]) => key !== 'basalTemperature' && key !== 'fever' && Boolean(val),
     );
 };
 

@@ -64,7 +64,6 @@ export const CalendarDayViewModal = ({
             paddingBottom: Math.max(insets.bottom, 16),
           },
         ]}>
-        <View style={styles.handle} />
 
         <Text
           fontVariant="medium"

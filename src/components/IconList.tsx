@@ -1,5 +1,6 @@
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontWeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import {
   BARRIER_AND_DAILY_METHOD_KEYS,
@@ -14,17 +15,22 @@ import * as T from '@/src/assets/images/svg/track';
 import {
   BARRIER_ICONS,
   BARRIER_LABELS,
+  BLEEDING_CLOT_LABELS,
   BLEEDING_PRODUCT_ICONS,
   BLEEDING_PRODUCT_LABELS,
   BLEEDING_SIZE_ICONS,
   BLEEDING_SIZE_LABELS,
   BODY_ICONS,
   BODY_LABELS,
+  CONTRACEPTION_LONG_TERM_LABELS,
+  CONTRACEPTION_PILL_LABELS,
   EMOTION_ICONS,
   EMOTION_LABELS,
   SEXUAL_OTHER_DISPLAY_ORDER,
   SEXUAL_OTHER_ICONS,
   SEXUAL_OTHER_LABELS,
+  SEXUAL_PROTECTION_LABELS,
+  TEST_RESULT_LABELS,
   type TrackIconComponent,
 } from '@/src/types/TrackIconTypes';
 
@@ -40,6 +46,12 @@ type IconListEntry = {
 
 /** Extra height reserved below each icon when any entry needs a visible text label. */
 const LABEL_AREA_H = 20;
+
+/**
+ * Clip height (in artboard Y) that clears the circular illustration / selected ring
+ * and hides baked-in SVG wordmarks. Matches BinaryIconGrid.
+ */
+const ILLUSTRATION_CLIP_Y = 84;
 
 /** Design-time track artboard (108×113); actual slot scales down so 3 columns always fit. */
 const SLOT_DESIGN_W = 108;
@@ -76,24 +88,25 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       const Icon = BLEEDING_SIZE_ICONS[size];
       pushUnique(out, {
         key: `bleeding-size-${size}`,
-        label: BLEEDING_SIZE_LABELS[size],
+        label: getTranslation(BLEEDING_SIZE_LABELS[size]),
         Icon,
       });
     }
     if (bloodClots?.small && bloodClots.small > 0) {
       pushUnique(out, {
         key: 'bleeding-clots-small',
-        label: 'Small clots',
+        label: getTranslation(BLEEDING_CLOT_LABELS.small),
         Icon: T.SmallClotsIcon,
-        number: bloodClots.small > 1 ? bloodClots.small : undefined,
+        // CountableIconGrid counters: always show the count badge on Home.
+        number: bloodClots.small,
       });
     }
     if (bloodClots?.large && bloodClots.large > 0) {
       pushUnique(out, {
         key: 'bleeding-clots-large',
-        label: 'Large clots',
+        label: getTranslation(BLEEDING_CLOT_LABELS.large),
         Icon: T.BigClotsIcon,
-        number: bloodClots.large > 1 ? bloodClots.large : undefined,
+        number: bloodClots.large,
       });
     }
     if (productsUsed) {
@@ -102,7 +115,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         if (n > 0) {
           pushUnique(out, {
             key: `bleeding-product-${key}`,
-            label: BLEEDING_PRODUCT_LABELS[key],
+            label: getTranslation(BLEEDING_PRODUCT_LABELS[key]),
             Icon: BLEEDING_PRODUCT_ICONS[key],
             number: n,
           });
@@ -119,9 +132,10 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         if (n > 0) {
           pushUnique(out, {
             key: `sexual-other-${key}`,
-            label: SEXUAL_OTHER_LABELS[key],
+            label: getTranslation(SEXUAL_OTHER_LABELS[key]),
             Icon: SEXUAL_OTHER_ICONS[key],
-            number: n > 1 ? n : undefined,
+            // CountableIconGrid counters: always show the count badge on Home.
+            number: n,
           });
         }
       }
@@ -129,7 +143,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     if (pregnancyProtection.protected > 0) {
       pushUnique(out, {
         key: 'sexual-pregnancy-protected',
-        label: 'Pregnancy (protected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyProtected),
         Icon: T.PregnancyProtectionIcon,
         number: pregnancyProtection.protected,
       });
@@ -137,7 +151,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     if (pregnancyProtection.unprotected > 0) {
       pushUnique(out, {
         key: 'sexual-pregnancy-unprotected',
-        label: 'Pregnancy (unprotected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyUnprotected),
         Icon: T.PregnancyProtectionIcon,
         number: pregnancyProtection.unprotected,
       });
@@ -145,7 +159,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     if (stiProtection?.protected && stiProtection.protected > 0) {
       pushUnique(out, {
         key: 'sexual-sti-protected',
-        label: 'STI (protected)',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiProtected),
         Icon: T.STIProtectionIcon,
         number: stiProtection.protected,
       });
@@ -153,8 +167,8 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     if (stiProtection?.unprotected && stiProtection.unprotected > 0) {
       pushUnique(out, {
         key: 'sexual-sti-unprotected',
-        label: 'STI (unprotected)',
-        Icon: T.STIProtectionIcon,
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiUnprotected),
+        Icon: T.NoSTIProtectionIcon,
         number: stiProtection.unprotected,
       });
     }
@@ -165,7 +179,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       if (day.emotions[key]) {
         pushUnique(out, {
           key: `emotion-${key}`,
-          label: EMOTION_LABELS[key],
+          label: getTranslation(EMOTION_LABELS[key]),
           Icon: EMOTION_ICONS[key],
         });
       }
@@ -175,11 +189,11 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
   if (day.body) {
     for (const key of BODY_SYMPTOM_TRACK_KEYS) {
       const val = day.body[key];
-      if (key === 'basalTemperature') {
+      if (key === 'basalTemperature' || key === 'fever') {
         if (typeof val === 'number' && val > 0) {
           pushUnique(out, {
             key: `body-${key}`,
-            label: BODY_LABELS[key],
+            label: getTranslation(BODY_LABELS[key]),
             Icon: BODY_ICONS[key],
             number: val,
             selected: true,
@@ -191,7 +205,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       if (val) {
         pushUnique(out, {
           key: `body-${key}`,
-          label: BODY_LABELS[key],
+          label: getTranslation(BODY_LABELS[key]),
           Icon: BODY_ICONS[key],
         });
       }
@@ -201,70 +215,146 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
   if (day.contraception) {
     const c = day.contraception;
     if (c.pill === 'taken') {
-      pushUnique(out, { key: 'pill-taken', label: 'Pill (taken)', Icon: T.PillTookIcon });
+      pushUnique(out, {
+        key: 'pill-taken',
+        label: getTranslation(CONTRACEPTION_PILL_LABELS.taken),
+        Icon: T.PillTookIcon,
+      });
     } else if (c.pill === 'not taken') {
-      pushUnique(out, { key: 'pill-missed', label: 'Pill (missed)', Icon: T.PillMissedIcon });
+      pushUnique(out, {
+        key: 'pill-missed',
+        label: getTranslation(CONTRACEPTION_PILL_LABELS['not taken']),
+        Icon: T.PillMissedIcon,
+      });
     } else if (c.pill === 'double') {
-      pushUnique(out, { key: 'pill-double', label: 'Pill (double)', Icon: T.PillDoubleIcon });
+      pushUnique(out, {
+        key: 'pill-double',
+        label: getTranslation(CONTRACEPTION_PILL_LABELS.double),
+        Icon: T.PillDoubleIcon,
+      });
     }
 
     for (const key of BARRIER_AND_DAILY_METHOD_KEYS) {
       if (c.dailyOther?.[key]) {
         pushUnique(out, {
           key: `barrier-${key}`,
-          label: BARRIER_LABELS[key],
+          label: getTranslation(BARRIER_LABELS[key]),
           Icon: BARRIER_ICONS[key],
         });
       }
     }
 
     if (c.iud === 'new') {
-      pushUnique(out, { key: 'iud-new', label: 'IUD (new)', Icon: T.IUDNewIcon });
+      pushUnique(out, {
+        key: 'iud-new',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['iud-new']),
+        Icon: T.IUDNewIcon,
+      });
     } else if (c.iud === 'checked') {
-      pushUnique(out, { key: 'iud-checked', label: 'IUD (checked)', Icon: T.IUDCheckedStringsIcon });
+      pushUnique(out, {
+        key: 'iud-checked',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['iud-checked']),
+        Icon: T.IUDCheckedStringsIcon,
+      });
     } else if (c.iud === 'removed') {
-      pushUnique(out, { key: 'iud-removed', label: 'IUD (removed)', Icon: T.IUDRemovedIcon });
+      pushUnique(out, {
+        key: 'iud-removed',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['iud-removed']),
+        Icon: T.IUDRemovedIcon,
+      });
     }
 
     if (c.implant === 'new') {
-      pushUnique(out, { key: 'implant-new', label: 'Implant (new)', Icon: T.ImplantNewIcon });
+      pushUnique(out, {
+        key: 'implant-new',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['implant-new']),
+        Icon: T.ImplantNewIcon,
+      });
     } else if (c.implant === 'removed') {
-      pushUnique(out, { key: 'implant-removed', label: 'Implant (removed)', Icon: T.ImplantRemovedIcon });
+      pushUnique(out, {
+        key: 'implant-removed',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['implant-removed']),
+        Icon: T.ImplantRemovedIcon,
+      });
     }
 
     if (c.patch === 'new') {
-      pushUnique(out, { key: 'patch-new', label: 'Patch (new)', Icon: T.PatchNewIcon });
+      pushUnique(out, {
+        key: 'patch-new',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['patch-new']),
+        Icon: T.PatchNewIcon,
+      });
     } else if (c.patch === 'removed') {
-      pushUnique(out, { key: 'patch-removed', label: 'Patch (removed)', Icon: T.PatchRemovedIcon });
+      pushUnique(out, {
+        key: 'patch-removed',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['patch-removed']),
+        Icon: T.PatchRemovedIcon,
+      });
     }
 
     if (c.ring === 'new') {
-      pushUnique(out, { key: 'ring-new', label: 'Ring (new)', Icon: T.RingNewIcon });
+      pushUnique(out, {
+        key: 'ring-new',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['ring-new']),
+        Icon: T.RingNewIcon,
+      });
     } else if (c.ring === 'removed') {
-      pushUnique(out, { key: 'ring-removed', label: 'Ring (removed)', Icon: T.RingRemovedIcon });
+      pushUnique(out, {
+        key: 'ring-removed',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['ring-removed']),
+        Icon: T.RingRemovedIcon,
+      });
     }
 
     if (c.shot) {
-      pushUnique(out, { key: 'shot', label: 'Shot', Icon: T.ShotIcon });
+      pushUnique(out, {
+        key: 'shot',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS.shot),
+        Icon: T.ShotIcon,
+      });
     }
   }
 
   if (day.tests) {
     const t = day.tests;
     if (t.ovulation === 'positive') {
-      pushUnique(out, { key: 'test-ovulation-pos', label: 'Ovulation test +', Icon: T.PositiveOvulationTestIcon });
+      pushUnique(out, {
+        key: 'test-ovulation-pos',
+        label: getTranslation(TEST_RESULT_LABELS['ovulation-positive']),
+        Icon: T.PositiveOvulationTestIcon,
+      });
     } else if (t.ovulation === 'negative') {
-      pushUnique(out, { key: 'test-ovulation-neg', label: 'Ovulation test −', Icon: T.NegativeOvulationTestIcon });
+      pushUnique(out, {
+        key: 'test-ovulation-neg',
+        label: getTranslation(TEST_RESULT_LABELS['ovulation-negative']),
+        Icon: T.NegativeOvulationTestIcon,
+      });
     }
     if (t.pregnancy === 'positive') {
-      pushUnique(out, { key: 'test-pregnancy-pos', label: 'Pregnancy test +', Icon: T.PositivePregnancyTestIcon });
+      pushUnique(out, {
+        key: 'test-pregnancy-pos',
+        label: getTranslation(TEST_RESULT_LABELS['pregnancy-positive']),
+        Icon: T.PositivePregnancyTestIcon,
+      });
     } else if (t.pregnancy === 'negative') {
-      pushUnique(out, { key: 'test-pregnancy-neg', label: 'Pregnancy test −', Icon: T.NegativePregnancyTestIcon });
+      pushUnique(out, {
+        key: 'test-pregnancy-neg',
+        label: getTranslation(TEST_RESULT_LABELS['pregnancy-negative']),
+        Icon: T.NegativePregnancyTestIcon,
+      });
     }
     if (t.sti === 'positive') {
-      pushUnique(out, { key: 'test-sti-pos', label: 'STI test +', Icon: T.PositiveSTITestIcon });
+      pushUnique(out, {
+        key: 'test-sti-pos',
+        label: getTranslation(TEST_RESULT_LABELS['sti-positive']),
+        Icon: T.PositiveSTITestIcon,
+      });
     } else if (t.sti === 'negative') {
-      pushUnique(out, { key: 'test-sti-neg', label: 'STI test −', Icon: T.NegativeSTITestIcon });
+      pushUnique(out, {
+        key: 'test-sti-neg',
+        label: getTranslation(TEST_RESULT_LABELS['sti-negative']),
+        Icon: T.NegativeSTITestIcon,
+      });
     }
   }
 
@@ -313,8 +403,7 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
     Math.min(SLOT_DESIGN_W, Math.floor(innerForSlots / GRID_COLUMNS)),
   );
   const baseSlotH = Math.round((slotW * SLOT_DESIGN_H) / SLOT_DESIGN_W);
-  const hasAnyLabel = entries.some((e) => e.showLabel);
-  const slotH = baseSlotH + (hasAnyLabel ? LABEL_AREA_H : 0);
+  const clippedIllustrationH = Math.round((slotW * ILLUSTRATION_CLIP_Y) / SLOT_DESIGN_W);
 
   if (entries.length === 0) {
     return <View onLayout={handleLayout} />;
@@ -334,21 +423,37 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
           },
         ]}
       >
-        {entries.map(({ key, label, Icon, number, selected, showLabel }) => (
-          <View
-            key={key}
-            style={[styles.cell, { width: slotW, height: slotH }]}
-            accessibilityLabel={label}
-            accessibilityRole="image"
-          >
-            <Icon size={slotW} number={number} selected={selected} />
-            {showLabel ? (
-              <Text style={styles.entryLabel} numberOfLines={2} ellipsizeMode="tail">
-                {label}
-              </Text>
-            ) : null}
-          </View>
-        ))}
+        {entries.map(({ key, label, Icon, number, selected, showLabel }) => {
+          const cellH = showLabel
+            ? clippedIllustrationH + LABEL_AREA_H
+            : baseSlotH;
+          return (
+            <View
+              key={key}
+              style={[styles.cell, { width: slotW, height: cellH }]}
+              accessibilityLabel={label}
+              accessibilityRole="image"
+            >
+              {showLabel ? (
+                <>
+                  {/* Clip hides baked-in wordmarks (e.g. Fever) and empty wordmark space (basal). */}
+                  <View
+                    style={[
+                      styles.illustrationClip,
+                      { width: slotW, height: clippedIllustrationH },
+                    ]}>
+                    <Icon size={slotW} number={number} selected={selected} />
+                  </View>
+                  <Text style={styles.entryLabel} numberOfLines={2} ellipsizeMode="tail">
+                    {label}
+                  </Text>
+                </>
+              ) : (
+                <Icon size={slotW} number={number} selected={selected} />
+              )}
+            </View>
+          );
+        })}
       </View>
     </View>
   );
@@ -363,12 +468,18 @@ const styles = StyleSheet.create({
   },
   cell: {
     flexDirection: 'column',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'center',
     flexShrink: 0,
+    // Keep TrackIconNumberBadge visible when it sits near the illustration edge.
+    overflow: 'visible',
+  },
+  illustrationClip: {
+    overflow: 'hidden',
+    alignItems: 'center',
   },
   entryLabel: {
-    // marginTop: 4,
+    marginTop: 4,
     width: '100%',
     textAlign: 'center',
     color: lightColors.primaryDarker,

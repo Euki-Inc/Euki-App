@@ -8,8 +8,8 @@ import Svg, {
 } from 'react-native-svg';
 
 import {
-  TrackIconNumberBadge,
   TrackIconSelectedRing,
+  TrackIconValueBadge,
 } from './TrackIconDecorations';
 
 const VIEWBOX_W = 108;
@@ -130,10 +130,10 @@ export const FeverIcon: React.FC<FeverIconProps> = ({ size, width, height, numbe
           <Stop offset={0.764423} stopColor="#A16749" />
         </RadialGradient>
       </Defs>
-      <TrackIconNumberBadge
+      <TrackIconValueBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}
-        number={number}
+        value={number}
       />
 
     </Svg>

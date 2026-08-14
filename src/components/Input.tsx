@@ -44,9 +44,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   default: {
-    backgroundColor: `${Colors.light.primary}33`,
+    backgroundColor: Colors.white,
     borderColor: Colors.light.primary,
-    borderWidth: 1,
+    borderWidth: 2,
+    borderRadius: 4,
     color: Colors.black,
     marginBottom: 16,
   },

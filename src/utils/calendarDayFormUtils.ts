@@ -1,4 +1,5 @@
 import type { TrackCategory } from '@/src/types/TrackIconTypes';
+import { normalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import {
   BARRIER_AND_DAILY_METHOD_KEYS,
   BLEEDING_PRODUCT_KEYS,
@@ -8,24 +9,23 @@ import {
   type Appointment,
   type BarrierAndDailyMethodCounts,
   type BleedingProductCounts,
-  type BleedingSection,
   type BleedingSize,
   type BloodClotCounts,
   type BodySymptomBoolKey,
   type BodySymptomCounts,
   type CalendarDay,
   type ContraceptionPatchStatus,
-  type ContraceptionSection,
   type EmotionCounts,
   type IUDStatus,
   type PillStatus,
   type PregnancyProtectionCounts,
   type SexualActivityOtherCounts,
-  type SexualActivitySection,
   type TestsSection
 } from '@/src/types/calendarItemTypes';
 
 export const MAX_BLOOD_CLOT_COUNT = 10;
+/** Shared max for countable track icons (products, sexual activity, etc.). */
+export const MAX_COUNTABLE_ICON_COUNT = 10;
 
 /** Dense form state — every key exists so UI grids can bind without null checks. */
 export interface TrackFormDraft {
@@ -79,7 +79,7 @@ export const emptyEmotionCounts = (): EmotionCounts =>
 
 export const emptyBodyCounts = (): BodySymptomCounts =>
   emptyBoolRecord(BODY_SYMPTOM_KEYS.filter(
-    (k): k is BodySymptomBoolKey => k !== 'basalTemperature',
+    (k): k is BodySymptomBoolKey => k !== 'basalTemperature' && k !== 'fever',
   )) as BodySymptomCounts;
 
 export const emptySexualOtherCounts = (): SexualActivityOtherCounts =>
@@ -114,6 +114,14 @@ export const createEmptyTrackFormDraft = (date: string): TrackFormDraft => ({
   appointments: [],
 });
 
+/** Flow size or blood clots — gates the "Period bleeding" checkbox in TrackModal. */
+export const hasBleedingFlowOrClots = (
+  bleeding: Pick<TrackFormDraft['bleeding'], 'size' | 'bloodClots'>,
+): boolean =>
+  bleeding.size !== 'none' ||
+  bleeding.bloodClots.small > 0 ||
+  bleeding.bloodClots.large > 0;
+
 /** Expand a sparse SQLite CalendarDay into dense form defaults. */
 export const expandCalendarDayForForm = (
   date: string,
@@ -127,7 +135,8 @@ export const expandCalendarDayForForm = (
   return {
     date: day.date,
     note: day.note,
-    isBleeding: day.isBleeding,
+    // Prefer nested flag when present (new saves); fall back to top-level column.
+    isBleeding: day.bleeding?.isPeriodBleeding ?? day.isBleeding,
     isPredictedBleedingDay: day.isPredictedBleedingDay,
     bleeding: {
       size: day.bleeding?.size ?? 'none',
@@ -177,114 +186,25 @@ export const expandCalendarDayForForm = (
   };
 };
 
-const normalizeBleeding = (
-  bleeding: TrackFormDraft['bleeding'],
-): BleedingSection | undefined => {
-  const { size, bloodClots, productsUsed } = bleeding;
-  const hasClots = bloodClots.small > 0 || bloodClots.large > 0;
-  const hasProducts = Object.values(productsUsed).some((v) => v > 0);
-  const hasBleedingData = size !== 'none' || hasClots || hasProducts;
-
-  if (!hasBleedingData) {
-    return undefined;
-  }
-
-  return {
-    size,
-    ...(hasClots ? { bloodClots } : {}),
-    productsUsed,
-  };
-};
-
-const normalizeSexualActivity = (
-  sexualActivity: TrackFormDraft['sexualActivity'],
-): SexualActivitySection | undefined => {
-  const { other, pregnancyProtection, stiProtection } = sexualActivity;
-  const hasOther = hasAnyCount(other);
-  const hasPregnancy = hasAnyCount(pregnancyProtection);
-  const hasSti = hasAnyCount(stiProtection);
-
-  if (!hasOther && !hasPregnancy && !hasSti) {
-    return undefined;
-  }
-
-  return {
-    ...(hasOther ? { other } : {}),
-    pregnancyProtection,
-    ...(hasSti ? { stiProtection } : {}),
-  };
-};
-
-const normalizeContraception = (
-  contraception: TrackFormDraft['contraception'],
-): ContraceptionSection | undefined => {
-  const { pill, dailyOther, shot, includeCycleSummary, iud, implant, patch, ring } =
-    contraception;
-  const hasDailyOther = hasAnyTrue(dailyOther);
-  const hasContraception =
-    pill !== undefined ||
-    iud !== undefined ||
-    implant !== undefined ||
-    patch !== undefined ||
-    ring !== undefined ||
-    shot ||
-    hasDailyOther ||
-    includeCycleSummary;
-
-  if (!hasContraception) {
-    return undefined;
-  }
-
-  return {
-    ...(pill !== undefined ? { pill } : {}),
-    ...(hasDailyOther ? { dailyOther } : {}),
-    ...(iud !== undefined ? { iud } : {}),
-    ...(implant !== undefined ? { implant } : {}),
-    ...(patch !== undefined ? { patch } : {}),
-    ...(ring !== undefined ? { ring } : {}),
-    shot,
-    includeCycleSummary,
-  };
-};
-
-const normalizeTests = (tests: TestsSection): TestsSection | undefined => {
-  const { ovulation, pregnancy, sti } = tests;
-  if (ovulation === undefined && pregnancy === undefined && sti === undefined) {
-    return undefined;
-  }
-  return {
-    ...(ovulation !== undefined ? { ovulation } : {}),
-    ...(pregnancy !== undefined ? { pregnancy } : {}),
-    ...(sti !== undefined ? { sti } : {}),
-  };
-};
-
-/** Convert dense form draft to sparse CalendarDay for SQLite storage. */
-export const normalizeTrackFormDraft = (draft: TrackFormDraft): CalendarDay => {
-  const bleeding = normalizeBleeding(draft.bleeding);
-  const hasEmotions = hasAnyTrue(draft.emotions);
-  const hasBody = hasAnyTrue(draft.body as Record<string, boolean>) ||
-    (draft.body.basalTemperature !== undefined && draft.body.basalTemperature > 0);
-  const sexualActivity = normalizeSexualActivity(draft.sexualActivity);
-  const contraception = normalizeContraception(draft.contraception);
-  const tests = normalizeTests(draft.tests);
-
-  return {
+/**
+ * Convert dense form draft to sparse CalendarDay for SQLite storage.
+ * Delegates all "omit when empty" decisions to normalizeCalendarDay() (the
+ * single Zod gate shared with the SQLite read/write and migration
+ * boundaries) instead of re-implementing per-section omit rules here.
+ */
+export const normalizeTrackFormDraft = (draft: TrackFormDraft): CalendarDay =>
+  normalizeCalendarDay({
     date: draft.date,
     note: draft.note,
-    // Any bleeding activity (flow / clots / products) — not only flow size —
-    // so calendar dots and period indicators stay in sync with tracked data.
-    isBleeding: bleeding !== undefined,
     isPredictedBleedingDay: draft.isPredictedBleedingDay,
-    ...(bleeding ? { bleeding } : {}),
-    ...(hasEmotions ? { emotions: draft.emotions } : {}),
-    ...(hasBody ? { body: draft.body } : {}),
-    ...(sexualActivity ? { sexualActivity } : {}),
-    ...(contraception ? { contraception } : {}),
-    ...(tests ? { tests } : {}),
+    bleeding: { ...draft.bleeding, isPeriodBleeding: draft.isBleeding },
+    emotions: draft.emotions,
+    body: draft.body,
+    sexualActivity: draft.sexualActivity,
+    contraception: draft.contraception,
+    tests: draft.tests,
     appointments: draft.appointments,
-  };
-};
+  });
 
 export const hasDataInCategory = (
   draft: TrackFormDraft,
@@ -304,7 +224,8 @@ export const hasDataInCategory = (
       return hasAnyTrue(draft.emotions);
     case 'body':
       return hasAnyTrue(draft.body as Record<string, boolean>) ||
-        (draft.body.basalTemperature !== undefined && draft.body.basalTemperature > 0);
+        (draft.body.basalTemperature !== undefined && draft.body.basalTemperature > 0) ||
+        (draft.body.fever !== undefined && draft.body.fever > 0);
     case 'sexualActivity':
       return (
         hasAnyCount(draft.sexualActivity.other) ||
@@ -343,4 +264,4 @@ export const clampBloodClotCount = (value: number): number =>
   Math.max(0, Math.min(MAX_BLOOD_CLOT_COUNT, value));
 
 export const clampCount = (value: number, min = 0): number =>
-  Math.max(min, value);
+  Math.max(min, Math.min(MAX_COUNTABLE_ICON_COUNT, value));

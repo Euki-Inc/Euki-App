@@ -86,11 +86,12 @@ export const TrackIconNumberBadge: React.FC<TrackIconNumberBadgeProps> = ({
   viewBoxHeight,
   number,
 }) => {
-  if (number === undefined || !Number.isFinite(number)) {
+  if (number === undefined || number === null) {
     return null;
   }
-  const n = Math.floor(number);
-  if (n < 0) {
+  const n = Math.floor(Number(number));
+  // Count badges are for countable track icons (CountableIconGrid); hide empty/invalid.
+  if (!Number.isFinite(n) || n < 1) {
     return null;
   }
   const label = String(n);

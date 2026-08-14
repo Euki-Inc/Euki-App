@@ -57,14 +57,27 @@ export const SEXUAL_OTHER_ICONS: Record<SexualActivityOtherKey, TrackIconCompone
   orgasm: T.OrgasmIcon,
 };
 
+/** i18n keys — pass through `getTranslation()`. */
 export const SEXUAL_OTHER_LABELS: Record<SexualActivityOtherKey, string> = {
-  analSex: 'Anal sex',
-  oralSex: 'Oral sex',
-  penetrativeSex: 'Vaginal sex',
-  masturbation: 'Masturbation',
-  sexToys: 'Sex toys',
-  orgasm: 'Orgasm',
+  analSex: 'protection_other_5',
+  oralSex: 'protection_other_2',
+  penetrativeSex: 'protection_other_6',
+  masturbation: 'protection_other_1',
+  sexToys: 'protection_other_4',
+  orgasm: 'protection_other_3',
 };
+
+export const SEXUAL_ACTIVITY_SECTION_LABELS = {
+  sex: 'sexuality_resources_heading_2',
+  protection: 'Track-SexualActivity-Protection_SubcategoryLabel',
+} as const;
+
+export const SEXUAL_PROTECTION_LABELS = {
+  stiProtected: 'protection_sti_1',
+  stiUnprotected: 'protection_sti_2',
+  pregnancyProtected: 'protection_pregnancy_1',
+  pregnancyUnprotected: 'protection_pregnancy_2',
+} as const;
 
 export const BLEEDING_SIZE_ICONS: Record<Exclude<BleedingSize, 'none'>, TrackIconComponent> = {
   spotting: T.SpottingIcon,
@@ -73,12 +86,23 @@ export const BLEEDING_SIZE_ICONS: Record<Exclude<BleedingSize, 'none'>, TrackIco
   heavy: T.HeavyFlowIcon,
 };
 
+/** i18n keys — pass through `getTranslation()`. */
 export const BLEEDING_SIZE_LABELS: Record<Exclude<BleedingSize, 'none'>, string> = {
-  spotting: 'Spotting',
-  light: 'Light flow',
-  medium: 'Medium flow',
-  heavy: 'Heavy flow',
+  spotting: 'bleeding_size_1',
+  light: 'bleeding_size_2',
+  medium: 'bleeding_size_3',
+  heavy: 'bleeding_size_4',
 };
+
+export const BLEEDING_CLOT_LABELS = {
+  small: 'bleeding_clots_1',
+  large: 'bleeding_clots_2',
+} as const;
+
+export const BLEEDING_SECTION_LABELS = {
+  productsUsed: 'Track-Bleeding_SubcategoryLabel',
+  includeInCycle: 'Track-Bleeding_IncludeInCycleCheckbox',
+} as const;
 
 export const BLEEDING_PRODUCT_ICONS: Record<BleedingProductKey, TrackIconComponent> = {
   disposablePad: T.DisposablePadIcon,
@@ -90,14 +114,15 @@ export const BLEEDING_PRODUCT_ICONS: Record<BleedingProductKey, TrackIconCompone
   menstrualDisc: T.MenstrualDiscIcon,
 };
 
+/** i18n keys — pass through `getTranslation()`. */
 export const BLEEDING_PRODUCT_LABELS: Record<BleedingProductKey, string> = {
-  disposablePad: 'Disposable pad',
-  liner: 'Liner',
-  tampon: 'Tampon',
-  menstrualCup: 'Menstrual cup',
-  reusablePad: 'Reusable pad',
-  periodUnderwear: 'Period underwear',
-  menstrualDisc: 'Menstrual disc',
+  disposablePad: 'Track-Bleeding_DisposablePad',
+  liner: 'Track-Bleeding_Liner',
+  tampon: 'Track-Bleeding_Tampon',
+  menstrualCup: 'Track-Bleeding_MenstrualCup',
+  reusablePad: 'Track-Bleeding_ReusablePad',
+  periodUnderwear: 'Track-Bleeding_PeriodUnderwear',
+  menstrualDisc: 'Track-Bleeding_MenstrualDisc',
 };
 
 export const EMOTION_ICONS: Record<EmotionKey, TrackIconComponent> = {
@@ -115,19 +140,20 @@ export const EMOTION_ICONS: Record<EmotionKey, TrackIconComponent> = {
   anxious: T.AnxiousIcon,
 };
 
+/** i18n keys — pass through `getTranslation()`. */
 export const EMOTION_LABELS: Record<EmotionKey, string> = {
-  calm: 'Calm',
-  stressed: 'Stressed',
-  unmotivated: 'Unmotivated',
-  sad: 'Sad',
-  happy: 'Happy',
-  irritable: 'Irritable',
-  angry: 'Angry',
-  energetic: 'Energetic',
-  horny: 'Horny',
-  moodswings: 'Mood swings',
-  worried: 'Worried',
-  anxious: 'Anxious',
+  calm: 'emotions_1',
+  stressed: 'emotions_2',
+  unmotivated: 'emotions_3',
+  sad: 'emotions_4',
+  happy: 'emotions_5',
+  irritable: 'emotions_6',
+  angry: 'emotions_7',
+  energetic: 'emotions_8',
+  horny: 'emotions_9',
+  moodswings: 'emotions_10',
+  worried: 'emotions_11',
+  anxious: 'emotions_12',
 };
 
 export const BODY_ICONS: Record<BodySymptomTrackKey, TrackIconComponent> = {
@@ -154,28 +180,29 @@ export const BODY_ICONS: Record<BodySymptomTrackKey, TrackIconComponent> = {
   sleepIssues: T.SleepIssuesIcon,
 };
 
+/** i18n keys — pass through `getTranslation()`. */
 export const BODY_LABELS: Record<BodySymptomTrackKey, string> = {
-  acne: 'Acne',
-  bloating: 'Bloating',
-  cramps: 'Cramps',
-  cravings: 'Cravings',
-  discharge: 'Discharge',
-  fatigue: 'Fatigue',
-  fever: 'Fever',
-  headache: 'Headache',
-  itchiness: 'Itchiness',
-  nausea: 'Nausea',
-  stomachache: 'Stomachache',
-  tenderChest: 'Chest tenderness',
-  ovulation: 'Ovulation',
-  basalTemperature: 'Basal temperature',
-  pms: 'PMS',
-  backPain: 'Back pain',
-  jointPain: 'Joint pain',
-  constipation: 'Constipation',
-  diarrhea: 'Diarrhea',
-  urinaryIssues: 'Urinary issues',
-  sleepIssues: 'Sleep issues',
+  acne: 'body_1',
+  bloating: 'body_2',
+  cramps: 'body_3',
+  cravings: 'body_4',
+  discharge: 'body_5',
+  fatigue: 'body_6',
+  fever: 'body_7',
+  headache: 'body_8',
+  itchiness: 'body_9',
+  nausea: 'body_10',
+  stomachache: 'body_12',
+  tenderChest: 'body_13',
+  ovulation: 'body_14',
+  basalTemperature: 'body_22',
+  pms: 'body_15',
+  backPain: 'body_16',
+  jointPain: 'body_17',
+  constipation: 'body_18',
+  diarrhea: 'body_19',
+  urinaryIssues: 'body_20',
+  sleepIssues: 'body_21',
 };
 
 export const BARRIER_ICONS: Record<BarrierAndDailyMethodKey, TrackIconComponent> = {
@@ -188,15 +215,50 @@ export const BARRIER_ICONS: Record<BarrierAndDailyMethodKey, TrackIconComponent>
   emergencyContraception: T.EmergencyContraceptionIcon,
 };
 
+/** i18n keys — pass through `getTranslation()`. */
 export const BARRIER_LABELS: Record<BarrierAndDailyMethodKey, string> = {
-  condom: 'Condom',
-  diaphragm: 'Diaphragm',
-  cervicalCap: 'Cervical cap',
-  sponge: 'Sponge',
-  spermicide: 'Spermicide',
-  pullOut: 'Pull-out',
-  emergencyContraception: 'Emergency contraception',
+  condom: 'condom',
+  diaphragm: 'contraception_other_2',
+  cervicalCap: 'contraception_other_3',
+  sponge: 'contraception_other_4',
+  spermicide: 'contraception_other_5',
+  pullOut: 'pull_out',
+  emergencyContraception: 'contraception_other_7',
 };
+
+export const CONTRACEPTION_PILL_LABELS = {
+  taken: 'contraception_pill_1',
+  'not taken': 'contraception_pill_2',
+  double: 'contraception_pill_3',
+} as const;
+
+export const CONTRACEPTION_LONG_TERM_LABELS = {
+  'iud-new': 'contraception_uid_1_list',
+  'iud-checked': 'contraception_uid_2_list.57',
+  'iud-removed': 'contraception_uid_3_list',
+  'implant-new': 'contraception_implant_1_list',
+  'implant-removed': 'contraception_implant_2_list',
+  'patch-new': 'contraception_patch_1_list',
+  'patch-removed': 'contraception_patch_2_list',
+  'ring-new': 'contraception_ring_1_list',
+  'ring-removed': 'contraception_ring_2_list',
+  shot: 'shot',
+} as const;
+
+export const TEST_SECTION_LABELS = {
+  ovulation: 'Info-Menstruation-Accordions_Cycle101Subaccordion2',
+  pregnancy: 'test_pregnancy',
+  sti: 'test_sti',
+} as const;
+
+export const TEST_RESULT_LABELS = {
+  'ovulation-positive': 'Track-Tests-Ovulation_Positive',
+  'ovulation-negative': 'Track-Tests-Ovulation_Negative',
+  'pregnancy-positive': 'Track-Tests-Pregnancy_Positive',
+  'pregnancy-negative': 'Track-Tests-Pregnancy_Negative',
+  'sti-positive': 'test_sti_1',
+  'sti-negative': 'test_sti_2',
+} as const;
 
 /** Re-export key arrays for consumers that need iteration order. */
 export {

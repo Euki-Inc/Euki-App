@@ -1,4 +1,6 @@
-import ExpandableAccordion from '@/src/components/accordion/ExpandableAccordion';
+import ExpandableAccordion, {
+  type ExpandableAccordionTitle,
+} from '@/src/components/accordion/ExpandableAccordion';
 import { Text } from '@/src/components/CustomText';
 import { Button } from '@/src/components/design-system/Button';
 import { CloseXIcon } from '@/src/components/icons/CloseXIcon';
@@ -14,8 +16,12 @@ import { trackModalStyles } from '@/src/components/track/TrackModal.styles';
 import { useTrackForm } from '@/src/hooks/useTrackForm';
 import { getCalendarDayByDate } from '@/src/storage/calendarQueries';
 import { lightColors } from '@/src/theme/colors';
+import type {
+  BodySymptomNumericKey,
+} from '@/src/types/calendarItemTypes';
+import { BODY_LABELS } from '@/src/types/TrackIconTypes';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -52,18 +58,24 @@ export const TrackModal = ({
 }: TrackModalProps) => {
   const insets = useSafeAreaInsets();
   const scrollViewRef = useRef<ScrollView>(null);
-  const [basalInputVisible, setBasalInputVisible] = useState(false);
+  /** Which body numeric field input is open (`basalTemperature` / `fever`). */
+  const [numericInputKey, setNumericInputKey] = useState<BodySymptomNumericKey | null>(null);
+  /** Only one category accordion open at a time; null = all collapsed. */
+  const [expandedTitle, setExpandedTitle] = useState<ExpandableAccordionTitle | null>(null);
   const {
     formData,
     loading,
     userSubmit,
+    isTrackPeriodOn,
     save,
     hasDataInCategory,
     setNote,
     toggleEmotion,
     toggleBody,
     setBasalTemperature,
+    setFever,
     setBleedingSize,
+    setPeriodBleeding,
     incrementBloodClot,
     decrementBloodClot,
     incrementProduct,
@@ -84,6 +96,20 @@ export const TrackModal = ({
     setTestResult,
   } = useTrackForm(date);
 
+  useEffect(() => {
+    if (!visible) {
+      setExpandedTitle(null);
+      setNumericInputKey(null);
+    }
+  }, [visible]);
+
+  const handleAccordionExpandedChange = useCallback(
+    (title: ExpandableAccordionTitle, expanded: boolean) => {
+      setExpandedTitle(expanded ? title : null);
+    },
+    [],
+  );
+
   const handleSave = useCallback(async () => {
     try {
       await save();
@@ -96,6 +122,18 @@ export const TrackModal = ({
       // Error is logged in useTrackForm.save()
     }
   }, [save, date, onSaved, onClose]);
+
+  const numericInputVisible = numericInputKey !== null;
+  const numericInputValue =
+    numericInputKey === 'fever'
+      ? formData.body.fever
+      : numericInputKey === 'basalTemperature'
+        ? formData.body.basalTemperature
+        : undefined;
+  const numericInputTitle =
+    numericInputKey === 'fever'
+      ? getTranslation(BODY_LABELS.fever)
+      : getTranslation(BODY_LABELS.basalTemperature);
 
   return (
     <Modal
@@ -110,12 +148,14 @@ export const TrackModal = ({
         <View style={trackModalStyles.header}>
           <View style={trackModalStyles.headerSpacer} />
           <Text
-            fontVariant="medium"
+            size={24}
+            lineHeight={30}
             weight="600"
-            size={18}
-            lineHeight={24}
+            fontVariant="medium"
             color={lightColors.black}
-            style={trackModalStyles.dateText}>
+            style={trackModalStyles.dateText}
+            numberOfLines={1}
+            ellipsizeMode="tail">
             {formatTrackModalDate(date)}
           </Text>
           <Pressable
@@ -143,10 +183,17 @@ export const TrackModal = ({
                 title={config.title}
                 displayTitle={getTranslation(config.labelKey)}
                 filled={hasDataInCategory(config.category)}
-                tooltipKey={config.tooltipKey}>
+                tooltipKey={config.tooltipKey}
+                expanded={expandedTitle === config.title}
+                onExpandedChange={(expanded) =>
+                  handleAccordionExpandedChange(config.title, expanded)
+                }>
                 {config.category === 'bleeding' ? (
                   <BleedingContent
                     bleeding={formData.bleeding}
+                    isPeriodBleeding={formData.isBleeding}
+                    isTrackPeriodOn={isTrackPeriodOn}
+                    onPeriodBleedingChange={setPeriodBleeding}
                     onSizeChange={setBleedingSize}
                     onIncrementBloodClot={incrementBloodClot}
                     onDecrementBloodClot={decrementBloodClot}
@@ -164,7 +211,7 @@ export const TrackModal = ({
                     variant="body"
                     counts={formData.body}
                     onToggle={toggleBody}
-                    onOpenBasalInput={() => setBasalInputVisible(true)}
+                    onOpenNumericInput={setNumericInputKey}
                   />
                 ) : config.category === 'sexualActivity' ? (
                   <SexualActivityContent
@@ -211,7 +258,7 @@ export const TrackModal = ({
           </ScrollView>
         )}
 
-        {!basalInputVisible && (
+        {!numericInputVisible && (
           <View style={[trackModalStyles.footer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
             <Button
               label={getTranslation('save')}
@@ -225,10 +272,17 @@ export const TrackModal = ({
 
       {/* Rendered inside this Modal so InputAccessoryView shares the same iOS window */}
       <BasalTemperatureInput
-        visible={basalInputVisible}
-        value={formData.body.basalTemperature}
-        onConfirm={setBasalTemperature}
-        onClose={() => setBasalInputVisible(false)}
+        visible={numericInputVisible}
+        title={numericInputTitle}
+        value={numericInputValue}
+        onConfirm={(value) => {
+          if (numericInputKey === 'fever') {
+            setFever(value);
+          } else {
+            setBasalTemperature(value);
+          }
+        }}
+        onClose={() => setNumericInputKey(null)}
       />
     </Modal>
   );

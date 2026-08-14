@@ -30,10 +30,11 @@ import {
   SEXUAL_ACTIVITY_OTHER_KEYS,
 } from '@/src/types/calendarItemTypes';
 
-/** Bool-only body keys used when building legacy BodySymptomCounts (basalTemperature is numeric, absent in legacy data). */
+/** Bool-only body keys used when building legacy BodySymptomCounts
+ * (basalTemperature / fever are numeric in the Expo model). */
 const BODY_BOOL_KEYS = BODY_SYMPTOM_KEYS.filter(
-  (k): k is Exclude<(typeof BODY_SYMPTOM_KEYS)[number], 'basalTemperature'> =>
-    k !== 'basalTemperature',
+  (k): k is Exclude<(typeof BODY_SYMPTOM_KEYS)[number], 'basalTemperature' | 'fever'> =>
+    k !== 'basalTemperature' && k !== 'fever',
 );
 
 // ── Core Data epoch offset (seconds from 2001-01-01 to 1970-01-01) ──────────
@@ -297,7 +298,7 @@ export const androidBodyJsonToBodyCounts = (json: unknown): BodySymptomCounts | 
       }, {} as BodySymptomCounts);
       for (const i of parsed) {
         const key = BODY_SYMPTOM_KEYS[Number(i)];
-        if (key && key !== 'basalTemperature') base[key] = true;
+        if (key && key !== 'basalTemperature' && key !== 'fever') base[key] = true;
       }
       return base;
     }
@@ -641,7 +642,7 @@ export const decodedArrayToBodyCounts = (decoded: unknown): BodySymptomCounts | 
     } else {
       key = BODY_SYMPTOM_KEYS[Number(val)];
     }
-    if (key && key !== 'basalTemperature') { base[key] = true; hasData = true; }
+    if (key && key !== 'basalTemperature' && key !== 'fever') { base[key] = true; hasData = true; }
   }
   return hasData ? base : undefined;
 };
