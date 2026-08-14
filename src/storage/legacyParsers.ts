@@ -76,17 +76,17 @@ export const androidBleedingSize = (v: unknown): BleedingSize =>
 // ── Pill / patch / ring / implant / IUD / test labels ────────────────────────
 
 // Empirically verified: iOS Core Data stores 0 = taken, 1 = missed/not taken, 2 = double.
-// This is the INVERSE of the original Calendar.tsx prototype assumption.
+// -1 or NULL = not set (same sentinel as IUD / patch / ring / implant).
 const IOS_PILL_LABEL: Record<string, PillStatus> = {
-  '-1': 'not taken',
   '0': 'taken',
   '1': 'not taken',
   '2': 'double',
 };
 
-export const iosPillStatus = (v: unknown): PillStatus =>
-  IOS_PILL_LABEL[String(v)] ?? 'not taken';
-
+export const iosPillStatus = (v: unknown): PillStatus | undefined => {
+  if (v == null || String(v) === '-1') return undefined;
+  return IOS_PILL_LABEL[String(v)];
+};
 // Empirically verified: iOS Core Data stores 0 = positive, 1 = negative.
 // This is the INVERSE of the original Calendar.tsx prototype assumption.
 const IOS_TEST_LABEL: Record<string, TestResult | undefined> = {
@@ -121,13 +121,17 @@ export const iosPatchStatus = (v: unknown): ContraceptionPatchStatus | undefined
   return IOS_PATCH_LABEL[String(v)];
 };
 
-// Android pill: 0 = taken, 1 = not taken, 2 = double
+// Android pill: 0 = taken, 1 = not taken, 2 = double; -1 or null = not set
 const ANDROID_PILL_MAP: Record<string, PillStatus> = {
-  '0': 'taken', '1': 'not taken', '2': 'double',
+  '0': 'taken',
+  '1': 'not taken',
+  '2': 'double',
 };
-export const androidPillStatus = (v: unknown): PillStatus =>
-  ANDROID_PILL_MAP[String(v)] ?? 'not taken';
 
+export const androidPillStatus = (v: unknown): PillStatus | undefined => {
+  if (v == null || String(v) === '-1') return undefined;
+  return ANDROID_PILL_MAP[String(v)];
+};
 // Android stores 0 = new, 1 = removed; -1 or null = not set
 export const androidPatchStatus = (v: unknown): ContraceptionPatchStatus | undefined => {
   if (v == null || String(v) === '-1') return undefined;

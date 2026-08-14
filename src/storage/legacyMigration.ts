@@ -75,7 +75,7 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
       stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 },
     },
     contraception: {
-      pill,
+      ...(pill !== undefined ? { pill } : {}),
       dailyOther,
       ...(iud !== undefined ? { iud } : {}),
       ...(implant !== undefined ? { implant } : {}),
@@ -142,7 +142,7 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
       stiProtection: { protected: stiArr[0] ?? 0, unprotected: stiArr[1] ?? 0 },
     },
     contraception: {
-      pill,
+      ...(pill !== undefined ? { pill } : {}),
       dailyOther,
       ...(iud !== undefined ? { iud } : {}),
       ...(implant !== undefined ? { implant } : {}),
