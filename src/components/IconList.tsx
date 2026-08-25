@@ -40,12 +40,10 @@ type IconListEntry = {
   Icon: TrackIconComponent;
   number?: number;
   selected?: boolean;
-  /** Renders `label` as text below the icon (unlike most icons, whose wordmark is baked into the SVG). */
-  showLabel?: boolean;
 };
 
-/** Extra height reserved below each icon when any entry needs a visible text label. */
-const LABEL_AREA_H = 20;
+/** Extra height reserved below each icon for the translated text label. */
+const LABEL_AREA_H = 32;
 
 /**
  * Clip height (in artboard Y) that clears the circular illustration / selected ring
@@ -53,9 +51,8 @@ const LABEL_AREA_H = 20;
  */
 const ILLUSTRATION_CLIP_Y = 84;
 
-/** Design-time track artboard (108×113); actual slot scales down so 3 columns always fit. */
+/** Design-time track artboard width (108); actual slot scales down so 3 columns always fit. */
 const SLOT_DESIGN_W = 108;
-const SLOT_DESIGN_H = 113;
 const GRID_COLUMNS = 3;
 
 /** Vertical inset (~18pt at ~390pt ref). */
@@ -124,6 +121,42 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     }
   }
 
+  if (day.emotions) {
+    for (const key of EMOTION_KEYS) {
+      if (day.emotions[key]) {
+        pushUnique(out, {
+          key: `emotion-${key}`,
+          label: getTranslation(EMOTION_LABELS[key]),
+          Icon: EMOTION_ICONS[key],
+        });
+      }
+    }
+  }
+
+  if (day.body) {
+    for (const key of BODY_SYMPTOM_TRACK_KEYS) {
+      const val = day.body[key];
+      if (key === 'basalTemperature' || key === 'fever') {
+        if (typeof val === 'number' && val > 0) {
+          pushUnique(out, {
+            key: `body-${key}`,
+            label: getTranslation(BODY_LABELS[key]),
+            Icon: BODY_ICONS[key],
+            number: val,
+          });
+        }
+        continue;
+      }
+      if (val) {
+        pushUnique(out, {
+          key: `body-${key}`,
+          label: getTranslation(BODY_LABELS[key]),
+          Icon: BODY_ICONS[key],
+        });
+      }
+    }
+  }
+
   if (day.sexualActivity) {
     const { other, pregnancyProtection, stiProtection } = day.sexualActivity;
     if (other) {
@@ -152,7 +185,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       pushUnique(out, {
         key: 'sexual-pregnancy-unprotected',
         label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyUnprotected),
-        Icon: T.PregnancyProtectionIcon,
+        Icon: T.NoPregnancyProtectionIcon,
         number: pregnancyProtection.unprotected,
       });
     }
@@ -171,44 +204,6 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         Icon: T.NoSTIProtectionIcon,
         number: stiProtection.unprotected,
       });
-    }
-  }
-
-  if (day.emotions) {
-    for (const key of EMOTION_KEYS) {
-      if (day.emotions[key]) {
-        pushUnique(out, {
-          key: `emotion-${key}`,
-          label: getTranslation(EMOTION_LABELS[key]),
-          Icon: EMOTION_ICONS[key],
-        });
-      }
-    }
-  }
-
-  if (day.body) {
-    for (const key of BODY_SYMPTOM_TRACK_KEYS) {
-      const val = day.body[key];
-      if (key === 'basalTemperature' || key === 'fever') {
-        if (typeof val === 'number' && val > 0) {
-          pushUnique(out, {
-            key: `body-${key}`,
-            label: getTranslation(BODY_LABELS[key]),
-            Icon: BODY_ICONS[key],
-            number: val,
-            selected: true,
-            showLabel: true,
-          });
-        }
-        continue;
-      }
-      if (val) {
-        pushUnique(out, {
-          key: `body-${key}`,
-          label: getTranslation(BODY_LABELS[key]),
-          Icon: BODY_ICONS[key],
-        });
-      }
     }
   }
 
@@ -402,8 +397,8 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
     1,
     Math.min(SLOT_DESIGN_W, Math.floor(innerForSlots / GRID_COLUMNS)),
   );
-  const baseSlotH = Math.round((slotW * SLOT_DESIGN_H) / SLOT_DESIGN_W);
   const clippedIllustrationH = Math.round((slotW * ILLUSTRATION_CLIP_Y) / SLOT_DESIGN_W);
+  const cellH = clippedIllustrationH + LABEL_AREA_H;
 
   if (entries.length === 0) {
     return <View onLayout={handleLayout} />;
@@ -423,37 +418,26 @@ export const IconList: React.FC<IconListProps> = ({ day }) => {
           },
         ]}
       >
-        {entries.map(({ key, label, Icon, number, selected, showLabel }) => {
-          const cellH = showLabel
-            ? clippedIllustrationH + LABEL_AREA_H
-            : baseSlotH;
-          return (
+        {entries.map(({ key, label, Icon, number, selected }) => (
+          <View
+            key={key}
+            style={[styles.cell, { width: slotW, height: cellH }]}
+            accessibilityLabel={label}
+            accessibilityRole="image"
+          >
+            {/* Clip hides baked-in English SVG wordmarks; translated Text label is shown below. */}
             <View
-              key={key}
-              style={[styles.cell, { width: slotW, height: cellH }]}
-              accessibilityLabel={label}
-              accessibilityRole="image"
-            >
-              {showLabel ? (
-                <>
-                  {/* Clip hides baked-in wordmarks (e.g. Fever) and empty wordmark space (basal). */}
-                  <View
-                    style={[
-                      styles.illustrationClip,
-                      { width: slotW, height: clippedIllustrationH },
-                    ]}>
-                    <Icon size={slotW} number={number} selected={selected} />
-                  </View>
-                  <Text style={styles.entryLabel} numberOfLines={2} ellipsizeMode="tail">
-                    {label}
-                  </Text>
-                </>
-              ) : (
-                <Icon size={slotW} number={number} selected={selected} />
-              )}
+              style={[
+                styles.illustrationClip,
+                { width: slotW, height: clippedIllustrationH },
+              ]}>
+              <Icon size={slotW} number={number} selected={selected} />
             </View>
-          );
-        })}
+            <Text style={styles.entryLabel} numberOfLines={2} ellipsizeMode="tail">
+              {label}
+            </Text>
+          </View>
+        ))}
       </View>
     </View>
   );

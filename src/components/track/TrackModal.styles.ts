@@ -14,8 +14,6 @@ export const trackModalStyles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: lightColors.primaryLighter,
   },
   closeButton: {
     width: 40,
@@ -42,6 +40,17 @@ export const trackModalStyles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingBottom: 16,
+  },
+  noteInputWrap: {
+    width: '100%',
+  },
+  noteInput: {
+    marginBottom: 0,
+  },
+  noteCharCount: {
+    paddingTop: 0,
+    marginTop: -10,
+    textAlign: 'right',
   },
   footer: {
     borderTopWidth: StyleSheet.hairlineWidth,

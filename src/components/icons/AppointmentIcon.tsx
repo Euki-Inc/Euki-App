@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
@@ -12,7 +12,7 @@ export type AppointmentIconProps = SvgProps & {
 
 export const AppointmentIcon: React.FC<AppointmentIconProps> = ({
     size = 24,
-    color = Colors.black,
+    color = lightColors.black,
     ...props
 }) => (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>

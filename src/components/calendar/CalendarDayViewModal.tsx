@@ -5,14 +5,13 @@ import { Button } from '@/src/components/design-system/Button';
 import { IconList } from '@/src/components/IconList';
 import NoteList from '@/src/components/NoteList';
 import { NotYetTrackedEmptyState } from '@/src/components/NotYetTrackedEmptyState';
-import { lightColors } from '@/src/theme/colors';
-import { fontSize, lineHeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { formatDayViewDate, getTodayIsoDate } from '@/src/utils/datesHelper';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
+  Animated,
   Modal,
   Pressable,
   ScrollView,
@@ -22,6 +21,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SHEET_MIN_HEIGHT_PX = 276;
+const SHEET_SLIDE_DURATION_MS = 280;
 
 export interface CalendarDayViewModalProps {
   visible: boolean;
@@ -44,66 +44,52 @@ export const CalendarDayViewModal = ({
   const isFutureDate = date > getTodayIsoDate();
   const isUntracked = isCalendarDayUntracked(day);
   const futureAppointments = isFutureDate ? (day?.appointments ?? []) : [];
+  const sheetTranslateY = useRef(new Animated.Value(windowHeight)).current;
+
+  useEffect(() => {
+    if (!visible) {
+      sheetTranslateY.setValue(windowHeight);
+      return;
+    }
+    sheetTranslateY.setValue(windowHeight);
+    Animated.timing(sheetTranslateY, {
+      toValue: 0,
+      duration: SHEET_SLIDE_DURATION_MS,
+      useNativeDriver: true,
+    }).start();
+  }, [visible, windowHeight, sheetTranslateY]);
 
   return (
     <Modal
       visible={visible}
       transparent
-      animationType="slide"
+      animationType="none"
       onRequestClose={onClose}>
-      <Pressable
-        style={styles.backdrop}
-        onPress={onClose}
-        accessibilityLabel={getTranslation('Global_Cancel')}
-      />
-      <View
-        style={[
-          styles.sheet,
-          {
-            minHeight: sheetMinHeight,
-            paddingBottom: Math.max(insets.bottom, 16),
-          },
-        ]}>
+      <View style={styles.root}>
+        <Pressable
+          style={styles.backdrop}
+          onPress={onClose}
+          accessibilityLabel={getTranslation('Global_Cancel')}
+        />
+        <Animated.View
+          style={[
+            styles.sheet,
+            {
+              minHeight: sheetMinHeight,
+              paddingBottom: Math.max(insets.bottom, 16),
+              transform: [{ translateY: sheetTranslateY }],
+            },
+          ]}>
+          <Text style={styles.dateText}>{formatDayViewDate(date)}</Text>
 
-        <Text
-          fontVariant="medium"
-          weight="600"
-          size={fontSize.lg}
-          lineHeight={lineHeight.xl}
-          color={lightColors.black}
-          style={styles.dateText}>
-          {formatDayViewDate(date)}
-        </Text>
-
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}>
-          {isFutureDate ? (
-            futureAppointments.length > 0 ? (
-              <View style={styles.trackedContent}>
-                {futureAppointments.map((appointment) => (
-                  <AppointmentCard
-                    key={appointment.id ?? appointment.title}
-                    title={appointment.title}
-                    dateTime={appointment.date}
-                  />
-                ))}
-              </View>
-            ) : null
-          ) : isUntracked ? (
-            <NotYetTrackedEmptyState />
-          ) : (
-            <View style={styles.trackedContent}>
-              <Text style={styles.trackedLabel}>
-                {getTranslation('Home_YouTracked')}
-              </Text>
-              <IconList day={day!} />
-              {day?.note ? <NoteList note={day.note} /> : null}
-              {day?.appointments?.length ? (
-                <View style={styles.appointmentList}>
-                  <View style={styles.separator} />
-                  {day.appointments.map((appointment) => (
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}>
+            {isFutureDate ? (
+              futureAppointments.length > 0 ? (
+                <View style={styles.trackedContent}>
+                  {futureAppointments.map((appointment) => (
                     <AppointmentCard
                       key={appointment.id ?? appointment.title}
                       title={appointment.title}
@@ -111,19 +97,42 @@ export const CalendarDayViewModal = ({
                     />
                   ))}
                 </View>
-              ) : null}
+              ) : null
+            ) : isUntracked ? (
+              <NotYetTrackedEmptyState />
+            ) : (
+              <View style={styles.trackedContent}>
+                <Text style={styles.trackedLabel}>
+                  {getTranslation('Home_YouTracked')}
+                </Text>
+                <IconList day={day!} />
+                {day?.note ? <NoteList note={day.note} /> : null}
+                {day?.appointments?.length ? (
+                  <View style={styles.appointmentList}>
+                    <View style={styles.separator} />
+                    {day.appointments.map((appointment) => (
+                      <AppointmentCard
+                        key={appointment.id ?? appointment.title}
+                        title={appointment.title}
+                        dateTime={appointment.date}
+                      />
+                    ))}
+                  </View>
+                ) : null}
+              </View>
+            )}
+          </ScrollView>
+
+          {!isFutureDate && (
+            <View style={styles.footer}>
+              <Button
+                label={getTranslation('Home_TrackNowButton')}
+                onPress={onTrackNow}
+                style={styles.button}
+              />
             </View>
           )}
-        </ScrollView>
-
-        {!isFutureDate && (
-          <View style={styles.footer}>
-            <Button
-              label={getTranslation('Home_TrackNowButton')}
-              onPress={onTrackNow}
-            />
-          </View>
-        )}
+        </Animated.View>
       </View>
     </Modal>
   );

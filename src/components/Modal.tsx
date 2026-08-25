@@ -1,5 +1,5 @@
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
@@ -33,7 +33,7 @@ const ModalComponent: FC<ModalProps> = ({
         <View style={styles.modalView}>
           {!hideCloseButton && (
             <Pressable style={[styles.closeButton]} onPress={handleOnClose}>
-              <Icon color={Colors.light.primary} size={20} name="close-x" />
+              <Icon color={lightColors.primary} size={20} name="close-x" />
             </Pressable>
           )}
           {children}
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
   },
   closeButton: {
     padding: 5,

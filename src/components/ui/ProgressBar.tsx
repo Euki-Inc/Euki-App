@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC, useEffect, useMemo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
@@ -44,11 +44,11 @@ const style = StyleSheet.create({
     borderRadius: 100,
     height: 8,
     width: '100%',
-    backgroundColor: `${Colors.light.primary}33`,
+    backgroundColor: `${lightColors.primary}33`,
   },
   bar: {
     height: 8,
     borderRadius: 100,
-    backgroundColor: `${Colors.light.primary}75`,
+    backgroundColor: `${lightColors.primary}75`,
   },
 });

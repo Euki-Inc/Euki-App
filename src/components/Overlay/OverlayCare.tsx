@@ -1,7 +1,7 @@
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
 import ModalComponent from '@/src/components/Modal';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { FC, useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   },
   message: {
     textAlign: 'left',
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     marginTop: 10,
     marginBottom: 20,
     fontSize: 16,
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   },
   subMessage: {
     textAlign: 'left',
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     marginTop: 5,
     marginBottom: 10,
     fontSize: 16,
@@ -151,21 +151,21 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderWidth: 2,
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderRadius: 3,
     marginRight: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
   checkboxChecked: {
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
   },
   checkmark: {
     alignSelf: 'center',
   },
   checkboxLabel: {
     fontSize: 14,
-    color: Colors.Gray2,
+    color: lightColors.gray2,
   },
   textButtonsContainer: {
     flexDirection: 'row',
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   textButton: {
-    color: Colors.light.primary,
+    color: lightColors.primary,
     fontSize: 16,
     fontWeight: '500',
     paddingHorizontal: 20,

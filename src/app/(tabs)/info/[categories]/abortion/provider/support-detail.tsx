@@ -5,7 +5,7 @@ import {
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { LANGUAGE_API } from '@/src/constants/envConstants';
 
 import { useGetSupportBySlug } from '@/src/services/supportService';
@@ -82,7 +82,7 @@ const SupportDetailPage = () => {
               <Text className="mt-2">{regions}</Text>
             </View>
             {/* <View className="basis-1/12">
-              <Icon size={24} name="pin" color={Colors.light.primary} />
+              <Icon size={24} name="pin" color={lightColors.primary} />
             </View> */}
           </View>
 
@@ -112,7 +112,7 @@ const SupportDetailPage = () => {
                     style={styles.button}
                     linkingUrl={data?.website}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>
+                    <Text color={lightColors.primary}>
                       {getTranslation('visit_website_button')}
                     </Text>
                   </Button>
@@ -123,7 +123,7 @@ const SupportDetailPage = () => {
                     style={styles.button}
                     linkingUrl={transformToPhoneNumber(data.helplinePhone)}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>
+                    <Text color={lightColors.primary}>
                       {getTranslation('Info-Abortion-CareNav-Providers_CallProviderButton')}
                     </Text>
                   </Button>
@@ -132,14 +132,14 @@ const SupportDetailPage = () => {
 
               {data?.website && (
                 <View className="mt-3">
-                  <Text size={14} color={Colors.Gray2}>
+                  <Text size={14} color={lightColors.gray2}>
                     {getTranslation('support_website_header')}
                   </Text>
                   <Text
                     onPress={() => {
                       router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data?.website}`);
                     }}
-                    color={Colors.light.primary}>
+                    color={lightColors.primary}>
                     {data?.website}
                   </Text>
                 </View>
@@ -147,10 +147,10 @@ const SupportDetailPage = () => {
 
               {data?.helplinePhone && (
                 <View className="mt-3">
-                  <Text size={14} color={Colors.Gray2}>
+                  <Text size={14} color={lightColors.gray2}>
                     {getTranslation('provider_info_phone_number')}
                   </Text>
-                  <Text color={Colors.light.primary}>{data.helplinePhone}</Text>
+                  <Text color={lightColors.primary}>{data.helplinePhone}</Text>
                 </View>
               )}
             </View>
@@ -180,7 +180,7 @@ const SupportDetailPage = () => {
           style={styles.notesButton}
           color="lightPrimary">
           <PencilIcon />
-          <Text size={16} fontVariant="medium" color={Colors.black}>
+          <Text size={16} fontVariant="medium" color={lightColors.black}>
             {getTranslation('Global_NoteButton').toLocaleUpperCase()}
           </Text>
         </Button>
@@ -207,7 +207,7 @@ const CreateServices = (props: { services: any[] }) => {
         {filteredServices.map(service => (
           <View className="mb-2 mt-2" key={service.key}>
             <Text>
-              <Text color={Colors.light.secondary}> • </Text>
+              <Text color={lightColors.secondary}> • </Text>
               {convertToSentence(service.key)}
             </Text>
           </View>
@@ -287,7 +287,7 @@ const CreateServices = (props: { services: any[] }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     flex: 1,
   },
   content: {
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   boxBorderTop: {
-    borderTopColor: Colors.light.primary,
+    borderTopColor: lightColors.primary,
     borderTopWidth: 1,
     marginTop: 32,
     paddingTop: 25,

@@ -7,7 +7,7 @@ import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
 import { Input } from '@/src/components/Input';
 import LawsBox from '@/src/components/LawsBox';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import useLocalStorage, { StorageSchema } from '@/src/hooks/useLocalStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { UserLocation } from '@/src/types/abortionTypes';
@@ -281,7 +281,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
 
           <Animated.View style={{ opacity: errorAnim }}>
             {zipError && (
-              <Text color={Colors.light.errorText} size={12}>
+              <Text color={lightColors.errorText} size={12}>
                 {zipError}
               </Text>
             )}

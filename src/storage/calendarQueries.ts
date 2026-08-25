@@ -1,7 +1,7 @@
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { normalizeCalendarDay, safeNormalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import { fillDateGaps } from '@/src/utils/calendarDayHelpers';
-import { getFirstDayOfMonthYearsAgo, getIsoDateDaysAgo, getIsoDateMonthsAhead, getTodayIsoDate } from '@/src/utils/datesHelper';
+import { CALENDAR_HISTORY_START, getFirstDayOfMonthYearsAgo, getIsoDateDaysAgo, getIsoDateMonthsAhead, getTodayIsoDate } from '@/src/utils/datesHelper';
 import * as SQLite from 'expo-sqlite';
 import type { RawCalendarDayRow } from './calendarTypes';
 
@@ -174,6 +174,14 @@ export const getCalendarViewDays = async (): Promise<CalendarDay[]> => {
  */
 export const getLastTwoYearsCalendarDays = async (): Promise<CalendarDay[]> => {
   return getCalendarDaysInRange(getFirstDayOfMonthYearsAgo(2), getTodayIsoDate());
+};
+
+/**
+ * Returns all CalendarDay rows from January 1, 2019 through today,
+ * sorted oldest-first.
+ */
+export const getCalendarDaysSince2019 = async (): Promise<CalendarDay[]> => {
+  return getCalendarDaysInRange(CALENDAR_HISTORY_START, getTodayIsoDate());
 };
 
 /**

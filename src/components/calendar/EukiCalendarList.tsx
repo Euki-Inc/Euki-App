@@ -7,6 +7,10 @@
  * - avoids duplicate scroll on mount (initialScrollIndex already positions the list)
  */
 import type { CalendarMarkedDay } from '@/src/types/calendarItemTypes';
+import {
+    CALENDAR_WEEK_ROW_HEIGHT,
+    getCalendarMonthHeight,
+} from '@/src/components/calendar/CalendarList.styles';
 import React, {
     forwardRef,
     useCallback,
@@ -86,6 +90,7 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
 
     const calendarProps = extractCalendarProps(props);
     const headerProps = extractHeaderProps(props);
+    const useVariableMonthHeights = !horizontal;
     const calendarSize = horizontal ? calendarWidth : calendarHeight;
     const shouldUseStaticHeader = staticHeader && horizontal;
     const [currentMonth, setCurrentMonth] = useState(() => parseDate(current));
@@ -129,6 +134,32 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
         return months;
     }, [pastScrollRange, futureScrollRange]);
 
+    const itemHeights = useMemo(() => {
+        if (!useVariableMonthHeights) {
+            return items.map(() => calendarSize);
+        }
+        const weekStart = firstDay ?? 0;
+        return items.map((item) => {
+            const weekCount = page(item, weekStart, false).length / 7;
+            return getCalendarMonthHeight(weekCount);
+        });
+    }, [calendarSize, firstDay, items, useVariableMonthHeights]);
+
+    const itemOffsets = useMemo(() => {
+        const offsets: number[] = [];
+        let runningOffset = 0;
+        for (const height of itemHeights) {
+            offsets.push(runningOffset);
+            runningOffset += height;
+        }
+        return offsets;
+    }, [itemHeights]);
+
+    const getOffsetForIndex = useCallback(
+        (index: number) => itemOffsets[index] ?? 0,
+        [itemOffsets],
+    );
+
     const staticHeaderStyle = useMemo(() => [style.current.staticHeader, headerStyle], [headerStyle]);
     const listStyle = useMemo(() => [style.current.container, propsStyle], [propsStyle]);
 
@@ -144,11 +175,11 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
 
     const getItemLayout = useCallback(
         (_: unknown, index: number) => ({
-            length: calendarSize,
-            offset: calendarSize * index,
+            length: itemHeights[index] ?? calendarSize,
+            offset: getOffsetForIndex(index),
             index,
         }),
-        [calendarSize],
+        [calendarSize, getOffsetForIndex, itemHeights],
     );
 
     const restoreRenderRange = useCallback(() => {
@@ -182,7 +213,7 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
             setVisibleRenderRange(0);
 
             list.current?.scrollToOffset({
-                offset: calendarSize * index,
+                offset: getOffsetForIndex(index),
                 animated: animateScroll,
             });
 
@@ -192,7 +223,7 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
                 });
             }
         },
-        [animateScroll, calendarSize, items.length, pastScrollRange, restoreRenderRange, shouldFixRTL],
+        [animateScroll, getOffsetForIndex, items.length, pastScrollRange, restoreRenderRange, shouldFixRTL],
     );
 
     const scrollToDay = useCallback(
@@ -208,7 +239,8 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
                     .setDate(1)
                     .diffMonths(scrollTo.clone().setDate(1)) ?? 0,
             );
-            let scrollAmount = calendarSize * pastScrollRange + diffMonths * calendarSize + (offset || 0);
+            const monthIndex = pastScrollRange + diffMonths;
+            let scrollAmount = getOffsetForIndex(monthIndex) + (offset || 0);
 
             if (!horizontal) {
                 let week = 0;
@@ -216,7 +248,7 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
                 for (let i = 0; i < days.length; i++) {
                     week = Math.floor(i / 7);
                     if (sameDate(days[i], scrollTo)) {
-                        scrollAmount += 46 * week;
+                        scrollAmount += CALENDAR_WEEK_ROW_HEIGHT * week;
                         break;
                     }
                 }
@@ -227,7 +259,7 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
                 list.current?.scrollToOffset({ offset: scrollAmount, animated });
             }
         },
-        [calendarSize, firstDay, horizontal, pastScrollRange],
+        [firstDay, getOffsetForIndex, horizontal, pastScrollRange],
     );
 
     useImperativeHandle(ref, () => ({
@@ -288,22 +320,28 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
     );
 
     const renderItem = useCallback(
-        ({ item }: { item: ParsedDate }) => {
+        ({ item, index }: { item: ParsedDate; index: number }) => {
             const dateString = toMarkingFormat(item);
             const [year, month] = dateString.split('-');
             const testId = `${testID}.item_${year}-${month}`;
             const onHeaderLayoutToPass = shouldMeasureHeader.current ? onHeaderLayout : undefined;
             shouldMeasureHeader.current = false;
+            const monthHeight = itemHeights[index] ?? calendarHeight;
             return (
                 <CalendarListItem
                     {...calendarProps}
                     testID={testId}
                     markedDates={getMarkedDatesForItem(item)}
                     item={item}
-                    style={calendarStyle}
+                    style={[
+                        calendarStyle,
+                        useVariableMonthHeights
+                            ? { height: monthHeight, minHeight: monthHeight }
+                            : null,
+                    ]}
                     horizontal={horizontal ?? false}
                     calendarWidth={calendarWidth}
-                    calendarHeight={calendarHeight}
+                    calendarHeight={monthHeight}
                     scrollToMonth={scrollToMonth}
                     visible={isDateInRange(item)}
                     onHeaderLayout={onHeaderLayoutToPass}
@@ -318,9 +356,11 @@ const EukiCalendarList = forwardRef<EukiCalendarListRef, CalendarListProps>((pro
             getMarkedDatesForItem,
             horizontal,
             isDateInRange,
+            itemHeights,
             onHeaderLayout,
             scrollToMonth,
             testID,
+            useVariableMonthHeights,
         ],
     );
 

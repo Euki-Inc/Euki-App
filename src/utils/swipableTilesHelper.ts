@@ -1,4 +1,5 @@
 import type { SwipableTileData } from '@/src/components/SwipableTiles';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 
 const dateWithWeekdayFormatter = new Intl.DateTimeFormat('en-US', {
@@ -39,7 +40,7 @@ export function mapLatest10DaysToSwipableTileData(
 
   return latest10Days.map((day, index) => ({
     id: day.date,
-    cycleDayLabel: `Cycle day ${index + 1}`,
+    cycleDayLabel: `${getTranslation('Global_CycleDayFormat') + (index + 1) }`,
     date: dateWithWeekdayFormatter.format(parseIsoDate(day.date)),
     nextPeriodDate,
     isBleeding: day.isBleeding,

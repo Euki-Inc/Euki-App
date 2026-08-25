@@ -1,6 +1,8 @@
 export const lightColors = {
     black: '#000000',
     white: '#FFFFFF',
+    gray1: '#F3F6F6',
+    gray2: '#4F4F4F',
     testColor: '#81CAAB',
     sexualActivity: '#606060',
     secondary: '#018464',
@@ -17,11 +19,15 @@ export const lightColors = {
     bodyColor: '#B56D60',
     bleedingIconColor: '#D6252F',
     bleedingColor: '#C30017',
+    errorText: '#C30027',
+    warningYellowLight: '#FFF6A5',
+    warningYellow: '#ECC437',
+    successGreenLight: '#E3FFE5',
     appointmentColor: '#234AB8',
     ovulationFillColor: '#FFD8CF',
     ovulationColor: '#FFD8CF',
     bleedingPredictedColor: '#EDB2BE',
-    gray: '#BDBDBD'
+    gray: '#BDBDBD',
   };
 
 

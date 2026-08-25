@@ -1,7 +1,7 @@
 import { AlertBox } from '@/src/components/AlertBox';
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { dateExtract } from '@/src/utils/datesHelper';
@@ -196,7 +196,7 @@ import HTMLView from 'react-native-htmlview';
                 <Icon
                   icon="warning"
                   size={16}
-                  color={Colors.light.warningYellow}
+                  color={lightColors.warningYellow}
                 />
               </View>
               <Text>{getTranslation('some_legal_risks_shield_laws_copy')}</Text>
@@ -209,7 +209,7 @@ import HTMLView from 'react-native-htmlview';
                 <Icon
                   name="warning"
                   size={16}
-                  color={Colors.light.warningYellow}
+                  color={lightColors.warningYellow}
                 />
               </View>
               <Text>{gestationalLimitText()}</Text>
@@ -225,7 +225,7 @@ import HTMLView from 'react-native-htmlview';
                   <Icon
                     name="warning"
                     size={16}
-                    color={Colors.light.warningYellow}
+                    color={lightColors.warningYellow}
                   />
                 </View>
                 <HTMLView
@@ -243,7 +243,7 @@ import HTMLView from 'react-native-htmlview';
                   <Icon
                     name="warning"
                     size={16}
-                    color={Colors.light.warningYellow}
+                    color={lightColors.warningYellow}
                   />
                 </View>
   
@@ -262,7 +262,7 @@ import HTMLView from 'react-native-htmlview';
                 <Icon
                   name="warning"
                   size={16}
-                  color={Colors.light.warningYellow}
+                  color={lightColors.warningYellow}
                 />
               </View>
   
@@ -275,7 +275,7 @@ import HTMLView from 'react-native-htmlview';
           )}
           <View style={styles.warningItem}>
             <View style={styles.warningIcon}>
-              <Icon name="warning" size={16} color={Colors.light.warningYellow} />
+              <Icon name="warning" size={16} color={lightColors.warningYellow} />
             </View>
   
             <View style={styles.phoneContainer}>
@@ -327,7 +327,7 @@ import HTMLView from 'react-native-htmlview';
     updateText: {
       marginLeft: 25,
       marginTop: 5,
-      color: Colors.light.primary,
+      color: lightColors.primary,
     },
   
     phoneContainer: {

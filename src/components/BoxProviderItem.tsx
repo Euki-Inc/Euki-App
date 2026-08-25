@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { customRound } from '@/src/utils/datesHelper';
@@ -60,7 +60,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
     <Pressable onPress={handleOnpress} style={styles.container}>
       <View style={[styles.header]}>
         <View className="basis-11/12">
-          <Text color={Colors.light.primary}>{provider.name}</Text>
+          <Text color={lightColors.primary}>{provider.name}</Text>
           <Text size={14}>
             {provider.providerType === 'teleProvider'
               ? getTranslation('online_provider')
@@ -79,7 +79,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
       {note && (
         <View style={[styles.inlineItems, styles.footer]}>
           <PencilIcon />
-          <Text style={styles.comments} color={Colors.Gray2}>
+          <Text style={styles.comments} color={lightColors.gray2}>
             {note}
           </Text>
         </View>
@@ -137,9 +137,9 @@ const CreateServices = (props: {
 
 const styles = StyleSheet.create({
   container: {
-    borderTopColor: Colors.black,
+    borderTopColor: lightColors.black,
     borderTopWidth: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     paddingVertical: 16,
     paddingHorizontal: 12,
     gap: 12,
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   footer: {
     position: 'relative',
     paddingTop: 13,
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderTopWidth: 1,
     gap: 12,
   },

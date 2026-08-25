@@ -1,5 +1,6 @@
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontWeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InputAccessoryView,
@@ -95,11 +96,11 @@ export const BasalTemperatureInput = ({
   const toolbar = (
     <View style={styles.toolbar}>
       <Pressable style={styles.toolbarBtn} onPress={handleClear} accessibilityRole="button">
-        <Text style={styles.actionText}>Clear</Text>
+        <Text style={styles.actionText}>{getTranslation('Global_Clear')}</Text>
       </Pressable>
       <Text style={styles.toolbarTitle}>{title}</Text>
       <Pressable style={styles.toolbarBtn} onPress={handleDone} accessibilityRole="button">
-        <Text style={[styles.actionText, styles.doneAlign]}>Done</Text>
+        <Text style={[styles.actionText, styles.doneAlign]}>{getTranslation('Global_Done')}</Text>
       </Pressable>
     </View>
   );

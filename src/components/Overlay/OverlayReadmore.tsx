@@ -1,6 +1,6 @@
 import { Icon } from '@/src/components/Icons';
 import ModalComponent from '@/src/components/Modal';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import React, { FC, useState } from 'react';
 import {
@@ -176,19 +176,19 @@ const styles = StyleSheet.create({
   },
   headerText: {
     fontSize: 16,
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     lineHeight: 26,
     marginBottom: 10,
   },
   titleText: {
     fontSize: 16,
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     marginBottom: 15,
     marginTop: 10,
   },
   normalText: {
     fontSize: 16,
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     lineHeight: 24,
     marginBottom: 10,
   },
@@ -197,12 +197,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   linkText: {
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     textDecorationLine: 'underline',
     textDecorationStyle: 'solid', // Asegura subrayado uniforme
   },
   noUnderline: {
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     textDecorationLine: 'none',
   },
   linkItem: {
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
   },
   bullet: {
     fontSize: 16,
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     marginRight: 8,
   },
   checkboxContainer: {
@@ -224,21 +224,21 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderWidth: 2,
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderRadius: 3,
     marginRight: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
   checkboxChecked: {
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
   },
   checkmark: {
     alignSelf: 'center',
   },
   checkboxLabel: {
     fontSize: 14,
-    color: Colors.Gray2,
+    color: lightColors.gray2,
   },
   singleActionContainer: {
     justifyContent: 'center',
@@ -246,13 +246,13 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   textButton: {
-    color: Colors.light.primary,
+    color: lightColors.primary,
     fontSize: 16,
     fontWeight: '500',
     paddingHorizontal: 20,
   },
   useLinkText: {
-    color: Colors.Gray2,
+    color: lightColors.gray2,
     textDecorationLine: 'none',
   },
 });

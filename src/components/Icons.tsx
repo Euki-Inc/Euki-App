@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
 import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
@@ -15,7 +15,7 @@ export const Icon: React.FC<IconProps> = ({
     path,
     name,
     size = 24,
-    color = Colors.light.primary,
+    color = lightColors.primary,
     fill = 'none',
     ...props
 }) => {

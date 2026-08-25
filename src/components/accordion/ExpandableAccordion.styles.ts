@@ -45,9 +45,17 @@ export const expandableAccordionStyles = StyleSheet.create({
         padding: 2,
         marginLeft: 4,
     },
-    tooltipSlot: {
+    bodyWrapper: {
+        position: 'relative',
+    },
+    tooltipOverlay: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 10,
+        elevation: 10,
         paddingHorizontal: 16,
-        paddingBottom: 4,
     },
     body: {
         paddingHorizontal: 16,

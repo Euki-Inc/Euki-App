@@ -10,7 +10,7 @@ import {
 
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import useUserDataLocalStorage from '@/src/hooks/useUserLocalStorage';
 import { router, usePathname } from 'expo-router';
 import { IconPaths } from '../constants/iconPaths';
@@ -64,8 +64,8 @@ const AppHeader: FC<AppHeaderProps> = ({
   return (
     <View style={styles.container} {...rest}>
       <Pressable style={styles.arrowTextGroup} onPress={goBack}>
-        {icon && <Icon size={24} color={Colors.light.primary}  path={IconPaths.back}/>}
-        <Text weight={500} color={Colors.light.primary}>
+        {icon && <Icon size={24} color={lightColors.primary}  path={IconPaths.back}/>}
+        <Text weight={500} color={lightColors.primary}>
           {title}
         </Text>
       </Pressable>
@@ -74,14 +74,14 @@ const AppHeader: FC<AppHeaderProps> = ({
           onPress={e => {
             handleOnClick(e);
           }}>
-          {/* <Icon color={Colors.light.primary} size={25} name="Info_SearchBarLabel" /> */}
+          {/* <Icon color={lightColors.primary} size={25} name="Info_SearchBarLabel" /> */}
         </Pressable>
         {showBookMark && (
           <Pressable
             onPress={e => {
               handleOnClick(e);
             }}>
-            <Icon color={Colors.light.primary} size={25} name="book-mark" />
+            <Icon color={lightColors.primary} size={25} name="book-mark" />
           </Pressable>
         )}
       </View>
@@ -94,12 +94,12 @@ const styles = StyleSheet.create({
     marginTop: 60,
     paddingHorizontal: 12,
     paddingVertical: 16,
-    backgroundColor: Colors.Gray1,
+    backgroundColor: lightColors.gray1,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: Colors.black,
+    borderBottomColor: lightColors.black,
   },
   arrowTextGroup: {
     flexDirection: 'row',

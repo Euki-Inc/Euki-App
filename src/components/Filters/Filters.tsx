@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 
 import { Button } from '@/src/components/button';
 import CheckBoxButtons from '@/src/components/CheckBoxButtons';
@@ -267,14 +267,14 @@ const Filters: FC<FiltersProps> = props => {
       <View style={styles.footer}>
         <View>
           <Button onPress={handleOnFilter}>
-            <Text color={Colors.white}>
+            <Text color={lightColors.white}>
               {getTranslation('filter_show_results_button').toLocaleUpperCase()}
             </Text>
           </Button>
         </View>
         <View style={styles.clearButtonContainer}>
           <Button onPress={handleOnClear} color="transparent">
-            <Text color={Colors.black}>
+            <Text color={lightColors.black}>
               {getTranslation('filter_clear_all_button').toLocaleUpperCase()}
             </Text>
           </Button>
@@ -286,7 +286,7 @@ const Filters: FC<FiltersProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     height: '100%',
     left: 0,
     position: 'absolute',
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   filterItemContainer: {
     marginTop: 16,
     paddingLeft: 20,
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
   },
   dropdownContainer: {
     marginTop: 8,

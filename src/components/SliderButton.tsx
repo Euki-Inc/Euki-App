@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { Slider, SliderProps } from '@miblanchard/react-native-slider';
 import { StyleSheet } from 'react-native';
 
@@ -13,13 +13,13 @@ const SliderButton = (props: SliderButtonProps) => {
 
 const styles = StyleSheet.create({
   trackStyle: {
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
   },
   minimumTrackStyle: {
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
   },
   thumbStyle: {
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
   },
 });
 

@@ -4,7 +4,6 @@ import {
     bodyDot,
     CALENDAR_FUTURE_SCROLL_RANGE,
     CALENDAR_MONTH_HEIGHT,
-    CALENDAR_PAST_SCROLL_RANGE,
     calendarStyle,
     calendarTheme,
     containerStyle,
@@ -31,7 +30,12 @@ import type {
     TestsSection,
 } from '@/src/types/calendarItemTypes';
 import { hasBleedingActivity } from '@/src/utils/calendarDayHelpers';
-import { getDateFromIsoString, getFirstDayOfCurrentMonthIso, getTodayIsoDate } from '@/src/utils/datesHelper';
+import {
+    CALENDAR_PAST_SCROLL_RANGE,
+    getDateFromIsoString,
+    getFirstDayOfCurrentMonthIso,
+    getTodayIsoDate,
+} from '@/src/utils/datesHelper';
 import { useCallback, useMemo, useRef } from 'react';
 import { Dimensions, View } from 'react-native';
 
@@ -141,16 +145,6 @@ function mergeMiddlePeriodStreak(
     };
 }
 
-/** Isolated period day: keep non-period marks (e.g. dots), remove period strip styling. */
-function clearPeriodStreakStyles(
-    markedDates: Record<string, CalendarMarkedDay>,
-    date: string,
-): void {
-    const prev = markedDates[date] ?? {};
-    const { startingDay: _s, endingDay: _e, color: _c, textColor: _t, ...rest } = prev;
-    markedDates[date] = rest;
-}
-
 function neighborHasFlagOnConsecutiveDay(
     neighbor: CalendarDay | undefined,
     neighborDate: Date | undefined,
@@ -199,7 +193,13 @@ function applyPeriodStreakMarks(
     const isIsolatedDay = isFirstDayOfStreak && isLastDayOfStreak;
 
     if (isIsolatedDay) {
-        clearPeriodStreakStyles(markedDates, day.date);
+      // Single-day period: filled circle (PeriodDay treats start+end as a round day).
+      mergeMarkedDay(markedDates, day.date, {
+        startingDay: true,
+        endingDay: true,
+        color: periodColor,
+        textColor,
+      });
     } else if (isFirstDayOfStreak) {
         mergeMarkedDay(markedDates, day.date, {
             startingDay: true,
@@ -300,9 +300,11 @@ export interface CalendarListProps {
     calendarDays: CalendarDay[];
     selectedDate?: string;
     onDayPress: (dateString: string) => void;
+    /** Called whenever the topmost visible month changes (ISO `YYYY-MM-01`). */
+    onVisibleMonthChange?: (monthIso: string) => void;
 }
 
-const CalendarList = ({ calendarDays, selectedDate, onDayPress }: CalendarListProps) => {
+const CalendarList = ({ calendarDays, selectedDate, onDayPress, onVisibleMonthChange }: CalendarListProps) => {
     const calendarWidth = useMemo(() => Dimensions.get('window').width, []);
     const calendarListRef = useRef<EukiCalendarListRef>(null);
     const visibleMonthRef = useRef(getFirstDayOfCurrentMonthIso());
@@ -313,9 +315,11 @@ const CalendarList = ({ calendarDays, selectedDate, onDayPress }: CalendarListPr
     const handleVisibleMonthsChange = useCallback((months: VisibleMonth[]) => {
         const dateString = months[0]?.dateString;
         if (dateString) {
-            visibleMonthRef.current = firstDayOfMonthIso(dateString);
+            const monthIso = firstDayOfMonthIso(dateString);
+            visibleMonthRef.current = monthIso;
+            onVisibleMonthChange?.(monthIso);
         }
-    }, []);
+    }, [onVisibleMonthChange]);
 
     const scrollToCurrentMonth = useCallback(() => {
         const todayMonth = getFirstDayOfCurrentMonthIso();

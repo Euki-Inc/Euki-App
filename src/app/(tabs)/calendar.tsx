@@ -1,13 +1,35 @@
 import { CalendarDayViewModal } from '@/src/components/calendar/CalendarDayViewModal';
 import CalendarList from '@/src/components/calendar/CalendarList';
+import { CALENDAR_FUTURE_SCROLL_RANGE } from '@/src/components/calendar/CalendarList.styles';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { TrackModal } from '@/src/components/track/TrackModal';
-import { getCalendarViewDays } from '@/src/storage/calendarQueries';
+import { getCalendarDaysInRange } from '@/src/storage/calendarQueries';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
-import { getTodayIsoDate } from '@/src/utils/datesHelper';
+import {
+    CALENDAR_HISTORY_START,
+    getFirstDayOfMonthYearsAgo,
+    getIsoDateMonthsAhead,
+    getTodayIsoDate,
+} from '@/src/utils/datesHelper';
 import { useFocusEffect } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
+
+/** How many years of data to load per chunk. */
+const LOAD_CHUNK_YEARS = 2;
+/**
+ * Trigger the next historical load when the visible month is this many months
+ * away from (or past) the oldest loaded boundary.
+ */
+const PRELOAD_THRESHOLD_MONTHS = 3;
+
+/** Subtract `years` from an ISO date string, clamped to CALENDAR_HISTORY_START. */
+function subtractYearsFromIso(isoDate: string, years: number): string {
+    const d = new Date(isoDate);
+    d.setFullYear(d.getFullYear() - years);
+    const result = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+    return result < CALENDAR_HISTORY_START ? CALENDAR_HISTORY_START : result;
+}
 
 export default function CalendarScreen() {
     const [days, setDays] = useState<CalendarDay[]>([]);
@@ -15,9 +37,20 @@ export default function CalendarScreen() {
     const [dayViewVisible, setDayViewVisible] = useState(false);
     const [trackVisible, setTrackVisible] = useState(false);
 
+    /**
+     * Oldest ISO date for which we have loaded DB data.
+     * Starts at 2 years ago and extends backward in 2-year chunks as the
+     * user scrolls up.
+     */
+    const loadedFromRef = useRef(getFirstDayOfMonthYearsAgo(LOAD_CHUNK_YEARS));
+    /** Guard against concurrent loads. */
+    const isLoadingMoreRef = useRef(false);
+
+    /** (Re)load all currently-loaded history + future on focus or after a save. */
     const loadDays = useCallback(async () => {
         try {
-            const result = await getCalendarViewDays();
+            const end = getIsoDateMonthsAhead(CALENDAR_FUTURE_SCROLL_RANGE);
+            const result = await getCalendarDaysInRange(loadedFromRef.current, end);
             setDays(result);
         } catch (err) {
             console.error('[CalendarScreen] Failed to load calendar days:', err);
@@ -55,6 +88,42 @@ export default function CalendarScreen() {
         loadDays();
     }, [loadDays]);
 
+    /**
+     * Called every time the visible month changes. When the user scrolls within
+     * PRELOAD_THRESHOLD_MONTHS of the oldest loaded data, extend the window
+     * backward by LOAD_CHUNK_YEARS and merge the new rows.
+     */
+    const handleVisibleMonthChange = useCallback(async (visibleMonth: string) => {
+        if (isLoadingMoreRef.current) return;
+        if (loadedFromRef.current <= CALENDAR_HISTORY_START) return;
+
+        const loadedFrom = new Date(loadedFromRef.current);
+        const visible = new Date(visibleMonth);
+        // Positive = visible is ahead of loadedFrom (approaching from future side).
+        const monthsAheadOfBoundary =
+            (visible.getFullYear() - loadedFrom.getFullYear()) * 12 +
+            (visible.getMonth() - loadedFrom.getMonth());
+
+        if (monthsAheadOfBoundary > PRELOAD_THRESHOLD_MONTHS) return;
+
+        isLoadingMoreRef.current = true;
+        try {
+            const newStart = subtractYearsFromIso(loadedFromRef.current, LOAD_CHUNK_YEARS);
+            const newEnd = loadedFromRef.current;
+            const older = await getCalendarDaysInRange(newStart, newEnd);
+            loadedFromRef.current = newStart;
+            setDays((prev) => {
+                const seen = new Set(prev.map((d) => d.date));
+                const fresh = older.filter((d) => !seen.has(d.date));
+                return [...fresh, ...prev];
+            });
+        } catch (err) {
+            console.error('[CalendarScreen] Failed to load historical calendar days:', err);
+        } finally {
+            isLoadingMoreRef.current = false;
+        }
+    }, []);
+
     const trackDate = selectedDate ?? getTodayIsoDate();
 
     return (
@@ -66,6 +135,7 @@ export default function CalendarScreen() {
                 calendarDays={days}
                 selectedDate={selectedDate}
                 onDayPress={handleDayPress}
+                onVisibleMonthChange={handleVisibleMonthChange}
             />
 
             <CalendarDayViewModal

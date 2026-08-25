@@ -3,7 +3,7 @@ import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { ContraceptionKeys } from '@/src/types/contraceptionTypes';
 import React from 'react';
@@ -105,7 +105,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor={Platform.OS === 'android' ? 'black' : Colors.Gray1}
+        backgroundColor={Platform.OS === 'android' ? 'black' : lightColors.gray1}
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 

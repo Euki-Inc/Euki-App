@@ -11,7 +11,7 @@ import { SwiperFlatList } from 'react-native-swiper-flatlist';
   
 import { useFocusEffect } from '@react-navigation/native';
   
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { KeyValueType } from '@/src/types/supportTypes';
   
 import InitialFormQ0 from './q0';
@@ -193,7 +193,7 @@ import { router } from 'expo-router';
       padding: 12,
     },
     headerContainerActionsButtonLabel: {
-      color: Colors.light.primary,
+      color: lightColors.primary,
       fontSize: 12,
       fontWeight: 'bold',
     },

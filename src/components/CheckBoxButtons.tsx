@@ -1,5 +1,5 @@
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import {
   Pressable,
@@ -60,7 +60,7 @@ const CheckBoxButtons: FC<CheckBoxProps> = ({
             <View style={[styles.checkboxOuter]}>
               {isActive && (
                 <View style={styles.checkboxInner}>
-                  <Icon color={Colors.white} name="checkmark" />
+                  <Icon color={lightColors.white} name="checkmark" />
                 </View>
               )}
             </View>
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   checkboxOuter: {
     alignItems: 'center',
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderWidth: 2,
     height: 20,
     justifyContent: 'center',
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   },
   checkboxInner: {
     alignItems: 'center',
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
     height: '100%',
     width: '100%',
     justifyContent: 'center',

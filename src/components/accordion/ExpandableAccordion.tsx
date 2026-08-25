@@ -85,6 +85,10 @@ export type ExpandableAccordionProps = {
     /** Controlled expanded state */
     expanded?: boolean;
     onExpandedChange?: (expanded: boolean) => void;
+    /** Fires after the expand/collapse layout animation finishes. */
+    onToggleAnimationEnd?: (expanded: boolean) => void;
+    /** Measured to scroll this section's title to the top of a parent ScrollView. */
+    headerAnchorRef?: React.Ref<View>;
     style?: ViewStyle;
     testID?: string;
 };
@@ -101,6 +105,8 @@ const ExpandableAccordion = ({
     defaultExpanded = false,
     expanded: expandedProp,
     onExpandedChange,
+    onToggleAnimationEnd,
+    headerAnchorRef,
     style,
     testID,
 }: ExpandableAccordionProps) => {
@@ -138,18 +144,22 @@ const ExpandableAccordion = ({
     );
 
     const handlePress = () => {
-        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-        setExpanded(!expanded);
+        const next = !expanded;
+        LayoutAnimation.configureNext(
+            LayoutAnimation.Presets.easeInEaseOut,
+            () => onToggleAnimationEnd?.(next),
+        );
+        setExpanded(next);
     };
 
     const handleTooltipPress = () => {
-        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
         setTooltipVisible((prev) => !prev);
     };
 
     return (
         <View style={[styles.root, style]} testID={testID}>
             <View style={styles.divider} />
+            <View ref={headerAnchorRef} collapsable={false}>
             <Pressable
                 style={({ pressed }) => [
                     styles.header,
@@ -197,15 +207,17 @@ const ExpandableAccordion = ({
                     ) : null}
                 </View>
             </Pressable>
-            {expanded && tooltipVisible && tooltipKey ? (
-                <View style={styles.tooltipSlot}>
-                    <CategoryTooltip tooltipKey={tooltipKey} />
+            </View>
+            {expanded ? (
+                <View style={styles.bodyWrapper}>
+                    {tooltipVisible && tooltipKey ? (
+                        <View style={styles.tooltipOverlay} pointerEvents="box-none">
+                            <CategoryTooltip tooltipKey={tooltipKey} />
+                        </View>
+                    ) : null}
+                    <View style={styles.body}>{children}</View>
                 </View>
             ) : null}
-            {expanded ? (
-                <View style={styles.body}>{children}</View>
-            ) : null}
-            <View style={styles.divider} />
         </View>
     );
 };

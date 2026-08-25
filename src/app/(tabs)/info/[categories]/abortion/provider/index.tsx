@@ -3,7 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { SectionList, StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { USA_STATES } from '@/src/constants/states';
 
 
@@ -318,7 +318,7 @@ const ProvidersPage = () => {
         <TouchableOpacity
           style={styles.moreResults}
           onPress={handleOnPressMoreResults}>
-          <Text size={14} weight="bold" color={Colors.light.primary}>
+          <Text size={14} weight="bold" color={lightColors.primary}>
             {`${getTranslation('more_results').toLocaleUpperCase()} (${separatedLists.outOfRange.reduce(
               (acc, section) => acc + section.data.length,
               0,
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   alertBox: {
-    borderTopColor: Colors.black,
+    borderTopColor: lightColors.black,
     borderTopWidth: 1,
   },
   loading: {
@@ -452,9 +452,9 @@ const styles = StyleSheet.create({
   },
   moreResults: {
     alignItems: 'center',
-    borderBottomColor: Colors.black,
+    borderBottomColor: lightColors.black,
     borderBottomWidth: 1,
-    borderTopColor: Colors.black,
+    borderTopColor: lightColors.black,
     borderTopWidth: 1,
     justifyContent: 'center',
     paddingVertical: 24,

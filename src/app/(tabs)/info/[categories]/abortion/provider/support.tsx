@@ -11,7 +11,7 @@ import { HeaderProviders } from '@/src/components/HeaderProviders';
 import LoadingScreen from '@/src/components/screens/LoadingScreen';
 
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { USA_STATES } from '@/src/constants/states';
 import { SupportsGroupByState } from '@/src/types/supportTypes';
 import { filterSupports } from '@/src/utils/filterClinicHelpers';
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   alertBox: {
-    borderTopColor: Colors.black,
+    borderTopColor: lightColors.black,
     borderTopWidth: 1,
   },
   loading: {

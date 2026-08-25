@@ -8,30 +8,34 @@ export type NoteListProps = ViewProps & {
   note: string;
 };
 
+const MARKER_SIZE = 12;
+const TITLE_LINE_HEIGHT = 24;
+const NOTE_LINE_HEIGHT = 24;
+
 export const NoteList: FC<NoteListProps> = ({ note }) => {
   return (
     <View style={styles.container}>
       <View style={styles.row}>
-        <View style={styles.selectedIcon} accessibilityElementsHidden importantForAccessibility="no">
-          <View style={styles.selectedIconOuter} />
-          <View style={styles.selectedIconInner} />
+        <View style={styles.titleMarker} accessibilityElementsHidden importantForAccessibility="no">
+          <View style={styles.titleDot} />
         </View>
-        <View style={styles.content}>
-          <Text style={styles.title} color={lightColors.black}>
-            {getTranslation('Global_NoteButton')}
-          </Text>
-        </View>
+        <Text
+          size={20}
+          weight="600"
+          lineHeight={TITLE_LINE_HEIGHT}
+          style={styles.title}
+          color={lightColors.black}>
+          {getTranslation('Track-Notes_CategoryLabel')}
+        </Text>
       </View>
 
       <View style={styles.row}>
-        <View style={styles.bulletIcon} accessibilityElementsHidden importantForAccessibility="no">
+        <View style={styles.noteMarker} accessibilityElementsHidden importantForAccessibility="no">
           <View style={styles.bulletDot} />
         </View>
-        <View style={styles.content}>
-          <Text style={styles.noteText} color={lightColors.black}>
-            {note}
-          </Text>
-        </View>
+        <Text style={styles.noteText} color={lightColors.black}>
+          {note}
+        </Text>
       </View>
     </View>
   );
@@ -49,61 +53,41 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingHorizontal: 16,
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
+    gap: 6,
+  },
+  titleMarker: {
+    width: MARKER_SIZE,
+    height: TITLE_LINE_HEIGHT,
+    justifyContent: 'center',
     alignItems: 'flex-start',
   },
-  selectedIcon: {
-    width: 24,
-    height: 24,
-    position: 'relative',
-  },
-  selectedIconOuter: {
-    width: 28.8,
-    height: 28.8,
-    left: -2.4,
-    top: -2.4,
-    position: 'absolute',
-  },
-  selectedIconInner: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    left: 6,
-    top: 6.26,
-    position: 'absolute',
+  titleDot: {
+    width: MARKER_SIZE,
+    height: MARKER_SIZE,
+    borderRadius: MARKER_SIZE / 2,
     backgroundColor: lightColors.notesColor,
   },
-  content: {
-    flex: 1,
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-    marginLeft: 10,
-  },
   title: {
-    flex: 1,
-    fontSize: 20,
-    fontWeight: '600',
-    lineHeight: 30,
+    flexShrink: 1,
   },
-  bulletIcon: {
-    width: 24,
-    height: 24,
-    position: 'relative',
+  noteMarker: {
+    width: MARKER_SIZE,
+    height: NOTE_LINE_HEIGHT,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
   },
   bulletDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    left: 9,
-    top: 9,
-    position: 'absolute',
     backgroundColor: lightColors.black,
   },
   noteText: {
     flex: 1,
     fontSize: 16,
     fontWeight: '400',
-    lineHeight: 24,
+    lineHeight: NOTE_LINE_HEIGHT,
   },
 });
 

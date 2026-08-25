@@ -13,20 +13,26 @@ const MONTH_HEADER_AREA_HEIGHT = 72;
 const MONTH_SECTION_PADDING_TOP = 28;
 const MONTH_SECTION_PADDING_BOTTOM = 16;
 
-/**
- * Fixed height for CalendarList scroll math (`getItemLayout`).
- * Must match the tallest rendered month (incl. day dot rows + section padding)
- * or `initialScrollIndex` lands on the wrong month.
- */
-export const CALENDAR_MONTH_HEIGHT =
-    MONTH_SECTION_PADDING_TOP +
-    MONTH_HEADER_AREA_HEIGHT +
-    MAX_WEEKS_IN_MONTH * (DAY_SIZE + DOT_ROW_HEIGHT + WEEK_VERTICAL_MARGIN * 2) +
-    MONTH_SECTION_PADDING_BOTTOM +
-    1;
+/** One rendered week row: day cell + dot grid + vertical margins. */
+export const CALENDAR_WEEK_ROW_HEIGHT = DAY_SIZE + DOT_ROW_HEIGHT + WEEK_VERTICAL_MARGIN * 2;
 
-/** Months before current month in CalendarList data (index of "today" month). */
-export const CALENDAR_PAST_SCROLL_RANGE = 24;
+/** Total list-item height for a month with `weekCount` grid rows. */
+export function getCalendarMonthHeight(weekCount: number): number {
+    return (
+        MONTH_SECTION_PADDING_TOP +
+        MONTH_HEADER_AREA_HEIGHT +
+        weekCount * CALENDAR_WEEK_ROW_HEIGHT +
+        MONTH_SECTION_PADDING_BOTTOM +
+        1
+    );
+}
+
+/**
+ * Fixed height for CalendarList scroll math (`getItemLayout`) on the tallest month.
+ * Per-month heights use `getCalendarMonthHeight` with the actual week count.
+ */
+export const CALENDAR_MONTH_HEIGHT = getCalendarMonthHeight(MAX_WEEKS_IN_MONTH);
+
 export const CALENDAR_FUTURE_SCROLL_RANGE = 12;
 
 export const calendarTheme = {

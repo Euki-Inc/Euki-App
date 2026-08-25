@@ -15,7 +15,6 @@ export const NavBarButtonLayoutStyles = StyleSheet.create({
         width: 24,
         height: 24,
         alignItems: 'center',
-        justifyContent: 'center',
     },
 });
 

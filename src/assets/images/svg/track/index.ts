@@ -44,6 +44,7 @@ export * from './NauseaIcon';
 export * from './NegativeOvulationTestIcon';
 export * from './NegativePregnancyTestIcon';
 export * from './NegativeSTITestIcon';
+export * from './NoPregnancyProtectionIcon';
 export * from './NoSTIProtectionIcon';
 export * from './NotYetTrackedIcon';
 export * from './OralSexIcon';

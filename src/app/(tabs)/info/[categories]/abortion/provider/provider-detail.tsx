@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import {
   NavigationProp,
   RouteProp
@@ -323,7 +323,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                   !isNaN(distance) &&
                   distance !== 99999 && (
                     <Text
-                      color={Colors.light.primary}
+                      color={lightColors.primary}
                       onPress={() => {
                         openModal(
                           getTranslation('definition_overlay_distancecalc_header'),
@@ -425,7 +425,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                     <View style={[styles.inlineItems]}>
                       <CheckmarkIcon />
                       <Text
-                        color={Colors.light.primary}
+                        color={lightColors.primary}
                         onPress={() =>
                           router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data.priceList}`)
                         }>
@@ -449,7 +449,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                     style={styles.button}
                     onPress={() => handleToggleOverlay('browse')}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>
+                    <Text color={lightColors.primary}>
                       {getTranslation('visit_website_button')}
                     </Text>
                   </Button>
@@ -460,7 +460,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                     style={styles.button}
                     onPress={() => handleToggleOverlay('call')}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>
+                    <Text color={lightColors.primary}>
                       {getTranslation('Info-Abortion-CareNav-Providers_CallProviderButton')}
                     </Text>
                   </Button>
@@ -469,14 +469,14 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
 
               {data?.address && (
                 <View className="mt-4">
-                  <Text size={14} color={Colors.Gray2}>
+                  <Text size={14} color={lightColors.gray2}>
                     {getTranslation('provider_info_address')}
                   </Text>
                   <Pressable onPress={() => handleToggleOverlay('map')}>
-                    <Text color={Colors.light.primary} className="underline">
+                    <Text color={lightColors.primary} className="underline">
                       {data?.address}
                     </Text>
-                    <Text color={Colors.light.primary} className="underline">
+                    <Text color={lightColors.primary} className="underline">
                       {data?.location}
                     </Text>
                   </Pressable>
@@ -486,7 +486,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
               {data?.hours && (
                 <View className="mt-4">
                   <View>
-                    <Text size={14} color={Colors.Gray2}>
+                    <Text size={14} color={lightColors.gray2}>
                       {getTranslation('provider_info_hours')}
                     </Text>
                     <Text fontVariant="medium">{data?.hours.timeZone}</Text>
@@ -538,7 +538,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
 
               {data?.about && (
                 <View className="mt-4">
-                  <Text size={14} color={Colors.Gray2}>
+                  <Text size={14} color={lightColors.gray2}>
                     {getTranslation('Info-Abortion-CareNav-Providers_AboutProviderHeader')}
                   </Text>
                   <Text>{data?.about}</Text>
@@ -563,7 +563,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
           style={styles.notesButton}
           color="lightPrimary">
           <PencilIcon />
-          <Text size={16} fontVariant="medium" color={Colors.black}>
+          <Text size={16} fontVariant="medium" color={lightColors.black}>
             {getTranslation('Global_NoteButton').toLocaleUpperCase()}
           </Text>
         </Button>
@@ -711,7 +711,7 @@ const CreateServices = (props: {
             <View className="ml-5" style={[styles.inlineItems]}>
               <InClinicIcon />
               <Text
-                color={Colors.light.primary}
+                color={lightColors.primary}
                 onPress={() => {
                   openModal(
                     getTranslation('filter_model_in_clinic'),
@@ -726,7 +726,7 @@ const CreateServices = (props: {
             <View className="ml-5" style={[styles.inlineItems]}>
               <VirtualVisitIcon />
               <Text
-                color={Colors.light.primary}
+                color={lightColors.primary}
                 onPress={() => {
                   openModal(
                     getTranslation('filter_model_virtual'),
@@ -751,7 +751,7 @@ const CreateServices = (props: {
                   getTranslation('definition_overlay_no_visit_copy'),
                 );
               }}
-              color={Colors.light.primary}>
+              color={lightColors.primary}>
               {getTranslation('no_visit_required')}
             </Text>
           </View>
@@ -791,7 +791,7 @@ const CreateServices = (props: {
                   getTranslation('definition_overlay_in_clinic_copy'),
                 );
               }}
-              color={Colors.light.primary}>
+              color={lightColors.primary}>
               {getTranslation('filter_model_in_clinic')}
             </Text>
           </View>
@@ -804,7 +804,7 @@ const CreateServices = (props: {
 const styles = StyleSheet.create({
   container: {
     display: 'flex',
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     flex: 1,
   },
   content: {
@@ -812,7 +812,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   boxBorderTop: {
-    borderTopColor: Colors.light.primary,
+    borderTopColor: lightColors.primary,
     borderTopWidth: 1,
     marginTop: 32,
     paddingTop: 25,

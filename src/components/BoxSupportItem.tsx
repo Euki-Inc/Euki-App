@@ -1,5 +1,5 @@
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { USA_STATES } from '@/src/constants/states';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { formatRegionsListAsShortName } from '@/src/utils/stringHelpers';
@@ -41,11 +41,11 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
     <Pressable onPress={handleOnpress} style={styles.container}>
       <View style={[styles.header]}>
         <View className="basis-11/12">
-          <Text color={Colors.light.primary}>{support.name}</Text>
+          <Text color={lightColors.primary}>{support.name}</Text>
           <Text size={14}>{formatRegionsListAsShortName(support.regions)}</Text>
         </View>
         {/* <View className="basis-1/12">
-          <Icon size={24} name="pin" color={Colors.light.primary} />
+          <Icon size={24} name="pin" color={lightColors.primary} />
         </View> */}
       </View>
       <View style={styles.body}>
@@ -55,7 +55,7 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
               key={service}
               size={24}
               name="pills-by-mail"
-              color={Colors.light.secondary}
+              color={lightColors.secondary}
             />
           ))} */}
           <CreateServices services={support.services} />
@@ -64,7 +64,7 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
       {note && (
         <View className="flex-row items-center" style={[styles.footer]}>
           <PinIcon />
-          <Text style={styles.comments} color={Colors.Gray2}>
+          <Text style={styles.comments} color={lightColors.gray2}>
             {note}
           </Text>
         </View>
@@ -116,9 +116,9 @@ const CreateServices = (props: { services: KeyValueType[] }) => {
 
 const styles = StyleSheet.create({
   container: {
-    borderTopColor: Colors.black,
+    borderTopColor: lightColors.black,
     borderTopWidth: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     paddingVertical: 16,
     paddingHorizontal: 12,
     gap: 12,
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   footer: {
     position: 'relative',
     paddingTop: 13,
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderTopWidth: 1,
     gap: 12,
   },

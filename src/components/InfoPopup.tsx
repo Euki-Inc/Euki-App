@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import React from 'react';
 import {
     Dimensions,
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
         maxHeight: screenHeight * 0.7,
     },
     popup: {
-        backgroundColor: Colors.white,
+        backgroundColor: lightColors.white,
         borderRadius: 16,
         shadowColor: '#000',
         shadowOffset: {
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     okButtonText: {
         fontFamily: 'SFProText-Medium',
         fontSize: 16,
-        color: Colors.light.primary,
+        color: lightColors.primary,
         fontWeight: '600',
     },
 });

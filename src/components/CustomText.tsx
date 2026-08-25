@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import {
     ColorValue,
     Text as DefaultText,
@@ -38,7 +38,7 @@ const isBoldishWeight = (weight: TextStyle['fontWeight']): boolean => {
 export const Text = (props: CustomTextProps) => {
     const {
         style,
-        color = Colors.black,
+        color = lightColors.black,
         weight = 'normal',
         fontVariant = 'regular',
         lineHeight,

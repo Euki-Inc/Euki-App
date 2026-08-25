@@ -40,6 +40,18 @@ export const CUSTOM_SELECTED = {
     },
 };
 
+/** Same geometry as CUSTOM_SELECTED; fill comes from period marking color. */
+export function customBleedingDay(color: string = lightColors.bleedingColor) {
+    return {
+        container: {
+            ...CUSTOM_SELECTED.container,
+            borderColor: color,
+            backgroundColor: color,
+        },
+        text: CUSTOM_SELECTED.text,
+    };
+}
+
 export const CUSTOM_TODAY = {
     container: {
         width: DAY_SIZE,

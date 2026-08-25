@@ -1,5 +1,5 @@
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -31,7 +31,7 @@ const EditAnswersMenu: FC<EditAnswersMenuProps> = ({ onSelect }) => {
       renderButton={() => {
         return (
           <View style={styles.dropdownButtonStyle}>
-            <Text fontVariant="medium" color={Colors.black}>
+            <Text fontVariant="medium" color={lightColors.black}>
               {getTranslation('nav_bar_edit_answers').toLocaleUpperCase()}
             </Text>
           </View>
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
   dropdownButtonStyle: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     padding: 12,
   },
   dropdownMenuStyle: {

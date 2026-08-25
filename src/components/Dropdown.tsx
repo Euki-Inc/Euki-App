@@ -5,7 +5,7 @@ import SelectDropdown from 'react-native-select-dropdown';
 
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 
 export type DropdownSchema = {
   label: string;
@@ -49,7 +49,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
                 ]}>
                 {selectedItem && (
                   <Icon
-                    color={Colors.light.primary}
+                    color={lightColors.primary}
                     size={18}
                     name={'checkmark'}
                     style={styles.dropdownButtonIconStyle}
@@ -61,7 +61,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
                 </Text>
                 <Icon
                   size={18}
-                  color={Colors.light.primary}
+                  color={lightColors.primary}
                   name={isOpened ? 'carrot-up' : 'carrot-down'}
                 />
               </View>
@@ -77,7 +77,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
                 {isSelected && (
                   <View className="mr-4" style={styles.dropdonwIconStyle}>
                     <Icon
-                      color={Colors.light.primary}
+                      color={lightColors.primary}
                       size={16}
                       name="checkmark"
                     />
@@ -98,17 +98,17 @@ export const DropdownComponent: FC<DropdownProps> = ({
 const styles = StyleSheet.create({
   dropdownButtonStyle: {
     padding: 12,
-    backgroundColor: `${Colors.light.primary}1A`,
+    backgroundColor: `${lightColors.primary}1A`,
     borderWidth: 1,
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderRadius: 2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   dropdownButtonStyleDisabled: {
-    backgroundColor: `${Colors.Gray1}`,
-    borderColor: Colors.Gray2,
+    backgroundColor: `${lightColors.gray1}`,
+    borderColor: lightColors.gray2,
     opacity: 0.5,
   },
   dropdownButtonTxtStyle: {

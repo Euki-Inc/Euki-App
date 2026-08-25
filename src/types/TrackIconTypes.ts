@@ -48,6 +48,69 @@ export const SEXUAL_OTHER_DISPLAY_ORDER: SexualActivityOtherKey[] = [
   'orgasm',
 ];
 
+/** Track modal grid order (design); storage key order stays in calendarItemTypes. */
+export const BLEEDING_PRODUCT_DISPLAY_ORDER: BleedingProductKey[] = [
+  'reusablePad',
+  'disposablePad',
+  'tampon',
+  'menstrualCup',
+  'menstrualDisc',
+  'periodUnderwear',
+  'liner',
+];
+
+/** Track modal grid order (design). */
+export const EMOTION_DISPLAY_ORDER: EmotionKey[] = [
+  'horny',
+  'happy',
+  'energetic',
+  'calm',
+  'moodswings',
+  'sad',
+  'unmotivated',
+  'worried',
+  'irritable',
+  'angry',
+  'stressed',
+  'anxious',
+];
+
+/** Track modal grid order (design). */
+export const BODY_SYMPTOM_DISPLAY_ORDER: BodySymptomTrackKey[] = [
+  'ovulation',
+  'basalTemperature',
+  'discharge',
+  'cramps',
+  'tenderChest',
+  'pms',
+  'backPain',
+  'headache',
+  'jointPain',
+  'bloating',
+  'cravings',
+  'nausea',
+  'constipation',
+  'diarrhea',
+  'urinaryIssues',
+  'stomachache',
+  'acne',
+  'itchiness',
+  'sleepIssues',
+  'fatigue',
+  'fever',
+];
+
+/** Track modal grid order (design). */
+export const BARRIER_DISPLAY_ORDER: BarrierAndDailyMethodKey[] = [
+  'condom',
+  'diaphragm',
+  'cervicalCap',
+  'sponge',
+  'pullOut',
+  'spermicide',
+  'emergencyContraception',
+];
+
 export const SEXUAL_OTHER_ICONS: Record<SexualActivityOtherKey, TrackIconComponent> = {
   analSex: T.AnalSexIcon,
   oralSex: T.OralSexIcon,
@@ -260,12 +323,12 @@ export const TEST_RESULT_LABELS = {
   'sti-negative': 'test_sti_2',
 } as const;
 
-/** Re-export key arrays for consumers that need iteration order. */
+/** Re-export key arrays for consumers that need storage/migration iteration order. */
 export {
   BARRIER_AND_DAILY_METHOD_KEYS,
   BLEEDING_PRODUCT_KEYS,
   BODY_SYMPTOM_KEYS,
   BODY_SYMPTOM_TRACK_KEYS,
-  EMOTION_KEYS
+  EMOTION_KEYS,
 };
 

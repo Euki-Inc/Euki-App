@@ -1,7 +1,7 @@
 import ExpandableItemList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { useGlobalSearchParams } from 'expo-router';
 import React, { useRef } from 'react';
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 17,
-    color: Colors.light.primary,
+    color: lightColors.primary,
     fontFamily: 'System',
   },
   content: {

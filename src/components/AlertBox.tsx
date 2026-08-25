@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import { Text } from './CustomText';
@@ -25,10 +25,10 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   warning: {
-    backgroundColor: Colors.light.warningYellowLight,
+    backgroundColor: lightColors.warningYellowLight,
   },
   success: {
-    backgroundColor: Colors.light.successGreenLight,
+    backgroundColor: lightColors.successGreenLight,
   },
   title: {
     fontSize: 20,

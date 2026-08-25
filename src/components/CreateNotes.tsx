@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -72,14 +72,14 @@ const CreateNotes: FC<CreateNotesProps> = ({
           <View style={styles.headerContainer}>
           <Pressable onPress={handleOnOverlayClose}>
             <Text
-              color={Colors.Gray2}
+              color={lightColors.gray2}
               style={styles.headerContainerActionsButtonLabel}>
               { getTranslation('Global_Cancel') }
             </Text>
           </Pressable>
           <Pressable onPress={handleAddNote}>
             <Text
-              color={Colors.light.primary}
+              color={lightColors.primary}
               style={styles.headerContainerActionsButtonLabel}>
               { getTranslation('notes_add_note') }
             </Text>
@@ -95,7 +95,7 @@ const CreateNotes: FC<CreateNotesProps> = ({
           />
           <Text
             size={12}
-            color={Colors.light.primary}
+            color={lightColors.primary}
             style={styles.maxLengthLabel}>
             {inputNoteValue.length}/{maxLength}
           </Text>
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   container: {
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     padding: 12,

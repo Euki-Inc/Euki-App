@@ -5,6 +5,7 @@ import {
     InsightsTabIcon,
     MoreTabIcon,
 } from '@/src/assets/images/svg/index';
+import { getTranslation } from '@/src/translations/getTranslation';
 import React from 'react';
 import { StyleProp, Text, TextStyle, TouchableOpacity, View } from 'react-native';
 import { NavBarButtonLayoutStyles, NavBarButtonTextStyles } from './NavBarStyles';
@@ -19,12 +20,12 @@ type NavBarButtonPropsType = {
     handleTabPress: (name: string, key: string, index: number, isActive: boolean) => void;
 };
 
-const TAB_LABELS: Record<TabRouteName, string> = {
-    index: 'Home',
-    calendar: 'Calendar',
-    insights: 'Insights',
-    info: 'Info',
-    more: 'More',
+const TAB_LABEL_KEYS: Record<TabRouteName, string> = {
+    index: 'Global-NavBar_HomeLabel',
+    calendar: 'Global-NavBar_CalendarLabel',
+    insights: 'Global-NavBar_InsightsLabel',
+    info: 'Global-NavBar_InfoLabel',
+    more: 'Global-NavBar_MoreLabel',
 };
 
 const NavIcon = ({ isActive, routeName }: { isActive: boolean; routeName: TabRouteName }) => {
@@ -39,7 +40,7 @@ const NavIcon = ({ isActive, routeName }: { isActive: boolean; routeName: TabRou
 };
 
 export const NavBarButton = ({ isActive, handleTabPress, routeName, id, index }: NavBarButtonPropsType) => {
-    const label = TAB_LABELS[routeName];
+    const label = getTranslation(TAB_LABEL_KEYS[routeName]);
     const labelStyle: StyleProp<TextStyle> = [
         NavBarButtonTextStyles.tabLabel,
         isActive ? NavBarButtonTextStyles.tabLabelActive : null,

@@ -2,6 +2,7 @@ import {
     CUSTOM_DEFAULT,
     CUSTOM_SELECTED,
     CUSTOM_TODAY,
+    customBleedingDay,
     DOT_GRID_COLUMNS,
     DOT_GRID_MAX_DOTS,
     DOT_GRID_MAX_ROWS,
@@ -19,6 +20,19 @@ type DateLike = string | { dateString?: string };
 export type DayComponentProps = Omit<BasicDayProps, 'date'> & {
     date?: DateLike;
     dayComponent?: unknown;
+};
+
+/** PeriodDay always mounts a Dot; collapse it so day digits stay centered (we draw dots below). */
+const PERIOD_HIDDEN_DOT_THEME = {
+    'stylesheet.dot': {
+        dot: {
+            width: 0,
+            height: 0,
+            marginTop: 0,
+            marginHorizontal: 0,
+            opacity: 0,
+        },
+    },
 };
 
 function dateToString(date: DateLike | undefined): string | undefined {
@@ -99,6 +113,10 @@ function DayComponentInner(props: DayComponentProps) {
     const isDisabled = typeof m.disabled !== 'undefined' ? m.disabled : state === 'disabled';
     const isInactive = typeof m.inactive !== 'undefined' ? m.inactive : state === 'inactive';
     const usesBleedingPeriod = usesBleedingPeriodMarking(marking);
+    /** Single-day period: start+end — render like selected day (BasicDay), not PeriodDay. */
+    const isIsolatedPeriodDay =
+        usesBleedingPeriod && Boolean(m.startingDay && m.endingDay);
+    const usesPeriodStreak = usesBleedingPeriod && !isIsolatedPeriodDay;
     const suppressSelectedOnPeriod = usesBleedingPeriod && isSelected;
     const showDefaultRing =
         !usesBleedingPeriod &&
@@ -107,23 +125,43 @@ function DayComponentInner(props: DayComponentProps) {
         !isDisabled &&
         !isInactive;
 
-    const designCustom =
-        !usesBleedingPeriod && isSelected
-            ? CUSTOM_SELECTED
-            : !usesBleedingPeriod && isToday
-              ? CUSTOM_TODAY
-              : showDefaultRing
-                ? CUSTOM_DEFAULT
+    const bleedingFill =
+        typeof m.color === 'string' ? m.color : lightColors.bleedingColor;
+    const designCustom = isIsolatedPeriodDay
+        ? customBleedingDay(bleedingFill)
+        : !usesBleedingPeriod && isSelected
+          ? CUSTOM_SELECTED
+          : !usesBleedingPeriod && isToday
+            ? CUSTOM_TODAY
+            : showDefaultRing
+              ? CUSTOM_DEFAULT
               : undefined;
+
     const mergedMarking = designCustom
         ? {
               ...marking,
+              // Drop period flags so BasicDay stays on the custom circle path.
+              startingDay: undefined,
+              endingDay: undefined,
+              color: undefined,
               customStyles: {
                   container: { ...marking?.customStyles?.container, ...designCustom.container },
                   text: { ...marking?.customStyles?.text, ...designCustom.text },
               },
           }
-        : { ...marking };
+        : usesPeriodStreak
+          ? {
+                ...marking,
+                customContainerStyle: {
+                    ...(typeof m.customContainerStyle === 'object'
+                        ? m.customContainerStyle
+                        : null),
+                    paddingTop: 0,
+                    alignItems: 'center' as const,
+                    justifyContent: 'center' as const,
+                },
+            }
+          : { ...marking };
 
     const dotsFromMarking = Array.isArray(m.dots)
         ? m.dots.filter((d): d is { key: string; color: string } => !!d?.color)
@@ -150,16 +188,20 @@ function DayComponentInner(props: DayComponentProps) {
         ? { ...innerMarking, selected: false }
         : innerMarking;
 
-    const DayInner = usesBleedingPeriod ? PeriodDay : BasicDay;
+    const DayInner = usesPeriodStreak ? PeriodDay : BasicDay;
     const dayString = dateToString(date);
+    const periodTheme = usesPeriodStreak
+        ? { ...rest.theme, ...PERIOD_HIDDEN_DOT_THEME }
+        : rest.theme;
 
     return (
         <View
-            style={[dayComponentStyles.cell, usesBleedingPeriod ? dayComponentStyles.periodCell : null]}
+            style={[dayComponentStyles.cell, usesPeriodStreak ? dayComponentStyles.periodCell : null]}
         >
             {showDefaultRing ? <View style={dayComponentStyles.ring} pointerEvents="none" /> : null}
             <DayInner
                 {...rest}
+                theme={periodTheme}
                 marking={markingForInnerDay}
                 state={suppressSelectedOnPeriod ? undefined : state}
                 date={dayString}

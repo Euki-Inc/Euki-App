@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/src/components/CustomText';
 import { Button } from '@/src/components/button';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
 
@@ -37,7 +37,7 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
           </Text>
         </Button>
         <Button color="primaryInverse" onPress={handleNotNow}>
-          <Text color={Colors.light.primary}>
+          <Text color={lightColors.primary}>
             {getTranslation('triage_no_button').toLocaleUpperCase()}
           </Text>
         </Button>

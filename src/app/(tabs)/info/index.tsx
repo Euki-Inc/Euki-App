@@ -1,6 +1,5 @@
 import { ShapeIcon } from '@/src/assets/images/svg/ShapeIcon';
 import { Button } from '@/src/components/button';
-import Colors from '@/src/components/styles/colors';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -958,7 +957,7 @@ export default function InfoScreen() {
                             onPress={handleEditButtonPress}
                             color="primaryInverse"
                         >
-                            <Text style={{ color: Colors.light.primary }}>
+                            <Text style={{ color: lightColors.primary }}>
                                 {isEditMode ? getTranslation('done') : getTranslation('edit_tiles')}
                             </Text>
                         </Button>

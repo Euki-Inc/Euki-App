@@ -1,7 +1,7 @@
 import { HummIcon } from '@/src/assets/images/svg/HummIcon';
 import { Text } from '@/src/components/CustomText';
 import ModalComponent from '@/src/components/Modal';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -87,10 +87,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   retryText: {
-    color: Colors.light.primary,
+    color: lightColors.primary,
   },
   resetText: {
-    color: Colors.light.primary,
+    color: lightColors.primary,
   }
 });
 

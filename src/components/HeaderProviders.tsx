@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC, useState } from 'react';
 import {
   Alert,
@@ -92,7 +92,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
             style={styles.bgImage}
             source={activeBrlurImage}
             resizeMode="cover">
-            <Text fontVariant="medium" color={Colors.black}>
+            <Text fontVariant="medium" color={lightColors.black}>
               {getTranslation('nav_bar_providers').toLocaleUpperCase()}
             </Text>
           </ImageBackground>
@@ -114,7 +114,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
             style={styles.bgImage}
             source={activeBrlurImage}
             resizeMode="cover">
-            <Text fontVariant="medium" color={Colors.black}>
+            <Text fontVariant="medium" color={lightColors.black}>
               {getTranslation('nav_bar_support').toLocaleUpperCase()}
             </Text>
           </ImageBackground>
@@ -128,7 +128,7 @@ export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
           shape="square"
           color="white"
           className="items-end">
-          <Text fontVariant="medium" color={Colors.black}>
+          <Text fontVariant="medium" color={lightColors.black}>
             {getTranslation('Global-Filters_Header').toLocaleUpperCase()}
           </Text>
         </Button>
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   },
   containerButtons: {
     flexDirection: 'row',
-    borderBottomColor: Colors.black,
+    borderBottomColor: lightColors.black,
     borderBottomWidth: 1,
   },
   buttons: {
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
   },
   btnActive: {
-    borderBottomColor: Colors.light.primary,
+    borderBottomColor: lightColors.primary,
   },
   bgImage: {
     alignItems: 'center',

@@ -18,6 +18,9 @@ import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
+/** Space reserved above the tab bar for the fixed Track now button (incl. Button margins). */
+const TRACK_NOW_FOOTER_HEIGHT = 94;
+
 export default function HomeScreen() {
   const [latest30Days, setLatest30Days] = useState<CalendarDay[]>([]);
   const [centeredIndex, setCenteredIndex] = useState(0);
@@ -68,42 +71,54 @@ export default function HomeScreen() {
     setCenteredIndex(i => Math.min(i, Math.max(0, tiles.length - 1)));
   }, [tiles.length]);
 
+  const isUntracked = isCalendarDayUntracked(centeredDay);
 
   return (
     <HeaderLayout title={getTranslation('Global-NavBar_HomeLabel')} reminderButton={true} appointmentButton={true}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <SwipableTiles
-          tiles={tiles}
-          onCenteredIndexChange={setCenteredIndex}
-        />
-        {isCalendarDayUntracked(centeredDay) ? (
-          <NotYetTrackedEmptyState />
-        ) : (
-          <View style={styles.trackedLabelContainer}>
-          <Text style={styles.trackedLabel}>{getTranslation('Home_YouTracked')}</Text>
-          <IconList day={centeredDay!} />
-          {centeredDay?.note && <NoteList note={centeredDay.note} />}
-          {centeredDay?.appointments?.length ? (
-            <View>
-              <View style={styles.separator} />
-              {centeredDay.appointments.map(appointment => (
-                <AppointmentCard
-                  key={appointment.id}
-                  title={appointment.title}
-                  dateTime={appointment.date}
-                />
-              ))}
+      <View style={styles.body}>
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={[
+            styles.scrollContent,
+            isUntracked && styles.scrollContentFill,
+            { paddingBottom: TRACK_NOW_FOOTER_HEIGHT },
+          ]}
+          showsVerticalScrollIndicator={false}
+        >
+          <SwipableTiles
+            tiles={tiles}
+            onCenteredIndexChange={setCenteredIndex}
+          />
+          {isUntracked ? (
+            <NotYetTrackedEmptyState />
+          ) : (
+            <View style={styles.trackedLabelContainer}>
+              <Text style={styles.trackedLabel}>{getTranslation('Home_YouTracked')}</Text>
+              <IconList day={centeredDay!} />
+              {centeredDay?.note && <NoteList note={centeredDay.note} />}
+              {centeredDay?.appointments?.length ? (
+                <View>
+                  <View style={styles.separator} />
+                  {centeredDay.appointments.map(appointment => (
+                    <AppointmentCard
+                      key={appointment.id}
+                      title={appointment.title}
+                      dateTime={appointment.date}
+                    />
+                  ))}
+                </View>
+              ) : null}
             </View>
-          ) : null}
+          )}
+        </ScrollView>
+        <View style={styles.buttonBar}>
+          <Button
+            label={getTranslation('Home_TrackNowButton')}
+            onPress={() => setTrackModalVisible(true)}
+            style={styles.trackNowButton}
+          />
         </View>
-        )}
-        <View style={[styles.buttonBar, { paddingBottom: 22 }]}>
-        <Button
-          label={getTranslation('Home_TrackNowButton')}
-          onPress={() => setTrackModalVisible(true)}
-        />
       </View>
-      </ScrollView>
       {trackModalVisible ? (
         <TrackModal
           visible={trackModalVisible}
@@ -118,13 +133,19 @@ export default function HomeScreen() {
 
 
 const styles = StyleSheet.create({
+  body: {
+    flex: 1,
+    backgroundColor: lightColors.white,
+  },
   scroll: {
     flex: 1,
     backgroundColor: lightColors.white,
   },
   scrollContent: {
-    flexGrow: 1,
     backgroundColor: lightColors.white,
+  },
+  scrollContentFill: {
+    flexGrow: 1,
   },
   trackedLabelContainer: {
     paddingHorizontal: 16,
@@ -148,8 +169,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   buttonBar: {
-    marginTop: 24,
-    width: '100%',
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
     alignItems: 'center',
+    paddingBottom: 22,
   },
-}); 
+  trackNowButton: {
+    marginBottom: 0,
+  },
+});

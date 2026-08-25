@@ -1,5 +1,5 @@
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 
 export const HtmlRenderBySizeFN = (
   size: number = 16,
@@ -45,7 +45,7 @@ export const HtmlRenderBySizeFN = (
     }
     if (node.name === 'span') {
       return (
-        <Text size={size} color={Colors.light.primary} key={index}>
+        <Text size={size} color={lightColors.primary} key={index}>
           {defaultRenderer(node.children, parent)}
         </Text>
       );

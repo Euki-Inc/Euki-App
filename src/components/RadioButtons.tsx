@@ -1,5 +1,5 @@
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC, ReactNode } from 'react';
 import {
     Pressable,
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   },
   radioOuter: {
     alignItems: 'center',
-    borderColor: Colors.light.primary,
+    borderColor: lightColors.primary,
     borderRadius: 9999,
     borderWidth: 1,
     height: 20,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     width: 20,
   },
   radioInner: {
-    backgroundColor: Colors.light.primary,
+    backgroundColor: lightColors.primary,
     borderRadius: 9999,
     height: 16,
     width: 16,

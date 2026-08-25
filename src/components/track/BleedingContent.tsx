@@ -10,7 +10,7 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import {
   BLEEDING_CLOT_LABELS,
   BLEEDING_PRODUCT_ICONS,
-  BLEEDING_PRODUCT_KEYS,
+  BLEEDING_PRODUCT_DISPLAY_ORDER,
   BLEEDING_PRODUCT_LABELS,
   BLEEDING_SECTION_LABELS,
   BLEEDING_SIZE_ICONS,
@@ -97,7 +97,7 @@ export const BleedingContent = ({
 
   const productItems = useMemo<CountableIconGridItem[]>(
     () =>
-      BLEEDING_PRODUCT_KEYS.map((key) => ({
+      BLEEDING_PRODUCT_DISPLAY_ORDER.map((key) => ({
         key,
         Icon: BLEEDING_PRODUCT_ICONS[key],
         label: getTranslation(BLEEDING_PRODUCT_LABELS[key]),
@@ -205,10 +205,9 @@ const styles = StyleSheet.create({
   sectionLabel: {
     marginTop: 12,
     marginBottom: 2,
-    color: lightColors.primaryDarker,
-    fontSize: 12,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    color: lightColors.black,
+    fontSize: 16,
+    fontWeight: '400',
+    lineHeight: 24,
   },
 });

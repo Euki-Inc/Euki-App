@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import {
   NavigationProp,
   ParamListBase,
@@ -173,7 +173,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   return (
     <>
       <StatusBar 
-        // backgroundColor={Colors.black}
+        // backgroundColor={lightColors.black}
         // barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
       />
       <ScrollView>
@@ -198,7 +198,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
         </View>
         <View style={styles.container}>
           <Button onPress={handlePress}>
-            <Text color={Colors.white}>
+            <Text color={lightColors.white}>
               {buttonText}
             </Text>
           </Button>
@@ -220,7 +220,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             label={getTranslation('Info-Abortion-CareNav_Accordion1')}
             labelProps={{
               weight: 700,
-              color: Colors.light.primary,
+              color: lightColors.primary,
             }}
             isExpanded={expandedId === 1}
             onExpand={() => handleExpand(1)}
@@ -242,7 +242,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             label={getTranslation('Info-Abortion-CareNav_Accordion2')}
             labelProps={{
               weight: 700,
-              color: Colors.light.primary,
+              color: lightColors.primary,
             }}
             isExpanded={expandedId === 2}
             onExpand={() => handleExpand(2)}
@@ -264,7 +264,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             label={getTranslation('Info-Abortion-CareNav_Accordion3')}
             labelProps={{
               weight: 700,
-              color: Colors.light.primary,
+              color: lightColors.primary,
             }}
             isExpanded={expandedId === 3}
             onExpand={() => handleExpand(3)}
@@ -284,7 +284,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
         <View style={[styles.container, { marginBottom: 100 }]}>
           <Button onPress={handlePress}>
-            <Text color={Colors.white}>
+            <Text color={lightColors.white}>
               {buttonText}
             </Text>
           </Button>
@@ -300,8 +300,8 @@ const styles = StyleSheet.create({
   },
   expandedText: {
     padding: 24,
-    backgroundColor: Colors.white,
-    borderColor: Colors.black,
+    backgroundColor: lightColors.white,
+    borderColor: lightColors.black,
     borderWidth: 1,
   },
   HTMLView: {

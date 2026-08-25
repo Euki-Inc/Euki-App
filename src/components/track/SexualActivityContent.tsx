@@ -57,7 +57,7 @@ export const SexualActivityContent = ({
       },
       {
         key: 'unprotected',
-        Icon: T.PregnancyProtectionIcon,
+        Icon: T.NoPregnancyProtectionIcon,
         label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyUnprotected),
         count: sexualActivity.pregnancyProtection.unprotected,
       },
@@ -115,10 +115,9 @@ const styles = StyleSheet.create({
   sectionLabel: {
     marginTop: 12,
     marginBottom: 2,
-    color: lightColors.primaryDarker,
-    fontSize: 12,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    color: lightColors.black,
+    fontSize: 16,
+    fontWeight: '400',
+    lineHeight: 24,
   },
 });

@@ -93,6 +93,25 @@ export function getFirstDayOfCurrentMonthIso(): string {
   return `${year}-${month}-01`;
 }
 
+/** Earliest date the calendar history can reach. */
+export const CALENDAR_HISTORY_START = '2019-01-01';
+
+/**
+ * Whole months from `isoDate` (month start) through the current month.
+ * Used to size the calendar list scroll range back to CALENDAR_HISTORY_START.
+ */
+export function getMonthsSince(isoDate: string): number {
+  const start = dayjs(isoDate).startOf('month');
+  const now = dayjs().startOf('month');
+  return now.diff(start, 'month');
+}
+
+/**
+ * Months before today's month to include in the calendar list.
+ * Computed at startup so the list always spans back to CALENDAR_HISTORY_START.
+ */
+export const CALENDAR_PAST_SCROLL_RANGE = Math.max(getMonthsSince(CALENDAR_HISTORY_START) + 1, 24);
+
 /**
  * Normalises any legacy date value to an ISO 8601 string ("YYYY-MM-DD").
  *

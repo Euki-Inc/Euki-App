@@ -3,9 +3,9 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import {
   BODY_ICONS,
   BODY_LABELS,
-  BODY_SYMPTOM_TRACK_KEYS,
+  BODY_SYMPTOM_DISPLAY_ORDER,
+  EMOTION_DISPLAY_ORDER,
   EMOTION_ICONS,
-  EMOTION_KEYS,
   EMOTION_LABELS,
 } from '@/src/types/TrackIconTypes';
 import type {
@@ -39,14 +39,14 @@ export type BinaryIconContentProps =
 export const BinaryIconContent = (props: BinaryIconContentProps) => {
   const items = useMemo<BinaryIconGridItem[]>(() => {
     if (props.variant === 'emotions') {
-      return EMOTION_KEYS.map((key) => ({
+      return EMOTION_DISPLAY_ORDER.map((key) => ({
         key,
         Icon: EMOTION_ICONS[key],
         label: getTranslation(EMOTION_LABELS[key]),
         selected: props.counts[key],
       }));
     }
-    return BODY_SYMPTOM_TRACK_KEYS.map((key) => {
+    return BODY_SYMPTOM_DISPLAY_ORDER.map((key) => {
       const val = props.counts[key as BodySymptomKey];
       const isNumeric = isBodyNumericKey(key);
       const numericVal = isNumeric && typeof val === 'number' && val > 0 ? val : undefined;

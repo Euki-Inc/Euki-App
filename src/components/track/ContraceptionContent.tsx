@@ -2,7 +2,7 @@ import * as T from '@/src/assets/images/svg/track';
 import { BinaryIconGrid, type BinaryIconGridItem } from '@/src/components/track/BinaryIconGrid';
 import { getTranslation } from '@/src/translations/getTranslation';
 import {
-  BARRIER_AND_DAILY_METHOD_KEYS,
+  BARRIER_DISPLAY_ORDER,
   BARRIER_ICONS,
   BARRIER_LABELS,
   CONTRACEPTION_LONG_TERM_LABELS,
@@ -65,7 +65,7 @@ export const ContraceptionContent = ({
 
   const barrierItems = useMemo<BinaryIconGridItem[]>(
     () =>
-      BARRIER_AND_DAILY_METHOD_KEYS.map((key) => ({
+      BARRIER_DISPLAY_ORDER.map((key) => ({
         key,
         Icon: BARRIER_ICONS[key],
         label: getTranslation(BARRIER_LABELS[key]),

@@ -9,7 +9,7 @@ import {
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { Text } from '@/src/components/CustomText';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { getTranslation } from '@/src/translations/getTranslation';
 
@@ -106,13 +106,13 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
             fontVariant="medium"
             className="text-right"
             size={14}
-            color={Colors.white}>
+            color={lightColors.white}>
             {currentStep + 1}/{steps.length}
           </Text>
-          <Text size={20} color={Colors.white}>
+          <Text size={20} color={lightColors.white}>
             {steps[currentStep].label}
           </Text>
-          <Text className="mt-2" color={Colors.white}>
+          <Text className="mt-2" color={lightColors.white}>
             {steps[currentStep].description}
           </Text>
         </View>

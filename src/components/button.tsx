@@ -1,4 +1,4 @@
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { router } from 'expo-router';
 import React, { memo, ReactNode, useCallback } from 'react';
 import {
@@ -82,18 +82,18 @@ const styles = StyleSheet.create({
         borderRadius: 0,
     },
     primary: {
-        backgroundColor: Colors.light.primary,
+        backgroundColor: lightColors.primary,
     },
     lightPrimary: {
-        backgroundColor: `${Colors.light.primary}33`,
+        backgroundColor: `${lightColors.primary}33`,
     },
     primaryInverse: {
-        backgroundColor: Colors.white,
-        borderColor: Colors.light.primary,
+        backgroundColor: lightColors.white,
+        borderColor: lightColors.primary,
         borderWidth: 1,
     },
     white: {
-        backgroundColor: Colors.white,
+        backgroundColor: lightColors.white,
         borderWidth: 1,
     },
     transparent: {

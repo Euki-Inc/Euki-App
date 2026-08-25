@@ -13,7 +13,7 @@ import {
     TextStyle,
     View,
 } from 'react-native';
-import Colors from '../styles/colors';
+import { lightColors } from '@/src/theme/colors';
 
 interface BookmarkParams {
     headerTitle?: string;
@@ -114,7 +114,7 @@ const MenstruationLayout = ({
         <View style={styles.container}>
             <StatusBar
                 // backgroundColor={'#FF0000'}
-                backgroundColor={Platform.OS === 'android' ? 'black' : Colors.Gray1}
+                backgroundColor={Platform.OS === 'android' ? 'black' : lightColors.gray1}
                 barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
             />
             <HeaderWithBookmark

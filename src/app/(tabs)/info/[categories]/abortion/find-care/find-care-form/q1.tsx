@@ -5,7 +5,7 @@ import DateType from 'react-native-date-picker';
 
 import dayjs, { Dayjs } from 'dayjs';
 
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { StorageSchema } from '@/src/hooks/useLocalStorage';
 
 import { Button } from '@/src/components/button';
@@ -190,7 +190,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
                       <Text>{i18n.t('Info-Abortion-CareNav-Quiz_Question1Option2')}</Text>
                       <Icon
                         size={20}
-                        color={Colors.light.primary}
+                        color={lightColors.primary}
                         name="calendar"
                       />
                     </View>
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   datePickerContainer: {
-    backgroundColor: Colors.white,
+    backgroundColor: lightColors.white,
   },
   sliderItemHeader: {
     flex: 1,

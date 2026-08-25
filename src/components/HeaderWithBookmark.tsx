@@ -1,5 +1,5 @@
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
@@ -69,7 +69,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
                             style={styles.backButton}
                             hitSlop={8}
                         >
-                            <Icon path={IconPaths.back} size={28} color={Colors.light.primary} />
+                            <Icon path={IconPaths.back} size={28} color={lightColors.primary} />
                         </Pressable>
                     )}
                     <Pressable
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     doneText: {
-        color: Colors.light.primary,
+        color: lightColors.primary,
         fontSize: 14,
         fontWeight: '500',
     },

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/src/components/button';
 import { Text } from '@/src/components/CustomText';
 import { SliderButton } from '@/src/components/SliderButton';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { YYYYMMDD } from '@/src/utils/datesHelper';
@@ -62,7 +62,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleFinishButton}>
-          <Text color={Colors.white}>
+          <Text color={lightColors.white}>
             {getTranslation('filter_show_results_button').toUpperCase()}
           </Text>
         </Button>

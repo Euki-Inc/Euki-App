@@ -2,7 +2,6 @@ import { Text } from '@/src/components/CustomText';
 import { AppointmentIcon } from '@/src/components/icons/AppointmentIcon';
 import { BackButtonIcon } from '@/src/components/icons/BackButtonIcon';
 import { ReminderIcon } from '@/src/components/icons/ReminderIcon';
-import Colors from '@/src/components/styles/colors';
 import { lightColors } from '@/src/theme/colors';
 import { router } from 'expo-router';
 import React, { ReactNode } from 'react';
@@ -58,7 +57,7 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
                             lineHeight={30}
                             weight="600"
                             fontVariant="medium"
-                            color={Colors.black}
+                            color={lightColors.black}
                             style={styles.title}
                             numberOfLines={1}
                             ellipsizeMode="tail"

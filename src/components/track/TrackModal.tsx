@@ -33,6 +33,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+const NOTE_MAX_LENGTH = 500;
+
 const formatTrackModalDate = (isoDate: string): string => {
   const [year, month, day] = isoDate.split('-').map(Number);
   const date = new Date(year, month - 1, day);
@@ -58,6 +60,9 @@ export const TrackModal = ({
 }: TrackModalProps) => {
   const insets = useSafeAreaInsets();
   const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewportRef = useRef<View>(null);
+  const sectionRefs = useRef<Partial<Record<ExpandableAccordionTitle, View | null>>>({});
+  const scrollOffsetRef = useRef(0);
   /** Which body numeric field input is open (`basalTemperature` / `fever`). */
   const [numericInputKey, setNumericInputKey] = useState<BodySymptomNumericKey | null>(null);
   /** Only one category accordion open at a time; null = all collapsed. */
@@ -102,6 +107,35 @@ export const TrackModal = ({
       setNumericInputKey(null);
     }
   }, [visible]);
+
+  const scrollSectionTitleToTop = useCallback((title: ExpandableAccordionTitle) => {
+    const viewport = scrollViewportRef.current;
+    const section = sectionRefs.current[title];
+    if (!viewport || !section) {
+      return;
+    }
+    viewport.measureInWindow((_vx, viewportY) => {
+      section.measureInWindow((_sx, sectionY) => {
+        const delta = sectionY - viewportY;
+        if (Math.abs(delta) < 2) {
+          return;
+        }
+        const nextY = Math.max(0, scrollOffsetRef.current + delta);
+        scrollViewRef.current?.scrollTo({ y: nextY, animated: true });
+      });
+    });
+  }, []);
+
+  /** Pin the expanded category title to the top after collapse/expand layout settles. */
+  useEffect(() => {
+    if (!expandedTitle) {
+      return;
+    }
+    const title = expandedTitle;
+    const delay = Platform.OS === 'ios' ? 320 : 80;
+    const timer = setTimeout(() => scrollSectionTitleToTop(title), delay);
+    return () => clearTimeout(timer);
+  }, [expandedTitle, scrollSectionTitleToTop]);
 
   const handleAccordionExpandedChange = useCallback(
     (title: ExpandableAccordionTitle, expanded: boolean) => {
@@ -172,90 +206,116 @@ export const TrackModal = ({
             <ActivityIndicator size="large" color={lightColors.primary} />
           </View>
         ) : (
+          <View ref={scrollViewportRef} style={trackModalStyles.scroll} collapsable={false}>
           <ScrollView
             ref={scrollViewRef}
             style={trackModalStyles.scroll}
             contentContainerStyle={trackModalStyles.scrollContent}
-            keyboardShouldPersistTaps="handled">
+            keyboardShouldPersistTaps="handled"
+            scrollEventThrottle={16}
+            onScroll={(e) => {
+              scrollOffsetRef.current = e.nativeEvent.contentOffset.y;
+            }}>
             {TRACK_MODAL_ACCORDION_CONFIG.map((config) => (
-              <ExpandableAccordion
-                key={config.title}
-                title={config.title}
-                displayTitle={getTranslation(config.labelKey)}
-                filled={hasDataInCategory(config.category)}
-                tooltipKey={config.tooltipKey}
-                expanded={expandedTitle === config.title}
-                onExpandedChange={(expanded) =>
-                  handleAccordionExpandedChange(config.title, expanded)
-                }>
-                {config.category === 'bleeding' ? (
-                  <BleedingContent
-                    bleeding={formData.bleeding}
-                    isPeriodBleeding={formData.isBleeding}
-                    isTrackPeriodOn={isTrackPeriodOn}
-                    onPeriodBleedingChange={setPeriodBleeding}
-                    onSizeChange={setBleedingSize}
-                    onIncrementBloodClot={incrementBloodClot}
-                    onDecrementBloodClot={decrementBloodClot}
-                    onIncrementProduct={incrementProduct}
-                    onDecrementProduct={decrementProduct}
-                  />
-                ) : config.category === 'emotions' ? (
-                  <BinaryIconContent
-                    variant="emotions"
-                    counts={formData.emotions}
-                    onToggle={toggleEmotion}
-                  />
-                ) : config.category === 'body' ? (
-                  <BinaryIconContent
-                    variant="body"
-                    counts={formData.body}
-                    onToggle={toggleBody}
-                    onOpenNumericInput={setNumericInputKey}
-                  />
-                ) : config.category === 'sexualActivity' ? (
-                  <SexualActivityContent
-                    sexualActivity={formData.sexualActivity}
-                    onIncrementOther={incrementSexualOther}
-                    onDecrementOther={decrementSexualOther}
-                    onIncrementPregnancy={incrementPregnancyProtection}
-                    onDecrementPregnancy={decrementPregnancyProtection}
-                    onIncrementSti={incrementStiProtection}
-                    onDecrementSti={decrementStiProtection}
-                  />
-                ) : config.category === 'contraception' ? (
-                  <ContraceptionContent
-                    contraception={formData.contraception}
-                    onSetPill={setPill}
-                    onToggleBarrier={toggleBarrierMethod}
-                    onSetIud={setIud}
-                    onSetImplant={setImplant}
-                    onSetPatch={setPatch}
-                    onSetRing={setRing}
-                    onSetShot={setShot}
-                  />
-                ) : config.category === 'tests' ? (
-                  <TestsContent
-                    tests={formData.tests}
-                    onSetTestResult={setTestResult}
-                  />
-                ) : config.category === 'note' ? (
-                  <Input
-                    value={formData.note ?? ''}
-                    onChangeText={setNote}
-                    multiline
-                    maxLength={500}
-                    onFocus={() => {
-                      setTimeout(
-                        () => scrollViewRef.current?.scrollToEnd({ animated: true }),
-                        100,
-                      );
-                    }}
-                  />
-                ) : null}
-              </ExpandableAccordion>
+              <View key={config.title}>
+                <ExpandableAccordion
+                  title={config.title}
+                  displayTitle={getTranslation(config.labelKey)}
+                  filled={hasDataInCategory(config.category)}
+                  tooltipKey={config.tooltipKey}
+                  expanded={expandedTitle === config.title}
+                  headerAnchorRef={(node) => {
+                    sectionRefs.current[config.title] = node;
+                  }}
+                  onExpandedChange={(expanded) =>
+                    handleAccordionExpandedChange(config.title, expanded)
+                  }
+                  onToggleAnimationEnd={(expanded) => {
+                    if (expanded) {
+                      scrollSectionTitleToTop(config.title);
+                    }
+                  }}>
+                  {config.category === 'bleeding' ? (
+                    <BleedingContent
+                      bleeding={formData.bleeding}
+                      isPeriodBleeding={formData.isBleeding}
+                      isTrackPeriodOn={isTrackPeriodOn}
+                      onPeriodBleedingChange={setPeriodBleeding}
+                      onSizeChange={setBleedingSize}
+                      onIncrementBloodClot={incrementBloodClot}
+                      onDecrementBloodClot={decrementBloodClot}
+                      onIncrementProduct={incrementProduct}
+                      onDecrementProduct={decrementProduct}
+                    />
+                  ) : config.category === 'emotions' ? (
+                    <BinaryIconContent
+                      variant="emotions"
+                      counts={formData.emotions}
+                      onToggle={toggleEmotion}
+                    />
+                  ) : config.category === 'body' ? (
+                    <BinaryIconContent
+                      variant="body"
+                      counts={formData.body}
+                      onToggle={toggleBody}
+                      onOpenNumericInput={setNumericInputKey}
+                    />
+                  ) : config.category === 'sexualActivity' ? (
+                    <SexualActivityContent
+                      sexualActivity={formData.sexualActivity}
+                      onIncrementOther={incrementSexualOther}
+                      onDecrementOther={decrementSexualOther}
+                      onIncrementPregnancy={incrementPregnancyProtection}
+                      onDecrementPregnancy={decrementPregnancyProtection}
+                      onIncrementSti={incrementStiProtection}
+                      onDecrementSti={decrementStiProtection}
+                    />
+                  ) : config.category === 'contraception' ? (
+                    <ContraceptionContent
+                      contraception={formData.contraception}
+                      onSetPill={setPill}
+                      onToggleBarrier={toggleBarrierMethod}
+                      onSetIud={setIud}
+                      onSetImplant={setImplant}
+                      onSetPatch={setPatch}
+                      onSetRing={setRing}
+                      onSetShot={setShot}
+                    />
+                  ) : config.category === 'tests' ? (
+                    <TestsContent
+                      tests={formData.tests}
+                      onSetTestResult={setTestResult}
+                    />
+                  ) : config.category === 'note' ? (
+                    <View style={trackModalStyles.noteInputWrap}>
+                      <Input
+                        value={formData.note ?? ''}
+                        onChangeText={setNote}
+                        multiline
+                        maxLength={NOTE_MAX_LENGTH}
+                        style={trackModalStyles.noteInput}
+                        focusedBorderColor={lightColors.primary}
+                        blurredBorderColor={lightColors.primaryLighter}
+                        onFocus={() => {
+                          setTimeout(
+                            () => scrollViewRef.current?.scrollToEnd({ animated: true }),
+                            100,
+                          );
+                        }}
+                      />
+                      <Text
+                        size={12}
+                        color={lightColors.disabledColor}
+                        style={trackModalStyles.noteCharCount}>
+                        {(formData.note ?? '').length}/{NOTE_MAX_LENGTH}
+                      </Text>
+                    </View>
+                  ) : null}
+                </ExpandableAccordion>
+              </View>
             ))}
           </ScrollView>
+          </View>
         )}
 
         {!numericInputVisible && (

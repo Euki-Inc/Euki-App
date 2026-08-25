@@ -1,5 +1,5 @@
 import { Icon } from '@/src/components/Icons';
-import Colors from '@/src/components/styles/colors';
+import { lightColors } from '@/src/theme/colors';
 import { FC, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View, ViewProps } from 'react-native';
 import { CustomTextProps, Text } from './CustomText';
@@ -14,7 +14,7 @@ type defaultIconsTypes = {
 const defaultIcons: defaultIconsTypes = {
   icon: 'carrot-down',
   iconExpanded: 'carrot-up',
-  color: Colors.light.primary,
+  color: lightColors.primary,
   size: 36,
 };
 
