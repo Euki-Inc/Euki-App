@@ -708,7 +708,7 @@
     "pin_code_update_alert_message": "If someone asks you to open Euki and you don't want them to see your data, enter PIN %@ when you open the app and we'll display a false screen.",
     "Global-NavBar_InfoLabel": "Info",
     "edit_tiles": "EDIT DISPLAY",
-    "Global_CycleDayFormat": "Cycle day %@",
+    "Global_CycleDayFormat": "Cycle day ",
     "Home_YouTracked": "You tracked:",
     "Insights_AvgCycleLengthLabel": "Average cycle length",
     "Insights_CycleVariationLabel": "Cycle variation",

@@ -79,9 +79,31 @@ export const BasalTemperatureInput = ({
 
   const handleDone = () => {
     const parsed = parseFloat(text);
-    onConfirm(isNaN(parsed) || text.trim() === '' ? undefined : parsed);
+    const nextValue = isNaN(parsed) || text.trim() === '' ? undefined : parsed;
+
+    const finish = () => {
+      onConfirm(nextValue);
+      onClose();
+    };
+
+    // Android: wait for keyboard hide so TrackModal footer doesn't remount
+    // while Keyboard/window insets are still inflated (leaves a gap under Save).
+    if (Platform.OS === 'android') {
+      let finished = false;
+      const complete = () => {
+        if (finished) return;
+        finished = true;
+        sub.remove();
+        finish();
+      };
+      const sub = Keyboard.addListener('keyboardDidHide', complete);
+      Keyboard.dismiss();
+      setTimeout(complete, 350);
+      return;
+    }
+
     Keyboard.dismiss();
-    onClose();
+    finish();
   };
 
   const handleClear = () => {
@@ -89,6 +111,19 @@ export const BasalTemperatureInput = ({
   };
 
   const handleBackdropPress = () => {
+    if (Platform.OS === 'android') {
+      let finished = false;
+      const complete = () => {
+        if (finished) return;
+        finished = true;
+        sub.remove();
+        onClose();
+      };
+      const sub = Keyboard.addListener('keyboardDidHide', complete);
+      Keyboard.dismiss();
+      setTimeout(complete, 350);
+      return;
+    }
     Keyboard.dismiss();
     onClose();
   };
@@ -162,8 +197,11 @@ export const BasalTemperatureInput = ({
             value={text}
             onChangeText={setText}
             keyboardType="decimal-pad"
+            returnKeyType="done"
+            enterKeyHint="done"
+            onSubmitEditing={handleDone}
+            blurOnSubmit
             maxLength={MAX_LENGTH}
-            blurOnSubmit={false}
             textAlign="center"
             placeholder="0"
             placeholderTextColor={lightColors.gray}

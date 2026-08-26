@@ -1,7 +1,6 @@
 import * as T from '@/src/assets/images/svg/track';
 import { BinaryIconGrid, type BinaryIconGridItem } from '@/src/components/track/BinaryIconGrid';
 import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontWeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import {
   TEST_RESULT_LABELS,
@@ -133,8 +132,8 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     paddingHorizontal: 4,
     color: lightColors.black,
-    fontFamily: fontFamily.regular,
-    fontSize: 14,
-    fontWeight: fontWeight.regular as '400',
+    fontSize: 16,
+    fontWeight: '400',
+    lineHeight: 24,
   },
 });

@@ -177,7 +177,8 @@ export const TrackModal = ({
       onRequestClose={onClose}>
       <KeyboardAvoidingView
         style={trackModalStyles.keyboardAvoidingView}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        enabled={Platform.OS === 'ios'}>
         <View style={[trackModalStyles.container, { paddingTop: insets.top }]}>
         <View style={trackModalStyles.header}>
           <View style={trackModalStyles.headerSpacer} />
