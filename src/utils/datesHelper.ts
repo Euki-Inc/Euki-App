@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import { getCurrentLocale } from '@/src/translations/getTranslation';
 dayjs.extend(customParseFormat);
 
 export const YYYYMMDD = 'YYYY-MM-DD';
@@ -137,37 +138,42 @@ export const toISODate = (raw: string | number): string => {
   throw new Error(`toISODate: cannot parse date value "${raw}"`);
 };
 
-/** `YYYY-MM-DD` → `Monday, May 1` in local time (avoids UTC timezone shift). */
+/** `YYYY-MM-DD` → localized `Monday, May 1` / `lunes, 1 de mayo` in local time. */
 export const formatDayViewDate = (isoDate: string): string => {
   const [year, month, day] = isoDate.split('-').map(Number);
   const date = new Date(year, month - 1, day);
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat(getCurrentLocale(), {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
   }).format(date);
 };
 
-/** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → `Tue, Apr 14  3:00pm` in local time. */
+/** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → localized date + time in local time. */
 export function formatAppointmentDateTime(isoUtc: string): string {
   const d = new Date(isoUtc);
   if (Number.isNaN(d.getTime())) {
     return '';
   }
 
-  const datePart = new Intl.DateTimeFormat('en-US', {
+  const locale = getCurrentLocale();
+  const datePart = new Intl.DateTimeFormat(locale, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
   }).format(d);
 
-  const timeRaw = new Intl.DateTimeFormat('en-US', {
+  const timeRaw = new Intl.DateTimeFormat(locale, {
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,
   }).format(d);
 
-  const timePart = timeRaw.replace(/\s*(AM|PM)$/i, (_, ap: string) => ap.toLowerCase());
+  // English design uses lowercase am/pm; leave other locales as Intl formats them.
+  const timePart =
+    locale === 'en'
+      ? timeRaw.replace(/\s*(AM|PM)$/i, (_, ap: string) => ap.toLowerCase())
+      : timeRaw;
 
   return `${datePart}  ${timePart}`;
 }

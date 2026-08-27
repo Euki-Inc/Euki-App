@@ -1,5 +1,5 @@
-import { LocaleConfig } from "react-native-calendars";
 import { getCurrentLocale } from "@/src/translations/getTranslation";
+import { LocaleConfig } from "react-native-calendars";
 
 LocaleConfig.locales['en'] = {
     monthNames: [
@@ -25,14 +25,14 @@ LocaleConfig.locales['es'] = {
       'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
     ],
     monthNamesShort: [
-      'Ene.', 'Feb.', 'Mar.', 'Abr.', 'May.', 'Jun.',
-      'Jul.', 'Ago.', 'Sep.', 'Oct.', 'Nov.', 'Dic.'
+      'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+      'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
     ],
     dayNames: [
       'Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'
     ],
     dayNamesShort: [
-      'Dom.', 'Lun.', 'Mar.', 'Mié.', 'Jue.', 'Vie.', 'Sáb.'
+      'Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'
     ],
     today: 'Hoy'
   };

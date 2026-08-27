@@ -21,6 +21,7 @@ import type {
 } from '@/src/types/calendarItemTypes';
 import { BODY_LABELS } from '@/src/types/TrackIconTypes';
 import { getTranslation } from '@/src/translations/getTranslation';
+import { formatDayViewDate } from '@/src/utils/datesHelper';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -34,16 +35,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const NOTE_MAX_LENGTH = 500;
-
-const formatTrackModalDate = (isoDate: string): string => {
-  const [year, month, day] = isoDate.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  return new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  }).format(date);
-};
 
 export interface TrackModalProps {
   visible: boolean;
@@ -191,7 +182,7 @@ export const TrackModal = ({
             style={trackModalStyles.dateText}
             numberOfLines={1}
             ellipsizeMode="tail">
-            {formatTrackModalDate(date)}
+            {formatDayViewDate(date)}
           </Text>
           <Pressable
             style={trackModalStyles.closeButton}

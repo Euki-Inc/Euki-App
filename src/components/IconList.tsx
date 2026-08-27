@@ -2,28 +2,26 @@ import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontWeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
-import {
-  BARRIER_AND_DAILY_METHOD_KEYS,
-  BLEEDING_PRODUCT_KEYS,
-  BODY_SYMPTOM_TRACK_KEYS,
-  EMOTION_KEYS,
-} from '@/src/types/calendarItemTypes';
 import React, { useMemo, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import * as T from '@/src/assets/images/svg/track';
 import {
+  BARRIER_DISPLAY_ORDER,
   BARRIER_ICONS,
   BARRIER_LABELS,
   BLEEDING_CLOT_LABELS,
+  BLEEDING_PRODUCT_DISPLAY_ORDER,
   BLEEDING_PRODUCT_ICONS,
   BLEEDING_PRODUCT_LABELS,
   BLEEDING_SIZE_ICONS,
   BLEEDING_SIZE_LABELS,
   BODY_ICONS,
   BODY_LABELS,
+  BODY_SYMPTOM_DISPLAY_ORDER,
   CONTRACEPTION_LONG_TERM_LABELS,
   CONTRACEPTION_PILL_LABELS,
+  EMOTION_DISPLAY_ORDER,
   EMOTION_ICONS,
   EMOTION_LABELS,
   SEXUAL_OTHER_DISPLAY_ORDER,
@@ -79,22 +77,27 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
     return out;
   }
 
+  // Category order matches TrackModal: bleeding → emotions → body → sexual
+  // activity → contraception → tests. Within each category, use Track modal
+  // DISPLAY_ORDER arrays (not storage key order).
+
   if (day.bleeding) {
     const { size, bloodClots, productsUsed } = day.bleeding;
-    if (size && size !== 'none') {
-      const Icon = BLEEDING_SIZE_ICONS[size];
-      pushUnique(out, {
-        key: `bleeding-size-${size}`,
-        label: getTranslation(BLEEDING_SIZE_LABELS[size]),
-        Icon,
-      });
+    // Flow sizes: spotting → light → medium → heavy (same as BleedingContent).
+    for (const flowSize of ['spotting', 'light', 'medium', 'heavy'] as const) {
+      if (size === flowSize) {
+        pushUnique(out, {
+          key: `bleeding-size-${flowSize}`,
+          label: getTranslation(BLEEDING_SIZE_LABELS[flowSize]),
+          Icon: BLEEDING_SIZE_ICONS[flowSize],
+        });
+      }
     }
     if (bloodClots?.small && bloodClots.small > 0) {
       pushUnique(out, {
         key: 'bleeding-clots-small',
         label: getTranslation(BLEEDING_CLOT_LABELS.small),
         Icon: T.SmallClotsIcon,
-        // CountableIconGrid counters: always show the count badge on Home.
         number: bloodClots.small,
       });
     }
@@ -107,7 +110,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       });
     }
     if (productsUsed) {
-      for (const key of BLEEDING_PRODUCT_KEYS) {
+      for (const key of BLEEDING_PRODUCT_DISPLAY_ORDER) {
         const n = productsUsed[key];
         if (n > 0) {
           pushUnique(out, {
@@ -122,7 +125,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
   }
 
   if (day.emotions) {
-    for (const key of EMOTION_KEYS) {
+    for (const key of EMOTION_DISPLAY_ORDER) {
       if (day.emotions[key]) {
         pushUnique(out, {
           key: `emotion-${key}`,
@@ -134,7 +137,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
   }
 
   if (day.body) {
-    for (const key of BODY_SYMPTOM_TRACK_KEYS) {
+    for (const key of BODY_SYMPTOM_DISPLAY_ORDER) {
       const val = day.body[key];
       if (key === 'basalTemperature' || key === 'fever') {
         if (typeof val === 'number' && val > 0) {
@@ -167,11 +170,27 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
             key: `sexual-other-${key}`,
             label: getTranslation(SEXUAL_OTHER_LABELS[key]),
             Icon: SEXUAL_OTHER_ICONS[key],
-            // CountableIconGrid counters: always show the count badge on Home.
             number: n,
           });
         }
       }
+    }
+    // Protection section in TrackModal: STI first, then pregnancy.
+    if (stiProtection?.protected && stiProtection.protected > 0) {
+      pushUnique(out, {
+        key: 'sexual-sti-protected',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiProtected),
+        Icon: T.STIProtectionIcon,
+        number: stiProtection.protected,
+      });
+    }
+    if (stiProtection?.unprotected && stiProtection.unprotected > 0) {
+      pushUnique(out, {
+        key: 'sexual-sti-unprotected',
+        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiUnprotected),
+        Icon: T.NoSTIProtectionIcon,
+        number: stiProtection.unprotected,
+      });
     }
     if (pregnancyProtection.protected > 0) {
       pushUnique(out, {
@@ -187,22 +206,6 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
         label: getTranslation(SEXUAL_PROTECTION_LABELS.pregnancyUnprotected),
         Icon: T.NoPregnancyProtectionIcon,
         number: pregnancyProtection.unprotected,
-      });
-    }
-    if (stiProtection?.protected && stiProtection.protected > 0) {
-      pushUnique(out, {
-        key: 'sexual-sti-protected',
-        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiProtected),
-        Icon: T.STIProtectionIcon,
-        number: stiProtection.protected,
-      });
-    }
-    if (stiProtection?.unprotected && stiProtection.unprotected > 0) {
-      pushUnique(out, {
-        key: 'sexual-sti-unprotected',
-        label: getTranslation(SEXUAL_PROTECTION_LABELS.stiUnprotected),
-        Icon: T.NoSTIProtectionIcon,
-        number: stiProtection.unprotected,
       });
     }
   }
@@ -229,7 +232,7 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       });
     }
 
-    for (const key of BARRIER_AND_DAILY_METHOD_KEYS) {
+    for (const key of BARRIER_DISPLAY_ORDER) {
       if (c.dailyOther?.[key]) {
         pushUnique(out, {
           key: `barrier-${key}`,
@@ -287,17 +290,18 @@ export function calendarDayToIconEntries(day?: CalendarDay): IconListEntry[] {
       });
     }
 
-    if (c.ring === 'new') {
-      pushUnique(out, {
-        key: 'ring-new',
-        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['ring-new']),
-        Icon: T.RingNewIcon,
-      });
-    } else if (c.ring === 'removed') {
+    // TrackModal ring row: removed then new.
+    if (c.ring === 'removed') {
       pushUnique(out, {
         key: 'ring-removed',
         label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['ring-removed']),
         Icon: T.RingRemovedIcon,
+      });
+    } else if (c.ring === 'new') {
+      pushUnique(out, {
+        key: 'ring-new',
+        label: getTranslation(CONTRACEPTION_LONG_TERM_LABELS['ring-new']),
+        Icon: T.RingNewIcon,
       });
     }
 

@@ -9,7 +9,7 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { formatDayViewDate, getTodayIsoDate } from '@/src/utils/datesHelper';
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Modal,
@@ -44,31 +44,69 @@ export const CalendarDayViewModal = ({
   const isFutureDate = date > getTodayIsoDate();
   const isUntracked = isCalendarDayUntracked(day);
   const futureAppointments = isFutureDate ? (day?.appointments ?? []) : [];
-  const sheetTranslateY = useRef(new Animated.Value(windowHeight)).current;
 
-  useEffect(() => {
-    if (!visible) {
-      sheetTranslateY.setValue(windowHeight);
-      return;
-    }
+  /** Keep Modal mounted while the close animation runs. */
+  const [presented, setPresented] = useState(false);
+  const sheetTranslateY = useRef(new Animated.Value(windowHeight)).current;
+  const closingRef = useRef(false);
+
+  const animateIn = useCallback(() => {
+    closingRef.current = false;
     sheetTranslateY.setValue(windowHeight);
     Animated.timing(sheetTranslateY, {
       toValue: 0,
       duration: SHEET_SLIDE_DURATION_MS,
       useNativeDriver: true,
     }).start();
-  }, [visible, windowHeight, sheetTranslateY]);
+  }, [sheetTranslateY, windowHeight]);
+
+  const animateOut = useCallback(
+    (onFinished?: () => void) => {
+      if (closingRef.current) {
+        return;
+      }
+      closingRef.current = true;
+      Animated.timing(sheetTranslateY, {
+        toValue: windowHeight,
+        duration: SHEET_SLIDE_DURATION_MS,
+        useNativeDriver: true,
+      }).start(({ finished }) => {
+        closingRef.current = false;
+        if (!finished) {
+          return;
+        }
+        setPresented(false);
+        onFinished?.();
+      });
+    },
+    [sheetTranslateY, windowHeight],
+  );
+
+  useEffect(() => {
+    if (visible) {
+      setPresented(true);
+      animateIn();
+      return;
+    }
+    if (presented) {
+      animateOut();
+    }
+  }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps -- only react to `visible`
+
+  const handleClose = useCallback(() => {
+    animateOut(onClose);
+  }, [animateOut, onClose]);
 
   return (
     <Modal
-      visible={visible}
+      visible={presented}
       transparent
       animationType="none"
-      onRequestClose={onClose}>
+      onRequestClose={handleClose}>
       <View style={styles.root}>
         <Pressable
           style={styles.backdrop}
-          onPress={onClose}
+          onPress={handleClose}
           accessibilityLabel={getTranslation('Global_Cancel')}
         />
         <Animated.View
