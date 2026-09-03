@@ -71,12 +71,13 @@ export const CalendarDayViewModal = ({
         duration: SHEET_SLIDE_DURATION_MS,
         useNativeDriver: true,
       }).start(({ finished }) => {
-        closingRef.current = false;
         if (!finished) {
+          closingRef.current = false;
           return;
         }
-        setPresented(false);
         onFinished?.();
+        setPresented(false);
+        closingRef.current = false;
       });
     },
     [sheetTranslateY, windowHeight],
@@ -88,14 +89,21 @@ export const CalendarDayViewModal = ({
       animateIn();
       return;
     }
-    if (presented) {
-      animateOut();
+    if (presented && !closingRef.current) {
+      animateOut(onClose);
     }
   }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps -- only react to `visible`
 
   const handleClose = useCallback(() => {
     animateOut(onClose);
   }, [animateOut, onClose]);
+
+  const handleTrackNow = useCallback(() => {
+    animateOut(() => {
+      onClose();
+      onTrackNow();
+    });
+  }, [animateOut, onClose, onTrackNow]);
 
   return (
     <Modal
@@ -165,7 +173,7 @@ export const CalendarDayViewModal = ({
             <View style={styles.footer}>
               <Button
                 label={getTranslation('Home_TrackNowButton')}
-                onPress={onTrackNow}
+                onPress={handleTrackNow}
                 style={styles.button}
               />
             </View>

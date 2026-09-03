@@ -1,31 +1,33 @@
-export interface ReminderItem {
-    id?: string;
+export type RepeatOption = 'none' | 'daily' | 'weekly' | 'monthly';
+
+export interface Reminder {
+    id: string;
     title: string;
-    text: string;
-    date: Date;
-    repeatDays: number;
-    lastAlert?: Date;
+    details?: string;
+    /** ISO date string (YYYY-MM-DD) — the base day of the reminder. */
+    date: string;
+    /** HH:mm — optional; if omitted, no time-based notification is scheduled. */
+    time?: string;
+    repeat: RepeatOption;
+    notificationId?: string;
 }
 
 export interface ReminderFormData {
     title: string;
-    text: string;
-    date: Date;
-    repeatDays: number;
+    details?: string;
+    date: string;
+    time?: string;
+    repeat: RepeatOption;
 }
 
-export interface NativeReminderData {
-    id: string;
-    title: string;
-    text: string;
-    date: number; // timestamp
-    repeatDays: number;
-    lastAlert: number; // timestamp
-}
+export const REPEAT_OPTIONS: { label: string; value: RepeatOption }[] = [
+    { label: 'Daily', value: 'daily' },
+    { label: 'Weekly', value: 'weekly' },
+    { label: 'Monthly', value: 'monthly' },
+];
 
-export const REPEAT_OPTIONS = [
-    { label: 'No repetir', value: 0 },
-    { label: 'Diario', value: 1 },
-    { label: 'Semanal', value: 7 },
-    { label: 'Mensual', value: 30 },
-] as const;
+export const ALERT_OPTIONS: { label: string; value: number }[] = [
+    { label: '10 minutes before', value: 10 },
+    { label: '30 minutes before', value: 30 },
+    { label: '1 hour before', value: 60 },
+];

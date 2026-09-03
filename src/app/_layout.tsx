@@ -1,7 +1,7 @@
 // import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 //TODO: Add Localization provider
@@ -18,6 +18,8 @@ import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
+import * as Notifications from 'expo-notifications';
+import { EukiAlertDialog } from '@/src/components/EukiAlertDialog';
 
 export const unstable_settings = {
     anchor: '(tabs)',
@@ -27,6 +29,33 @@ const queryClient = new QueryClient();
 
 export default function RootLayout() {
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
+
+    // ── In-app alert dialog state ────────────────────────────────────────────
+    const [alertVisible, setAlertVisible] = useState(false);
+    const alertTypeRef = useRef<'appointment' | 'reminder'>('appointment');
+
+    // Foreground notification listener — show in-app dialog instead of system banner
+    useEffect(() => {
+        const sub = Notifications.addNotificationReceivedListener((notification) => {
+            const type = notification.request.content.data?.type as string | undefined;
+            alertTypeRef.current = type === 'reminder' ? 'reminder' : 'appointment';
+            setAlertVisible(true);
+        });
+        return () => sub.remove();
+    }, []);
+
+    // Background/killed tap listener — navigate to the right list on app open
+    useEffect(() => {
+        const sub = Notifications.addNotificationResponseReceivedListener((response) => {
+            const type = response.notification.request.content.data?.type as string | undefined;
+            if (type === 'reminder') {
+                router.push('/(tabs)/reminders' as never);
+            } else {
+                router.push('/(tabs)/appointments' as never);
+            }
+        });
+        return () => sub.remove();
+    }, []);
 
     useEffect(() => {
         (async () => {
@@ -132,6 +161,19 @@ export default function RootLayout() {
                     </Stack>
                     <StatusBar   
                         style="dark"
+                    />
+                    {/* In-app alert dialog for foreground notifications */}
+                    <EukiAlertDialog
+                        visible={alertVisible}
+                        onDismiss={() => setAlertVisible(false)}
+                        onView={() => {
+                            setAlertVisible(false);
+                            if (alertTypeRef.current === 'reminder') {
+                                router.push('/(tabs)/reminders' as never);
+                            } else {
+                                router.push('/(tabs)/appointments' as never);
+                            }
+                        }}
                     />
                 </QueryClientProvider>
             {/* </SQLiteProvider> */}

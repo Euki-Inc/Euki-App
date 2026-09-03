@@ -12,7 +12,7 @@ import {
     getIsoDateMonthsAhead,
     getTodayIsoDate,
 } from '@/src/utils/datesHelper';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, router } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 
 /** How many years of data to load per chunk. */
@@ -75,7 +75,6 @@ export default function CalendarScreen() {
     }, []);
 
     const handleTrackNow = useCallback(() => {
-        setDayViewVisible(false);
         setTrackVisible(true);
     }, []);
 
@@ -130,7 +129,10 @@ export default function CalendarScreen() {
         <HeaderLayout
             title={getTranslation('Global-NavBar_CalendarLabel')}
             reminderButton={true}
-            appointmentButton={true}>
+            appointmentButton={true}
+            onAppointmentPress={() => router.push('/(tabs)/appointments')}
+            onReminderPress={() => router.push('/(tabs)/reminders')}
+        >
             <CalendarList
                 calendarDays={days}
                 selectedDate={selectedDate}

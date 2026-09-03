@@ -200,6 +200,30 @@ export const getLast30DaysWithGapsFilled = async (): Promise<CalendarDay[]> => {
 
 
 /**
+ * Returns all appointments across all CalendarDay rows, sorted by date ascending.
+ * Used by the Appointments list screen.
+ */
+export const getAllAppointments = async () => {
+  const db = await openCalendarDb();
+  const rows = await db.getAllAsync<RawCalendarDayRow>(
+    "SELECT date, appointments FROM CalendarDay WHERE appointments != '[]' AND appointments IS NOT NULL ORDER BY date ASC",
+  );
+  const all = rows.flatMap((row) => {
+    try {
+      const appts = JSON.parse(row.appointments ?? '[]');
+      return Array.isArray(appts) ? appts : [];
+    } catch {
+      return [];
+    }
+  });
+  return all.sort((a: Record<string, string>, b: Record<string, string>) => {
+    const da = a.date ?? '';
+    const db2 = b.date ?? '';
+    return da.localeCompare(db2);
+  });
+};
+
+/**
  * Bulk-inserts an array of CalendarDay objects in a single transaction.
  * Used by the legacy migration to write all migrated rows at once.
  * Each day is re-validated defensively — a single malformed day (e.g. a

@@ -67,11 +67,13 @@ const hasAnyCount = (record: Record<string, number>): boolean => Object.values(r
 // ── Appointments ──────────────────────────────────────────────────────────
 
 const appointmentSchema = z.object({
+  id: z.string().optional().default(() => Math.random().toString(36).slice(2)),
   title: z.string(),
-  location: z.string(),
+  location: z.string().optional(),
+  details: z.string().optional(),
   date: z.string(),
-  id: z.string().optional(),
   alertOption: z.number().optional(),
+  notificationId: z.string().optional(),
 });
 
 // ── Bleeding section ──────────────────────────────────────────────────────

@@ -71,20 +71,20 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
                             <View style={styles.rightActions}>
                                 {reminderButton ? (
                                     <Pressable
-                                        onPress={onAppointmentPress}
-                                        hitSlop={8}
-                                        accessibilityRole="button"
-                                    >
-                                        <AppointmentIcon size={24} />
-                                    </Pressable>
-                                ) : null}
-                                {appointmentButton ? (
-                                    <Pressable
                                         onPress={onReminderPress}
                                         hitSlop={8}
                                         accessibilityRole="button"
                                     >
                                         <ReminderIcon size={24} />
+                                    </Pressable>
+                                ) : null}
+                                {appointmentButton ? (
+                                    <Pressable
+                                        onPress={onAppointmentPress}
+                                        hitSlop={8}
+                                        accessibilityRole="button"
+                                    >
+                                        <AppointmentIcon size={24} />
                                     </Pressable>
                                 ) : null}
                             </View>

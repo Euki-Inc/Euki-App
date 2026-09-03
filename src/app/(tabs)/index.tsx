@@ -14,7 +14,7 @@ import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, router } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
@@ -74,7 +74,13 @@ export default function HomeScreen() {
   const isUntracked = isCalendarDayUntracked(centeredDay);
 
   return (
-    <HeaderLayout title={getTranslation('Global-NavBar_HomeLabel')} reminderButton={true} appointmentButton={true}>
+    <HeaderLayout
+      title={getTranslation('Global-NavBar_HomeLabel')}
+      reminderButton={true}
+      appointmentButton={true}
+      onAppointmentPress={() => router.push('/(tabs)/appointments')}
+      onReminderPress={() => router.push('/(tabs)/reminders')}
+    >
       <View style={styles.body}>
         <ScrollView
           style={styles.scroll}

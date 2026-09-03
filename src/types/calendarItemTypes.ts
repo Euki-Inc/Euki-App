@@ -36,11 +36,13 @@ export type CalendarMarkedDay = {
 };
 
 export interface Appointment {
+  id: string;            // uuid — required
   title: string;
-  location: string;
-  date: string; // ISO string
-  id?: string;
-  alertOption?: number;
+  location?: string;     // free text location
+  details?: string;      // free text notes
+  date: string;          // ISO 8601 with time: "2026-09-15T14:30:00.000Z"
+  alertOption?: number;  // minutes before (10, 30, 60)
+  notificationId?: string;
 }
 
 
