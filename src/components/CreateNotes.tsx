@@ -1,5 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
-import { FC, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -16,18 +16,18 @@ import { Input } from '@/src/components/Input';
 import Overlay from '@/src/components/Overlay/Overlay';
 import { getTranslation } from '@/src/translations/getTranslation';
 
-const maxLength: number = 500;
+const maxLength: number = 1000;
 export type CreateNotesProps = ViewProps & {
   noteId: string;
   onOverlayClose: () => void;
 };
 
-const CreateNotes: FC<CreateNotesProps> = ({
+const CreateNotes = ({
   noteId,
   onOverlayClose,
   style,
   ...rest
-}) => {
+}: CreateNotesProps) => {
   const [inputNoteValue, setInputNoteValue] = useState<string>('');
   const { dataNotesStorage, getNotesStoredData, saveNotesStorageData } =
     useNotesLocalStorage();

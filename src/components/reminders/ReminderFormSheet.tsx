@@ -2,25 +2,20 @@
  * ReminderFormSheet
  *
  * Bottom-sheet slide-up overlay for creating or editing a Reminder.
- * Fields: Name (50 chars), Date (calendar picker), Time (optional),
- *         Repeat (optional), Details (200 chars).
- *
- * Follows the same Animated.timing pattern as CalendarDayViewModal.
+ * Fields: Name (50 chars), Date, Time (optional), Repeat (optional), Details (200 chars).
+ * Visual style matches AppointmentFormSheet / Figma: purple-bordered inputs,
+ * even field gaps, counters outside the border, dual-chevron pickers.
  */
+import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
-import { calendarTheme } from '@/src/components/calendar/CalendarList.styles';
+import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import type { Reminder } from '@/src/types/reminders';
 import { REPEAT_OPTIONS } from '@/src/types/reminders';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
-import React, {
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
     KeyboardAvoidingView,
@@ -35,7 +30,6 @@ import {
     View,
     useWindowDimensions,
 } from 'react-native';
-import { Calendar } from 'react-native-calendars';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SLIDE_DURATION_MS = 280;
@@ -51,6 +45,8 @@ const formatDateDisplay = (iso: string): string => {
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 };
 
+const PickerChevron = () => <UpDownArrowsIcon size={22} color={lightColors.primary} />;
+
 export type ReminderFormSheetProps = {
     visible: boolean;
     /** Pre-populated reminder for edit mode; omit for add mode. */
@@ -59,19 +55,18 @@ export type ReminderFormSheetProps = {
     onSave: (reminder: Reminder) => Promise<void>;
 };
 
-export const ReminderFormSheet: React.FC<ReminderFormSheetProps> = ({
+export const ReminderFormSheet = ({
     visible,
     initial,
     onClose,
     onSave,
-}) => {
+}: ReminderFormSheetProps) => {
     const insets = useSafeAreaInsets();
     const { height: windowHeight } = useWindowDimensions();
     const sheetY = useRef(new Animated.Value(windowHeight)).current;
     const closingRef = useRef(false);
     const [presented, setPresented] = useState(false);
 
-    // Form state
     const [name, setName] = useState(initial?.title ?? '');
     const [date, setDate] = useState(initial?.date ?? getTodayIsoDate());
     const [time, setTime] = useState<string | undefined>(initial?.time);
@@ -79,12 +74,10 @@ export const ReminderFormSheet: React.FC<ReminderFormSheetProps> = ({
     const [details, setDetails] = useState(initial?.details ?? '');
     const [saving, setSaving] = useState(false);
 
-    // Expander state
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showRepeatPicker, setShowRepeatPicker] = useState(false);
 
-    // Reset form when opened
     useEffect(() => {
         if (visible) {
             setName(initial?.title ?? '');
@@ -117,7 +110,10 @@ export const ReminderFormSheet: React.FC<ReminderFormSheetProps> = ({
                 duration: SLIDE_DURATION_MS,
                 useNativeDriver: true,
             }).start(({ finished }) => {
-                if (!finished) { closingRef.current = false; return; }
+                if (!finished) {
+                    closingRef.current = false;
+                    return;
+                }
                 onFinished?.();
                 setPresented(false);
                 closingRef.current = false;
@@ -162,10 +158,6 @@ export const ReminderFormSheet: React.FC<ReminderFormSheetProps> = ({
             ? (REPEAT_OPTIONS.find((o) => o.value === repeat)?.label ?? '')
             : '';
 
-    const markedDates = {
-        [date]: { selected: true, selectedColor: lightColors.primary },
-    };
-
     return (
         <Modal visible={presented} transparent animationType="none" onRequestClose={handleClose}>
             <KeyboardAvoidingView
@@ -177,12 +169,11 @@ export const ReminderFormSheet: React.FC<ReminderFormSheetProps> = ({
                     style={[
                         styles.sheet,
                         {
-                            paddingBottom: Math.max(insets.bottom, 16),
+                            paddingBottom: Math.max(insets.bottom, 24),
                             transform: [{ translateY: sheetY }],
                         },
                     ]}
                 >
-                    {/* Drag handle */}
                     <View style={styles.handle} />
 
                     <ScrollView
@@ -192,134 +183,184 @@ export const ReminderFormSheet: React.FC<ReminderFormSheetProps> = ({
                         showsVerticalScrollIndicator={false}
                     >
                         {/* Name */}
-                        <View style={styles.fieldWrap}>
-                            <TextInput
-                                style={styles.textInput}
-                                placeholder="Name"
-                                placeholderTextColor={lightColors.gray2}
-                                value={name}
-                                onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
-                                maxLength={NAME_MAX}
-                            />
-                            <Text style={styles.counter}>{name.length}/{NAME_MAX}</Text>
+                        <View style={styles.fieldGroup}>
+                            <View style={styles.field}>
+                                <TextInput
+                                    style={styles.textInput}
+                                    placeholder="Name"
+                                    placeholderTextColor={lightColors.disabledColor}
+                                    value={name}
+                                    onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
+                                    maxLength={NAME_MAX}
+                                />
+                            </View>
+                            <Text style={styles.counter}>
+                                {name.length}/{NAME_MAX}
+                            </Text>
                         </View>
 
-                        {/* Date picker */}
-                        <Pressable
-                            style={[styles.fieldWrap, showDatePicker && styles.fieldWrapActive]}
-                            onPress={() => {
-                                setShowDatePicker((v) => !v);
-                                setShowTimePicker(false);
-                                setShowRepeatPicker(false);
-                            }}
-                        >
-                            <Text style={styles.fieldText}>{formatDateDisplay(date)}</Text>
-                            <Text style={styles.chevron}>⌃⌄</Text>
-                        </Pressable>
-                        {showDatePicker && (
-                            <Calendar
-                                minDate={getTodayIsoDate()}
-                                onDayPress={(day) => {
-                                    setDate(day.dateString);
-                                    setShowDatePicker(false);
-                                    if (day.dateString === getTodayIsoDate()) setTime(undefined);
+                        {/* Date */}
+                        <View style={styles.fieldGroup}>
+                            <Pressable
+                                style={[styles.field, showDatePicker && styles.fieldActive]}
+                                onPress={() => {
+                                    setShowDatePicker((v) => !v);
+                                    setShowTimePicker(false);
+                                    setShowRepeatPicker(false);
                                 }}
-                                markedDates={markedDates}
-                                theme={calendarTheme}
-                                hideExtraDays
-                            />
-                        )}
+                            >
+                                <View style={styles.pickerRow}>
+                                    <Text style={styles.fieldValue}>{formatDateDisplay(date)}</Text>
+                                    <PickerChevron />
+                                </View>
+                            </Pressable>
+                            {showDatePicker ? (
+                                <View style={styles.pickerPanel}>
+                                    <FormMonthCalendar
+                                        selectedDate={date}
+                                        onSelectDate={(dateString) => {
+                                            setDate(dateString);
+                                            setShowDatePicker(false);
+                                            if (dateString === getTodayIsoDate()) {
+                                                setTime(undefined);
+                                            }
+                                        }}
+                                    />
+                                </View>
+                            ) : null}
+                        </View>
 
-                        {/* Time picker (optional) */}
-                        <Pressable
-                            style={[styles.fieldWrap, showTimePicker && styles.fieldWrapActive]}
-                            onPress={() => {
-                                setShowTimePicker((v) => !v);
-                                setShowDatePicker(false);
-                                setShowRepeatPicker(false);
-                            }}
-                        >
-                            <Text style={[styles.fieldText, !time && styles.placeholder]}>
-                                {time ? formatTimeSlot(time) : 'Time (optional)'}
-                            </Text>
-                            <Text style={styles.chevron}>⌃⌄</Text>
-                        </Pressable>
-                        {showTimePicker && (
-                            <TimePicker
-                                selectedDate={date}
-                                selectedTime={time}
-                                onSelect={(t) => {
-                                    setTime(t);
+                        {/* Time (optional) */}
+                        <View style={styles.fieldGroup}>
+                            <Pressable
+                                style={[styles.field, showTimePicker && styles.fieldActive]}
+                                onPress={() => {
+                                    setShowTimePicker((v) => !v);
+                                    setShowDatePicker(false);
+                                    setShowRepeatPicker(false);
+                                }}
+                            >
+                                <View style={styles.pickerRow}>
+                                    <Text
+                                        style={[
+                                            styles.fieldValue,
+                                            !time && styles.placeholder,
+                                        ]}
+                                    >
+                                        {time ? formatTimeSlot(time) : 'Time (optional)'}
+                                    </Text>
+                                    <PickerChevron />
+                                </View>
+                            </Pressable>
+                            {showTimePicker ? (
+                                <View style={styles.pickerPanel}>
+                                    <TimePicker
+                                        selectedDate={date}
+                                        selectedTime={time}
+                                        onSelect={(t) => {
+                                            setTime(t);
+                                            setShowTimePicker(false);
+                                        }}
+                                    />
+                                </View>
+                            ) : null}
+                        </View>
+
+                        {/* Repeat (optional) */}
+                        <View style={styles.fieldGroup}>
+                            <Pressable
+                                style={[styles.field, showRepeatPicker && styles.fieldActive]}
+                                onPress={() => {
+                                    setShowRepeatPicker((v) => !v);
+                                    setShowDatePicker(false);
                                     setShowTimePicker(false);
                                 }}
-                            />
-                        )}
-
-                        {/* Repeat picker (optional) */}
-                        <Pressable
-                            style={[styles.fieldWrap, showRepeatPicker && styles.fieldWrapActive]}
-                            onPress={() => {
-                                setShowRepeatPicker((v) => !v);
-                                setShowDatePicker(false);
-                                setShowTimePicker(false);
-                            }}
-                        >
-                            <Text style={[styles.fieldText, repeat === 'none' && styles.placeholder]}>
-                                {repeat !== 'none' ? repeatLabel : 'Repeat (optional)'}
-                            </Text>
-                            <Text style={styles.chevron}>⌃⌄</Text>
-                        </Pressable>
-                        {showRepeatPicker && (
-                            <View style={styles.dropdownList}>
-                                <Pressable
-                                    style={styles.dropdownItem}
-                                    onPress={() => { setRepeat('none'); setShowRepeatPicker(false); }}
-                                >
-                                    <Text style={[styles.dropdownItemText, repeat === 'none' && styles.dropdownItemSelected]}>None</Text>
-                                </Pressable>
-                                {REPEAT_OPTIONS.map((opt) => (
-                                    <Pressable
-                                        key={opt.value}
-                                        style={styles.dropdownItem}
-                                        onPress={() => { setRepeat(opt.value); setShowRepeatPicker(false); }}
+                            >
+                                <View style={styles.pickerRow}>
+                                    <Text
+                                        style={[
+                                            styles.fieldValue,
+                                            repeat === 'none' && styles.placeholder,
+                                        ]}
                                     >
-                                        <Text style={[styles.dropdownItemText, repeat === opt.value && styles.dropdownItemSelected]}>
-                                            {opt.label}
+                                        {repeat !== 'none' ? repeatLabel : 'Repeat (optional)'}
+                                    </Text>
+                                    <PickerChevron />
+                                </View>
+                            </Pressable>
+                            {showRepeatPicker ? (
+                                <View style={styles.dropdownList}>
+                                    <Pressable
+                                        style={styles.dropdownItem}
+                                        onPress={() => {
+                                            setRepeat('none');
+                                            setShowRepeatPicker(false);
+                                        }}
+                                    >
+                                        <Text
+                                            style={[
+                                                styles.dropdownItemText,
+                                                repeat === 'none' && styles.dropdownItemSelected,
+                                            ]}
+                                        >
+                                            None
                                         </Text>
                                     </Pressable>
-                                ))}
-                            </View>
-                        )}
-
-                        {/* Details */}
-                        <View style={styles.fieldWrap}>
-                            <TextInput
-                                style={[styles.textInput, styles.textArea]}
-                                placeholder="Details (optional)"
-                                placeholderTextColor={lightColors.gray2}
-                                value={details}
-                                onChangeText={(t) => setDetails(t.slice(0, DETAILS_MAX))}
-                                maxLength={DETAILS_MAX}
-                                multiline
-                                numberOfLines={4}
-                                textAlignVertical="top"
-                            />
-                            <Text style={styles.counter}>{details.length}/{DETAILS_MAX}</Text>
+                                    {REPEAT_OPTIONS.map((opt) => (
+                                        <Pressable
+                                            key={opt.value}
+                                            style={styles.dropdownItem}
+                                            onPress={() => {
+                                                setRepeat(opt.value);
+                                                setShowRepeatPicker(false);
+                                            }}
+                                        >
+                                            <Text
+                                                style={[
+                                                    styles.dropdownItemText,
+                                                    repeat === opt.value &&
+                                                        styles.dropdownItemSelected,
+                                                ]}
+                                            >
+                                                {opt.label}
+                                            </Text>
+                                        </Pressable>
+                                    ))}
+                                </View>
+                            ) : null}
                         </View>
 
-                        {/* Buttons */}
+                        {/* Details */}
+                        <View style={styles.fieldGroup}>
+                            <View style={styles.field}>
+                                <TextInput
+                                    style={[styles.textInput, styles.textArea]}
+                                    placeholder="Details (optional)"
+                                    placeholderTextColor={lightColors.disabledColor}
+                                    value={details}
+                                    onChangeText={(t) => setDetails(t.slice(0, DETAILS_MAX))}
+                                    maxLength={DETAILS_MAX}
+                                    multiline
+                                    textAlignVertical="top"
+                                />
+                            </View>
+                            <Text style={styles.counter}>
+                                {details.length}/{DETAILS_MAX}
+                            </Text>
+                        </View>
+
                         <View style={styles.buttons}>
                             <Button
                                 label="Save"
                                 onPress={handleSave}
                                 disabled={!name.trim() || saving}
-                                style={styles.saveBtn}
+                                style={styles.btn}
                             />
                             <Button
                                 label="Cancel"
                                 variant="secondary"
                                 onPress={handleClose}
-                                style={styles.cancelBtn}
+                                style={styles.btn}
                             />
                         </View>
                     </ScrollView>
@@ -340,82 +381,108 @@ const styles = StyleSheet.create({
     },
     sheet: {
         backgroundColor: lightColors.white,
-        borderTopLeftRadius: 32,
-        borderTopRightRadius: 32,
-        maxHeight: '90%',
-        paddingTop: 12,
+        borderTopLeftRadius: 24,
+        borderTopRightRadius: 24,
+        maxHeight: '92%',
+        paddingTop: 10,
     },
     handle: {
         alignSelf: 'center',
-        width: 40,
+        width: 36,
         height: 4,
         borderRadius: 2,
         backgroundColor: lightColors.gray,
-        marginBottom: 16,
+        marginBottom: 20,
     },
     scroll: {
         flexShrink: 1,
     },
     scrollContent: {
-        paddingHorizontal: 16,
+        paddingHorizontal: 24,
         paddingBottom: 8,
+        gap: 20,
     },
-    fieldWrap: {
-        borderWidth: 1,
-        borderColor: lightColors.primaryLighter,
-        borderRadius: 8,
-        marginBottom: 12,
-        overflow: 'hidden',
+    fieldGroup: {
+        position: 'relative',
     },
-    fieldWrapActive: {
+    field: {
+        borderWidth: 1.5,
         borderColor: lightColors.primary,
+        borderRadius: 6,
+        backgroundColor: lightColors.white,
+        minHeight: 48,
+        justifyContent: 'center',
+        overflow: 'visible',
+    },
+    fieldActive: {
+        borderColor: lightColors.primaryDarker,
     },
     textInput: {
         fontSize: fontSize.md,
-        fontFamily: fontFamily.regular,
-        color: lightColors.black,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-    },
-    textArea: {
-        minHeight: 96,
-        paddingTop: 12,
-    },
-    fieldText: {
-        fontSize: fontSize.md,
+        // Avoid explicit lineHeight on TextInput — it clips descenders on iOS.
         fontFamily: fontFamily.regular,
         fontWeight: fontWeight.regular as TextStyle['fontWeight'],
         color: lightColors.black,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
+        paddingHorizontal: 14,
+        paddingTop: 14,
+        paddingBottom: 14,
+        margin: 0,
+        includeFontPadding: false,
+    },
+    textArea: {
+        minHeight: 96,
+        paddingTop: 14,
+        paddingBottom: 14,
+    },
+    pickerRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 14,
+        paddingVertical: 14,
+        minHeight: 48,
+    },
+    fieldValue: {
         flex: 1,
+        fontSize: fontSize.md,
+        lineHeight: lineHeight.md,
+        fontFamily: fontFamily.regular,
+        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
+        color: lightColors.black,
+        paddingRight: 8,
     },
     placeholder: {
-        color: lightColors.gray2,
+        color: lightColors.disabledColor,
     },
-    chevron: {
-        position: 'absolute',
-        right: 12,
-        top: 10,
-        fontSize: 14,
-        color: lightColors.primary,
-    },
+    /** Sits in the gap below the field so it doesn't affect field-to-field spacing. */
     counter: {
+        position: 'absolute',
+        right: 0,
+        top: '100%',
+        marginTop: 2,
         fontSize: fontSize.xs,
-        color: lightColors.gray2,
+        lineHeight: lineHeight.xs,
+        fontFamily: fontFamily.regular,
+        color: lightColors.disabledColor,
         textAlign: 'right',
-        paddingRight: 12,
-        paddingBottom: 4,
+        zIndex: 1,
     },
-    dropdownList: {
+    pickerPanel: {
+        marginTop: 8,
         borderWidth: 1,
         borderColor: lightColors.primaryLighter,
-        borderRadius: 8,
-        marginBottom: 12,
+        borderRadius: 6,
+        overflow: 'hidden',
+    },
+    dropdownList: {
+        marginTop: 8,
+        borderWidth: 1,
+        borderColor: lightColors.primary,
+        borderRadius: 6,
         overflow: 'hidden',
     },
     dropdownItem: {
-        paddingHorizontal: 16,
+        paddingHorizontal: 14,
         paddingVertical: 12,
         borderBottomWidth: StyleSheet.hairlineWidth,
         borderBottomColor: lightColors.primaryLighter,
@@ -432,12 +499,14 @@ const styles = StyleSheet.create({
     },
     buttons: {
         marginTop: 8,
+        gap: 12,
+        alignItems: 'center',
     },
-    saveBtn: {
-        width: '100%',
-        marginBottom: 8,
-    },
-    cancelBtn: {
-        width: '100%',
+    btn: {
+        // Same fixed width for Save and Cancel so both pills match.
+        width: 220,
+        margin: 0,
+        alignSelf: 'center',
+        paddingHorizontal: 24,
     },
 });

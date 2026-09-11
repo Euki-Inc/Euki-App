@@ -1,4 +1,3 @@
-import React from 'react';
 import { G, Path, Rect, Text } from 'react-native-svg';
 
 /**
@@ -51,12 +50,12 @@ export type TrackIconSelectedRingProps = {
 };
 
 /** Renders behind icon artwork (first child of Svg). */
-export const TrackIconSelectedRing: React.FC<TrackIconSelectedRingProps> = ({
+export const TrackIconSelectedRing = ({
   viewBoxWidth,
   viewBoxHeight,
   selected = false,
   verticalAlign = 'top',
-}) => {
+}: TrackIconSelectedRingProps) => {
   if (!selected) {
     return null;
   }
@@ -81,11 +80,11 @@ export type TrackIconNumberBadgeProps = {
 };
 
 /** Renders on top of icon artwork (last child of Svg). */
-export const TrackIconNumberBadge: React.FC<TrackIconNumberBadgeProps> = ({
+export const TrackIconNumberBadge = ({
   viewBoxWidth,
   viewBoxHeight,
   number,
-}) => {
+}: TrackIconNumberBadgeProps) => {
   if (number === undefined || number === null) {
     return null;
   }
@@ -156,11 +155,11 @@ export type TrackIconValueBadgeProps = {
  * as opposed to `TrackIconNumberBadge` which is a small circular count badge.
  * Renders on top of icon artwork (last child of Svg).
  */
-export const TrackIconValueBadge: React.FC<TrackIconValueBadgeProps> = ({
+export const TrackIconValueBadge = ({
   viewBoxWidth,
   viewBoxHeight,
   value,
-}) => {
+}: TrackIconValueBadgeProps) => {
   if (value === undefined || !Number.isFinite(value)) {
     return null;
   }

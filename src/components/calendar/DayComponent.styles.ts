@@ -7,7 +7,7 @@ export const SELECTED_DAY_SIZE = DAY_SIZE;
 
 /** Dot grid: 2 rows × 4 columns (max 8 dots) below the day circle. */
 export const DOT_GRID_COLUMNS = 4;
-export const DOT_GRID_MAX_ROWS = 2;
+export const DOT_GRID_MAX_ROWS = 3;
 export const DOT_GRID_MAX_DOTS = DOT_GRID_COLUMNS * DOT_GRID_MAX_ROWS;
 export const DOT_GRID_ROW_GAP = 2;
 

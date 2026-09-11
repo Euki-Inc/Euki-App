@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { G, Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -24,12 +23,12 @@ export type STIProtectionIconProps = Omit<SvgProps, 'width' | 'height'> & {
  * Illustration paths from design SVG (80×80, gray face + condom), centered in
  * the shared 108×113 track artboard.
  */
-export const STIProtectionIcon: React.FC<STIProtectionIconProps> = ({
+export const STIProtectionIcon = ({
   size,
   number,
   selected = false,
   ...props
-}) => {
+}: STIProtectionIconProps) => {
   const w = size ?? VIEWBOX_W;
   const h = Math.round((w * VIEWBOX_H) / VIEWBOX_W);
 

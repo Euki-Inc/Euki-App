@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Ellipse,
@@ -32,7 +31,7 @@ export type AcneIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const AcneIcon: React.FC<AcneIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const AcneIcon = ({ size, width, height, number, selected = false, ...props }: AcneIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

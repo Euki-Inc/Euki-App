@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -36,7 +35,7 @@ export type BasalTemperatureIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const BasalTemperatureIcon: React.FC<BasalTemperatureIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const BasalTemperatureIcon = ({ size, width, height, number, selected = false, ...props }: BasalTemperatureIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -20,7 +19,7 @@ export type RingRemovedIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const RingRemovedIcon: React.FC<RingRemovedIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const RingRemovedIcon = ({ size, width, height, number, selected = false, ...props }: RingRemovedIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

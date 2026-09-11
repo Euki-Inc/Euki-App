@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 const REMINDER_PATH =
@@ -10,11 +9,11 @@ export type ReminderIconProps = SvgProps & {
     color?: string;
 };
 
-export const ReminderIcon: React.FC<ReminderIconProps> = ({
+export const ReminderIcon = ({
     size = 24,
     color = lightColors.black,
     ...props
-}) => (
+}: ReminderIconProps) => (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
         <Path d={REMINDER_PATH} fill={color} />
     </Svg>

@@ -1,5 +1,5 @@
 import { useFocusEffect } from '@react-navigation/native';
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 import {
   GestureResponderEvent,
   Pressable,
@@ -22,13 +22,13 @@ type AppHeaderProps = ViewProps & {
   icon?: string;
 };
 
-const AppHeader: FC<AppHeaderProps> = ({
+const AppHeader = ({
   title,
   navLink,
   icon = 'arrow-left',
   showBookMark = false,
   ...rest
-}) => {
+}: AppHeaderProps) => {
   // const navigation = useNavigation<any>();
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
     useUserDataLocalStorage();

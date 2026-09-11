@@ -3,8 +3,6 @@
 import { NavBar } from '@/src/components/navTab/NavBar';
 import { lightColors } from '@/src/theme/colors';
 import { Tabs } from 'expo-router';
-import React from 'react';
-
 export default function TabLayout() {
     return (
         <Tabs
@@ -21,6 +19,9 @@ export default function TabLayout() {
             <Tabs.Screen name="insights" options={{ title: 'Insights' }} />
             <Tabs.Screen name="info" options={{ title: 'Info', headerShown: false }} />
             <Tabs.Screen name="more" options={{ title: 'More' }} />
+            {/* Stack-style screens inside tabs so the tab bar stays visible */}
+            <Tabs.Screen name="appointments" options={{ href: null }} />
+            <Tabs.Screen name="reminders" options={{ href: null }} />
         </Tabs>
     );
 }

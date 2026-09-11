@@ -1,10 +1,9 @@
 import { lightColors } from '@/src/theme/colors';
-import React from 'react';
 import Svg, { Circle, Path, SvgProps } from 'react-native-svg';
 
 export type CloseXIconProps = SvgProps & { size?: number };
 
-export const CloseXIcon: React.FC<CloseXIconProps> = ({ size = 28, ...props }) => (
+export const CloseXIcon = ({ size = 28, ...props }: CloseXIconProps) => (
   <Svg width={size} height={size} viewBox="0 0 28 28" fill="none" {...props}>
     <Circle cx="14" cy="14" r="14" fill="#F1EDFF" />
     <Path

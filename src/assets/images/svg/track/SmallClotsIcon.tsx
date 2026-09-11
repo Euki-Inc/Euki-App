@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type SmallClotsIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const SmallClotsIcon: React.FC<SmallClotsIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const SmallClotsIcon = ({ size, width, height, number, selected = false, ...props }: SmallClotsIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

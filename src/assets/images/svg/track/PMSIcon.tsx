@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   LinearGradient,
@@ -39,7 +38,7 @@ export type PMSIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const PMSIcon: React.FC<PMSIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const PMSIcon = ({ size, width, height, number, selected = false, ...props }: PMSIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

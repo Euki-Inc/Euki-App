@@ -1,6 +1,4 @@
 import MenstruationSectionPage from '@/src/screens/MenstruationSectionScreen';
-import React from 'react';
-
 const MenstrualCycle = () => {
     return (
         <MenstruationSectionPage type="menstrual_cycle" />

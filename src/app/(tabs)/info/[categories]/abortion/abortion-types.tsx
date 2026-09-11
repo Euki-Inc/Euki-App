@@ -1,7 +1,6 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 

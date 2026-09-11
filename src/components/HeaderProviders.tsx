@@ -1,5 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
-import { FC, useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   ImageBackground,
@@ -22,7 +22,7 @@ type HeaderProvidersProps = {
   onFilter?: (filterState: any) => void;
 };
 
-export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
+export const HeaderProviders = ({ onFilter }: HeaderProvidersProps) => {
   const routeName = useGlobalSearchParams()
   console.log(
     "routeName", routeName.urlSlug

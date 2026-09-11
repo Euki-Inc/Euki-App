@@ -1,6 +1,6 @@
 import { lightColors } from '@/src/theme/colors';
 import { router } from 'expo-router';
-import React, { memo, ReactNode, useCallback } from 'react';
+import { memo, ReactNode, useCallback } from 'react';
 import {
     GestureResponderEvent,
     Linking,

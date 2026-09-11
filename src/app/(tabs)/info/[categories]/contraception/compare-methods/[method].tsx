@@ -1,8 +1,6 @@
 import { contraceptionData } from '@/src/data/contraception-data';
 import ContraceptionMethodDetailPage from '@/src/screens/ContraceptionMethodDetail';
 import { useGlobalSearchParams } from 'expo-router';
-import React from 'react';
-
 const MethodDetailPage = () => {
   const { method, fromQuiz } = useGlobalSearchParams();
 

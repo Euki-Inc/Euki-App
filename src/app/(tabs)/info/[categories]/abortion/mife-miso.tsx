@@ -3,7 +3,6 @@ import { HtmlRender } from '@/src/components/HtmlReader';
 import { mifeMisoData } from '@/src/data/abortion-data';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
-import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 const MifeMisoPage = () => {

@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/src/components/button';
@@ -15,7 +15,7 @@ type InitialFormQ4Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
-const InitialFormQ4: FC<InitialFormQ4Props> = ({
+const InitialFormQ4 = ({
   onNextPage,
 }: InitialFormQ4Props) => {
   const i18n = new I18n({ en, es });

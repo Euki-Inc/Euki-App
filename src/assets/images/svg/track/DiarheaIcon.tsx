@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type DiarheaIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const DiarheaIcon: React.FC<DiarheaIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const DiarheaIcon = ({ size, width, height, number, selected = false, ...props }: DiarheaIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

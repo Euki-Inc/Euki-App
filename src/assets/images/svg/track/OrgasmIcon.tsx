@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type OrgasmIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const OrgasmIcon: React.FC<OrgasmIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const OrgasmIcon = ({ size, width, height, number, selected = false, ...props }: OrgasmIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

@@ -1,6 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
 import { formatAppointmentDateTime } from '@/src/utils/datesHelper';
-import React, { FC } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import { Text } from './CustomText';
 
@@ -10,12 +9,12 @@ export type AppointmentCardProps = ViewProps & {
   dateTime: string;
 };
 
-export const AppointmentCard: FC<AppointmentCardProps> = ({
+export const AppointmentCard = ({
   title,
   dateTime,
   style,
   ...rest
-}) => {
+}: AppointmentCardProps) => {
   const formattedDateTime = formatAppointmentDateTime(dateTime);
 
   return (

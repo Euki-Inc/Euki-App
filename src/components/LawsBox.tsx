@@ -13,13 +13,7 @@ import {
 } from '@/src/types/abortionTypes';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
 import { useNavigation } from '@react-navigation/native';
-import {
-  FC,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, TouchableOpacity, View } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 
@@ -33,12 +27,12 @@ import HTMLView from 'react-native-htmlview';
     providerDateUpdated?: string;
   };
   
-  const LawsBox: FC<LawsBoxProps> = ({
+  const LawsBox = ({
     state,
     telemedicine,
     fromZipCode = false,
     providerDateUpdated,
-  }) => {
+  }: LawsBoxProps) => {
     const navigation = useNavigation();
     const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
   

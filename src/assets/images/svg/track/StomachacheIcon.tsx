@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -26,7 +25,7 @@ export type StomachacheIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const StomachacheIcon: React.FC<StomachacheIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const StomachacheIcon = ({ size, width, height, number, selected = false, ...props }: StomachacheIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

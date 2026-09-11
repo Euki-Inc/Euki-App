@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -27,7 +26,7 @@ export type EnergeticIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const EnergeticIcon: React.FC<EnergeticIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const EnergeticIcon = ({ size, width, height, number, selected = false, ...props }: EnergeticIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

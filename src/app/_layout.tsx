@@ -20,6 +20,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
 import * as Notifications from 'expo-notifications';
 import { EukiAlertDialog } from '@/src/components/EukiAlertDialog';
+import {
+    APPOINTMENT_NOTIFICATION_BODY,
+    REMINDER_NOTIFICATION_BODY,
+} from '@/src/services/notificationService';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { StyleSheet } from 'react-native';
 
 export const unstable_settings = {
     anchor: '(tabs)',
@@ -32,13 +38,18 @@ export default function RootLayout() {
 
     // ── In-app alert dialog state ────────────────────────────────────────────
     const [alertVisible, setAlertVisible] = useState(false);
+    const [alertMessage, setAlertMessage] = useState<string>(APPOINTMENT_NOTIFICATION_BODY);
     const alertTypeRef = useRef<'appointment' | 'reminder'>('appointment');
 
     // Foreground notification listener — show in-app dialog instead of system banner
     useEffect(() => {
         const sub = Notifications.addNotificationReceivedListener((notification) => {
             const type = notification.request.content.data?.type as string | undefined;
-            alertTypeRef.current = type === 'reminder' ? 'reminder' : 'appointment';
+            const isReminder = type === 'reminder';
+            alertTypeRef.current = isReminder ? 'reminder' : 'appointment';
+            setAlertMessage(
+                isReminder ? REMINDER_NOTIFICATION_BODY : APPOINTMENT_NOTIFICATION_BODY,
+            );
             setAlertVisible(true);
         });
         return () => sub.remove();
@@ -49,9 +60,9 @@ export default function RootLayout() {
         const sub = Notifications.addNotificationResponseReceivedListener((response) => {
             const type = response.notification.request.content.data?.type as string | undefined;
             if (type === 'reminder') {
-                router.push('/(tabs)/reminders' as never);
+                router.push('/reminders');
             } else {
-                router.push('/(tabs)/appointments' as never);
+                router.push('/appointments');
             }
         });
         return () => sub.remove();
@@ -151,32 +162,40 @@ export default function RootLayout() {
     }, [getByKey, saveWithKey]);
 
     return (
-        
-        <SafeAreaProvider>
-            {/* <SQLiteProvider databaseName='calendar.db' directory={docPath}> */}
-            {/* <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/storage/zipcode.db')}}> */}
-                <QueryClientProvider client={queryClient}>
-                    <Stack>
-                        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                    </Stack>
-                    <StatusBar   
-                        style="dark"
-                    />
-                    {/* In-app alert dialog for foreground notifications */}
-                    <EukiAlertDialog
-                        visible={alertVisible}
-                        onDismiss={() => setAlertVisible(false)}
-                        onView={() => {
-                            setAlertVisible(false);
-                            if (alertTypeRef.current === 'reminder') {
-                                router.push('/(tabs)/reminders' as never);
-                            } else {
-                                router.push('/(tabs)/appointments' as never);
-                            }
-                        }}
-                    />
-                </QueryClientProvider>
-            {/* </SQLiteProvider> */}
-        </SafeAreaProvider>
+        <GestureHandlerRootView style={styles.root}>
+            <SafeAreaProvider>
+                {/* <SQLiteProvider databaseName='calendar.db' directory={docPath}> */}
+                {/* <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/storage/zipcode.db')}}> */}
+                    <QueryClientProvider client={queryClient}>
+                        <Stack>
+                            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                        </Stack>
+                        <StatusBar
+                            style="dark"
+                        />
+                        {/* In-app alert dialog for foreground notifications */}
+                        <EukiAlertDialog
+                            visible={alertVisible}
+                            message={alertMessage}
+                            onDismiss={() => setAlertVisible(false)}
+                            onView={() => {
+                                setAlertVisible(false);
+                                if (alertTypeRef.current === 'reminder') {
+                                    router.push('/reminders');
+                                } else {
+                                    router.push('/appointments');
+                                }
+                            }}
+                        />
+                    </QueryClientProvider>
+                {/* </SQLiteProvider> */}
+            </SafeAreaProvider>
+        </GestureHandlerRootView>
     );
 }
+
+const styles = StyleSheet.create({
+    root: {
+        flex: 1,
+    },
+});

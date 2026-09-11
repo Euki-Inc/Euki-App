@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -27,7 +26,7 @@ export type ChestTendernessIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const ChestTendernessIcon: React.FC<ChestTendernessIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const ChestTendernessIcon = ({ size, width, height, number, selected = false, ...props }: ChestTendernessIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

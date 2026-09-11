@@ -1,7 +1,6 @@
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 import SelectDropdown from 'react-native-select-dropdown';
 
@@ -9,7 +8,7 @@ type EditAnswersMenuProps = {
   onSelect: (selectedItem: string, index: number) => void;
 };
 
-const EditAnswersMenu: FC<EditAnswersMenuProps> = ({ onSelect }) => {
+const EditAnswersMenu = ({ onSelect }: EditAnswersMenuProps) => {
   const editOptions = [
     {
       title: getTranslation('nav_bar_edit_answers_update').toLocaleUpperCase(),

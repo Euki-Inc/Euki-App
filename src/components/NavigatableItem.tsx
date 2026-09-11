@@ -1,6 +1,5 @@
 import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
-import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
 

@@ -1,7 +1,7 @@
 import type { BinaryIconGridItem } from '@/src/components/track/BinaryIconGrid';
 import { countableIconGridStyles as styles } from '@/src/components/track/CountableIconGrid.styles';
 import type { TrackIconComponent } from '@/src/types/TrackIconTypes';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   LayoutChangeEvent,
   Pressable,

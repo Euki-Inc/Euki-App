@@ -3,17 +3,33 @@
  *
  * Local notification scheduling for Appointments and Reminders.
  * Uses expo-notifications for scheduling and permission management.
+ *
+ * Copy is discreet (no appointment/reminder details). When the user has
+ * notification previews enabled, the OS shows title + body below. When
+ * previews are disabled, the OS shows only the Euki icon/title and the
+ * generic system label "Notification" instead of our body text.
  */
 import * as Notifications from 'expo-notifications';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import type { Reminder } from '@/src/types/reminders';
 
-// Configure foreground notification presentation
+export const EUKI_NOTIFICATION_TITLE = 'Euki' as const;
+
+/** Shown when notification previews are enabled (appointments). */
+export const APPOINTMENT_NOTIFICATION_BODY = 'You have an alert from Euki.' as const;
+
+/** Shown when notification previews are enabled (reminders). */
+export const REMINDER_NOTIFICATION_BODY = 'You have a reminder from Euki.' as const;
+
+// Configure foreground notification presentation — hide system banner;
+// RootLayout shows EukiAlertDialog instead.
 Notifications.setNotificationHandler({
     handleNotification: async () => ({
-        shouldShowAlert: false, // We show our own in-app dialog instead
+        shouldShowAlert: false,
         shouldPlaySound: false,
         shouldSetBadge: false,
+        shouldShowBanner: false,
+        shouldShowList: false,
     }),
 });
 
@@ -53,10 +69,8 @@ export const scheduleAppointmentNotification = async (
 
     const id = await Notifications.scheduleNotificationAsync({
         content: {
-            title: appointment.title,
-            body: appointment.location
-                ? `${appointment.location} — appointment reminder`
-                : 'Appointment reminder',
+            title: EUKI_NOTIFICATION_TITLE,
+            body: APPOINTMENT_NOTIFICATION_BODY,
             data: { type: 'appointment' },
         },
         trigger: {
@@ -120,8 +134,8 @@ export const scheduleReminderNotification = async (
 
     const id = await Notifications.scheduleNotificationAsync({
         content: {
-            title: reminder.title,
-            body: reminder.details ?? 'You have a reminder from Euki.',
+            title: EUKI_NOTIFICATION_TITLE,
+            body: REMINDER_NOTIFICATION_BODY,
             data: { type: 'reminder' },
         },
         trigger,

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type TamponIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const TamponIcon: React.FC<TamponIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const TamponIcon = ({ size, width, height, number, selected = false, ...props }: TamponIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

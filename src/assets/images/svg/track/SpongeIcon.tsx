@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { SPONGE_LABEL_PATH } from './SpongeLabelPath';
@@ -17,7 +16,7 @@ export type SpongeIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const SpongeIcon: React.FC<SpongeIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const SpongeIcon = ({ size, width, height, number, selected = false, ...props }: SpongeIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

@@ -1,5 +1,4 @@
 import MenstruationLayout from '@/src/components/layout/MenstruationLayout';
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 

@@ -1,11 +1,10 @@
-import { FC } from 'react';
 import { Pressable, StyleSheet, View, ViewProps } from 'react-native';
 
 export type OverlayProps = ViewProps & {
   onOverlayClose?: () => void;
 };
 
-const Overlay: FC<OverlayProps> = props => {
+const Overlay = (props: OverlayProps) => {
   const { onOverlayClose, style, ...rest } = props;
 
   const handleOverlayPress = (): void => {

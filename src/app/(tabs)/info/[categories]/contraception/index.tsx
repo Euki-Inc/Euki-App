@@ -6,7 +6,6 @@ import { contraceptionData, ContraceptionKeys } from '@/src/data/contraception-d
 import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
 import { router } from 'expo-router';
-import React from 'react';
 import {
   Image,
   Platform,
@@ -84,7 +83,7 @@ interface Section {
 
 const BACKGROUND_COLOR = 'black';
 
-const ContraceptionPage: React.FC = () => {
+const ContraceptionPage = () => {
 
   const handleSectionPress = (sectionId: number) => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);

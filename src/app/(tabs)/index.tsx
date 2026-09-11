@@ -15,7 +15,7 @@ import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
 import { useFocusEffect, router } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
 /** Space reserved above the tab bar for the fixed Track now button (incl. Button margins). */
@@ -78,8 +78,8 @@ export default function HomeScreen() {
       title={getTranslation('Global-NavBar_HomeLabel')}
       reminderButton={true}
       appointmentButton={true}
-      onAppointmentPress={() => router.push('/(tabs)/appointments')}
-      onReminderPress={() => router.push('/(tabs)/reminders')}
+      onAppointmentPress={() => router.push('/appointments')}
+      onReminderPress={() => router.push('/reminders')}
     >
       <View style={styles.body}>
         <ScrollView

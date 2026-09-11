@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Ellipse,
@@ -28,7 +27,7 @@ export type HornyIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const HornyIcon: React.FC<HornyIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const HornyIcon = ({ size, width, height, number, selected = false, ...props }: HornyIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import React, { FC } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import { getTranslation } from '../translations/getTranslation';
 import { Text } from './CustomText';
@@ -12,7 +11,7 @@ const MARKER_SIZE = 12;
 const TITLE_LINE_HEIGHT = 24;
 const NOTE_LINE_HEIGHT = 24;
 
-export const NoteList: FC<NoteListProps> = ({ note }) => {
+export const NoteList = ({ note }: NoteListProps) => {
   return (
     <View style={styles.container}>
       <View style={styles.row}>

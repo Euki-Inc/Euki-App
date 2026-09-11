@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import React from 'react';
 import {
     Dimensions,
     Modal,
@@ -18,7 +17,7 @@ interface InfoPopupProps {
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-export const InfoPopup: React.FC<InfoPopupProps> = ({ visible, infoText, onClose }) => {
+export const InfoPopup = ({ visible, infoText, onClose }: InfoPopupProps) => {
     return (
         <Modal visible={visible} transparent={true} animationType="fade" onRequestClose={onClose}>
             <Pressable style={styles.overlay} onPress={onClose}>

@@ -1,6 +1,6 @@
 import { Icon } from '@/src/components/Icons';
 import { lightColors } from '@/src/theme/colors';
-import { FC, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View, ViewProps } from 'react-native';
 import { CustomTextProps, Text } from './CustomText';
 
@@ -28,7 +28,7 @@ export type ExpandedTextProps = ViewProps & {
   onExpand?: () => void;
 };
 
-const ExpandedText: FC<ExpandedTextProps> = props => {
+const ExpandedText = (props: ExpandedTextProps) => {
   const {
     label,
     labelProps = {},

@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 const BLOOD_PATH =
@@ -10,11 +9,11 @@ export type BloodIconProps = SvgProps & {
   color?: string;
 };
 
-export const BloodIcon: React.FC<BloodIconProps> = ({
+export const BloodIcon = ({
   size = 16,
   color = lightColors.bleedingColor,
   ...props
-}) => (
+}: BloodIconProps) => (
   <Svg width={size} height={size} viewBox="0 0 16 16" fill="none" {...props}>
     <Path d={BLOOD_PATH} fill={color} />
   </Svg>

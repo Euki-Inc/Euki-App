@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { FC, JSX, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { JSX, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import DateType from 'react-native-date-picker';
 
@@ -66,7 +66,7 @@ type InitialFormQ1Props = {
   formResponses?: StorageSchema['userResponse'];
 };
 
-const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
+const InitialFormQ1 = React.memo(({
   onNextPage,
 }: InitialFormQ1Props) => {
   const [showDataPicker, setShowDataPicker] = useState<boolean>(false);

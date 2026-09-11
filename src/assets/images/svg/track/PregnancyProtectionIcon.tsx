@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { PREGNANCY_PROTECTION_LABEL_PATH } from './PregnancyProtectionLabelPath';
@@ -17,7 +16,7 @@ export type PregnancyProtectionIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const PregnancyProtectionIcon: React.FC<PregnancyProtectionIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const PregnancyProtectionIcon = ({ size, width, height, number, selected = false, ...props }: PregnancyProtectionIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

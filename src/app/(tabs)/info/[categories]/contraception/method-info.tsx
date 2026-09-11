@@ -4,7 +4,6 @@ import { contraceptionData } from '@/src/data/contraception-data';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
 import { router } from 'expo-router';
-import React from 'react';
 import { Dimensions, Image, Pressable, StyleSheet, View } from 'react-native';
 
 const MARGIN = 12;

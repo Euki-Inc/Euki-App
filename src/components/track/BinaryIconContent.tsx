@@ -17,8 +17,7 @@ import type {
   EmotionKey,
 } from '@/src/types/calendarItemTypes';
 import { BODY_SYMPTOM_NUMERIC_KEYS } from '@/src/types/calendarItemTypes';
-import React, { useMemo } from 'react';
-
+import { useMemo } from 'react';
 const isBodyNumericKey = (key: string): key is BodySymptomNumericKey =>
   (BODY_SYMPTOM_NUMERIC_KEYS as readonly string[]).includes(key);
 

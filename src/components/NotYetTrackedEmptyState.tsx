@@ -1,12 +1,11 @@
 import { NotYetTrackedIcon } from '@/src/assets/images/svg/track/NotYetTrackedIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import React from 'react';
 import { StyleSheet, Text, TextStyle, View } from 'react-native';
 import { getTranslation } from '../translations/getTranslation';
 
 
-export const NotYetTrackedEmptyState: React.FC = () => {
+export const NotYetTrackedEmptyState = () => {
   return (
     <View style={styles.root} accessibilityLabel={getTranslation('Home_YouHaventTracked')}>
       <View style={styles.top}>

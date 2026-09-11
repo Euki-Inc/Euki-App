@@ -2,37 +2,40 @@
  * EukiAlertDialog
  *
  * In-app notification dialog shown when a notification fires while the app
- * is in the foreground. Matches the design: "You have an alert from Euki."
- * with Dismiss and View buttons.
+ * is in the foreground. Matches the design: centered iOS-style alert with
+ * Dismiss / View actions.
  */
-import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import React from 'react';
+import { fontFamily, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { Modal, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
+
+/** iOS system blue used by native alert action labels. */
+const IOS_ALERT_BLUE = '#007AFF';
 
 export type EukiAlertDialogProps = {
     visible: boolean;
+    message: string;
     onDismiss: () => void;
     onView: () => void;
 };
 
-export const EukiAlertDialog: React.FC<EukiAlertDialogProps> = ({
+export const EukiAlertDialog = ({
     visible,
+    message,
     onDismiss,
     onView,
-}) => {
+}: EukiAlertDialogProps) => {
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onDismiss}>
             <View style={styles.backdrop}>
                 <View style={styles.dialog}>
-                    <Text style={styles.message}>You have an alert from Euki.</Text>
+                    <Text style={styles.message}>{message}</Text>
                     <View style={styles.divider} />
                     <View style={styles.buttons}>
-                        <Pressable style={styles.btn} onPress={onDismiss}>
+                        <Pressable style={styles.btn} onPress={onDismiss} accessibilityRole="button">
                             <Text style={styles.dismissText}>Dismiss</Text>
                         </Pressable>
                         <View style={styles.btnDivider} />
-                        <Pressable style={styles.btn} onPress={onView}>
+                        <Pressable style={styles.btn} onPress={onView} accessibilityRole="button">
                             <Text style={styles.viewText}>View</Text>
                         </Pressable>
                     </View>
@@ -48,50 +51,56 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0,0,0,0.35)',
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 40,
+        paddingHorizontal: 52,
     },
     dialog: {
-        backgroundColor: lightColors.white,
+        backgroundColor: 'rgba(242, 242, 247, 0.96)',
         borderRadius: 14,
         overflow: 'hidden',
-        minWidth: 270,
+        width: '100%',
+        maxWidth: 270,
     },
     message: {
-        fontSize: fontSize.md,
+        fontSize: 17,
         fontFamily: fontFamily.regular,
         fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        lineHeight: lineHeight.md,
-        color: lightColors.black,
+        lineHeight: 22,
+        color: '#000000',
         textAlign: 'center',
-        paddingHorizontal: 20,
-        paddingVertical: 20,
+        paddingHorizontal: 16,
+        paddingTop: 20,
+        paddingBottom: 18,
     },
     divider: {
         height: StyleSheet.hairlineWidth,
-        backgroundColor: lightColors.gray,
+        backgroundColor: 'rgba(60, 60, 67, 0.36)',
     },
     buttons: {
         flexDirection: 'row',
+        minHeight: 44,
     },
     btn: {
         flex: 1,
-        paddingVertical: 12,
+        paddingVertical: 11,
         alignItems: 'center',
         justifyContent: 'center',
     },
     btnDivider: {
         width: StyleSheet.hairlineWidth,
-        backgroundColor: lightColors.gray,
+        backgroundColor: 'rgba(60, 60, 67, 0.36)',
     },
     dismissText: {
-        fontSize: fontSize.md,
+        fontSize: 17,
         fontFamily: fontFamily.regular,
-        color: lightColors.primary,
+        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
+        lineHeight: lineHeight.md,
+        color: IOS_ALERT_BLUE,
     },
     viewText: {
-        fontSize: fontSize.md,
+        fontSize: 17,
         fontFamily: fontFamily.semibold,
         fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
-        color: lightColors.primary,
+        lineHeight: lineHeight.md,
+        color: IOS_ALERT_BLUE,
     },
 });

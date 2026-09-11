@@ -1,9 +1,6 @@
 import { stiList } from '@/src/data/sti-data';
 import STIDetailPage from '@/src/screens/STIDetail';
 import { useGlobalSearchParams } from 'expo-router';
-import React from 'react';
-
-
 const STITypesDetailPage = () => {
   const { type } = useGlobalSearchParams();
   console.log("STI TYPES DETAIL PAGE TYPE", type)

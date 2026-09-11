@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Ellipse,
@@ -27,7 +26,7 @@ export type CrampsIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const CrampsIcon: React.FC<CrampsIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const CrampsIcon = ({ size, width, height, number, selected = false, ...props }: CrampsIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

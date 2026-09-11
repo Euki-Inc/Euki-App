@@ -1,6 +1,6 @@
 import AccordionSection from '@/src/components/accordion/AccordionSection';
 import MenstruationLayout from '@/src/components/layout/MenstruationLayout';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 interface BookmarkData {

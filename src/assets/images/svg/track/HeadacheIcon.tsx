@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -27,7 +26,7 @@ export type HeadacheIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const HeadacheIcon: React.FC<HeadacheIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const HeadacheIcon = ({ size, width, height, number, selected = false, ...props }: HeadacheIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

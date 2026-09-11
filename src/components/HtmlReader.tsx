@@ -3,7 +3,7 @@ import { findInfoTextForContext } from '@/src/constants/infoSymbols';
 import { INTERNAL_LINKS } from '@/src/constants/internalLinks';
 import { useNavigation } from '@react-navigation/native';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 //TODO:consider usingreact-native-render-html instead of react-native-htmlview
@@ -13,7 +13,7 @@ interface HtmlRenderProps {
     style?: any;
 }
 
-export const HtmlRender: React.FC<HtmlRenderProps> = ({ htmlText, style }) => {
+export const HtmlRender = ({ htmlText, style }: HtmlRenderProps) => {
     const navigation = useNavigation();
     const [popupVisible, setPopupVisible] = useState(false);
     const [popupText, setPopupText] = useState('');

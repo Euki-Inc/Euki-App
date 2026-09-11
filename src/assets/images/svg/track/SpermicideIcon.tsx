@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { SPERMICIDE_LABEL_PATH } from './SpermicideLabelPath';
@@ -17,7 +16,7 @@ export type SpermicideIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const SpermicideIcon: React.FC<SpermicideIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const SpermicideIcon = ({ size, width, height, number, selected = false, ...props }: SpermicideIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

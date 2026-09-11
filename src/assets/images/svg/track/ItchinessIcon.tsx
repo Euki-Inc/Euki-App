@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -26,7 +25,7 @@ export type ItchinessIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const ItchinessIcon: React.FC<ItchinessIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const ItchinessIcon = ({ size, width, height, number, selected = false, ...props }: ItchinessIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

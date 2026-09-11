@@ -1,4 +1,3 @@
-import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/src/components/CustomText';
@@ -37,9 +36,7 @@ interface BoxProviderItemProps {
   stateName?: string[];
 }
 
-const BoxProviderItem: FC<BoxProviderItemProps> = (
-  props: BoxProviderItemProps,
-) => {
+const BoxProviderItem = (props: BoxProviderItemProps) => {
 
   const { provider, onPress, note, state, stateName } = props;
 

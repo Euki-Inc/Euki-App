@@ -10,7 +10,7 @@ import {
     dayComponentStyles,
 } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { View } from 'react-native';
 import BasicDay, { type BasicDayProps } from 'react-native-calendars/src/calendar/day/basic';
 import PeriodDay from 'react-native-calendars/src/calendar/day/period';

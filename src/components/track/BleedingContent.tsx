@@ -21,7 +21,7 @@ import {
   hasBleedingFlowOrClots,
   type TrackFormDraft,
 } from '@/src/utils/calendarDayFormUtils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 const BLEEDING_FLOW_SIZES = ['spotting', 'light', 'medium'] as const;

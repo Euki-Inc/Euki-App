@@ -1,6 +1,5 @@
 import { Icon } from '@/src/components/Icons';
 import { lightColors } from '@/src/theme/colors';
-import { FC } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 type ModalProps = {
@@ -10,12 +9,12 @@ type ModalProps = {
   hideCloseButton?: boolean;
 };
 
-const ModalComponent: FC<ModalProps> = ({
+const ModalComponent = ({
   children,
   isVisible = false,
   onClose,
   hideCloseButton = false,
-}) => {
+}: ModalProps) => {
   const handleOnClose = (): void => {
     console.log('handleOnClose');
     if (onClose) {

@@ -15,7 +15,7 @@ import type {
   PillStatus,
 } from '@/src/types/calendarItemTypes';
 import type { TrackFormDraft } from '@/src/utils/calendarDayFormUtils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { View } from 'react-native';
 
 export type ContraceptionContentProps = {

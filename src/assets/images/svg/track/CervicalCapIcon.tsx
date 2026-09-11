@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { CERVICAL_CAP_LABEL_PATH } from './CervicalCapLabelPath';
@@ -17,7 +16,7 @@ export type CervicalCapIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const CervicalCapIcon: React.FC<CervicalCapIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const CervicalCapIcon = ({ size, width, height, number, selected = false, ...props }: CervicalCapIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

@@ -1,10 +1,10 @@
 import { Text } from '@/src/components/CustomText';
-import { AppointmentIcon } from '@/src/components/icons/AppointmentIcon';
-import { BackButtonIcon } from '@/src/components/icons/BackButtonIcon';
-import { ReminderIcon } from '@/src/components/icons/ReminderIcon';
+import { AppointmentIcon } from '@/src/assets/images/svg/AppointmentIcon';
+import { BackButtonIcon } from '@/src/assets/images/svg/BackButtonIcon';
+import { ReminderIcon } from '@/src/assets/images/svg/ReminderIcon';
 import { lightColors } from '@/src/theme/colors';
 import { router } from 'expo-router';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -23,7 +23,7 @@ export type HeaderLayoutProps = {
  * Screen shell with a top bar: optional back (left), centered title, reminder + appointment (right).
  * Spacing and type scale follow the Track / Home header spec (16px screen padding, 30px title line, 12px between actions).
  */
-export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
+export const HeaderLayout = ({
     title,
     children,
     backButton = false,
@@ -32,12 +32,14 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
     onBackPress,
     onReminderPress,
     onAppointmentPress,
-}) => {
+}: HeaderLayoutProps) => {
     const insets = useSafeAreaInsets();
 
     const hasRightActions = reminderButton || appointmentButton;
 
     const handleBack = onBackPress ?? (() => router.back());
+    const handleReminder = onReminderPress ?? (() => router.push('/reminders'));
+    const handleAppointment = onAppointmentPress ?? (() => router.push('/appointments'));
 
     return (
         <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -71,7 +73,7 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
                             <View style={styles.rightActions}>
                                 {reminderButton ? (
                                     <Pressable
-                                        onPress={onReminderPress}
+                                        onPress={handleReminder}
                                         hitSlop={8}
                                         accessibilityRole="button"
                                     >
@@ -80,7 +82,7 @@ export const HeaderLayout: React.FC<HeaderLayoutProps> = ({
                                 ) : null}
                                 {appointmentButton ? (
                                     <Pressable
-                                        onPress={onAppointmentPress}
+                                        onPress={handleAppointment}
                                         hitSlop={8}
                                         accessibilityRole="button"
                                     >
@@ -120,7 +122,7 @@ const styles = StyleSheet.create({
     },
     leftAnchor: {
         position: 'absolute',
-        left: 0,
+        left: 12,
         top: 0,
         bottom: 0,
         justifyContent: 'center',
@@ -133,7 +135,7 @@ const styles = StyleSheet.create({
         ...StyleSheet.absoluteFillObject,
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 120,
+        paddingHorizontal: 100,
         
         backgroundColor: lightColors.white,
     },

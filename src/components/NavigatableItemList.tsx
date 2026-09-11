@@ -1,6 +1,5 @@
 import NavigableItem from '@/src/components/NavigatableItem';
 import { router } from 'expo-router';
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 interface NavigableSection {

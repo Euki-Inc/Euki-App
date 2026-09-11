@@ -5,7 +5,7 @@ import ResourcesLayout from '@/src/components/layout/ResourcesLayout';
 import { menstruationData } from '@/src/data/menstruation-data';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 type SectionType = 

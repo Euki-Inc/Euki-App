@@ -1,4 +1,3 @@
-import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/src/components/CustomText';
@@ -13,7 +12,7 @@ type InitialFormQ0Props = {
   handleNotNow?: () => void;
 };
 
-const InitialFormQ0: FC<InitialFormQ0Props> = ({
+const InitialFormQ0 = ({
   handleNotNow,
   onNextPage,
 }: InitialFormQ0Props) => {

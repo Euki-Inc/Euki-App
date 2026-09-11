@@ -7,7 +7,7 @@
  */
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
 
 /** Generate all 30-min slots as "HH:mm" strings. */
@@ -49,7 +49,7 @@ export type TimePickerProps = {
     onSelect: (time: string) => void;
 };
 
-export const TimePicker: React.FC<TimePickerProps> = ({ selectedDate, selectedTime, onSelect }) => {
+export const TimePicker = ({ selectedDate, selectedTime, onSelect }: TimePickerProps) => {
     const slots = getSlotsForDate(selectedDate);
     const listRef = useRef<FlatList>(null);
 

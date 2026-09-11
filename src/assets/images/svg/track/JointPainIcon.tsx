@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -26,7 +25,7 @@ export type JointPainIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const JointPainIcon: React.FC<JointPainIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const JointPainIcon = ({ size, width, height, number, selected = false, ...props }: JointPainIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Path,
@@ -23,7 +22,7 @@ export type FeverIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const FeverIcon: React.FC<FeverIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const FeverIcon = ({ size, width, height, number, selected = false, ...props }: FeverIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

@@ -75,7 +75,7 @@ export const contraceptionDot: CalendarMarkedDot = {
 export const testsDot: CalendarMarkedDot = { key: 'tests', color: lightColors.testColor };
 export const appointmentsDot: CalendarMarkedDot = {
     key: 'appointments',
-    color: lightColors.appointmentColor,
+    color: lightColors.black,
 };
 export const noteDot: CalendarMarkedDot = { key: 'note', color: lightColors.notesColor };
 

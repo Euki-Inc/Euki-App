@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type DisposablePadIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const DisposablePadIcon: React.FC<DisposablePadIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const DisposablePadIcon = ({ size, width, height, number, selected = false, ...props }: DisposablePadIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

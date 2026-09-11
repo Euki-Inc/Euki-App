@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -26,7 +25,7 @@ export type StressedIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const StressedIcon: React.FC<StressedIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const StressedIcon = ({ size, width, height, number, selected = false, ...props }: StressedIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

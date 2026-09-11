@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Ellipse,
@@ -27,7 +26,7 @@ export type IrritableIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const IrritableIcon: React.FC<IrritableIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const IrritableIcon = ({ size, width, height, number, selected = false, ...props }: IrritableIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

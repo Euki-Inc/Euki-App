@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type MenstrualDiscIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const MenstrualDiscIcon: React.FC<MenstrualDiscIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const MenstrualDiscIcon = ({ size, width, height, number, selected = false, ...props }: MenstrualDiscIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

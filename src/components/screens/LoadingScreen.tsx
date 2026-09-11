@@ -1,10 +1,9 @@
 import { lightColors } from '@/src/theme/colors';
-import { FC } from 'react';
 import { ActivityIndicator, StyleSheet, View, ViewProps } from 'react-native';
 
 type LoadingScreenProps = ViewProps;
 
-const LoadingScreen: FC<LoadingScreenProps> = ({ style, ...rest }) => {
+const LoadingScreen = ({ style, ...rest }: LoadingScreenProps) => {
   return (
     <View style={[styles.container, style]} {...rest}>
       <ActivityIndicator size="large" color={lightColors.primary} />

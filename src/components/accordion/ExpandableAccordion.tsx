@@ -1,7 +1,7 @@
 import { CircleIcon } from '@/src/assets/images/svg/CircleIcon';
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
-import { InfoFillIcon } from '@/src/components/icons/InfoFillIcon';
+import { InfoFillIcon } from '@/src/assets/images/svg/InfoFillIcon';
 import { CategoryTooltip } from '@/src/components/track/CategoryTooltip';
 import { lightColors } from '@/src/theme/colors';
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';

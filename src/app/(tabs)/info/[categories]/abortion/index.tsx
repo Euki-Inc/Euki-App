@@ -3,7 +3,7 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 

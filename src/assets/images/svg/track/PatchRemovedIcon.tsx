@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type PatchRemovedIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const PatchRemovedIcon: React.FC<PatchRemovedIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const PatchRemovedIcon = ({ size, width, height, number, selected = false, ...props }: PatchRemovedIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

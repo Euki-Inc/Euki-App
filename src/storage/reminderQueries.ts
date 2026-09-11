@@ -77,20 +77,31 @@ export const getUpcomingReminders = async (): Promise<Reminder[]> => {
 export const upsertReminder = async (reminder: Reminder): Promise<void> => {
     await initReminderSchema();
     const db = await openCalendarDb();
+    const params = [
+        reminder.id,
+        reminder.title,
+        reminder.details ?? null,
+        reminder.date,
+        reminder.time ?? null,
+        reminder.repeat,
+        reminder.notificationId ?? null,
+    ];
+    console.log('[reminderQueries] upsertReminder saving:', {
+        id: reminder.id,
+        title: reminder.title,
+        details: reminder.details ?? null,
+        date: reminder.date,
+        time: reminder.time ?? null,
+        repeat: reminder.repeat,
+        notificationId: reminder.notificationId ?? null,
+    });
     await db.runAsync(
         `INSERT OR REPLACE INTO Reminder
        (id, title, details, date, time, repeat, notificationId)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [
-            reminder.id,
-            reminder.title,
-            reminder.details ?? null,
-            reminder.date,
-            reminder.time ?? null,
-            reminder.repeat,
-            reminder.notificationId ?? null,
-        ],
+        params,
     );
+    console.log('[reminderQueries] upsertReminder saved id=', reminder.id);
 };
 
 /** Deletes a reminder by id. Returns true if a row was deleted. */

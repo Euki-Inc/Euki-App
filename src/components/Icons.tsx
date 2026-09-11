@@ -1,6 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 interface IconProps extends SvgProps {
@@ -11,14 +10,14 @@ interface IconProps extends SvgProps {
     fill?: string;
 }
 
-export const Icon: React.FC<IconProps> = ({
+export const Icon = ({
     path,
     name,
     size = 24,
     color = lightColors.primary,
     fill = 'none',
     ...props
-}) => {
+}: IconProps) => {
     // Use path if provided, otherwise look up by name
     const iconPath = path || (name ? IconPaths[name] : null);
     

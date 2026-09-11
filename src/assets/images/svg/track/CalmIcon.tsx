@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -27,7 +26,7 @@ export type CalmIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const CalmIcon: React.FC<CalmIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const CalmIcon = ({ size, width, height, number, selected = false, ...props }: CalmIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

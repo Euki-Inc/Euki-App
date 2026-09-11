@@ -1,7 +1,7 @@
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import {
   Pressable,
   PressableProps,

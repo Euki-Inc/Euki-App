@@ -3,15 +3,25 @@
  *
  * A swipeable list-item card shared by both the Appointments and Reminders
  * screens. Swiping left reveals two action buttons:
- *   • Blue Edit  (pencil icon)
- *   • Red  Delete (trash icon)
+ *   • Blue Edit  (white pencil outline)
+ *   • Red  Delete (white trash outline)
  *
- * Card styling matches AppointmentCard (primaryLighter border, rounded corners).
+ * Uses ReanimatedSwipeable (legacy Swipeable default export is deprecated).
+ * Only one row can be open at a time — opening another closes the previous.
  */
+import { DeleteIcon } from '@/src/assets/images/svg/DeleteIcon';
+import { EditIcon } from '@/src/assets/images/svg/EditIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import React, { useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useCallback, useEffect, useRef } from 'react';
+import { Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
+import Swipeable, {
+    type SwipeableMethods,
+} from 'react-native-gesture-handler/ReanimatedSwipeable';
+
+/** Shared across all list items so only one swipe row stays open. */
+let openSwipeable: SwipeableMethods | null = null;
 
 export type SwipeableListItemProps = {
     title: string;
@@ -23,146 +33,144 @@ export type SwipeableListItemProps = {
     onDelete: () => void;
 };
 
-const ACTION_WIDTH = 64;
+const ACTION_WIDTH = 56;
+const ACTION_GAP = 8;
 
-export const SwipeableListItem: React.FC<SwipeableListItemProps> = ({
+export const SwipeableListItem = ({
     title,
     subtitle,
     showRepeatIcon = false,
     onEdit,
     onDelete,
-}) => {
-    const translateX = useRef(new Animated.Value(0)).current;
-    const isOpen = useRef(false);
+}: SwipeableListItemProps) => {
+    const swipeableRef = useRef<SwipeableMethods>(null);
 
-    const open = () => {
-        isOpen.current = true;
-        Animated.spring(translateX, {
-            toValue: -(ACTION_WIDTH * 2),
-            useNativeDriver: true,
-            bounciness: 0,
-        }).start();
-    };
+    useEffect(() => {
+        return () => {
+            if (openSwipeable === swipeableRef.current) {
+                openSwipeable = null;
+            }
+        };
+    }, []);
 
-    const close = () => {
-        isOpen.current = false;
-        Animated.spring(translateX, {
-            toValue: 0,
-            useNativeDriver: true,
-            bounciness: 0,
-        }).start();
-    };
+    const claimOpen = useCallback(() => {
+        const current = swipeableRef.current;
+        if (!current) return;
+        if (openSwipeable && openSwipeable !== current) {
+            openSwipeable.close();
+        }
+        openSwipeable = current;
+    }, []);
 
-    const handleSwipe = (dx: number) => {
-        if (dx < -20 && !isOpen.current) open();
-        else if (dx > 20 && isOpen.current) close();
-    };
+    const releaseOpen = useCallback(() => {
+        if (openSwipeable === swipeableRef.current) {
+            openSwipeable = null;
+        }
+    }, []);
 
-    // Use PanResponder-style via onStartShouldSetResponder + gesture tracking
-    const gestureStartX = useRef(0);
+    const handleEdit = useCallback(() => {
+        swipeableRef.current?.close();
+        onEdit();
+    }, [onEdit]);
 
-    return (
-        <View style={styles.container}>
-            {/* Action buttons (sit behind the card) */}
+    const handleDelete = useCallback(() => {
+        swipeableRef.current?.close();
+        onDelete();
+    }, [onDelete]);
+
+    const renderRightActions = useCallback(
+        () => (
             <View style={styles.actions}>
                 <Pressable
                     style={[styles.actionBtn, styles.editBtn]}
-                    onPress={() => {
-                        close();
-                        onEdit();
-                    }}
+                    onPress={handleEdit}
+                    accessibilityRole="button"
                     accessibilityLabel="Edit"
                 >
-                    <Text style={styles.actionIcon}>✏️</Text>
+                    <EditIcon size={24} color={lightColors.white} />
                 </Pressable>
                 <Pressable
                     style={[styles.actionBtn, styles.deleteBtn]}
-                    onPress={() => {
-                        close();
-                        onDelete();
-                    }}
+                    onPress={handleDelete}
+                    accessibilityRole="button"
                     accessibilityLabel="Delete"
                 >
-                    <Text style={styles.actionIcon}>🗑️</Text>
+                    <DeleteIcon size={24} color={lightColors.white} />
                 </Pressable>
             </View>
+        ),
+        [handleEdit, handleDelete],
+    );
 
-            {/* Sliding card */}
-            <Animated.View
-                style={[styles.card, { transform: [{ translateX }] }]}
-                onStartShouldSetResponder={() => true}
-                onMoveShouldSetResponder={() => true}
-                onResponderGrant={(e) => {
-                    gestureStartX.current = e.nativeEvent.pageX;
-                }}
-                onResponderMove={(e) => {
-                    const dx = e.nativeEvent.pageX - gestureStartX.current;
-                    const newX = isOpen.current ? -(ACTION_WIDTH * 2) + dx : dx;
-                    // Clamp: don't let slide right past 0 or left past full reveal
-                    const clamped = Math.max(-(ACTION_WIDTH * 2), Math.min(0, newX));
-                    translateX.setValue(clamped);
-                }}
-                onResponderRelease={(e) => {
-                    const dx = e.nativeEvent.pageX - gestureStartX.current;
-                    handleSwipe(dx);
-                }}
+    return (
+        <View style={styles.container}>
+            <Swipeable
+                ref={swipeableRef}
+                renderRightActions={renderRightActions}
+                overshootRight={false}
+                friction={2}
+                rightThreshold={40}
+                childrenContainerStyle={styles.card}
+                onSwipeableOpenStartDrag={claimOpen}
+                onSwipeableWillOpen={claimOpen}
+                onSwipeableClose={releaseOpen}
             >
-                <Pressable onPress={() => isOpen.current && close()} style={styles.cardInner}>
+                <View style={styles.cardInner}>
                     <View style={styles.titleRow}>
                         <Text style={styles.title} numberOfLines={1}>
                             {title}
                         </Text>
                         {showRepeatIcon ? (
-                            <Text style={styles.repeatIcon}>↻</Text>
+                            <Ionicons
+                                name="sync-outline"
+                                size={18}
+                                color={lightColors.primary}
+                            />
                         ) : null}
                     </View>
                     <Text style={styles.subtitle} numberOfLines={1}>
                         {subtitle}
                     </Text>
-                </Pressable>
-            </Animated.View>
+                </View>
+            </Swipeable>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
-        position: 'relative',
         marginBottom: 12,
         marginHorizontal: 16,
     },
     actions: {
-        position: 'absolute',
-        right: 0,
-        top: 0,
-        bottom: 0,
         flexDirection: 'row',
-        borderRadius: 8,
-        overflow: 'hidden',
+        alignItems: 'stretch',
+        paddingLeft: ACTION_GAP,
+        gap: ACTION_GAP,
     },
     actionBtn: {
         width: ACTION_WIDTH,
         justifyContent: 'center',
         alignItems: 'center',
+        borderRadius: 8,
     },
     editBtn: {
-        backgroundColor: '#234AB8',
+        backgroundColor: lightColors.appointmentColor,
     },
     deleteBtn: {
-        backgroundColor: '#D32F2F',
-    },
-    actionIcon: {
-        fontSize: 20,
+        backgroundColor: lightColors.bleedingColor,
     },
     card: {
         backgroundColor: lightColors.white,
         borderRadius: 8,
         borderWidth: 1,
         borderColor: lightColors.primaryLighter,
+        overflow: 'hidden',
     },
     cardInner: {
         paddingHorizontal: 16,
         paddingVertical: 14,
+        backgroundColor: lightColors.white,
     },
     titleRow: {
         flexDirection: 'row',
@@ -176,10 +184,6 @@ const styles = StyleSheet.create({
         lineHeight: lineHeight.lg,
         color: lightColors.black,
         flexShrink: 1,
-    },
-    repeatIcon: {
-        fontSize: fontSize.md,
-        color: lightColors.primary,
     },
     subtitle: {
         fontSize: fontSize.sm,

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -26,7 +25,7 @@ export type BackPainIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const BackPainIcon: React.FC<BackPainIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const BackPainIcon = ({ size, width, height, number, selected = false, ...props }: BackPainIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

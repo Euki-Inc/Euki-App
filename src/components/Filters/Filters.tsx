@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { lightColors } from '@/src/theme/colors';
@@ -28,7 +28,7 @@ export type FiltersProps = {
   onFilter?: (filterState: any) => void;
 };
 
-const Filters: FC<FiltersProps> = props => {
+const Filters = (props: FiltersProps) => {
   const { onCancel, onFilter } = props;
   const { dataStorage, getStoredData } = useLocalStorage();
 

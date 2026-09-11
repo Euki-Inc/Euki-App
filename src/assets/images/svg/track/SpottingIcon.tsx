@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type SpottingIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const SpottingIcon: React.FC<SpottingIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const SpottingIcon = ({ size, width, height, number, selected = false, ...props }: SpottingIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

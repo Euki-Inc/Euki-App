@@ -2,7 +2,6 @@ import { Text } from '@/src/components/CustomText';
 import MenstruationLayout from '@/src/components/layout/MenstruationLayout';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
-import React from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 

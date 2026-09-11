@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type ImplantNewIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const ImplantNewIcon: React.FC<ImplantNewIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const ImplantNewIcon = ({ size, width, height, number, selected = false, ...props }: ImplantNewIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

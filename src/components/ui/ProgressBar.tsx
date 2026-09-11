@@ -1,5 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
-import { FC, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
 type ProgressBarProps = {
@@ -8,11 +8,11 @@ type ProgressBarProps = {
   barStyle?: ViewStyle;
 };
 
-export const ProgressBar: FC<ProgressBarProps> = ({
+export const ProgressBar = ({
   progress,
   containerStyle,
   barStyle,
-}) => {
+}: ProgressBarProps) => {
 
   useEffect(() => {
     console.log('progress', progress);

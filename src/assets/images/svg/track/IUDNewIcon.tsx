@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { IUD_NEW_LABEL_PATH } from './IUDNewLabelPath';
@@ -17,7 +16,7 @@ export type IUDNewIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const IUDNewIcon: React.FC<IUDNewIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const IUDNewIcon = ({ size, width, height, number, selected = false, ...props }: IUDNewIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

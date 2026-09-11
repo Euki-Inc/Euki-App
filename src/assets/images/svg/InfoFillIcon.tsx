@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 const CIRCLE_PATH =
@@ -13,12 +12,12 @@ export type InfoFillIconProps = SvgProps & {
   markColor?: string;
 };
 
-export const InfoFillIcon: React.FC<InfoFillIconProps> = ({
+export const InfoFillIcon = ({
   size = 20,
   backgroundColor = lightColors.primary,
   markColor = lightColors.white,
   ...props
-}) => (
+}: InfoFillIconProps) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
     <Path d={CIRCLE_PATH} fill={backgroundColor} />
     <Path

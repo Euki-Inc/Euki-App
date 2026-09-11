@@ -2,9 +2,6 @@ import ContraceptionLayout from '@/src/components/layout/ContraceptionLayout';
 import ExpandableSectionsLayout from '@/src/components/layout/ExpandableSectionLayout';
 import { contraceptionData } from '@/src/data/contraception-data';
 import { getTranslation } from '@/src/translations/getTranslation';
-import React from 'react';
-
-
 const ContraceptionMethodDetailPage = ({ methodId, fromQuiz, backTitle }: { methodId: number; fromQuiz: boolean, backTitle?: string }) => {
 //   const route = useRoute();
 //   const routeParams = route.params as { methodId: number; fromBookmark?: boolean; expandedItemId?: string; fromQuiz?: boolean; backTitle?: string };

@@ -13,8 +13,7 @@ import {
     getTodayIsoDate,
 } from '@/src/utils/datesHelper';
 import { useFocusEffect, router } from 'expo-router';
-import React, { useCallback, useRef, useState } from 'react';
-
+import { useCallback, useRef, useState } from 'react';
 /** How many years of data to load per chunk. */
 const LOAD_CHUNK_YEARS = 2;
 /**
@@ -130,8 +129,8 @@ export default function CalendarScreen() {
             title={getTranslation('Global-NavBar_CalendarLabel')}
             reminderButton={true}
             appointmentButton={true}
-            onAppointmentPress={() => router.push('/(tabs)/appointments')}
-            onReminderPress={() => router.push('/(tabs)/reminders')}
+            onAppointmentPress={() => router.push('/appointments')}
+            onReminderPress={() => router.push('/reminders')}
         >
             <CalendarList
                 calendarDays={days}

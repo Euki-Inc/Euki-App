@@ -14,7 +14,7 @@ import {
 } from '@/src/types/TrackIconTypes';
 import type { SexualActivityOtherKey } from '@/src/types/calendarItemTypes';
 import type { TrackFormDraft } from '@/src/utils/calendarDayFormUtils';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export type SexualActivityContentProps = {

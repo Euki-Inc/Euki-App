@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import React from 'react';
 import Svg, { Circle, Path, SvgProps } from 'react-native-svg';
 
 const CHEVRON_PATH =
@@ -11,12 +10,12 @@ export type BackButtonIconProps = SvgProps & {
     chevronColor?: string;
 };
 
-export const BackButtonIcon: React.FC<BackButtonIconProps> = ({
+export const BackButtonIcon = ({
     size = 24,
     circleFill = lightColors.primaryLightest,
-    chevronColor = lightColors.black,
+    chevronColor = lightColors.primary,
     ...props
-}) => (
+}: BackButtonIconProps) => (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
         <Circle cx={12} cy={12} r={12} fill={circleFill} />
         <Path

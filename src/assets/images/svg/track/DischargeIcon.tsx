@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type DischargeIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const DischargeIcon: React.FC<DischargeIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const DischargeIcon = ({ size, width, height, number, selected = false, ...props }: DischargeIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

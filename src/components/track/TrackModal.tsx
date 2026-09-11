@@ -3,7 +3,7 @@ import ExpandableAccordion, {
 } from '@/src/components/accordion/ExpandableAccordion';
 import { Text } from '@/src/components/CustomText';
 import { Button } from '@/src/components/design-system/Button';
-import { CloseXIcon } from '@/src/components/icons/CloseXIcon';
+import { CloseXIcon } from '@/src/assets/images/svg/CloseXIcon';
 import { Input } from '@/src/components/Input';
 import { BasalTemperatureInput } from '@/src/components/track/BasalTemperatureInput';
 import { BinaryIconContent } from '@/src/components/track/BinaryIconContent';

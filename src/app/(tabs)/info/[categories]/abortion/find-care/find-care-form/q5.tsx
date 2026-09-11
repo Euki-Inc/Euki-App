@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/src/components/button';
@@ -14,7 +14,7 @@ type InitialFormQ5Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
-const InitialFormQ5: FC<InitialFormQ5Props> = ({
+const InitialFormQ5 = ({
   onNextPage,
 }: InitialFormQ5Props) => {
 

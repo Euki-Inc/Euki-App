@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Ellipse,
@@ -28,7 +27,7 @@ export type FatigueIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const FatigueIcon: React.FC<FatigueIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const FatigueIcon = ({ size, width, height, number, selected = false, ...props }: FatigueIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

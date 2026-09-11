@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
     Animated,
     Dimensions,
@@ -19,10 +19,10 @@ export type OverlayOnboardingProps = SvgProps & {
 
 const topZeroPosition = -(Dimensions.get('screen').width / 2);
 
-const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
+const OverlayOnboarding = ({
   onFinished,
   ...rest
-}) => {
+}: OverlayOnboardingProps) => {
   const screenWidth = Dimensions.get('screen').width;
   const overlayDimentionsW = screenWidth;
   const overlayDimentionsH = screenWidth * 1.104;

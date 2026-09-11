@@ -2,7 +2,7 @@ import { Icon } from '@/src/components/Icons';
 import ModalComponent from '@/src/components/Modal';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
-import React, { FC, useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   Linking,
@@ -25,14 +25,14 @@ type AdviceOverlayProps = {
   };
 };
 
-const OverlayReadMore: FC<AdviceOverlayProps> = ({
+const OverlayReadMore = ({
   isVisible,
   onClose,
   htmlContent,
   showCheckbox = false,
   onCheckboxToggle,
   primaryAction,
-}) => {
+}: AdviceOverlayProps) => {
   const [isChecked, setIsChecked] = useState(false);
 
   const handleCheckboxToggle = () => {

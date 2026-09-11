@@ -2,8 +2,6 @@ import ExpandableSectionsLayout from '@/src/components/layout/ExpandableSectionL
 import { menstruationData } from '@/src/data/menstruation-data';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { useLocalSearchParams } from 'expo-router';
-import React from 'react';
-
 const MenstrualProductDetailPage = () => {
 //TODO:  Find ways to pass fromSurvey and fromSearch to the HeaderWithBookmark. 
   const { productId } = useLocalSearchParams();

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { CONDOM_LABEL_PATH } from './CondomLabelPath';
@@ -17,7 +16,7 @@ export type CondomIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const CondomIcon: React.FC<CondomIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const CondomIcon = ({ size, width, height, number, selected = false, ...props }: CondomIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

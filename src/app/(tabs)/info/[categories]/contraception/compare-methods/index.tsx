@@ -3,7 +3,7 @@ import { Icon } from '@/src/components/Icons';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { router } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Dimensions,
   FlatList,

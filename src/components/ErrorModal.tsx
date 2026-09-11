@@ -3,7 +3,6 @@ import { Text } from '@/src/components/CustomText';
 import ModalComponent from '@/src/components/Modal';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 type ErrorModalProps = {
@@ -12,11 +11,11 @@ type ErrorModalProps = {
   onReset: () => void;
 };
 
-const ErrorModal: FC<ErrorModalProps> = ({
+const ErrorModal = ({
   isVisible,
   onRetry,
   onReset,
-}) => {
+}: ErrorModalProps) => {
   return (
     <ModalComponent isVisible={isVisible} hideCloseButton>
       <View style={styles.content}>

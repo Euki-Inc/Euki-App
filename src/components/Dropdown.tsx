@@ -1,5 +1,4 @@
 import { convertToSentence } from '@/src/utils/stringHelpers';
-import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 import SelectDropdown from 'react-native-select-dropdown';
 
@@ -20,13 +19,13 @@ type DropdownProps = {
   isDisabled?: boolean;
 };
 
-export const DropdownComponent: FC<DropdownProps> = ({
+export const DropdownComponent = ({
   placeholder = 'Select',
   options = [],
   defaultValue = null,
   onChange,
   isDisabled = false,
-}) => {
+}: DropdownProps) => {
   const handleOnChange = (value: DropdownSchema, index: number) => {
     onChange && onChange(value, index);
   };

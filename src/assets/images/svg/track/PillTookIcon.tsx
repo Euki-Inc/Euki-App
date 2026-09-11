@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { PILL_TOOK_LABEL_PATH } from './PillTookLabelPath';
@@ -17,7 +16,7 @@ export type PillTookIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const PillTookIcon: React.FC<PillTookIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const PillTookIcon = ({ size, width, height, number, selected = false, ...props }: PillTookIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

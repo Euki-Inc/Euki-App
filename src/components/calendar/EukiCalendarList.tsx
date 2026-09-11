@@ -11,15 +11,13 @@ import {
     CALENDAR_WEEK_ROW_HEIGHT,
     getCalendarMonthHeight,
 } from '@/src/components/calendar/CalendarList.styles';
-import React, {
-    forwardRef,
+import { forwardRef,
     useCallback,
     useEffect,
     useImperativeHandle,
     useMemo,
     useRef,
-    useState,
-} from 'react';
+    useState, } from 'react';
 import { AccessibilityInfo, FlatList, View } from 'react-native';
 import type { CalendarListProps } from 'react-native-calendars/src/calendar-list';
 import CalendarListItem from 'react-native-calendars/src/calendar-list/item';

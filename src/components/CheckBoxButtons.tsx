@@ -1,6 +1,6 @@
 import { Icon } from '@/src/components/Icons';
 import { lightColors } from '@/src/theme/colors';
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import {
   Pressable,
   StyleSheet,
@@ -23,13 +23,13 @@ type CheckBoxProps = {
   textStyle?: TextStyle;
 };
 
-const CheckBoxButtons: FC<CheckBoxProps> = ({
+const CheckBoxButtons = ({
   options,
   defaultValues = [],
   onChange,
   containerStyle,
   textStyle,
-}) => {
+}: CheckBoxProps) => {
   const [selected, setSelected] = useState<string[]>(defaultValues);
 
   useEffect(() => {

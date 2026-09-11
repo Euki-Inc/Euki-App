@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { PULLOUT_LABEL_PATH } from './PulloutLabelPath';
@@ -17,7 +16,7 @@ export type PulloutIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const PulloutIcon: React.FC<PulloutIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const PulloutIcon = ({ size, width, height, number, selected = false, ...props }: PulloutIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

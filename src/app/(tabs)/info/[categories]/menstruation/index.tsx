@@ -1,5 +1,4 @@
 import { Text } from '@/src/components/CustomText';
-import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 // import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 // import { AppRootShema } from '@/schemas/appRouterShemas';
@@ -59,7 +58,7 @@ const deserializeImage = (img: any) => {
     }
 };
 
-const MenstruationPage: React.FC = () => {
+const MenstruationPage = () => {
     const handleSectionPress = (sectionId: number) => {
         switch (sectionId) {
             case 1:

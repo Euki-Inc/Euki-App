@@ -3,7 +3,6 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { router } from 'expo-router';
-import React from 'react';
 import { Dimensions, Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 
 const BACKGROUND_COLOR = '#ffffff';

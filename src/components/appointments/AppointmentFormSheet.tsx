@@ -2,25 +2,25 @@
  * AppointmentFormSheet
  *
  * Bottom-sheet slide-up overlay for creating or editing an Appointment.
- * Fields: Name (50 chars), Location, Date (calendar picker), Time (30-min slots),
- *         Details (200 chars), Alert option.
- *
- * Follows the same Animated.timing pattern as CalendarDayViewModal.
+ * Fields: Name (50 chars), Location, Date, Time, Details (200 chars), Alert.
+ * Visual style matches Figma: purple-bordered inputs, counters outside the
+ * border, dual-chevron pickers, pill Save / Cancel buttons.
  */
+import { styles } from '@/src/components/appointments/AppointmentFormSheet.styles';
+import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
-import { calendarTheme } from '@/src/components/calendar/CalendarList.styles';
+import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import { ALERT_OPTIONS } from '@/src/types/reminders';
 import type { Appointment } from '@/src/types/calendarItemTypes';
-import { getTodayIsoDate } from '@/src/utils/datesHelper';
-import React, {
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
-} from 'react';
+import { ALERT_OPTIONS } from '@/src/types/reminders';
+import {
+    getTodayIsoDate,
+    isoToLocalDateYmd,
+    isoToLocalTimeHm,
+    localDateTimeToIso,
+} from '@/src/utils/datesHelper';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
     KeyboardAvoidingView,
@@ -28,14 +28,11 @@ import {
     Platform,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
     TextInput,
-    TextStyle,
     View,
     useWindowDimensions,
 } from 'react-native';
-import { Calendar } from 'react-native-calendars';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SLIDE_DURATION_MS = 280;
@@ -48,6 +45,8 @@ const formatDateDisplay = (iso: string): string => {
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 };
 
+const PickerChevron = () => <UpDownArrowsIcon size={22} color={lightColors.primary} />;
+
 export type AppointmentFormSheetProps = {
     visible: boolean;
     /** Pre-populated appointment for edit mode; omit for add mode. */
@@ -56,41 +55,40 @@ export type AppointmentFormSheetProps = {
     onSave: (appointment: Appointment) => Promise<void>;
 };
 
-export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
+export const AppointmentFormSheet = ({
     visible,
     initial,
     onClose,
     onSave,
-}) => {
+}: AppointmentFormSheetProps) => {
     const insets = useSafeAreaInsets();
     const { height: windowHeight } = useWindowDimensions();
     const sheetY = useRef(new Animated.Value(windowHeight)).current;
     const closingRef = useRef(false);
     const [presented, setPresented] = useState(false);
 
-    // Form state
     const [name, setName] = useState(initial?.title ?? '');
     const [location, setLocation] = useState(initial?.location ?? '');
-    const [date, setDate] = useState(initial?.date?.slice(0, 10) ?? getTodayIsoDate());
+    const [date, setDate] = useState(
+        initial?.date ? isoToLocalDateYmd(initial.date) : getTodayIsoDate(),
+    );
     const [time, setTime] = useState<string | undefined>(
-        initial?.date ? initial.date.slice(11, 16) : undefined,
+        initial?.date ? isoToLocalTimeHm(initial.date) : undefined,
     );
     const [details, setDetails] = useState(initial?.details ?? '');
     const [alertOption, setAlertOption] = useState<number | undefined>(initial?.alertOption);
     const [saving, setSaving] = useState(false);
 
-    // Expander state
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showAlertPicker, setShowAlertPicker] = useState(false);
 
-    // Reset form when opened
     useEffect(() => {
         if (visible) {
             setName(initial?.title ?? '');
             setLocation(initial?.location ?? '');
-            setDate(initial?.date?.slice(0, 10) ?? getTodayIsoDate());
-            setTime(initial?.date ? initial.date.slice(11, 16) : undefined);
+            setDate(initial?.date ? isoToLocalDateYmd(initial.date) : getTodayIsoDate());
+            setTime(initial?.date ? isoToLocalTimeHm(initial.date) : undefined);
             setDetails(initial?.details ?? '');
             setAlertOption(initial?.alertOption);
             setShowDatePicker(false);
@@ -118,7 +116,10 @@ export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
                 duration: SLIDE_DURATION_MS,
                 useNativeDriver: true,
             }).start(({ finished }) => {
-                if (!finished) { closingRef.current = false; return; }
+                if (!finished) {
+                    closingRef.current = false;
+                    return;
+                }
                 onFinished?.();
                 setPresented(false);
                 closingRef.current = false;
@@ -142,9 +143,8 @@ export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
         if (!name.trim()) return;
         setSaving(true);
         try {
-            // Build ISO date-time: combine date + time (or midnight)
-            const timePart = time ? `T${time}:00.000Z` : 'T00:00:00.000Z';
-            const isoDateTime = `${date}${timePart}`;
+            // Convert local date + wall-clock time → proper ISO UTC (not `T…Z` on raw HH:mm).
+            const isoDateTime = localDateTimeToIso(date, time);
             const appointment: Appointment = {
                 id: initial?.id ?? Math.random().toString(36).slice(2),
                 title: name.trim(),
@@ -166,10 +166,6 @@ export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
             ? (ALERT_OPTIONS.find((o) => o.value === alertOption)?.label ?? '')
             : '';
 
-    const markedDates = {
-        [date]: { selected: true, selectedColor: lightColors.primary },
-    };
-
     return (
         <Modal visible={presented} transparent animationType="none" onRequestClose={handleClose}>
             <KeyboardAvoidingView
@@ -181,12 +177,11 @@ export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
                     style={[
                         styles.sheet,
                         {
-                            paddingBottom: Math.max(insets.bottom, 16),
+                            paddingBottom: Math.max(insets.bottom, 24),
                             transform: [{ translateY: sheetY }],
                         },
                     ]}
                 >
-                    {/* Drag handle */}
                     <View style={styles.handle} />
 
                     <ScrollView
@@ -196,146 +191,199 @@ export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
                         showsVerticalScrollIndicator={false}
                     >
                         {/* Name */}
-                        <View style={styles.fieldWrap}>
-                            <TextInput
-                                style={styles.textInput}
-                                placeholder="Name"
-                                placeholderTextColor={lightColors.gray2}
-                                value={name}
-                                onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
-                                maxLength={NAME_MAX}
-                            />
-                            <Text style={styles.counter}>{name.length}/{NAME_MAX}</Text>
+                        <View style={styles.fieldGroup}>
+                            <View style={styles.field}>
+                                <TextInput
+                                    style={styles.textInput}
+                                    placeholder="Name"
+                                    placeholderTextColor={lightColors.disabledColor}
+                                    value={name}
+                                    onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
+                                    maxLength={NAME_MAX}
+                                />
+                            </View>
+                            <Text style={styles.counter}>
+                                {name.length}/{NAME_MAX}
+                            </Text>
                         </View>
 
                         {/* Location */}
-                        <View style={styles.fieldWrap}>
-                            <TextInput
-                                style={styles.textInput}
-                                placeholder="Location (optional)"
-                                placeholderTextColor={lightColors.gray2}
-                                value={location}
-                                onChangeText={setLocation}
-                            />
+                        <View style={styles.fieldGroup}>
+                            <View style={styles.field}>
+                                <TextInput
+                                    style={styles.textInput}
+                                    placeholder="Location (optional)"
+                                    placeholderTextColor={lightColors.disabledColor}
+                                    value={location}
+                                    onChangeText={setLocation}
+                                />
+                            </View>
                         </View>
 
-                        {/* Date picker */}
-                        <Pressable
-                            style={[styles.fieldWrap, showDatePicker && styles.fieldWrapActive]}
-                            onPress={() => {
-                                setShowDatePicker((v) => !v);
-                                setShowTimePicker(false);
-                                setShowAlertPicker(false);
-                            }}
-                        >
-                            <Text style={styles.fieldText}>{formatDateDisplay(date)}</Text>
-                            <Text style={styles.chevron}>⌃⌄</Text>
-                        </Pressable>
-                        {showDatePicker && (
-                            <Calendar
-                                minDate={getTodayIsoDate()}
-                                onDayPress={(day) => {
-                                    setDate(day.dateString);
-                                    setShowDatePicker(false);
-                                    // Clear time if switching to today (some slots may no longer be valid)
-                                    if (day.dateString === getTodayIsoDate()) setTime(undefined);
-                                }}
-                                markedDates={markedDates}
-                                theme={calendarTheme}
-                                hideExtraDays
-                            />
-                        )}
-
-                        {/* Time picker */}
-                        <Pressable
-                            style={[styles.fieldWrap, showTimePicker && styles.fieldWrapActive]}
-                            onPress={() => {
-                                setShowTimePicker((v) => !v);
-                                setShowDatePicker(false);
-                                setShowAlertPicker(false);
-                            }}
-                        >
-                            <Text style={[styles.fieldText, !time && styles.placeholder]}>
-                                {time ? formatTimeSlot(time) : 'Time'}
-                            </Text>
-                            <Text style={styles.chevron}>⌃⌄</Text>
-                        </Pressable>
-                        {showTimePicker && (
-                            <TimePicker
-                                selectedDate={date}
-                                selectedTime={time}
-                                onSelect={(t) => {
-                                    setTime(t);
+                        {/* Date */}
+                        <View style={styles.fieldGroup}>
+                            <Pressable
+                                style={[styles.field, showDatePicker && styles.fieldActive]}
+                                onPress={() => {
+                                    setShowDatePicker((v) => !v);
                                     setShowTimePicker(false);
+                                    setShowAlertPicker(false);
                                 }}
-                            />
-                        )}
+                            >
+                                <View style={styles.pickerRow}>
+                                    <Text style={styles.fieldValue}>{formatDateDisplay(date)}</Text>
+                                    <PickerChevron />
+                                </View>
+                            </Pressable>
+                            {showDatePicker ? (
+                                <View style={styles.pickerPanel}>
+                                    <FormMonthCalendar
+                                        selectedDate={date}
+                                        onSelectDate={(dateString) => {
+                                            setDate(dateString);
+                                            setShowDatePicker(false);
+                                            if (dateString === getTodayIsoDate()) {
+                                                setTime(undefined);
+                                            }
+                                        }}
+                                    />
+                                </View>
+                            ) : null}
+                        </View>
+
+                        {/* Time */}
+                        <View style={styles.fieldGroup}>
+                            <Pressable
+                                style={[styles.field, showTimePicker && styles.fieldActive]}
+                                onPress={() => {
+                                    setShowTimePicker((v) => !v);
+                                    setShowDatePicker(false);
+                                    setShowAlertPicker(false);
+                                }}
+                            >
+                                <View style={styles.pickerRow}>
+                                    <Text
+                                        style={[
+                                            styles.fieldValue,
+                                            !time && styles.placeholder,
+                                        ]}
+                                    >
+                                        {time ? formatTimeSlot(time) : 'Time'}
+                                    </Text>
+                                    <PickerChevron />
+                                </View>
+                            </Pressable>
+                            {showTimePicker ? (
+                                <View style={styles.pickerPanel}>
+                                    <TimePicker
+                                        selectedDate={date}
+                                        selectedTime={time}
+                                        onSelect={(t) => {
+                                            setTime(t);
+                                            setShowTimePicker(false);
+                                        }}
+                                    />
+                                </View>
+                            ) : null}
+                        </View>
 
                         {/* Details */}
-                        <View style={styles.fieldWrap}>
-                            <TextInput
-                                style={[styles.textInput, styles.textArea]}
-                                placeholder="Details (optional)"
-                                placeholderTextColor={lightColors.gray2}
-                                value={details}
-                                onChangeText={(t) => setDetails(t.slice(0, DETAILS_MAX))}
-                                maxLength={DETAILS_MAX}
-                                multiline
-                                numberOfLines={3}
-                                textAlignVertical="top"
-                            />
-                            <Text style={styles.counter}>{details.length}/{DETAILS_MAX}</Text>
+                        <View style={styles.fieldGroup}>
+                            <View style={styles.field}>
+                                <TextInput
+                                    style={[styles.textInput, styles.textArea]}
+                                    placeholder="Details (optional)"
+                                    placeholderTextColor={lightColors.disabledColor}
+                                    value={details}
+                                    onChangeText={(t) => setDetails(t.slice(0, DETAILS_MAX))}
+                                    maxLength={DETAILS_MAX}
+                                    multiline
+                                    textAlignVertical="top"
+                                />
+                            </View>
+                            <Text style={styles.counter}>
+                                {details.length}/{DETAILS_MAX}
+                            </Text>
                         </View>
 
-                        {/* Alert picker */}
-                        <Pressable
-                            style={[styles.fieldWrap, showAlertPicker && styles.fieldWrapActive]}
-                            onPress={() => {
-                                setShowAlertPicker((v) => !v);
-                                setShowDatePicker(false);
-                                setShowTimePicker(false);
-                            }}
-                        >
-                            <Text style={[styles.fieldText, alertOption == null && styles.placeholder]}>
-                                {alertOption != null ? alertLabel : 'Alert (optional & discreet)'}
-                            </Text>
-                            <Text style={styles.chevron}>⌃⌄</Text>
-                        </Pressable>
-                        {showAlertPicker && (
-                            <View style={styles.dropdownList}>
-                                <Pressable
-                                    style={styles.dropdownItem}
-                                    onPress={() => { setAlertOption(undefined); setShowAlertPicker(false); }}
-                                >
-                                    <Text style={[styles.dropdownItemText, alertOption == null && styles.dropdownItemSelected]}>None</Text>
-                                </Pressable>
-                                {ALERT_OPTIONS.map((opt) => (
-                                    <Pressable
-                                        key={opt.value}
-                                        style={styles.dropdownItem}
-                                        onPress={() => { setAlertOption(opt.value); setShowAlertPicker(false); }}
+                        {/* Alert */}
+                        <View style={styles.fieldGroup}>
+                            <Pressable
+                                style={[styles.field, showAlertPicker && styles.fieldActive]}
+                                onPress={() => {
+                                    setShowAlertPicker((v) => !v);
+                                    setShowDatePicker(false);
+                                    setShowTimePicker(false);
+                                }}
+                            >
+                                <View style={styles.pickerRow}>
+                                    <Text
+                                        style={[
+                                            styles.fieldValue,
+                                            alertOption == null && styles.placeholder,
+                                        ]}
                                     >
-                                        <Text style={[styles.dropdownItemText, alertOption === opt.value && styles.dropdownItemSelected]}>
-                                            {opt.label}
+                                        {alertOption != null
+                                            ? alertLabel
+                                            : 'Alert (optional & discreet)'}
+                                    </Text>
+                                    <PickerChevron />
+                                </View>
+                            </Pressable>
+                            {showAlertPicker ? (
+                                <View style={styles.dropdownList}>
+                                    <Pressable
+                                        style={styles.dropdownItem}
+                                        onPress={() => {
+                                            setAlertOption(undefined);
+                                            setShowAlertPicker(false);
+                                        }}
+                                    >
+                                        <Text
+                                            style={[
+                                                styles.dropdownItemText,
+                                                alertOption == null && styles.dropdownItemSelected,
+                                            ]}
+                                        >
+                                            None
                                         </Text>
                                     </Pressable>
-                                ))}
-                            </View>
-                        )}
+                                    {ALERT_OPTIONS.map((opt) => (
+                                        <Pressable
+                                            key={opt.value}
+                                            style={styles.dropdownItem}
+                                            onPress={() => {
+                                                setAlertOption(opt.value);
+                                                setShowAlertPicker(false);
+                                            }}
+                                        >
+                                            <Text
+                                                style={[
+                                                    styles.dropdownItemText,
+                                                    alertOption === opt.value &&
+                                                        styles.dropdownItemSelected,
+                                                ]}
+                                            >
+                                                {opt.label}
+                                            </Text>
+                                        </Pressable>
+                                    ))}
+                                </View>
+                            ) : null}
+                        </View>
 
-                        {/* Buttons */}
                         <View style={styles.buttons}>
                             <Button
                                 label="Save"
                                 onPress={handleSave}
                                 disabled={!name.trim() || saving}
-                                style={styles.saveBtn}
+                                style={styles.btn}
                             />
                             <Button
                                 label="Cancel"
                                 variant="secondary"
                                 onPress={handleClose}
-                                style={styles.cancelBtn}
+                                style={styles.btn}
                             />
                         </View>
                     </ScrollView>
@@ -344,116 +392,3 @@ export const AppointmentFormSheet: React.FC<AppointmentFormSheetProps> = ({
         </Modal>
     );
 };
-
-const styles = StyleSheet.create({
-    root: {
-        flex: 1,
-        justifyContent: 'flex-end',
-    },
-    backdrop: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(0,0,0,0.4)',
-    },
-    sheet: {
-        backgroundColor: lightColors.white,
-        borderTopLeftRadius: 32,
-        borderTopRightRadius: 32,
-        maxHeight: '90%',
-        paddingTop: 12,
-    },
-    handle: {
-        alignSelf: 'center',
-        width: 40,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: lightColors.gray,
-        marginBottom: 16,
-    },
-    scroll: {
-        flexShrink: 1,
-    },
-    scrollContent: {
-        paddingHorizontal: 16,
-        paddingBottom: 8,
-    },
-    fieldWrap: {
-        borderWidth: 1,
-        borderColor: lightColors.primaryLighter,
-        borderRadius: 8,
-        marginBottom: 12,
-        overflow: 'hidden',
-    },
-    fieldWrapActive: {
-        borderColor: lightColors.primary,
-    },
-    textInput: {
-        fontSize: fontSize.md,
-        fontFamily: fontFamily.regular,
-        color: lightColors.black,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-    },
-    textArea: {
-        minHeight: 80,
-        paddingTop: 12,
-    },
-    fieldText: {
-        fontSize: fontSize.md,
-        fontFamily: fontFamily.regular,
-        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        color: lightColors.black,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        flex: 1,
-    },
-    placeholder: {
-        color: lightColors.gray2,
-    },
-    chevron: {
-        position: 'absolute',
-        right: 12,
-        top: 10,
-        fontSize: 14,
-        color: lightColors.primary,
-    },
-    counter: {
-        fontSize: fontSize.xs,
-        color: lightColors.gray2,
-        textAlign: 'right',
-        paddingRight: 12,
-        paddingBottom: 4,
-    },
-    dropdownList: {
-        borderWidth: 1,
-        borderColor: lightColors.primaryLighter,
-        borderRadius: 8,
-        marginBottom: 12,
-        overflow: 'hidden',
-    },
-    dropdownItem: {
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: lightColors.primaryLighter,
-    },
-    dropdownItemText: {
-        fontSize: fontSize.md,
-        fontFamily: fontFamily.regular,
-        color: lightColors.black,
-    },
-    dropdownItemSelected: {
-        color: lightColors.primary,
-        fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
-        fontFamily: fontFamily.semibold,
-    },
-    buttons: {
-        marginTop: 8,
-    },
-    saveBtn: {
-        width: '100%',
-        marginBottom: 8,
-    },
-    cancelBtn: {
-        width: '100%',
-    },
-});

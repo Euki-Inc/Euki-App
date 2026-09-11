@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Ellipse,
@@ -29,9 +28,7 @@ export type NegativeOvulationTestIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const NegativeOvulationTestIcon: React.FC<
-  NegativeOvulationTestIconProps
-> = ({ size, width, height, number, selected = false, ...props }) => {
+export const NegativeOvulationTestIcon = ({ size, width, height, number, selected = false, ...props }: NegativeOvulationTestIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

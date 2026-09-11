@@ -1,7 +1,7 @@
 /**
  * Appointments list screen — accessible from the Appointment icon on
- * Home and Calendar screens. Shows all saved appointments sorted by date,
- * with swipe-to-edit and swipe-to-delete per row.
+ * Home and Calendar screens. Shows upcoming (future) appointments sorted
+ * by date, with swipe-to-edit and swipe-to-delete per row.
  */
 import { AppointmentFormSheet } from '@/src/components/appointments/AppointmentFormSheet';
 import { Button } from '@/src/components/design-system/Button';
@@ -13,22 +13,10 @@ import { getAllAppointments } from '@/src/storage/calendarQueries';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight } from '@/src/theme/fonts';
 import type { Appointment } from '@/src/types/calendarItemTypes';
+import { formatAppointmentDateTime, isoToLocalDateYmd } from '@/src/utils/datesHelper';
 import { useFocusEffect } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextStyle, View } from 'react-native';
-
-/** Format ISO date-time to "Tue, Feb 10  11:30am" display string. */
-const formatSubtitle = (isoDate: string): string => {
-    const d = new Date(isoDate);
-    const datePart = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    const h = d.getHours();
-    const m = d.getMinutes();
-    if (h === 0 && m === 0) return datePart;
-    const period = h < 12 ? 'am' : 'pm';
-    const displayH = h === 0 ? 12 : h > 12 ? h - 12 : h;
-    const timePart = `${displayH}:${String(m).padStart(2, '0')}${period}`;
-    return `${datePart}  ${timePart}`;
-};
 
 export default function AppointmentsScreen() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -37,7 +25,12 @@ export default function AppointmentsScreen() {
 
     const load = useCallback(async () => {
         const all = await getAllAppointments();
-        setAppointments(all as Appointment[]);
+        const now = Date.now();
+        const upcoming = (all as Appointment[]).filter((appt) => {
+            const t = new Date(appt.date).getTime();
+            return !Number.isNaN(t) && t >= now;
+        });
+        setAppointments(upcoming);
     }, []);
 
     useFocusEffect(useCallback(() => { void load(); }, [load]));
@@ -49,8 +42,8 @@ export default function AppointmentsScreen() {
             await cancelNotification(editTarget.notificationId).catch(() => {});
         }
 
-        // Load the day, merge the appointment in
-        const dayDate = appt.date.slice(0, 10);
+        // Calendar day key uses local date (not UTC slice of the ISO string).
+        const dayDate = isoToLocalDateYmd(appt.date);
         const day = await getCalendarDayByDate(dayDate);
         const existing = day?.appointments ?? [];
         const filtered = existing.filter((a) => a.id !== appt.id);
@@ -84,12 +77,12 @@ export default function AppointmentsScreen() {
         if (appt.notificationId) {
             await cancelNotification(appt.notificationId).catch(() => {});
         }
-        const dayDate = appt.date.slice(0, 10);
+        const dayDate = isoToLocalDateYmd(appt.date);
         const day = await getCalendarDayByDate(dayDate);
         if (!day) return;
         await upsertCalendarDay({
             ...day,
-            appointments: day.appointments.filter((a) => a.id !== appt.id),
+            appointments: (day.appointments ?? []).filter((a) => a.id !== appt.id),
         });
         await load();
     }, [load]);
@@ -104,7 +97,7 @@ export default function AppointmentsScreen() {
                     renderItem={({ item }) => (
                         <SwipeableListItem
                             title={item.title}
-                            subtitle={formatSubtitle(item.date)}
+                            subtitle={formatAppointmentDateTime(item.date)}
                             onEdit={() => { setEditTarget(item); setFormVisible(true); }}
                             onDelete={() => handleDelete(item)}
                         />

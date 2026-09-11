@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import { ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Modal,
@@ -19,7 +19,7 @@ type OverlayProps = {
   backdropOpacity?: number;
 };
 
-const OverlayV2: React.FC<OverlayProps> = ({
+const OverlayV2 = ({
   visible,
   onClose,
   children,
@@ -27,7 +27,7 @@ const OverlayV2: React.FC<OverlayProps> = ({
   dismissOnBackdropPress = true,
   contentStyle,
   backdropOpacity = 0.4,
-}) => {
+}: OverlayProps) => {
   return (
     <Modal
       visible={visible}

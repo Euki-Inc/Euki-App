@@ -1,5 +1,4 @@
 import { lightColors } from '@/src/theme/colors';
-import { FC } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import { Text } from './CustomText';
 
@@ -8,7 +7,7 @@ export type AlertBoxProps = ViewProps & {
   type?: 'warning' | 'success';
 };
 
-const AlertBox: FC<AlertBoxProps> = props => {
+const AlertBox = (props: AlertBoxProps) => {
   const { style, title, type = 'warning', children, ...rest } = props;
 
   return (

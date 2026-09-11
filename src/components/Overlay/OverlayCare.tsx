@@ -3,7 +3,7 @@ import { Icon } from '@/src/components/Icons';
 import ModalComponent from '@/src/components/Modal';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { FC, useState } from 'react';
+import { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 const ModalType = {
@@ -31,7 +31,7 @@ type OverlayProps = {
   onCheckboxToggle?: (checked: boolean) => void;
 };
 
-const OverlayCare: FC<OverlayProps> = ({
+const OverlayCare = ({
   isVisible,
   onClose,
   modalType,
@@ -42,7 +42,7 @@ const OverlayCare: FC<OverlayProps> = ({
   secondaryAction,
   showCheckbox = false,
   onCheckboxToggle,
-}) => {
+}: OverlayProps) => {
   const [isChecked, setIsChecked] = useState(false);
 
   const handleCheckboxToggle = () => {

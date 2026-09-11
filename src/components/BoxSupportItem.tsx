@@ -3,7 +3,6 @@ import { lightColors } from '@/src/theme/colors';
 import { USA_STATES } from '@/src/constants/states';
 import { KeyValueType } from '@/src/types/supportTypes';
 import { formatRegionsListAsShortName } from '@/src/utils/stringHelpers';
-import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { EmotionalSupportIcon } from '../assets/images/svg/EmotionalSupportIcon';
 import { FinancialSupportIcon } from '../assets/images/svg/FinancialSupportIcon';
@@ -28,9 +27,7 @@ interface BoxSuppportItemProps {
   note: string;
 }
 
-const BoxSuppportItem: FC<BoxSuppportItemProps> = (
-  props: BoxSuppportItemProps,
-) => {
+const BoxSuppportItem = (props: BoxSuppportItemProps) => {
   const { support, onPress, note } = props;
 
   const handleOnpress = (): void => {

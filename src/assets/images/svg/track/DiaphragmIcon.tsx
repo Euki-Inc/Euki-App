@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { DIAPHRAGM_LABEL_PATH } from './DiaphragmLabelPath';
@@ -17,7 +16,7 @@ export type DiaphragmIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const DiaphragmIcon: React.FC<DiaphragmIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const DiaphragmIcon = ({ size, width, height, number, selected = false, ...props }: DiaphragmIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

@@ -1,10 +1,4 @@
-import {
-  FC,
-  ReactElement,
-  useCallback,
-  useRef,
-  useState
-} from 'react';
+import { ReactElement, useCallback, useRef, useState } from 'react';
   
 import { Dimensions, Pressable, StyleSheet, View } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
@@ -36,7 +30,7 @@ import { router } from 'expo-router';
     onNotNow?: () => void;
   };
   
-  const InitialForm: FC<InitialFormProps> = ({
+  const InitialForm = ({
     onCancel,
     onNotNow,
   }: InitialFormProps) => {

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -15,7 +14,7 @@ export type LightFlowIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const LightFlowIcon: React.FC<LightFlowIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const LightFlowIcon = ({ size, width, height, number, selected = false, ...props }: LightFlowIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

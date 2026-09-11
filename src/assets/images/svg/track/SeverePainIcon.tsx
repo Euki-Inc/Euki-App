@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   Image as SvgImage,
@@ -27,7 +26,7 @@ export type SeverePainIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const SeverePainIcon: React.FC<SeverePainIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const SeverePainIcon = ({ size, width, height, number, selected = false, ...props }: SeverePainIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

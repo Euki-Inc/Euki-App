@@ -1,6 +1,6 @@
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
-import { FC, ReactNode } from 'react';
+import { ReactNode } from 'react';
 import {
     Pressable,
     StyleSheet,
@@ -24,14 +24,14 @@ type RadioButtonsProps = {
   textStyle?: TextStyle;
 };
 
-const RadioButtons: FC<RadioButtonsProps> = ({
+const RadioButtons = ({
   options,
   activeItem,
   onSelectItem,
   containerStyle,
   itemStyle,
   textStyle,
-}) => {
+}: RadioButtonsProps) => {
   return (
     <View style={[styles.container, containerStyle]}>
       {options.map(option => {

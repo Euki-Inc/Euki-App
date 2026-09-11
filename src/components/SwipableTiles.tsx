@@ -1,8 +1,8 @@
-import { BloodIcon } from '@/src/components/icons/BloodIcon';
+import { BloodIcon } from '@/src/assets/images/svg/BloodIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, lineHeight } from '@/src/theme/fonts';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   ListRenderItem,

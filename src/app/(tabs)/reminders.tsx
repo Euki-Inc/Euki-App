@@ -13,7 +13,7 @@ import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight } from '@/src/theme/fonts';
 import type { Reminder } from '@/src/types/reminders';
 import { useFocusEffect } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextStyle, View } from 'react-native';
 
 /** Format reminder to subtitle string, e.g. "Daily  9:15am" or "Thu, Feb 12  10am". */

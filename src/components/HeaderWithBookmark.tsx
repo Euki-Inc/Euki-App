@@ -4,7 +4,7 @@ import { IconPaths } from '@/src/constants/iconPaths';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 import { useNavigation } from '@react-navigation/native';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
 
@@ -30,7 +30,7 @@ interface HeaderWithBookmarkProps {
     fromSearch?: boolean;
 }
 
-export const HeaderWithBookmark: React.FC<any> = ({
+export const HeaderWithBookmark = ({
     title,
     bookmarkData,
     onBookmarkPress,
@@ -41,7 +41,7 @@ export const HeaderWithBookmark: React.FC<any> = ({
     centerTitle,
     fromSurvey,
     fromSearch,
-}) => {
+}: HeaderWithBookmarkProps) => {
     const navigation = useNavigation();
 
     const [isBookmarked, setIsBookmarked] = useState(false);

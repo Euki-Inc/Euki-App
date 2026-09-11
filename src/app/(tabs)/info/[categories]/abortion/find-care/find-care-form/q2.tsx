@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/src/components/button';
@@ -19,7 +19,7 @@ type InitialFormQ2Props = {
   formResponses?: StorageSchema['userResponse'];
 };
 
-const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
+const InitialFormQ2 = React.memo(({
   onNextPage,
   formResponses,
 }: InitialFormQ2Props) => {

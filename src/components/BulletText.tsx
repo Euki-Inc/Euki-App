@@ -1,7 +1,7 @@
 import { Text } from '@/src/components/CustomText';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { JSX } from 'react';
+import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
 // import { AppRootShema } from '@/schemas/appRouterShemas';
 
@@ -10,7 +10,7 @@ interface BulletTextProps {
   showBullets?: boolean;
 }
 
-const BulletText: React.FC<BulletTextProps> = ({ items, showBullets = false }) => {
+const BulletText = ({ items, showBullets = false }: BulletTextProps) => {
   const navigation = useNavigation<NativeStackNavigationProp<any>>();
 
   const formatTextWithLinks = (text: string) => {

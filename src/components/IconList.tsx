@@ -2,7 +2,7 @@ import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontWeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import * as T from '@/src/assets/images/svg/track';
@@ -364,7 +364,7 @@ export type IconListProps = {
   day?: CalendarDay;
 };
 
-export const IconList: React.FC<IconListProps> = ({ day }) => {
+export const IconList = ({ day }: IconListProps) => {
   const { width: vw, height: vh } = useWindowDimensions();
   const entries = useMemo(() => calendarDayToIconEntries(day), [day]);
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 const VIEWBOX_W = 80;
@@ -8,12 +7,12 @@ export type NotYetTrackedIconProps = SvgProps & {
   size?: number;
 };
 
-export const NotYetTrackedIcon: React.FC<NotYetTrackedIconProps> = ({
+export const NotYetTrackedIcon = ({
   size,
   width,
   height,
   ...props
-}) => {
+}: NotYetTrackedIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

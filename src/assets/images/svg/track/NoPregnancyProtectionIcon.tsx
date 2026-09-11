@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { G, Path, SvgProps } from 'react-native-svg';
 
 import {
@@ -23,12 +22,12 @@ export type NoPregnancyProtectionIconProps = Omit<SvgProps, 'width' | 'height'> 
  * "No pregnancy protection" track icon.
  * Illustration paths from design SVG (81×81), centered in the shared 108×113 artboard.
  */
-export const NoPregnancyProtectionIcon: React.FC<NoPregnancyProtectionIconProps> = ({
+export const NoPregnancyProtectionIcon = ({
   size,
   number,
   selected = false,
   ...props
-}) => {
+}: NoPregnancyProtectionIconProps) => {
   const w = size ?? VIEWBOX_W;
   const h = Math.round((w * VIEWBOX_H) / VIEWBOX_W);
 

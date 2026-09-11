@@ -4,7 +4,7 @@ import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 const { width: screenWidth } = Dimensions.get('window');
 

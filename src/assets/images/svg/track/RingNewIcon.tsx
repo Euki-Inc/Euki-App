@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { RING_NEW_LABEL_PATH, RING_NEW_OUTLINE_PATH } from './RingNewPaths';
@@ -17,7 +16,7 @@ export type RingNewIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const RingNewIcon: React.FC<RingNewIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const RingNewIcon = ({ size, width, height, number, selected = false, ...props }: RingNewIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =

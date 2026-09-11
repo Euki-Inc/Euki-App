@@ -1,5 +1,4 @@
 import { Text } from '@/src/components/CustomText';
-import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 // import { useNavigation, useRoute } from '@react-navigation/native';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';

@@ -177,3 +177,31 @@ export function formatAppointmentDateTime(isoUtc: string): string {
 
   return `${datePart}  ${timePart}`;
 }
+
+/**
+ * Combine a local calendar date (`YYYY-MM-DD`) and optional wall-clock time
+ * (`HH:mm`) into an ISO UTC string that represents that local moment.
+ * Do NOT append `Z` to the raw HH:mm — that treats the picker value as UTC.
+ */
+export function localDateTimeToIso(dateYmd: string, timeHm?: string): string {
+  const [year, month, day] = dateYmd.split('-').map(Number);
+  const [hours, minutes] = (timeHm ?? '00:00').split(':').map(Number);
+  return new Date(year, month - 1, day, hours, minutes, 0, 0).toISOString();
+}
+
+/** Local `YYYY-MM-DD` from an ISO datetime (uses device timezone). */
+export function isoToLocalDateYmd(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/** Local `HH:mm` from an ISO datetime (uses device timezone). */
+export function isoToLocalTimeHm(iso: string): string | undefined {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return undefined;
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}

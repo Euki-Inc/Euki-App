@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, {
   Defs,
   FeBlend,
@@ -27,7 +26,7 @@ export type AnalSexIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const AnalSexIcon: React.FC<AnalSexIconProps> = ({ size, width, height, number, selected = false, ...props }) => {
+export const AnalSexIcon = ({ size, width, height, number, selected = false, ...props }: AnalSexIconProps) => {
   const w =
     width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;

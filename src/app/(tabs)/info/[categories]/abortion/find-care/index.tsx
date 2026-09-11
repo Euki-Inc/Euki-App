@@ -4,7 +4,7 @@ import {
   ParamListBase,
   useFocusEffect,
 } from '@react-navigation/native';
-import React, { FC, useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -32,7 +32,7 @@ type WelcomePageProps = {
   navigation: NavigationProp<ParamListBase>;
 };
 
-const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
+const WelcomePage = ({ navigation }: WelcomePageProps) => {
   const { getStoredData, removeAnswers } = useLocalStorage();
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false); // ✅ Change to false by default

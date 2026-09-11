@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 import { EMERGENCY_CONTRACEPTION_LABEL_PATH } from './EmergencyContraceptionLabelPath';
@@ -17,9 +16,7 @@ export type EmergencyContraceptionIconProps = SvgProps & {
   selected?: boolean;
 };
 
-export const EmergencyContraceptionIcon: React.FC<
-  EmergencyContraceptionIconProps
-> = ({ size, width, height, number, selected = false, ...props }) => {
+export const EmergencyContraceptionIcon = ({ size, width, height, number, selected = false, ...props }: EmergencyContraceptionIconProps) => {
   const w = width ?? (size !== undefined ? size : VIEWBOX_W);
   const widthNum = typeof width === 'number' ? width : undefined;
   const h =
