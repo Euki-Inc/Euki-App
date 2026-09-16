@@ -239,12 +239,10 @@ export const AppointmentFormSheet = ({
                                 <View style={styles.pickerPanel}>
                                     <FormMonthCalendar
                                         selectedDate={date}
+                                        allowPastDates
                                         onSelectDate={(dateString) => {
                                             setDate(dateString);
                                             setShowDatePicker(false);
-                                            if (dateString === getTodayIsoDate()) {
-                                                setTime(undefined);
-                                            }
                                         }}
                                     />
                                 </View>

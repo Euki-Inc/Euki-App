@@ -1,16 +1,17 @@
 /**
  * TimePicker
  *
- * Scrollable list of 30-minute time slots for use inside the form sheets.
- * For today's date, slots before the current time are filtered out.
- * For future dates, all 48 slots are shown.
+ * Scrollable list of 30-minute time slots (12:00am–11:30pm).
+ * By default shows every slot. Pass `filterPastTimes` to hide times that have
+ * already passed when the selected date is today (reminders).
  */
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import { useEffect, useRef } from 'react';
+import { getTodayIsoDate } from '@/src/utils/datesHelper';
+import { useEffect, useMemo, useRef } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
 
-/** Generate all 30-min slots as "HH:mm" strings. */
+/** All 48 half-hour slots as "HH:mm". */
 const ALL_SLOTS: string[] = [];
 for (let h = 0; h < 24; h++) {
     for (const m of [0, 30]) {
@@ -28,39 +29,44 @@ export const formatTimeSlot = (slot: string): string => {
     return `${displayH}:${m}${period}`;
 };
 
-/** ISO date string for today, "YYYY-MM-DD". */
-const todayIso = () => new Date().toISOString().slice(0, 10);
-
-/** Returns slots to display given the selected date. */
-const getSlotsForDate = (selectedDate: string): string[] => {
-    if (selectedDate > todayIso()) return ALL_SLOTS;
-    // For today — only show slots after the current time (rounded up to next half-hour)
-    const now = new Date();
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-    return ALL_SLOTS.filter((slot) => {
-        const [h, m] = slot.split(':').map(Number);
-        return h * 60 + m > currentMinutes;
-    });
-};
-
 export type TimePickerProps = {
     selectedDate: string; // YYYY-MM-DD
     selectedTime?: string; // HH:mm
     onSelect: (time: string) => void;
+    /**
+     * When true and selectedDate is today, hide slots at or before the current
+     * time. Default false — always show 12:00am through 11:30pm.
+     */
+    filterPastTimes?: boolean;
 };
 
-export const TimePicker = ({ selectedDate, selectedTime, onSelect }: TimePickerProps) => {
-    const slots = getSlotsForDate(selectedDate);
+export const TimePicker = ({
+    selectedDate,
+    selectedTime,
+    onSelect,
+    filterPastTimes = false,
+}: TimePickerProps) => {
+    const slots = useMemo(() => {
+        if (!filterPastTimes || selectedDate !== getTodayIsoDate()) {
+            return ALL_SLOTS;
+        }
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        return ALL_SLOTS.filter((slot) => {
+            const [h, m] = slot.split(':').map(Number);
+            return h * 60 + m > currentMinutes;
+        });
+    }, [filterPastTimes, selectedDate]);
+
     const listRef = useRef<FlatList>(null);
 
-    // Scroll to selected time on mount / when selectedDate changes
     useEffect(() => {
         if (!selectedTime) return;
         const idx = slots.indexOf(selectedTime);
         if (idx >= 0) {
             listRef.current?.scrollToIndex({ index: idx, animated: false });
         }
-    }, [selectedDate]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [selectedDate, selectedTime, slots]);
 
     const renderItem = ({ item }: { item: string }) => {
         const isSelected = item === selectedTime;

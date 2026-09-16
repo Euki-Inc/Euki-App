@@ -10,7 +10,7 @@ import { SwipeableListItem } from '@/src/components/SwipeableListItem';
 import { cancelNotification, scheduleReminderNotification } from '@/src/services/notificationService';
 import { deleteReminder, getAllReminders, upsertReminder, updateReminderNotificationId } from '@/src/storage/reminderQueries';
 import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, fontWeight } from '@/src/theme/fonts';
+import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import type { Reminder } from '@/src/types/reminders';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -78,7 +78,10 @@ export default function RemindersScreen() {
                 <FlatList
                     data={reminders}
                     keyExtractor={(item) => item.id}
-                    contentContainerStyle={styles.listContent}
+                    contentContainerStyle={[
+                        styles.listContent,
+                        reminders.length === 0 && styles.listContentEmpty,
+                    ]}
                     renderItem={({ item }) => (
                         <SwipeableListItem
                             title={item.title}
@@ -90,7 +93,9 @@ export default function RemindersScreen() {
                     )}
                     ListEmptyComponent={
                         <View style={styles.empty}>
-                            <Text style={styles.emptyText}>No reminders yet.</Text>
+                            <Text style={styles.emptyText}>
+                                You have no reminders at{'\n'}this time.
+                            </Text>
                         </View>
                     }
                 />
@@ -122,17 +127,22 @@ const styles = StyleSheet.create({
         paddingTop: 16,
         paddingBottom: 100,
     },
+    listContentEmpty: {
+        flexGrow: 1,
+        justifyContent: 'center',
+    },
     empty: {
-        flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        paddingTop: 60,
+        paddingHorizontal: 32,
     },
     emptyText: {
         fontSize: fontSize.md,
+        lineHeight: lineHeight.md,
         fontFamily: fontFamily.regular,
         fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        color: lightColors.gray2,
+        color: lightColors.black,
+        textAlign: 'center',
     },
     footer: {
         position: 'absolute',

@@ -257,6 +257,7 @@ export const ReminderFormSheet = ({
                                     <TimePicker
                                         selectedDate={date}
                                         selectedTime={time}
+                                        filterPastTimes
                                         onSelect={(t) => {
                                             setTime(t);
                                             setShowTimePicker(false);

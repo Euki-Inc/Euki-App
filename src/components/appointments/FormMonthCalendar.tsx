@@ -1,6 +1,6 @@
 /**
  * Month calendar for appointment/reminder date pickers.
- * Custom left/right arrows; months before the current month are blocked.
+ * Custom left/right arrows. Past months/days are blocked unless `allowPastDates`.
  */
 import { LeftArrowIcon } from '@/src/assets/images/svg/LeftArrowIcon';
 import { RightArrowIcon } from '@/src/assets/images/svg/RightArrowIcon';
@@ -15,25 +15,31 @@ const toYearMonth = (isoOrYm: string): string => isoOrYm.slice(0, 7);
 export type FormMonthCalendarProps = {
     selectedDate: string;
     onSelectDate: (dateString: string) => void;
+    /** When true, past months and days can be selected (appointments). */
+    allowPastDates?: boolean;
 };
 
-export const FormMonthCalendar = ({ selectedDate, onSelectDate }: FormMonthCalendarProps) => {
+export const FormMonthCalendar = ({
+    selectedDate,
+    onSelectDate,
+    allowPastDates = false,
+}: FormMonthCalendarProps) => {
     const today = getTodayIsoDate();
     const todayMonth = toYearMonth(today);
 
     const [visibleYm, setVisibleYm] = useState(() => toYearMonth(selectedDate));
-    /** `current` + key only update when clamping a swipe into a past month. */
+    /** `current` + key only update when clamping a swipe into a blocked past month. */
     const [calendarCurrent, setCalendarCurrent] = useState(
         () => `${toYearMonth(selectedDate)}-01`,
     );
     const [clampKey, setClampKey] = useState(0);
 
-    const canGoBack = visibleYm > todayMonth;
+    const canGoBack = allowPastDates || visibleYm > todayMonth;
 
     const handleMonthChange = useCallback(
         (month: DateData) => {
             const ym = `${month.year}-${String(month.month).padStart(2, '0')}`;
-            if (ym < todayMonth) {
+            if (!allowPastDates && ym < todayMonth) {
                 setVisibleYm(todayMonth);
                 setCalendarCurrent(`${todayMonth}-01`);
                 setClampKey((k) => k + 1);
@@ -41,7 +47,7 @@ export const FormMonthCalendar = ({ selectedDate, onSelectDate }: FormMonthCalen
             }
             setVisibleYm(ym);
         },
-        [todayMonth],
+        [allowPastDates, todayMonth],
     );
 
     const renderArrow = useCallback(
@@ -63,7 +69,7 @@ export const FormMonthCalendar = ({ selectedDate, onSelectDate }: FormMonthCalen
         <Calendar
             key={clampKey}
             current={calendarCurrent}
-            minDate={today}
+            minDate={allowPastDates ? undefined : today}
             disableArrowLeft={!canGoBack}
             enableSwipeMonths
             onMonthChange={handleMonthChange}
