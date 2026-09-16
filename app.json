@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "euki",
+    "name": "Euki",
     "slug": "euki",
     "version": "2.0.0",
     "orientation": "portrait",
@@ -20,11 +20,11 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "19"
+      "buildNumber": "21"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 62,
+      "versionCode": 64,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./src/assets/images/favicon.png",
@@ -79,7 +79,14 @@
       ],
       "expo-image",
       "expo-sqlite",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "icon": "./src/assets/images/icon.png",
+          "color": "#614FC2"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -94,3 +101,4 @@
     "owner": "euki-app"
   }
 }
+
