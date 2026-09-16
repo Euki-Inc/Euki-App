@@ -12,6 +12,7 @@ export const HtmlRenderBySizeFN = (
     parent: any,
     defaultRenderer: any,
   ) => {
+    const size = 16;
     if (node.name === 'p') {
       return (
         <Text size={size} key={index}>
