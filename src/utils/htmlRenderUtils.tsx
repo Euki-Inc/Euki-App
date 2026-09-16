@@ -1,9 +1,8 @@
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
+import { router } from 'expo-router';
 
 export const HtmlRenderBySizeFN = (
-  size: number = 16,
-  // navigation: any,
   onLinkPress?: () => void,
 ) => {
   const renderHtmlAsText = (
@@ -32,10 +31,7 @@ export const HtmlRenderBySizeFN = (
         <Text
           onPress={() => {
             onLinkPress?.();
-            // navigation.navigate('WebViewPage', {
-            //   url: node.attribs.href,
-            // });
-          }}
+            router.push({ pathname: '/(tabs)/webview', params: { url: node.attribs.href }})}}
           size={size}
           className="underline"
           key={index}>

@@ -1,4 +1,4 @@
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from "expo-router";
 import { useCallback } from 'react';
 import {
   GestureResponderEvent,
@@ -10,8 +10,8 @@ import {
 
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
-import { lightColors } from '@/src/theme/colors';
 import useUserDataLocalStorage from '@/src/hooks/useUserLocalStorage';
+import { lightColors } from '@/src/theme/colors';
 import { router, usePathname } from 'expo-router';
 import { IconPaths } from '../constants/iconPaths';
 

@@ -1,4 +1,4 @@
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from "expo-router";
 import { memo, useCallback, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 
@@ -11,8 +11,8 @@ import { HeaderProviders } from '@/src/components/HeaderProviders';
 import LoadingScreen from '@/src/components/screens/LoadingScreen';
 
 import { Text } from '@/src/components/CustomText';
-import { lightColors } from '@/src/theme/colors';
 import { USA_STATES } from '@/src/constants/states';
+import { lightColors } from '@/src/theme/colors';
 import { SupportsGroupByState } from '@/src/types/supportTypes';
 import { filterSupports } from '@/src/utils/filterClinicHelpers';
 import { orderSupportsByStates } from '@/src/utils/supportUtils';

@@ -1,9 +1,9 @@
 import { Icon } from '@/src/components/Icons';
-import { lightColors } from '@/src/theme/colors';
 import { IconPaths } from '@/src/constants/iconPaths';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
-import { useNavigation } from '@react-navigation/native';
+import { router } from "expo-router";
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
@@ -42,8 +42,6 @@ export const HeaderWithBookmark = ({
     fromSurvey,
     fromSearch,
 }: HeaderWithBookmarkProps) => {
-    const navigation = useNavigation();
-
     const [isBookmarked, setIsBookmarked] = useState(false);
 
     useEffect(() => {
@@ -65,7 +63,7 @@ export const HeaderWithBookmark = ({
                 <View style={[styles.headerLeft, !centerTitle && { flex: 2 }]}>
                     {!hideBackButton && (
                         <Pressable
-                            onPress={() => navigation.goBack()}
+                            onPress={() => router.back()}
                             style={styles.backButton}
                             hitSlop={8}
                         >
@@ -73,7 +71,7 @@ export const HeaderWithBookmark = ({
                         </Pressable>
                     )}
                     <Pressable
-                        onPress={hideBackButton ? undefined : () => navigation.goBack()}
+                        onPress={hideBackButton ? undefined : () => router.back()}
                         style={[
                             styles.headerTitle,
                             hideBackButton && styles.headerTitleWithoutBack,

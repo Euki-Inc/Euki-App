@@ -1,13 +1,11 @@
 import { Text } from '@/src/components/CustomText';
-import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-// import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-// import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
 import { IconPaths } from '@/src/constants/iconPaths';
 import { menstruationData } from '@/src/data/menstruation-data';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 const BACKGROUND_COLOR = '#f3f6f6';
 

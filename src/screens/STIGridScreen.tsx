@@ -1,15 +1,12 @@
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { router } from 'expo-router';
 import { Dimensions, Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 
 const BACKGROUND_COLOR = '#ffffff';
 const windowWidth = Dimensions.get('window').width;
 const cardWidth = (windowWidth - 48) / 2;
-
-type Props = NativeStackScreenProps<any, 'STIGrid'>;
 
 const stiList = [
   {

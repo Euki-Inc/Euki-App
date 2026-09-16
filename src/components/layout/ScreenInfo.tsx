@@ -1,6 +1,3 @@
-import React, { JSX, useRef } from 'react';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-// import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import ExpandableItemList from '@/src/components/accordion/AccordionList';
 import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
@@ -8,6 +5,8 @@ import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { router, useGlobalSearchParams } from 'expo-router';
+import React, { JSX, useRef } from 'react';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 
 interface ItemType {
@@ -58,7 +57,7 @@ export const ScreenInfoPage = ({data, fromBookmark}: {data: any, fromBookmark?: 
     if (link.internalRoute) {
     //   navigation.push(link.internalRoute.route, link.internalRoute.params);
     } else if (link.url) {
-      router.push('/(tabs)/info/[categories]/abortion/provider/browse?url=${link.url}')
+      router.push({ pathname: '/(tabs)/webview', params: { url: link.url }});
     }
   };
 
@@ -225,7 +224,7 @@ export const ScreenInfoPage = ({data, fromBookmark}: {data: any, fromBookmark?: 
 
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
-    console.log("SCREEN INFO PAGE DATA!!!", data.details?.headerTitle, data.details?.description);
+    console.log("SCREEN INFO PAGE DATA!!!", data.details?.headerTitle, data.details?.links);
     console.log("ROUTER PARAMS", routeParams);
     return (
       <View>

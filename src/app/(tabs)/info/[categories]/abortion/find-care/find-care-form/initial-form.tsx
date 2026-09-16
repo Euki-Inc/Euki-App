@@ -3,7 +3,7 @@ import { ReactElement, useCallback, useRef, useState } from 'react';
 import { Dimensions, Pressable, StyleSheet, View } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
   
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from "expo-router";
   
 import { lightColors } from '@/src/theme/colors';
 import { KeyValueType } from '@/src/types/supportTypes';

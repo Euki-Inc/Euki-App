@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from "expo-router";
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { SectionList, StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { lightColors } from '@/src/theme/colors';
 import { USA_STATES } from '@/src/constants/states';
+import { lightColors } from '@/src/theme/colors';
 
 
 import { AlertBox } from '@/src/components/AlertBox';

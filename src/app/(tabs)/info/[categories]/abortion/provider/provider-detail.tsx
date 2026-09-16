@@ -1,9 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
 import {
-  NavigationProp,
-  RouteProp
-} from '@react-navigation/native';
-import {
   AppState,
   Linking,
   Platform,
@@ -74,11 +70,6 @@ export type ProviderDetailPageSchema = {
   addressLink?: string;
 };
 
-type ProviderDetailPageProps = {
-  navigation: NavigationProp<any>;
-  route: RouteProp<any, 'providerDetail'>;
-};
-
 const renderUpdatedText = (
   node: any,
   index: number,
@@ -95,7 +86,7 @@ const renderUpdatedText = (
   }
 };
 
-const ProviderDetailPage = (props: ProviderDetailPageProps) => {
+const ProviderDetailPage = (props: any) => {
   const { urlSlug, providerType, state, distance, stateName, medLmpOverride } = useLocalSearchParams();
 
 
@@ -232,7 +223,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
       case 'browse': {
         const dontShowBrowse = await getByKey('dontShowOverlay:browse');
         if (dontShowBrowse) {
-          router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data?.providerInfo.website as string}`);
+          router.push({ pathname: '/(tabs)/webview', params: { url: data?.providerInfo.website }});
           return;
         }
         setIsOverlayBrowserVisible(prev => !prev);
@@ -268,7 +259,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
     switch (overlayType) {
       case 'map':
         setIsOverlayMapVisible(false);
-        router.push(`/(tabs)/info/[categories]/abortion/provider/navigate?url=${data?.addressLink}`);
+        router.push({ pathname: '/(tabs)/webview', params: { url: data?.addressLink }});
         break;
       case 'call':
         setIsOverlayCallVisible(false);
@@ -279,18 +270,14 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
       case 'browse':
         setIsOverlayBrowserVisible(false);
         setIsOverlayReadMoreVisible(false);
-        router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data?.providerInfo.website as string}`);
+        router.push({ pathname: '/(tabs)/webview', params: { url: data?.providerInfo.website }});
         break;
       default:
         console.warn('Tipo de overlay no reconocido');
     }
   };
 
-  const RenderNodeSize16 = HtmlRenderBySizeFN(
-    16,
-    // navigation,
-    handleModalLinkPress,
-  );
+  const RenderNodeSize16 = HtmlRenderBySizeFN(handleModalLinkPress);
 
   if (isLoading) {
     return <LoadingScreen />;
@@ -427,7 +414,7 @@ const ProviderDetailPage = (props: ProviderDetailPageProps) => {
                       <Text
                         color={lightColors.primary}
                         onPress={() =>
-                          router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data.priceList}`)
+                          router.push({ pathname: '/(tabs)/webview', params: { url: data.priceList }})
                         }>
                         {getTranslation('payment_info_2')}
                       </Text>
@@ -661,7 +648,7 @@ const CreateServices = (props: {
   medLmpOverride?: number;
 }) => {
   const { services, providerType } = props;
-  const RenderNodeSize16 = HtmlRenderBySizeFN(16);
+  const RenderNodeSize16 = HtmlRenderBySizeFN();
 
   const { medical, surgical, surgicalLmp, medicalByMail, legalstatus, medLmp } =
     services;
@@ -777,7 +764,7 @@ const CreateServices = (props: {
                 .replace('{{weeks}}', surgicalLmp?.toString() ?? '')
                 .replace('[x]', surgicalLmp?.toString() ?? '')}</p>`}
               onLinkPress={url =>
-                router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${url}`)
+                router.push({ pathname: '/(tabs)/webview', params: { url: url }})
               }
             />
           </Pressable>
