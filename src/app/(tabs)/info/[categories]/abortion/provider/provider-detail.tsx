@@ -204,7 +204,7 @@ const ProviderDetailPage = (props: any) => {
         const dontShowMap = await getByKey('dontShowOverlay:map');
         //await AsyncStorage.removeItem('dontShowOverlay:map');
         if (dontShowMap) {
-          router.push(`/(tabs)/info/[categories]/abortion/provider/navigate?url=${data?.addressLink}`);
+          router.push({ pathname: '/(tabs)/webview', params: { url: data?.addressLink }});
         }
         setIsOverlayMapVisible(prev => !prev);
         break;

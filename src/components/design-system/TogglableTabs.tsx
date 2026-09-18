@@ -55,17 +55,15 @@ const styles = StyleSheet.create({
         paddingTop: 14,
     },
     tabLabel: {
-        fontSize: fontSize.md,
-        lineHeight: lineHeight.md,
-        fontFamily: fontFamily.regular,
-        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
+        fontSize: fontSize.xl,
+        lineHeight: lineHeight.xlTight,
+        fontFamily: fontFamily.semibold,
+        fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
         color: lightColors.disabledColor,
         marginBottom: 12,
     },
     tabLabelActive: {
         color: lightColors.black,
-        fontFamily: fontFamily.semibold,
-        fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
     },
     tabUnderline: {
         alignSelf: 'stretch',

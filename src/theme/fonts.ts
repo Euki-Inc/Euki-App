@@ -19,6 +19,8 @@ export const fontFamily = {
     sm: 20,
     md: 24,
     lg: 28,
+    /** 24px display / tab labels (Inter 600) */
+    xlTight: 30,
     xl: 32,
     '2xl': 40,
   };
