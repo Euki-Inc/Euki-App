@@ -22,6 +22,7 @@ export default function TabLayout() {
             {/* Stack-style screens inside tabs so the tab bar stays visible */}
             <Tabs.Screen name="appointments" options={{ href: null }} />
             <Tabs.Screen name="reminders" options={{ href: null }} />
+            <Tabs.Screen name="webview" options={{ href: null }} />
         </Tabs>
     );
 }

@@ -1,7 +1,6 @@
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { Icon } from '@/src/components/Icons';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -16,7 +15,6 @@ import {
 } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-type Props = NativeStackScreenProps<any, 'MenstruationSurvey'>;
 
 interface ProductType {
   id: string;
@@ -37,7 +35,7 @@ interface QuestionType {
   selectedOption: string | null;
 }
 
-const ContraceptionMethodsPage = ({ navigation }: Props) => {
+const ContraceptionMethodsPage = () => {
   const windowWidth = Dimensions.get('window').width;
   const flatListRef = useRef<FlatList>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -584,7 +582,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
         }}
         centerTitle={getTranslation('quiz')}
         hideBookmarkButton={true}
-        onDonePress={() => navigation.goBack()}
+        onDonePress={() => router.back()}
       />
       <ScrollView 
         style={styles.content}

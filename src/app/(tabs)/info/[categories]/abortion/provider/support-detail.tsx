@@ -1,12 +1,8 @@
-import {
-  NavigationProp,
-  RouteProp
-} from '@react-navigation/native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { lightColors } from '@/src/theme/colors';
 import { LANGUAGE_API } from '@/src/constants/envConstants';
+import { lightColors } from '@/src/theme/colors';
 
 import { useGetSupportBySlug } from '@/src/services/supportService';
 
@@ -26,10 +22,6 @@ import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslat
 import { router, useLocalSearchParams } from 'expo-router';
 import HTMLView from 'react-native-htmlview';
 
-type SupportDetailPageProps = {
-  navigation: NavigationProp<any>;
-  route: RouteProp<any, 'supportDetail'>;
-};
 
 const renderUpdatedText = (
   node: any,
@@ -137,7 +129,7 @@ const SupportDetailPage = () => {
                   </Text>
                   <Text
                     onPress={() => {
-                      router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${data?.website}`);
+                      router.push({ pathname: '/(tabs)/webview', params: { url: data?.website }});
                     }}
                     color={lightColors.primary}>
                     {data?.website}

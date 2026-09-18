@@ -7,7 +7,6 @@
     "icon": "./src/assets/images/icon.png",
     "scheme": "euki",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.euki.rn",
@@ -20,18 +19,17 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "21"
+      "buildNumber": "22"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 64,
+      "versionCode": 65,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./src/assets/images/favicon.png",
         "backgroundImage": "./src/assets/images/favicon.png",
         "monochromeImage": "./src/assets/images/favicon.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -86,7 +84,8 @@
           "icon": "./src/assets/images/icon.png",
           "color": "#614FC2"
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
@@ -101,4 +100,3 @@
     "owner": "euki-app"
   }
 }
-

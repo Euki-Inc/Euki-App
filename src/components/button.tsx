@@ -37,7 +37,7 @@ const Button = memo((props: ButtonProps) => {
     const handleLinkingUrl = useCallback(async () => {
         if (linkingUrl) {
             if (linkingUrl.includes('http')) {
-                router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${linkingUrl}`);
+                router.push({ pathname: '/(tabs)/webview', params: { url: linkingUrl }});
             } else {
                 await Linking.openURL(linkingUrl).then(() => console.log("LINKING ", linkingUrl)).catch((e) => console.log("ERROR LINKING ", e));
             }

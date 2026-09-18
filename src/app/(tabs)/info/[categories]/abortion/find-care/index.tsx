@@ -1,9 +1,5 @@
 import { lightColors } from '@/src/theme/colors';
-import {
-  NavigationProp,
-  ParamListBase,
-  useFocusEffect,
-} from '@react-navigation/native';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import {
   Image,
@@ -18,21 +14,17 @@ import { Button } from '@/src/components/button';
 import { Text } from '@/src/components/CustomText';
 import { ExpandedText } from '@/src/components/ExpandedText';
 import { AppHeader } from '@/src/components/Header';
-// import { LocalizationContext } from '@/src/context/localization-context';
 import HTMLView from 'react-native-htmlview';
 
 import useLocalStorage, { StorageSchema } from '@/src/hooks/useLocalStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
-import { router } from 'expo-router';
+
 
 const imageUrl: ImageSourcePropType = require('@/src/assets/images/find_abortion_care_now.png');
 
-type WelcomePageProps = {
-  navigation: NavigationProp<ParamListBase>;
-};
 
-const WelcomePage = ({ navigation }: WelcomePageProps) => {
+const WelcomePage = () => {
   const { getStoredData, removeAnswers } = useLocalStorage();
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false); // ✅ Change to false by default
@@ -40,7 +32,7 @@ const WelcomePage = ({ navigation }: WelcomePageProps) => {
   const isLoadingRef = useRef(false);
   const hasInitialized = useRef(false); // ✅ Initialization control
 
-  const RenderNodeSize16 = HtmlRenderBySizeFN(16);
+  const RenderNodeSize16 = HtmlRenderBySizeFN();
 
 
   // ✅ Check if form is complete
@@ -103,7 +95,7 @@ const WelcomePage = ({ navigation }: WelcomePageProps) => {
     } else {
         router.push('/(tabs)/info/[categories]/abortion/find-care/find-care-form');
     }
-  }, [userFormData, isFormComplete, navigation]);
+  }, [userFormData, isFormComplete]);
 
   const handleExpand = useCallback((id: number): void => {
     setExpandedId(prevId => (prevId === id ? null : id));
@@ -230,9 +222,7 @@ const WelcomePage = ({ navigation }: WelcomePageProps) => {
               renderNode={RenderNodeSize16}
               value={`<p>${getTranslation('Info-Abortion-CareNav_Accordion1Content')}</p>`}
               onLinkPress={url => {
-                navigation.navigate('WebViewPage', {
-                  url: url,
-                });
+                router.push({ pathname: '/(tabs)/webview', params: { url: url }});
               }}
             />
           </ExpandedText>
@@ -252,10 +242,7 @@ const WelcomePage = ({ navigation }: WelcomePageProps) => {
               renderNode={RenderNodeSize16}
               value={`<p>${getTranslation('Info-Abortion-CareNav_Accordion2Content')}</p>`}
               onLinkPress={url =>
-                navigation.navigate('WebViewPage', {
-                  url: url,
-                })
-              }
+                router.push({ pathname: '/(tabs)/webview', params: { url: url }})}
             />
           </ExpandedText>
 
@@ -274,10 +261,7 @@ const WelcomePage = ({ navigation }: WelcomePageProps) => {
               renderNode={RenderNodeSize16}
               value={`<p>${getTranslation('Info-Abortion-CareNav_Accordion3Content')}</p>`}
               onLinkPress={url =>
-                navigation.navigate('WebViewPage', {
-                  url: url,
-                })
-              }
+                router.push({ pathname: '/(tabs)/webview', params: { url: url }})}
             />
           </ExpandedText>
         </View>

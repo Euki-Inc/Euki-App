@@ -1,13 +1,10 @@
 import { Text } from '@/src/components/CustomText';
-import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-// import { useNavigation, useRoute } from '@react-navigation/native';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { menstruationData, MenstruationKeys } from '@/src/data/menstruation-data';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { router } from 'expo-router';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-type NavigationProp = NativeStackNavigationProp<any>;
 
 interface BookmarkParams {
   headerTitle?: string;

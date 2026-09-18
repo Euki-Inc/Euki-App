@@ -1,8 +1,8 @@
 import { AlertBox } from '@/src/components/AlertBox';
 import { Text } from '@/src/components/CustomText';
 import { Icon } from '@/src/components/Icons';
-import { lightColors } from '@/src/theme/colors';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
+import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { dateExtract } from '@/src/utils/datesHelper';
 
@@ -12,7 +12,6 @@ import {
   WaitingPeriodsData,
 } from '@/src/types/abortionTypes';
 import { HtmlRenderBySizeFN } from '@/src/utils/htmlRenderUtils';
-import { useNavigation } from '@react-navigation/native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, TouchableOpacity, View } from 'react-native';
 import HTMLView from 'react-native-htmlview';
@@ -33,8 +32,7 @@ import HTMLView from 'react-native-htmlview';
     fromZipCode = false,
     providerDateUpdated,
   }: LawsBoxProps) => {
-    const navigation = useNavigation();
-    const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
+    const RenderNodeSize16 = HtmlRenderBySizeFN();
   
     const [limit, setLimit] = useState<{ week: number; day: number } | null>(
       null,

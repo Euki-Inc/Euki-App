@@ -1,6 +1,5 @@
 import { Text } from '@/src/components/CustomText';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useRouter } from 'expo-router';
 import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
 // import { AppRootShema } from '@/schemas/appRouterShemas';
@@ -11,7 +10,7 @@ interface BulletTextProps {
 }
 
 const BulletText = ({ items, showBullets = false }: BulletTextProps) => {
-  const navigation = useNavigation<NativeStackNavigationProp<any>>();
+  const router = useRouter();
 
   const formatTextWithLinks = (text: string) => {
     const parts: (string | JSX.Element)[] = [];
@@ -31,7 +30,7 @@ const BulletText = ({ items, showBullets = false }: BulletTextProps) => {
         <Text
           key={`link-${match.index}`}
           style={styles.link}
-          onPress={() => navigation.navigate('WebViewPage', { url })}
+          onPress={() => router.push({ pathname: '/(tabs)/webview', params: { url }})}
         >
           {linkText}
         </Text>

@@ -1,4 +1,5 @@
 import MenstruationLayout from '@/src/components/layout/MenstruationLayout';
+import { router } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 
@@ -30,7 +31,7 @@ const ResourcesLayout = ({
 
   const handleLinkPress = (url: string) => {
     console.log('handleLinkPress url', url);
-    // navigation.navigate('WebViewPage', { url });
+    router.push({ pathname: '/(tabs)/webview', params: { url }});
   };
 
   const formattedDescription = description

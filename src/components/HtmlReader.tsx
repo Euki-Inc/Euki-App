@@ -1,7 +1,6 @@
 import { InfoPopup } from '@/src/components/InfoPopup';
 import { findInfoTextForContext } from '@/src/constants/infoSymbols';
 import { INTERNAL_LINKS } from '@/src/constants/internalLinks';
-import { useNavigation } from '@react-navigation/native';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
@@ -14,7 +13,6 @@ interface HtmlRenderProps {
 }
 
 export const HtmlRender = ({ htmlText, style }: HtmlRenderProps) => {
-    const navigation = useNavigation();
     const [popupVisible, setPopupVisible] = useState(false);
     const [popupText, setPopupText] = useState('');
 
@@ -298,7 +296,7 @@ export const HtmlRender = ({ htmlText, style }: HtmlRenderProps) => {
 
             return (
                 <Text
-                    onPress={() => router.push(`/(tabs)/info/[categories]/abortion/provider/browse?url=${href}`)}
+                    onPress={() => router.push({ pathname: '/(tabs)/webview', params: { url: href }})}
                     style={[styles.paragraphText, styles.link]}
                     key={index}
                 >
