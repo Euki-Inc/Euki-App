@@ -2,14 +2,15 @@
  * TimePicker
  *
  * Scrollable list of 30-minute time slots (12:00am–11:30pm).
- * By default shows every slot. Pass `filterPastTimes` to hide times that have
- * already passed when the selected date is today (reminders).
+ * Uses ScrollView (not FlatList) so it can nest inside form-sheet ScrollViews.
+ * Pass `filterPastTimes` to hide times that have already passed when the
+ * selected date is today (reminders).
  */
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { useEffect, useMemo, useRef } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
 /** All 48 half-hour slots as "HH:mm". */
 const ALL_SLOTS: string[] = [];
@@ -18,6 +19,9 @@ for (let h = 0; h < 24; h++) {
         ALL_SLOTS.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
     }
 }
+
+/** paddingVertical 10 * 2 + lineHeight.md */
+const SLOT_HEIGHT = 20 + lineHeight.md;
 
 /** Format "HH:mm" to "h:mmam/pm" display string, e.g. "09:30" → "9:30am". */
 export const formatTimeSlot = (slot: string): string => {
@@ -58,29 +62,15 @@ export const TimePicker = ({
         });
     }, [filterPastTimes, selectedDate]);
 
-    const listRef = useRef<FlatList>(null);
+    const listRef = useRef<ScrollView>(null);
 
     useEffect(() => {
         if (!selectedTime) return;
         const idx = slots.indexOf(selectedTime);
         if (idx >= 0) {
-            listRef.current?.scrollToIndex({ index: idx, animated: false });
+            listRef.current?.scrollTo({ y: idx * SLOT_HEIGHT, animated: false });
         }
     }, [selectedDate, selectedTime, slots]);
-
-    const renderItem = ({ item }: { item: string }) => {
-        const isSelected = item === selectedTime;
-        return (
-            <Pressable
-                style={[styles.slot, isSelected && styles.slotSelected]}
-                onPress={() => onSelect(item)}
-            >
-                <Text style={[styles.slotText, isSelected && styles.slotTextSelected]}>
-                    {formatTimeSlot(item)}
-                </Text>
-            </Pressable>
-        );
-    };
 
     if (slots.length === 0) {
         return (
@@ -91,15 +81,28 @@ export const TimePicker = ({
     }
 
     return (
-        <FlatList
+        <ScrollView
             ref={listRef}
-            data={slots}
-            keyExtractor={(item) => item}
-            renderItem={renderItem}
             style={styles.list}
+            nestedScrollEnabled
             showsVerticalScrollIndicator={false}
-            onScrollToIndexFailed={() => {}}
-        />
+            keyboardShouldPersistTaps="handled"
+        >
+            {slots.map((item) => {
+                const isSelected = item === selectedTime;
+                return (
+                    <Pressable
+                        key={item}
+                        style={[styles.slot, isSelected && styles.slotSelected]}
+                        onPress={() => onSelect(item)}
+                    >
+                        <Text style={[styles.slotText, isSelected && styles.slotTextSelected]}>
+                            {formatTimeSlot(item)}
+                        </Text>
+                    </Pressable>
+                );
+            })}
+        </ScrollView>
     );
 };
 
@@ -108,7 +111,8 @@ const styles = StyleSheet.create({
         maxHeight: 200,
     },
     slot: {
-        paddingVertical: 10,
+        height: SLOT_HEIGHT,
+        justifyContent: 'center',
         paddingHorizontal: 16,
     },
     slotSelected: {

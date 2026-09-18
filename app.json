@@ -4,7 +4,7 @@
     "slug": "euki",
     "version": "2.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/images/icon.png",
+    "icon": "./src/assets/images/EukiNotificationIcon.png",
     "scheme": "euki",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -25,16 +25,15 @@
       "package": "com.kollectivemobile.euki",
       "versionCode": 65,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./src/assets/images/favicon.png",
-        "backgroundImage": "./src/assets/images/favicon.png",
-        "monochromeImage": "./src/assets/images/favicon.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./src/assets/images/EukiNotificationIcon.png",
+        "monochromeImage": "./src/assets/images/EukiNotificationIcon.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./src/assets/images/favicon.png"
+      "favicon": "./src/assets/images/EukiNotificationIcon.png"
     },
     "plugins": [
       "expo-router",
