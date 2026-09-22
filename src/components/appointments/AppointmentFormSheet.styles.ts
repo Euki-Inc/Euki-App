@@ -3,20 +3,19 @@ import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts'
 import { StyleSheet, TextStyle } from 'react-native';
 
 export const styles = StyleSheet.create({
-    root: {
-        flex: 1,
-        justifyContent: 'flex-end',
-    },
-    backdrop: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(0,0,0,0.4)',
+    sheetAvoider: {
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
     },
     sheet: {
         backgroundColor: lightColors.white,
         borderTopLeftRadius: 24,
         borderTopRightRadius: 24,
-        maxHeight: '92%',
         paddingTop: 10,
+        width: '100%',
+        pointerEvents: 'auto',
     },
     handle: {
         alignSelf: 'center',
@@ -27,6 +26,7 @@ export const styles = StyleSheet.create({
         marginBottom: 20,
     },
     scroll: {
+        flexGrow: 1,
         flexShrink: 1,
     },
     scrollContent: {

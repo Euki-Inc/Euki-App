@@ -6,10 +6,12 @@
  * Visual style matches AppointmentFormSheet / Figma: purple-bordered inputs,
  * even field gaps, counters outside the border, dual-chevron pickers.
  */
+import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
+import { FormSheetOverlay } from '@/src/components/appointments/FormSheetOverlay';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
-import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
+import { useKeyboardHeight } from '@/src/hooks/useKeyboardHeight';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import type { Reminder } from '@/src/types/reminders';
@@ -18,9 +20,6 @@ import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -63,6 +62,11 @@ export const ReminderFormSheet = ({
 }: ReminderFormSheetProps) => {
     const insets = useSafeAreaInsets();
     const { height: windowHeight } = useWindowDimensions();
+    const keyboardHeight = useKeyboardHeight();
+    const sheetMaxHeight =
+        keyboardHeight > 0
+            ? Math.max(windowHeight - keyboardHeight - insets.top, 240)
+            : windowHeight * 0.92;
     const sheetY = useRef(new Animated.Value(windowHeight)).current;
     const closingRef = useRef(false);
     const [presented, setPresented] = useState(false);
@@ -159,17 +163,19 @@ export const ReminderFormSheet = ({
             : '';
 
     return (
-        <Modal visible={presented} transparent animationType="none" onRequestClose={handleClose}>
-            <KeyboardAvoidingView
-                style={styles.root}
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <FormSheetOverlay visible={presented} onRequestClose={handleClose}>
+            <View
+                style={[styles.sheetAvoider, { bottom: keyboardHeight }]}
+                pointerEvents="box-none"
             >
-                <Pressable style={styles.backdrop} onPress={handleClose} />
                 <Animated.View
                     style={[
                         styles.sheet,
                         {
-                            paddingBottom: Math.max(insets.bottom, 24),
+                            maxHeight: sheetMaxHeight,
+                            height: keyboardHeight > 0 ? sheetMaxHeight : undefined,
+                            paddingBottom:
+                                keyboardHeight > 0 ? 16 : Math.max(insets.bottom, 24),
                             transform: [{ translateY: sheetY }],
                         },
                     ]}
@@ -180,6 +186,7 @@ export const ReminderFormSheet = ({
                         style={styles.scroll}
                         contentContainerStyle={styles.scrollContent}
                         keyboardShouldPersistTaps="handled"
+                        keyboardDismissMode="interactive"
                         showsVerticalScrollIndicator={false}
                     >
                         {/* Name */}
@@ -366,26 +373,25 @@ export const ReminderFormSheet = ({
                         </View>
                     </ScrollView>
                 </Animated.View>
-            </KeyboardAvoidingView>
-        </Modal>
+            </View>
+        </FormSheetOverlay>
     );
 };
 
 const styles = StyleSheet.create({
-    root: {
-        flex: 1,
-        justifyContent: 'flex-end',
-    },
-    backdrop: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(0,0,0,0.4)',
+    sheetAvoider: {
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
     },
     sheet: {
         backgroundColor: lightColors.white,
         borderTopLeftRadius: 24,
         borderTopRightRadius: 24,
-        maxHeight: '92%',
         paddingTop: 10,
+        width: '100%',
+        pointerEvents: 'auto',
     },
     handle: {
         alignSelf: 'center',
@@ -396,6 +402,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     scroll: {
+        flexGrow: 1,
         flexShrink: 1,
     },
     scrollContent: {

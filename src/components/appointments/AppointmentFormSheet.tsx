@@ -6,11 +6,13 @@
  * Visual style matches Figma: purple-bordered inputs, counters outside the
  * border, dual-chevron pickers, pill Save / Cancel buttons.
  */
+import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { styles } from '@/src/components/appointments/AppointmentFormSheet.styles';
 import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
+import { FormSheetOverlay } from '@/src/components/appointments/FormSheetOverlay';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
-import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
+import { useKeyboardHeight } from '@/src/hooks/useKeyboardHeight';
 import { lightColors } from '@/src/theme/colors';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import { ALERT_OPTIONS } from '@/src/types/reminders';
@@ -23,9 +25,6 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
     Pressable,
     ScrollView,
     Text,
@@ -63,6 +62,11 @@ export const AppointmentFormSheet = ({
 }: AppointmentFormSheetProps) => {
     const insets = useSafeAreaInsets();
     const { height: windowHeight } = useWindowDimensions();
+    const keyboardHeight = useKeyboardHeight();
+    const sheetMaxHeight =
+        keyboardHeight > 0
+            ? Math.max(windowHeight - keyboardHeight - insets.top, 240)
+            : windowHeight * 0.92;
     const sheetY = useRef(new Animated.Value(windowHeight)).current;
     const closingRef = useRef(false);
     const [presented, setPresented] = useState(false);
@@ -167,17 +171,19 @@ export const AppointmentFormSheet = ({
             : '';
 
     return (
-        <Modal visible={presented} transparent animationType="none" onRequestClose={handleClose}>
-            <KeyboardAvoidingView
-                style={styles.root}
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <FormSheetOverlay visible={presented} onRequestClose={handleClose}>
+            <View
+                style={[styles.sheetAvoider, { bottom: keyboardHeight }]}
+                pointerEvents="box-none"
             >
-                <Pressable style={styles.backdrop} onPress={handleClose} />
                 <Animated.View
                     style={[
                         styles.sheet,
                         {
-                            paddingBottom: Math.max(insets.bottom, 24),
+                            maxHeight: sheetMaxHeight,
+                            height: keyboardHeight > 0 ? sheetMaxHeight : undefined,
+                            paddingBottom:
+                                keyboardHeight > 0 ? 16 : Math.max(insets.bottom, 24),
                             transform: [{ translateY: sheetY }],
                         },
                     ]}
@@ -188,6 +194,7 @@ export const AppointmentFormSheet = ({
                         style={styles.scroll}
                         contentContainerStyle={styles.scrollContent}
                         keyboardShouldPersistTaps="handled"
+                        keyboardDismissMode="interactive"
                         showsVerticalScrollIndicator={false}
                     >
                         {/* Name */}
@@ -386,7 +393,7 @@ export const AppointmentFormSheet = ({
                         </View>
                     </ScrollView>
                 </Animated.View>
-            </KeyboardAvoidingView>
-        </Modal>
+            </View>
+        </FormSheetOverlay>
     );
 };

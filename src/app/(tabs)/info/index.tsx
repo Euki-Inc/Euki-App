@@ -958,7 +958,7 @@ export default function InfoScreen() {
                             color="primaryInverse"
                         >
                             <Text style={{ color: lightColors.primary }}>
-                                {isEditMode ? getTranslation('done') : getTranslation('edit_tiles')}
+                                {isEditMode ? getTranslation('Global_Done') : getTranslation('edit_tiles')}
                             </Text>
                         </Button>
                     </View>
@@ -1090,6 +1090,8 @@ const styles = StyleSheet.create({
         padding: 20,
         alignItems: 'center',
         justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: lightColors.primaryLighter,
         elevation: 3,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 3 },

@@ -1,8 +1,11 @@
-import { EukiAlertDialog } from '@/src/components/EukiAlertDialog';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import {
     APPOINTMENT_NOTIFICATION_BODY,
     REMINDER_NOTIFICATION_BODY,
+    getScreenForNotificationType,
+    registerNotificationPresentation,
+    setForegroundAlertPresenter,
+    shouldOpenAppFromNotificationResponse,
 } from '@/src/services/notificationService';
 import {
     getGestationalLimits,
@@ -19,8 +22,8 @@ import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need t
 import * as Notifications from 'expo-notifications';
 import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { useEffect } from 'react';
+import { Alert, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -34,35 +37,57 @@ const queryClient = new QueryClient();
 export default function RootLayout() {
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
 
-    // ── In-app alert dialog state ────────────────────────────────────────────
-    const [alertVisible, setAlertVisible] = useState(false);
-    const [alertMessage, setAlertMessage] = useState<string>(APPOINTMENT_NOTIFICATION_BODY);
-    const alertTypeRef = useRef<'appointment' | 'reminder'>('appointment');
-
-    // Foreground notification listener — show in-app dialog instead of system banner
+    // Register Dismiss / View actions on the system notification (background).
     useEffect(() => {
-        const sub = Notifications.addNotificationReceivedListener((notification) => {
-            const type = notification.request.content.data?.type as string | undefined;
-            const isReminder = type === 'reminder';
-            alertTypeRef.current = isReminder ? 'reminder' : 'appointment';
-            setAlertMessage(
-                isReminder ? REMINDER_NOTIFICATION_BODY : APPOINTMENT_NOTIFICATION_BODY,
-            );
-            setAlertVisible(true);
-        });
-        return () => sub.remove();
+        void registerNotificationPresentation();
     }, []);
 
-    // Background/killed tap listener — navigate to the right list on app open
+    // Foreground: native centered alert (same look as iOS UIAlertController).
     useEffect(() => {
-        const sub = Notifications.addNotificationResponseReceivedListener((response) => {
-            const type = response.notification.request.content.data?.type as string | undefined;
-            if (type === 'reminder') {
-                router.push('/reminders');
-            } else {
-                router.push('/appointments');
-            }
+        setForegroundAlertPresenter((notification) => {
+            const type = notification.request.content.data?.type as string | undefined;
+            const message =
+                type === 'reminder' ? REMINDER_NOTIFICATION_BODY : APPOINTMENT_NOTIFICATION_BODY;
+            const screen = getScreenForNotificationType(type);
+
+            Alert.alert(message, undefined, [
+                { text: 'Dismiss', style: 'cancel' },
+                {
+                    text: 'View',
+                    style: 'default',
+                    onPress: () => {
+                        router.navigate(screen);
+                    },
+                },
+            ]);
         });
+        return () => setForegroundAlertPresenter(null);
+    }, []);
+
+    // View (or notification tap) — open Appointments or Reminders.
+    // Also handles a cold start from a killed app via the last response.
+    useEffect(() => {
+        const handledKeys = new Set<string>();
+
+        const openFromResponse = (response: Notifications.NotificationResponse | null) => {
+            if (!response || !shouldOpenAppFromNotificationResponse(response)) return;
+
+            const key = `${response.notification.request.identifier}:${response.actionIdentifier}`;
+            if (handledKeys.has(key)) return;
+            handledKeys.add(key);
+
+            const type = response.notification.request.content.data?.type as string | undefined;
+            const screen = getScreenForNotificationType(type);
+            // Wait for the root navigator so a killed-app launch can route.
+            setTimeout(() => {
+                router.navigate(screen);
+                void Notifications.clearLastNotificationResponseAsync();
+            }, 400);
+        };
+
+        void Notifications.getLastNotificationResponseAsync().then(openFromResponse);
+
+        const sub = Notifications.addNotificationResponseReceivedListener(openFromResponse);
         return () => sub.remove();
     }, []);
 
@@ -170,20 +195,6 @@ export default function RootLayout() {
                         </Stack>
                         <StatusBar
                             style="dark"
-                        />
-                        {/* In-app alert dialog for foreground notifications */}
-                        <EukiAlertDialog
-                            visible={alertVisible}
-                            message={alertMessage}
-                            onDismiss={() => setAlertVisible(false)}
-                            onView={() => {
-                                setAlertVisible(false);
-                                if (alertTypeRef.current === 'reminder') {
-                                    router.push('/reminders');
-                                } else {
-                                    router.push('/appointments');
-                                }
-                            }}
                         />
                     </QueryClientProvider>
                 {/* </SQLiteProvider> */}

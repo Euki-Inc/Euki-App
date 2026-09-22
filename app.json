@@ -19,11 +19,11 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "22"
+      "buildNumber": "24"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 65,
+      "versionCode": 66,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/EukiNotificationIcon.png",

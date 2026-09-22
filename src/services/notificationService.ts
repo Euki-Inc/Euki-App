@@ -8,10 +8,15 @@
  * notification previews enabled, the OS shows title + body below. When
  * previews are disabled, the OS shows only the Euki icon/title and the
  * generic system label "Notification" instead of our body text.
+ *
+ * Unlocked-phone presentation uses a notification category with Dismiss /
+ * View actions so iOS can show the system alert modal. View (or tapping
+ * the notification) opens Appointments or Reminders.
  */
-import * as Notifications from 'expo-notifications';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import type { Reminder } from '@/src/types/reminders';
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
 
 export const EUKI_NOTIFICATION_TITLE = 'Euki' as const;
 
@@ -21,16 +26,109 @@ export const APPOINTMENT_NOTIFICATION_BODY = 'You have an alert from Euki.' as c
 /** Shown when notification previews are enabled (reminders). */
 export const REMINDER_NOTIFICATION_BODY = 'You have a reminder from Euki.' as const;
 
-// Configure foreground notification presentation — hide system banner;
-// RootLayout shows EukiAlertDialog instead.
+export type EukiNotificationType = 'appointment' | 'reminder';
+
+/** Native category that adds Dismiss / View buttons on the system alert. */
+export const EUKI_ALERT_CATEGORY = 'eukiAlert';
+export const NOTIFICATION_ACTION_DISMISS = 'dismiss';
+export const NOTIFICATION_ACTION_VIEW = 'view';
+export const EUKI_ALERT_CHANNEL = 'eukiAlerts';
+
+type ForegroundAlertPresenter = (notification: Notifications.Notification) => void;
+
+/** Set from RootLayout so foreground notifications can show a centered alert. */
+let foregroundAlertPresenter: ForegroundAlertPresenter | null = null;
+
+export const setForegroundAlertPresenter = (
+    presenter: ForegroundAlertPresenter | null,
+): void => {
+    foregroundAlertPresenter = presenter;
+};
+
+// Foreground: suppress the system banner and invoke the in-app presenter
+// (native Alert with Dismiss / View). Background still uses the OS notification.
 Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-        shouldShowAlert: false,
-        shouldPlaySound: false,
-        shouldSetBadge: false,
-        shouldShowBanner: false,
-        shouldShowList: false,
-    }),
+    handleNotification: async (notification) => {
+        foregroundAlertPresenter?.(notification);
+        return {
+            shouldShowAlert: false,
+            shouldPlaySound: false,
+            shouldSetBadge: false,
+            shouldShowBanner: false,
+            shouldShowList: false,
+        };
+    },
+});
+
+let presentationRegistered = false;
+
+/**
+ * Register Dismiss / View actions and the Android heads-up channel.
+ * Safe to call more than once.
+ */
+export const registerNotificationPresentation = async (): Promise<void> => {
+    if (presentationRegistered) return;
+
+    await Notifications.setNotificationCategoryAsync(
+        EUKI_ALERT_CATEGORY,
+        [
+            {
+                identifier: NOTIFICATION_ACTION_DISMISS,
+                buttonTitle: 'Dismiss',
+                options: { opensAppToForeground: false },
+            },
+            {
+                identifier: NOTIFICATION_ACTION_VIEW,
+                buttonTitle: 'View',
+                options: { opensAppToForeground: true },
+            },
+        ],
+        { customDismissAction: true },
+    );
+
+    if (Platform.OS === 'android') {
+        await Notifications.setNotificationChannelAsync(EUKI_ALERT_CHANNEL, {
+            name: 'Alerts',
+            importance: Notifications.AndroidImportance.HIGH,
+            vibrationPattern: [0, 250, 250, 250],
+            lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+        });
+    }
+
+    presentationRegistered = true;
+};
+
+export const getScreenForNotificationType = (
+    type: string | undefined,
+): '/appointments' | '/reminders' => (type === 'reminder' ? '/reminders' : '/appointments');
+
+/** View button or a tap on the notification body should open the list screen. */
+export const shouldOpenAppFromNotificationResponse = (
+    response: Notifications.NotificationResponse,
+): boolean => {
+    const action = response.actionIdentifier;
+    return (
+        action === Notifications.DEFAULT_ACTION_IDENTIFIER || action === NOTIFICATION_ACTION_VIEW
+    );
+};
+
+const notificationContent = (
+    type: EukiNotificationType,
+): Notifications.NotificationContentInput => ({
+    title: EUKI_NOTIFICATION_TITLE,
+    body: type === 'reminder' ? REMINDER_NOTIFICATION_BODY : APPOINTMENT_NOTIFICATION_BODY,
+    data: { type },
+    categoryIdentifier: EUKI_ALERT_CATEGORY,
+    sound: true,
+    interruptionLevel: 'timeSensitive',
+    priority: Notifications.AndroidNotificationPriority.HIGH,
+});
+
+const withAlertChannel = (
+    trigger: Notifications.SchedulableNotificationTriggerInput,
+): Notifications.SchedulableNotificationTriggerInput => ({
+    ...trigger,
+    channelId: EUKI_ALERT_CHANNEL,
 });
 
 // ── Permissions ───────────────────────────────────────────────────────────
@@ -40,10 +138,18 @@ Notifications.setNotificationHandler({
  * Returns true if permissions were granted (or already granted).
  */
 export const requestNotificationPermissions = async (): Promise<boolean> => {
+    await registerNotificationPresentation().catch(() => {});
+
     const { status: existing } = await Notifications.getPermissionsAsync();
     if (existing === 'granted') return true;
 
-    const { status } = await Notifications.requestPermissionsAsync();
+    const { status } = await Notifications.requestPermissionsAsync({
+        ios: {
+            allowAlert: true,
+            allowBadge: true,
+            allowSound: true,
+        },
+    });
     return status === 'granted';
 };
 
@@ -68,15 +174,11 @@ export const scheduleAppointmentNotification = async (
     if (!granted) return null;
 
     const id = await Notifications.scheduleNotificationAsync({
-        content: {
-            title: EUKI_NOTIFICATION_TITLE,
-            body: APPOINTMENT_NOTIFICATION_BODY,
-            data: { type: 'appointment' },
-        },
-        trigger: {
+        content: notificationContent('appointment'),
+        trigger: withAlertChannel({
             type: Notifications.SchedulableTriggerInputTypes.DATE,
             date: fireAt,
-        },
+        }),
     });
 
     return id;
@@ -133,12 +235,8 @@ export const scheduleReminderNotification = async (
     }
 
     const id = await Notifications.scheduleNotificationAsync({
-        content: {
-            title: EUKI_NOTIFICATION_TITLE,
-            body: REMINDER_NOTIFICATION_BODY,
-            data: { type: 'reminder' },
-        },
-        trigger,
+        content: notificationContent('reminder'),
+        trigger: withAlertChannel(trigger),
     });
 
     return id;
