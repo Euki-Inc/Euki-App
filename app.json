@@ -23,7 +23,7 @@
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 66,
+      "versionCode": 67,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/EukiNotificationIcon.png",
@@ -81,7 +81,8 @@
         "expo-notifications",
         {
           "icon": "./src/assets/images/EukiNotificationIcon.png",
-          "color": "#614FC2"
+          "color": "#614FC2",
+          "defaultChannel": "eukiAlertsV2"
         }
       ],
       "expo-status-bar"

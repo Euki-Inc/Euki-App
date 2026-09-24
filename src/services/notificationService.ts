@@ -32,7 +32,7 @@ export type EukiNotificationType = 'appointment' | 'reminder';
 export const EUKI_ALERT_CATEGORY = 'eukiAlert';
 export const NOTIFICATION_ACTION_DISMISS = 'dismiss';
 export const NOTIFICATION_ACTION_VIEW = 'view';
-export const EUKI_ALERT_CHANNEL = 'eukiAlerts';
+export const EUKI_ALERT_CHANNEL = 'eukiAlertsV2';
 
 type ForegroundAlertPresenter = (notification: Notifications.Notification) => void;
 
@@ -45,17 +45,28 @@ export const setForegroundAlertPresenter = (
     foregroundAlertPresenter = presenter;
 };
 
-// Foreground: suppress the system banner and invoke the in-app presenter
-// (native Alert with Dismiss / View). Background still uses the OS notification.
+// Foreground handling:
+// - iOS: suppress the system banner and show a native Alert (Dismiss / View).
+// - Android: show the system heads-up banner (Alert.alert is not the Android UX).
 Notifications.setNotificationHandler({
     handleNotification: async (notification) => {
-        foregroundAlertPresenter?.(notification);
+        if (Platform.OS === 'ios') {
+            foregroundAlertPresenter?.(notification);
+            return {
+                shouldShowAlert: false,
+                shouldPlaySound: false,
+                shouldSetBadge: false,
+                shouldShowBanner: false,
+                shouldShowList: false,
+            };
+        }
+
         return {
-            shouldShowAlert: false,
-            shouldPlaySound: false,
+            shouldShowAlert: true,
+            shouldPlaySound: true,
             shouldSetBadge: false,
-            shouldShowBanner: false,
-            shouldShowList: false,
+            shouldShowBanner: true,
+            shouldShowList: true,
         };
     },
 });
@@ -89,9 +100,13 @@ export const registerNotificationPresentation = async (): Promise<void> => {
     if (Platform.OS === 'android') {
         await Notifications.setNotificationChannelAsync(EUKI_ALERT_CHANNEL, {
             name: 'Alerts',
-            importance: Notifications.AndroidImportance.HIGH,
+            importance: Notifications.AndroidImportance.MAX,
             vibrationPattern: [0, 250, 250, 250],
+            enableVibrate: true,
+            sound: 'default',
             lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+            bypassDnd: false,
+            showBadge: true,
         });
     }
 
@@ -143,13 +158,18 @@ export const requestNotificationPermissions = async (): Promise<boolean> => {
     const { status: existing } = await Notifications.getPermissionsAsync();
     if (existing === 'granted') return true;
 
-    const { status } = await Notifications.requestPermissionsAsync({
-        ios: {
-            allowAlert: true,
-            allowBadge: true,
-            allowSound: true,
-        },
-    });
+    // Android 13+ requires a runtime POST_NOTIFICATIONS prompt.
+    const { status } = await Notifications.requestPermissionsAsync(
+        Platform.OS === 'ios'
+            ? {
+                  ios: {
+                      allowAlert: true,
+                      allowBadge: true,
+                      allowSound: true,
+                  },
+              }
+            : undefined,
+    );
     return status === 'granted';
 };
 
