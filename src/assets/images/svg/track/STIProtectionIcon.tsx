@@ -40,12 +40,6 @@ export const STIProtectionIcon = ({
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <G transform={`translate(${ART_OFFSET_X} 0)`}>
         <Path
           d="M35.5129 79.4853C26.2054 77.9706 18.1847 74.1717 11.9617 67.0248C10.6749 65.5494 10.1199 63.971 9.12773 62.3681C8.28784 61.0054 7.19746 59.8142 6.30846 58.5005C3.12573 53.7898 0.404698 47.1773 0.0412383 41.4225C-0.435188 33.8737 3.30255 26.3788 6.80453 19.8986C7.70827 18.227 8.28293 17.5212 9.39787 16.0702C12.0059 12.6732 14.9087 5.84008 19.3734 4.36953C21.225 3.7568 21.9323 3.42348 23.6661 2.63428C32.6151 -1.42934 44.4422 -0.17447 53.6859 2.26664C60.3804 4.03621 64.0445 7.56063 68.8382 12.1438C71.2891 14.4918 72.964 16.5212 74.5504 19.5456C79.8845 29.7218 81.5249 40.6529 78.4797 51.8536C74.2459 67.4219 57.2959 78.6373 41.6426 79.7941C39.5938 80.268 37.5689 79.8204 35.5129 79.4853Z"
@@ -92,6 +86,12 @@ export const STIProtectionIcon = ({
           fill="black"
         />
       </G>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
 
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}

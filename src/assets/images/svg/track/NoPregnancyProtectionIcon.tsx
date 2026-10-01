@@ -39,12 +39,6 @@ export const NoPregnancyProtectionIcon = ({
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <G transform={`translate(${ART_OFFSET_X} 0)`}>
         <Path
           d="M35.552 79.9497C26.2445 78.435 18.2238 74.6361 12.0008 67.4892C10.714 66.0137 10.1589 64.4354 9.16679 62.8325C8.32691 61.4697 7.23653 60.2786 6.34752 58.9649C3.1648 54.2542 0.443761 47.6417 0.0803009 41.8869C-0.396126 34.3381 3.34161 26.8432 6.8436 20.3629C7.74734 18.6914 8.32199 17.9855 9.43693 16.5346C12.045 13.1376 14.9478 6.30444 19.4124 4.83389C21.2641 4.22116 21.9714 3.88784 23.7052 3.09864C32.6541 -0.964986 44.4813 0.289885 53.725 2.731C60.4195 4.50057 64.0836 8.02499 68.8773 12.6082C71.3282 14.9562 73.0031 16.9856 74.5895 20.01C79.9236 30.1862 81.564 41.1173 78.5188 52.318C74.285 67.8863 57.335 79.1016 41.6817 80.2585C39.6329 80.7324 37.6079 80.2848 35.552 79.9497Z"
@@ -115,6 +109,12 @@ export const NoPregnancyProtectionIcon = ({
           fill="black"
         />
       </G>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
 
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}

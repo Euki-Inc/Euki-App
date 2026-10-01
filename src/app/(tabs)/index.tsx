@@ -1,4 +1,5 @@
 import AppointmentCard from '@/src/components/AppointmentCard';
+import { AppointmentFormSheet } from '@/src/components/appointments/AppointmentFormSheet';
 import { Button } from '@/src/components/design-system/Button';
 import { IconList } from '@/src/components/IconList';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
@@ -6,13 +7,21 @@ import NoteList from '@/src/components/NoteList';
 import { NotYetTrackedEmptyState } from '@/src/components/NotYetTrackedEmptyState';
 import { SwipableTileData, SwipableTiles } from '@/src/components/SwipableTiles';
 import { TrackModal } from '@/src/components/track/TrackModal';
-import { getLast30DaysWithGapsFilled } from '@/src/storage/calendarQueries';
+import {
+  cancelNotification,
+  scheduleAppointmentNotification,
+} from '@/src/services/notificationService';
+import {
+  getCalendarDayByDate,
+  getLast30DaysWithGapsFilled,
+  upsertCalendarDay,
+} from '@/src/storage/calendarQueries';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
-import type { CalendarDay } from '@/src/types/calendarItemTypes';
+import type { Appointment, CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
-import { getTodayIsoDate } from '@/src/utils/datesHelper';
+import { getTodayIsoDate, isoToLocalDateYmd } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
 import { useFocusEffect, router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -25,6 +34,8 @@ export default function HomeScreen() {
   const [latest30Days, setLatest30Days] = useState<CalendarDay[]>([]);
   const [centeredIndex, setCenteredIndex] = useState(0);
   const [trackModalVisible, setTrackModalVisible] = useState(false);
+  const [formVisible, setFormVisible] = useState(false);
+  const [editTarget, setEditTarget] = useState<Appointment | undefined>(undefined);
   const tiles: SwipableTileData[] = useMemo(
     () => mapLatest10DaysToSwipableTileData(latest30Days),
     [latest30Days],
@@ -71,6 +82,41 @@ export default function HomeScreen() {
     setCenteredIndex(i => Math.min(i, Math.max(0, tiles.length - 1)));
   }, [tiles.length]);
 
+  const handleAppointmentSave = useCallback(
+    async (appt: Appointment) => {
+      if (editTarget?.notificationId) {
+        await cancelNotification(editTarget.notificationId).catch(() => {});
+      }
+
+      const dayDate = isoToLocalDateYmd(appt.date);
+      const day = await getCalendarDayByDate(dayDate);
+      const existing = day?.appointments ?? [];
+      const filtered = existing.filter((a) => a.id !== appt.id);
+
+      let notificationId: string | undefined;
+      if (appt.alertOption) {
+        notificationId = (await scheduleAppointmentNotification(appt)) ?? undefined;
+      }
+
+      const updated: Appointment = { ...appt, notificationId };
+      const base = day ?? {
+        date: dayDate,
+        isBleeding: false,
+        isPredictedBleedingDay: false,
+        note: null,
+        appointments: [],
+      };
+
+      await upsertCalendarDay({
+        ...base,
+        appointments: [...filtered, updated],
+      });
+
+      await loadLatest30Days(centeredDateRef.current);
+    },
+    [editTarget, loadLatest30Days],
+  );
+
   const isUntracked = isCalendarDayUntracked(centeredDay);
 
   return (
@@ -110,6 +156,10 @@ export default function HomeScreen() {
                       key={appointment.id}
                       title={appointment.title}
                       dateTime={appointment.date}
+                      onPress={() => {
+                        setEditTarget(appointment);
+                        setFormVisible(true);
+                      }}
                     />
                   ))}
                 </View>
@@ -133,6 +183,15 @@ export default function HomeScreen() {
           onSaved={() => loadLatest30Days(trackDate)}
         />
       ) : null}
+      <AppointmentFormSheet
+        visible={formVisible}
+        initial={editTarget}
+        onClose={() => {
+          setFormVisible(false);
+          setEditTarget(undefined);
+        }}
+        onSave={handleAppointmentSave}
+      />
     </HeaderLayout>
   );
 }

@@ -46,12 +46,6 @@ export const SeverePainIcon = ({ size, width, height, number, selected = false, 
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Rect
         x={13.666}
         width={81.3333}
@@ -82,6 +76,12 @@ export const SeverePainIcon = ({ size, width, height, number, selected = false, 
           href={SEVERE_PAIN_ICON_IMAGE_DATA}
         />
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

@@ -51,12 +51,6 @@ export const AcneIcon = ({ size, width, height, number, selected = false, ...pro
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5132 79.4853C40.2057 77.9706 32.185 74.1717 25.962 67.0248C24.6751 65.5493 24.1201 63.9709 23.128 62.368C22.2881 61.0053 21.1977 59.8142 20.3087 58.5005C17.126 53.7898 14.4049 47.1773 14.0415 41.4225C13.5651 33.8737 17.3028 26.3788 20.8048 19.8985C21.7085 18.227 22.2832 17.5212 23.3981 16.0702C26.0062 12.6732 28.9089 5.84008 33.3736 4.36953C35.2253 3.7568 35.9325 3.42348 37.6663 2.63428C46.6153 -1.42934 58.4425 -0.17447 67.6861 2.26664C74.3807 4.03621 78.0447 7.56063 82.8385 12.1438C85.2894 14.4918 86.9642 16.5212 88.5507 19.5456C93.8847 29.7218 95.5252 40.6529 92.48 51.8536C88.2461 67.4218 71.2962 78.6372 55.6428 79.7941C53.5941 80.2679 51.5691 79.8204 49.5132 79.4853Z"
         fill="#A16749"
@@ -333,6 +327,12 @@ export const AcneIcon = ({ size, width, height, number, selected = false, ...pro
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

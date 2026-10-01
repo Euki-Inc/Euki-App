@@ -1,6 +1,7 @@
+import { getCalendarLocaleConfig } from '@/src/components/calendar/calendarTranslations';
+import { getCurrentLocale } from '@/src/translations/getTranslation';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { getCurrentLocale } from '@/src/translations/getTranslation';
 dayjs.extend(customParseFormat);
 
 export const YYYYMMDD = 'YYYY-MM-DD';
@@ -138,15 +139,14 @@ export const toISODate = (raw: string | number): string => {
   throw new Error(`toISODate: cannot parse date value "${raw}"`);
 };
 
-/** `YYYY-MM-DD` → localized `Monday, May 1` / `lunes, 1 de mayo` in local time. */
+/** `YYYY-MM-DD` → `Mon, Oct 27` / `Lun, Oct 27` using calendar translation casing. */
 export const formatDayViewDate = (isoDate: string): string => {
   const [year, month, day] = isoDate.split('-').map(Number);
   const date = new Date(year, month - 1, day);
-  return new Intl.DateTimeFormat(getCurrentLocale(), {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  }).format(date);
+  const { dayNamesShort, monthNamesShort } = getCalendarLocaleConfig();
+  const weekday = dayNamesShort[date.getDay()];
+  const monthName = monthNamesShort[date.getMonth()];
+  return `${weekday}, ${monthName} ${day}`;
 };
 
 /** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → localized date + time in local time. */

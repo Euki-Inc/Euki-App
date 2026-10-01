@@ -55,12 +55,6 @@ export const BasalTemperatureIcon = ({ size, width, height, number, selected = f
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path d={FACE_D} fill="#A16749" />
       <G filter={`url(#${FILTER0_ID})`}>
         <Path d={MERCURY_D} fill="#FF544F" fillOpacity={0.8} />
@@ -125,6 +119,12 @@ export const BasalTemperatureIcon = ({ size, width, height, number, selected = f
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconValueBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

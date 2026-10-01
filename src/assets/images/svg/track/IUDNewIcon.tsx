@@ -35,12 +35,6 @@ export const IUDNewIcon = ({ size, width, height, number, selected = false, ...p
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.3674 79.8525C40.0599 78.3379 32.0392 74.5389 25.8162 67.392C24.5294 65.9166 23.9744 64.3382 22.9822 62.7353C22.1423 61.3726 21.052 60.1814 20.163 58.8677C16.9802 54.1571 14.2592 47.5445 13.8957 41.7897C13.4193 34.2409 17.157 26.746 20.659 20.2658C21.5628 18.5942 22.1374 17.8884 23.2524 16.4374C25.8604 13.0404 28.7632 6.20727 33.2279 4.73672C35.0795 4.12399 35.7868 3.79067 37.5206 3.00147C46.4696 -1.06215 58.2968 0.192717 67.5404 2.63383C74.235 4.4034 77.899 7.92782 82.6928 12.511C85.1437 14.859 86.8185 16.8884 88.405 19.9128C93.739 30.089 95.3795 41.0201 92.3343 52.2208C88.1005 67.7891 71.1505 79.0045 55.4971 80.1613C53.4484 80.6352 51.4234 80.1877 49.3674 79.8525Z"
         fill="#5ED4FF"
@@ -61,6 +55,12 @@ export const IUDNewIcon = ({ size, width, height, number, selected = false, ...p
         strokeLinejoin="round"
       />
       <Path d={IUD_NEW_LABEL_PATH} fill="#45359D" />
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

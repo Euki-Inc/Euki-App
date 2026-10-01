@@ -4,7 +4,7 @@
     "slug": "euki",
     "version": "2.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/images/EukiNotificationIcon.png",
+    "icon": "./src/assets/images/euki-app-icon.png",
     "scheme": "euki",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -19,34 +19,31 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "25"
+      "buildNumber": "26"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 67,
+      "versionCode": 68,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
-        "foregroundImage": "./src/assets/images/EukiNotificationIcon.png",
-        "monochromeImage": "./src/assets/images/EukiNotificationIcon.png"
+        "foregroundImage": "./src/assets/images/euki-app-icon.png",
+        "monochromeImage": "./src/assets/images/euki-app-icon.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./src/assets/images/EukiNotificationIcon.png"
+      "favicon": "./src/assets/images/euki-app-icon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./src/assets/images/eukiIcon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
-          "dark": {
-            "backgroundColor": "#000000"
-          }
+          "image": "./src/assets/images/splash.png",
+          "resizeMode": "cover",
+          "enableFullScreenImage_legacy": true,
+          "backgroundColor": "#F5FAF6"
         }
       ],
       [

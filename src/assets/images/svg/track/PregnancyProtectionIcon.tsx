@@ -36,12 +36,6 @@ export const PregnancyProtectionIcon = ({ size, width, height, number, selected 
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5129 79.4853C40.2054 77.9706 32.1847 74.1717 25.9617 67.0248C24.6749 65.5494 24.1199 63.971 23.1277 62.3681C22.2878 61.0054 21.1975 59.8142 20.3085 58.5005C17.1257 53.7898 14.4047 47.1773 14.0412 41.4225C13.5648 33.8737 17.3026 26.3788 20.8045 19.8986C21.7083 18.227 22.2829 17.5212 23.3979 16.0702C26.0059 12.6732 28.9087 5.84008 33.3734 4.36953C35.225 3.7568 35.9323 3.42348 37.6661 2.63428C46.6151 -1.42934 58.4422 -0.17447 67.6859 2.26664C74.3804 4.03621 78.0445 7.56063 82.8382 12.1438C85.2891 14.4918 86.964 16.5212 88.5504 19.5456C93.8845 29.7218 95.5249 40.6529 92.4797 51.8536C88.2459 67.4219 71.2959 78.6373 55.6426 79.7941C53.5938 80.268 51.5689 79.8204 49.5129 79.4853Z"
         fill="#777777"
@@ -115,6 +109,12 @@ export const PregnancyProtectionIcon = ({ size, width, height, number, selected 
         fill="white"
       />
       <Path d={PREGNANCY_PROTECTION_LABEL_PATH} fill="#45359D" />
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

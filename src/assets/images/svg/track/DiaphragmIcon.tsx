@@ -36,12 +36,6 @@ export const DiaphragmIcon = ({ size, width, height, number, selected = false, .
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.4107 79.4853C40.1031 77.9707 32.0825 74.1717 25.8594 67.0248C24.5726 65.5494 24.0176 63.971 23.0254 62.3681C22.1856 61.0054 21.0952 59.8142 20.2062 58.5005C17.0234 53.7899 14.3024 47.1773 13.9389 41.4225C13.4625 33.8737 17.2003 26.3788 20.7022 19.8986C21.606 18.227 22.1806 17.5212 23.2956 16.0702C25.9036 12.6733 28.8064 5.84009 33.2711 4.36953C35.1228 3.7568 35.83 3.42348 37.5638 2.63428C46.5128 -1.42934 58.34 -0.174471 67.5836 2.26665C74.2782 4.03621 77.9422 7.56063 82.736 12.1439C85.1869 14.4918 86.8617 16.5212 88.4482 19.5456C93.7822 29.7218 95.4227 40.653 92.3775 51.8537C88.1437 67.4219 71.1937 78.6373 55.5403 79.7941C53.4916 80.268 51.4666 79.8205 49.4107 79.4853Z"
         fill="#5ED4FF"
@@ -80,6 +74,12 @@ export const DiaphragmIcon = ({ size, width, height, number, selected = false, .
         strokeLinecap="round"
       />
       <Path d={DIAPHRAGM_LABEL_PATH} fill="#45359D" />
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

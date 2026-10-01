@@ -49,12 +49,6 @@ export const OvulationIcon = ({ size, width, height, number, selected = false, .
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5129 79.4855C40.2054 77.9708 32.1847 74.1719 25.9617 67.025C24.6749 65.5496 24.1199 63.9712 23.1277 62.3683C22.2878 61.0056 21.1975 59.8144 20.3085 58.5007C17.1257 53.7901 14.4047 47.1775 14.0412 41.4228C13.5648 33.8739 17.3025 26.379 20.8045 19.8988C21.7083 18.2273 22.2829 17.5214 23.3979 16.0705C26.0059 12.6735 28.9087 5.84033 33.3733 4.36977C35.225 3.75705 35.9323 3.42372 37.6661 2.63453C46.6151 -1.4291 58.4422 -0.174226 67.6859 2.26689C74.3804 4.03645 78.0445 7.56087 82.8382 12.1441C85.2891 14.4921 86.964 16.5214 88.5504 19.5459C93.8844 29.7221 95.5249 40.6532 92.4797 51.8539C88.2459 67.4221 71.2959 78.6375 55.6426 79.7943C53.5938 80.2682 51.5688 79.8207 49.5129 79.4855Z"
         fill="#A16749"
@@ -165,6 +159,12 @@ export const OvulationIcon = ({ size, width, height, number, selected = false, .
           <FeGaussianBlur stdDeviation={0.999999} result="ovulationIcon_blur1" />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

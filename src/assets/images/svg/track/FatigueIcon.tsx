@@ -47,12 +47,6 @@ export const FatigueIcon = ({ size, width, height, number, selected = false, ...
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5134 79.4857C40.2059 77.9711 32.1852 74.1721 25.9622 67.0253C24.6754 65.5498 24.1204 63.9714 23.1282 62.3685C22.2883 61.0058 21.1979 59.8147 20.3089 58.501C17.1262 53.7903 14.4052 47.1777 14.0417 41.423C13.5653 33.8742 17.303 26.3793 20.805 19.899C21.7088 18.2275 22.2834 17.5216 23.3984 16.0707C26.0064 12.6737 28.9092 5.84057 33.3738 4.37002C35.2255 3.75729 35.9328 3.42396 37.6666 2.63477C46.6155 -1.42885 58.4427 -0.173982 67.6864 2.26713C74.3809 4.03669 78.045 7.56111 82.8387 12.1443C85.2896 14.4923 86.9645 16.5217 88.5509 19.5461C93.8849 29.7223 95.5254 40.6534 92.4802 51.8541C88.2464 67.4223 71.2964 78.6377 55.6431 79.7945C53.5943 80.2684 51.5693 79.8209 49.5134 79.4857Z"
         fill="#A16749"
@@ -180,6 +174,12 @@ export const FatigueIcon = ({ size, width, height, number, selected = false, ...
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

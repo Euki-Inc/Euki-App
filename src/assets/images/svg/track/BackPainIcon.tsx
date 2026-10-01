@@ -45,12 +45,6 @@ export const BackPainIcon = ({ size, width, height, number, selected = false, ..
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5134 79.4853C40.2059 77.9706 32.1852 74.1717 25.9622 67.0248C24.6754 65.5493 24.1204 63.9709 23.1282 62.368C22.2883 61.0053 21.1979 59.8142 20.3089 58.5005C17.1262 53.7898 14.4052 47.1773 14.0417 41.4225C13.5653 33.8737 17.303 26.3788 20.805 19.8985C21.7088 18.227 22.2834 17.5212 23.3984 16.0702C26.0064 12.6732 28.9092 5.84008 33.3738 4.36953C35.2255 3.7568 35.9328 3.42348 37.6666 2.63428C46.6155 -1.42934 58.4427 -0.17447 67.6864 2.26664C74.3809 4.03621 78.045 7.56063 82.8387 12.1438C85.2896 14.4918 86.9645 16.5212 88.5509 19.5456C93.8849 29.7218 95.5254 40.6529 92.4802 51.8536C88.2464 67.4218 71.2964 78.6372 55.6431 79.7941C53.5943 80.2679 51.5693 79.8204 49.5134 79.4853Z"
         fill="#A16749"
@@ -143,6 +137,12 @@ export const BackPainIcon = ({ size, width, height, number, selected = false, ..
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

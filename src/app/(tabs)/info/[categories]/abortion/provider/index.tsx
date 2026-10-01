@@ -67,8 +67,6 @@ const ProvidersPage = () => {
     refetch
   } = useFetchProvidersAndTeleProviders();
 
-  const LOADING_TIMEOUT = 30000;
-
   useEffect(() => {
     console.log('🔍 Estado del error:', {
       fetchError,
@@ -79,37 +77,12 @@ const ProvidersPage = () => {
     });
   }, [fetchError, dataProvidersAndTeleProviders, isLoading]);
 
+  // Show error modal only when the providers request actually fails.
   useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-
-    console.log('⏱️ Estado del timeout:', {
-      isFetching: isFetchingProviders,
-      isLoading,
-      hayDatos: !!dataProvidersAndTeleProviders,
-      modalVisible: isErrorModalVisible
-    });
-
-    if ((isFetchingProviders || isLoading) && !dataProvidersAndTeleProviders) {
-      console.log('⏳ Iniciando timeout de', LOADING_TIMEOUT, 'ms');
-      console.log("dataStorage ", dataStorage)
-      console.log("dataProvidersAndTeleProviders ", dataProvidersAndTeleProviders);
-      timeoutId = setTimeout(() => {
-        console.log('⚠️ Timeout alcanzado - Mostrando modal');
-        setIsErrorModalVisible(true);
-      }, LOADING_TIMEOUT);
+    if (fetchError && !dataProvidersAndTeleProviders) {
+      setIsErrorModalVisible(true);
     }
-
-    return () => {
-      if (timeoutId) {
-        console.log('🧹 Limpiando timeout porque:', {
-          isFetching: isFetchingProviders,
-          isLoading,
-          hayDatos: !!dataProvidersAndTeleProviders
-        });
-        clearTimeout(timeoutId);
-      }
-    };
-  }, [isFetchingProviders, isLoading, dataProvidersAndTeleProviders]);
+  }, [fetchError, dataProvidersAndTeleProviders]);
 
 
   const routeName = useGlobalSearchParams()

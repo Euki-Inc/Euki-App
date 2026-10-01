@@ -1,7 +1,7 @@
 /**
  * Appointments list screen — accessible from the Appointment icon on
- * Home and Calendar screens. Future / Past toggle; past list paginates
- * 4 items at a time via "See more".
+ * Home and Calendar screens. Future / Past toggle; lists show 4 items
+ * initially with "See more" to reveal the rest.
  */
 import { AppointmentFormSheet } from '@/src/components/appointments/AppointmentFormSheet';
 import { Button } from '@/src/components/design-system/Button';
@@ -10,21 +10,21 @@ import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { SwipeableListItem } from '@/src/components/SwipeableListItem';
 import { cancelNotification, scheduleAppointmentNotification } from '@/src/services/notificationService';
 import { getAllAppointments, getCalendarDayByDate, upsertCalendarDay } from '@/src/storage/calendarQueries';
-import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import { formatAppointmentDateTime, isoToLocalDateYmd } from '@/src/utils/datesHelper';
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, Pressable, Text, View } from 'react-native';
+import { styles } from './appointments.styles';
 
 type AppointmentsTab = 'future' | 'past';
 
-const PAST_PAGE_SIZE = 4;
+const PAGE_SIZE = 4;
 
 const APPOINTMENT_TABS = [
-    { value: 'future', label: 'Future' },
-    { value: 'past', label: 'Past' },
+    { value: 'future', label: getTranslation('Global-Appointments_FutureHeading') },
+    { value: 'past', label: getTranslation('Global-Appointments_PastHeading') },
 ] as const;
 
 const appointmentTime = (appt: Appointment): number => {
@@ -33,23 +33,63 @@ const appointmentTime = (appt: Appointment): number => {
 };
 
 export default function AppointmentsScreen() {
+    const { highlightId: highlightIdParam } = useLocalSearchParams<{ highlightId?: string }>();
+    const highlightIdRef = useRef(highlightIdParam);
+    highlightIdRef.current = highlightIdParam;
+
     const [allAppointments, setAllAppointments] = useState<Appointment[]>([]);
     const [tab, setTab] = useState<AppointmentsTab>('future');
-    const [pastVisibleCount, setPastVisibleCount] = useState(PAST_PAGE_SIZE);
+    const [listExpanded, setListExpanded] = useState(false);
     const [formVisible, setFormVisible] = useState(false);
     const [editTarget, setEditTarget] = useState<Appointment | undefined>(undefined);
+    const [highlightedId, setHighlightedId] = useState<string | undefined>(undefined);
 
     const load = useCallback(async () => {
         const all = (await getAllAppointments()) as Appointment[];
         setAllAppointments(all);
-        setPastVisibleCount(PAST_PAGE_SIZE);
     }, []);
 
     useFocusEffect(
         useCallback(() => {
+            const raw = highlightIdRef.current;
+            const id = Array.isArray(raw)
+                ? raw[0]
+                : typeof raw === 'string' && raw.length > 0
+                  ? raw
+                  : undefined;
+            if (id) {
+                setHighlightedId(id);
+                // Clear the route param without re-running this focus effect.
+                router.setParams({ highlightId: '' });
+            }
             void load();
+            return () => {
+                setHighlightedId(undefined);
+            };
         }, [load]),
     );
+
+    // Also apply when navigating here while the screen is already focused.
+    useEffect(() => {
+        const raw = highlightIdParam;
+        const id = Array.isArray(raw)
+            ? raw[0]
+            : typeof raw === 'string' && raw.length > 0
+              ? raw
+              : undefined;
+        if (!id) return;
+        setHighlightedId(id);
+        router.setParams({ highlightId: '' });
+    }, [highlightIdParam]);
+
+    useEffect(() => {
+        if (!highlightedId || allAppointments.length === 0) return;
+        const appt = allAppointments.find((a) => a.id === highlightedId);
+        if (!appt) return;
+        const isPast = appointmentTime(appt) < Date.now();
+        setTab(isPast ? 'past' : 'future');
+        setListExpanded(true);
+    }, [highlightedId, allAppointments]);
 
     const { futureAppointments, pastAppointments } = useMemo(() => {
         const now = Date.now();
@@ -65,13 +105,15 @@ export default function AppointmentsScreen() {
         return { futureAppointments: future, pastAppointments: past };
     }, [allAppointments]);
 
-    const visibleAppointments =
-        tab === 'future' ? futureAppointments : pastAppointments.slice(0, pastVisibleCount);
-    const hasMorePast = tab === 'past' && pastVisibleCount < pastAppointments.length;
+    const tabAppointments = tab === 'future' ? futureAppointments : pastAppointments;
+    const visibleAppointments = listExpanded
+        ? tabAppointments
+        : tabAppointments.slice(0, PAGE_SIZE);
+    const hasMore = !listExpanded && tabAppointments.length > PAGE_SIZE;
 
     const selectTab = useCallback((next: AppointmentsTab) => {
         setTab(next);
-        if (next === 'past') setPastVisibleCount(PAST_PAGE_SIZE);
+        setListExpanded(false);
     }, []);
 
     /** Save (create or update) an appointment. */
@@ -86,7 +128,7 @@ export default function AppointmentsScreen() {
             const existing = day?.appointments ?? [];
             const filtered = existing.filter((a) => a.id !== appt.id);
 
-            let notificationId = appt.notificationId;
+            let notificationId: string | undefined;
             if (appt.alertOption) {
                 notificationId = (await scheduleAppointmentNotification(appt)) ?? undefined;
             }
@@ -130,7 +172,7 @@ export default function AppointmentsScreen() {
     );
 
     return (
-        <HeaderLayout title="Appointments" backButton>
+        <HeaderLayout title={getTranslation('Global-Appointments_PageHeader')} backButton={true}>
             <View style={styles.body}>
                 <TogglableTabs
                     options={APPOINTMENT_TABS}
@@ -149,6 +191,9 @@ export default function AppointmentsScreen() {
                         <SwipeableListItem
                             title={item.title}
                             subtitle={formatAppointmentDateTime(item.date)}
+                            highlighted={item.id === highlightedId}
+                            location={item.location}
+                            details={item.details}
                             onEdit={() => {
                                 setEditTarget(item);
                                 setFormVisible(true);
@@ -159,21 +204,19 @@ export default function AppointmentsScreen() {
                     ListEmptyComponent={
                         <View style={styles.empty}>
                             <Text style={styles.emptyText}>
-                                You have no appointments at{'\n'}this time.
+                                {getTranslation('Global-Appointments_NoAppointments')}
                             </Text>
                         </View>
                     }
                     ListFooterComponent={
-                        hasMorePast ? (
+                        hasMore ? (
                             <Pressable
                                 style={styles.seeMore}
-                                onPress={() =>
-                                    setPastVisibleCount((count) => count + PAST_PAGE_SIZE)
-                                }
+                                onPress={() => setListExpanded(true)}
                                 accessibilityRole="button"
-                                accessibilityLabel="See more past appointments"
+                                accessibilityLabel="See more appointments"
                             >
-                                <Text style={styles.seeMoreText}>See more</Text>
+                                <Text style={styles.seeMoreText}>{getTranslation('Global-Appointments_SeeMoreButton')}</Text>
                             </Pressable>
                         ) : null
                     }
@@ -181,7 +224,7 @@ export default function AppointmentsScreen() {
 
                 <View style={styles.footer}>
                     <Button
-                        label="Add Appointment"
+                        label={getTranslation('Global-Appointments_AddAppointmentButton')}
                         onPress={() => {
                             setEditTarget(undefined);
                             setFormVisible(true);
@@ -203,55 +246,3 @@ export default function AppointmentsScreen() {
         </HeaderLayout>
     );
 }
-
-const styles = StyleSheet.create({
-    body: {
-        flex: 1,
-        backgroundColor: lightColors.white,
-    },
-    listContent: {
-        paddingTop: 16,
-        paddingBottom: 100,
-    },
-    listContentEmpty: {
-        flexGrow: 1,
-        justifyContent: 'center',
-    },
-    empty: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingHorizontal: 32,
-    },
-    emptyText: {
-        fontSize: fontSize.md,
-        lineHeight: lineHeight.md,
-        fontFamily: fontFamily.regular,
-        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        color: lightColors.black,
-        textAlign: 'center',
-    },
-    seeMore: {
-        alignItems: 'center',
-        paddingVertical: 8,
-        marginBottom: 8,
-    },
-    seeMoreText: {
-        fontSize: fontSize.md,
-        lineHeight: lineHeight.md,
-        fontFamily: fontFamily.regular,
-        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        color: lightColors.primary,
-    },
-    footer: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        paddingBottom: 22,
-        alignItems: 'center',
-        backgroundColor: lightColors.white,
-    },
-    addBtn: {
-        marginBottom: 0,
-    },
-});

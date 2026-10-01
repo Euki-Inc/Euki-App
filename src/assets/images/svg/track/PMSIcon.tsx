@@ -58,12 +58,6 @@ export const PMSIcon = ({ size, width, height, number, selected = false, ...prop
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path d={FACE_D} fill="#A16749" />
       <Path
         d={HAIR_D}
@@ -115,6 +109,12 @@ export const PMSIcon = ({ size, width, height, number, selected = false, ...prop
           <Stop offset="1" stopColor="#FF635E" stopOpacity={0} />
         </LinearGradient>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

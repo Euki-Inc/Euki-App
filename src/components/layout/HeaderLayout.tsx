@@ -1,7 +1,7 @@
-import { Text } from '@/src/components/CustomText';
 import { AppointmentIcon } from '@/src/assets/images/svg/AppointmentIcon';
 import { BackButtonIcon } from '@/src/assets/images/svg/BackButtonIcon';
 import { ReminderIcon } from '@/src/assets/images/svg/ReminderIcon';
+import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
 import { router } from 'expo-router';
 import { ReactNode } from 'react';
@@ -18,6 +18,10 @@ export type HeaderLayoutProps = {
     onReminderPress?: () => void;
     onAppointmentPress?: () => void;
 };
+
+/** Matches title `lineHeight` so side icons share the same vertical band. */
+const TITLE_LINE_HEIGHT = 30;
+const ICON_SIZE = 24;
 
 /**
  * Screen shell with a top bar: optional back (left), centered title, reminder + appointment (right).
@@ -48,7 +52,7 @@ export const HeaderLayout = ({
                     <View style={styles.leftAnchor}>
                         {backButton ? (
                             <Pressable onPress={handleBack} hitSlop={8} accessibilityRole="button">
-                                <BackButtonIcon size={24} />
+                                <BackButtonIcon size={28} />
                             </Pressable>
                         ) : null}
                     </View>
@@ -71,15 +75,6 @@ export const HeaderLayout = ({
                     <View style={styles.rightAnchor}>
                         {hasRightActions ? (
                             <View style={styles.rightActions}>
-                                {reminderButton ? (
-                                    <Pressable
-                                        onPress={handleReminder}
-                                        hitSlop={8}
-                                        accessibilityRole="button"
-                                    >
-                                        <ReminderIcon size={24} />
-                                    </Pressable>
-                                ) : null}
                                 {appointmentButton ? (
                                     <Pressable
                                         onPress={handleAppointment}
@@ -87,6 +82,15 @@ export const HeaderLayout = ({
                                         accessibilityRole="button"
                                     >
                                         <AppointmentIcon size={24} />
+                                    </Pressable>
+                                ) : null}
+                                {reminderButton ? (
+                                    <Pressable
+                                        onPress={handleReminder}
+                                        hitSlop={8}
+                                        accessibilityRole="button"
+                                    >
+                                        <ReminderIcon size={24} />
                                     </Pressable>
                                 ) : null}
                             </View>
@@ -100,8 +104,6 @@ export const HeaderLayout = ({
     );
 };
 
-const HEADER_MIN_HEIGHT = 30;
-
 const styles = StyleSheet.create({
     root: {
         flex: 1,
@@ -109,56 +111,55 @@ const styles = StyleSheet.create({
     },
     inner: {
         flex: 1,
-        // paddingHorizontal: 16,
         gap: 10,
     },
     headerBar: {
         position: 'relative',
-        minHeight: HEADER_MIN_HEIGHT,
+        height: TITLE_LINE_HEIGHT,
         justifyContent: 'center',
         alignSelf: 'stretch',
-        paddingBottom: 16,
+        marginBottom: 16,
         backgroundColor: lightColors.white,
     },
     leftAnchor: {
         position: 'absolute',
-        left: 12,
+        left: 16,
         top: 0,
-        bottom: 0,
+        height: TITLE_LINE_HEIGHT,
         justifyContent: 'center',
         alignItems: 'flex-start',
         zIndex: 1,
-        paddingLeft: 4,
-        paddingRight: 4,
     },
     titleLayer: {
-        ...StyleSheet.absoluteFillObject,
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        top: 0,
+        height: TITLE_LINE_HEIGHT,
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 100,
-        
-        backgroundColor: lightColors.white,
+        paddingHorizontal: 56,
     },
     title: {
         textAlign: 'center',
         width: '100%',
+        includeFontPadding: false,
+        textAlignVertical: 'center',
     },
     rightAnchor: {
         position: 'absolute',
-        right: 0,
+        right: 16,
         top: 0,
-        bottom: 0,
+        height: TITLE_LINE_HEIGHT,
         justifyContent: 'center',
         alignItems: 'flex-end',
         zIndex: 1,
-        paddingLeft: 4,
-        paddingRight: 4,
     },
     rightActions: {
         flexDirection: 'row',
         alignItems: 'center',
+        height: TITLE_LINE_HEIGHT,
         gap: 12,
-        paddingRight: 16,
     },
     content: {
         flex: 1,

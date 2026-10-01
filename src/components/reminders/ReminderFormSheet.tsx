@@ -2,36 +2,29 @@
  * ReminderFormSheet
  *
  * Bottom-sheet slide-up overlay for creating or editing a Reminder.
- * Fields: Name (50 chars), Date, Time (optional), Repeat (optional), Details (200 chars).
+ * Fields: Name (50 chars), Date, Time, Repeat (optional), Details (200 chars).
  * Visual style matches AppointmentFormSheet / Figma: purple-bordered inputs,
  * even field gaps, counters outside the border, dual-chevron pickers.
  */
 import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
-import { FormSheetOverlay } from '@/src/components/appointments/FormSheetOverlay';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
-import { useKeyboardHeight } from '@/src/hooks/useKeyboardHeight';
+import { VerticalAnimatedOverlay } from '@/src/components/Overlay/VerticalAnimatedOverlay';
+import { styles } from '@/src/components/reminders/ReminderFormSheet.styles';
 import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import type { Reminder } from '@/src/types/reminders';
 import { REPEAT_OPTIONS } from '@/src/types/reminders';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-    Animated,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
     TextInput,
-    TextStyle,
     View,
-    useWindowDimensions,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const SLIDE_DURATION_MS = 280;
 const NAME_MAX = 50;
 const DETAILS_MAX = 200;
 
@@ -60,17 +53,6 @@ export const ReminderFormSheet = ({
     onClose,
     onSave,
 }: ReminderFormSheetProps) => {
-    const insets = useSafeAreaInsets();
-    const { height: windowHeight } = useWindowDimensions();
-    const keyboardHeight = useKeyboardHeight();
-    const sheetMaxHeight =
-        keyboardHeight > 0
-            ? Math.max(windowHeight - keyboardHeight - insets.top, 240)
-            : windowHeight * 0.92;
-    const sheetY = useRef(new Animated.Value(windowHeight)).current;
-    const closingRef = useRef(false);
-    const [presented, setPresented] = useState(false);
-
     const [name, setName] = useState(initial?.title ?? '');
     const [date, setDate] = useState(initial?.date ?? getTodayIsoDate());
     const [time, setTime] = useState<string | undefined>(initial?.time);
@@ -81,6 +63,7 @@ export const ReminderFormSheet = ({
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showRepeatPicker, setShowRepeatPicker] = useState(false);
+    const [focusedField, setFocusedField] = useState<'name' | 'details' | null>(null);
 
     useEffect(() => {
         if (visible) {
@@ -92,70 +75,9 @@ export const ReminderFormSheet = ({
             setShowDatePicker(false);
             setShowTimePicker(false);
             setShowRepeatPicker(false);
+            setFocusedField(null);
         }
     }, [visible, initial]);
-
-    const animateIn = useCallback(() => {
-        closingRef.current = false;
-        sheetY.setValue(windowHeight);
-        Animated.timing(sheetY, {
-            toValue: 0,
-            duration: SLIDE_DURATION_MS,
-            useNativeDriver: true,
-        }).start();
-    }, [sheetY, windowHeight]);
-
-    const animateOut = useCallback(
-        (onFinished?: () => void) => {
-            if (closingRef.current) return;
-            closingRef.current = true;
-            Animated.timing(sheetY, {
-                toValue: windowHeight,
-                duration: SLIDE_DURATION_MS,
-                useNativeDriver: true,
-            }).start(({ finished }) => {
-                if (!finished) {
-                    closingRef.current = false;
-                    return;
-                }
-                onFinished?.();
-                setPresented(false);
-                closingRef.current = false;
-            });
-        },
-        [sheetY, windowHeight],
-    );
-
-    useEffect(() => {
-        if (visible) {
-            setPresented(true);
-            animateIn();
-            return;
-        }
-        if (presented && !closingRef.current) animateOut(onClose);
-    }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
-
-    const handleClose = useCallback(() => animateOut(onClose), [animateOut, onClose]);
-
-    const handleSave = useCallback(async () => {
-        if (!name.trim()) return;
-        setSaving(true);
-        try {
-            const reminder: Reminder = {
-                id: initial?.id ?? Math.random().toString(36).slice(2),
-                title: name.trim(),
-                details: details.trim() || undefined,
-                date,
-                time,
-                repeat,
-                notificationId: initial?.notificationId,
-            };
-            await onSave(reminder);
-            animateOut(onClose);
-        } finally {
-            setSaving(false);
-        }
-    }, [name, details, date, time, repeat, initial, onSave, animateOut, onClose]);
 
     const repeatLabel =
         repeat !== 'none'
@@ -163,25 +85,29 @@ export const ReminderFormSheet = ({
             : '';
 
     return (
-        <FormSheetOverlay visible={presented} onRequestClose={handleClose}>
-            <View
-                style={[styles.sheetAvoider, { bottom: keyboardHeight }]}
-                pointerEvents="box-none"
-            >
-                <Animated.View
-                    style={[
-                        styles.sheet,
-                        {
-                            maxHeight: sheetMaxHeight,
-                            height: keyboardHeight > 0 ? sheetMaxHeight : undefined,
-                            paddingBottom:
-                                keyboardHeight > 0 ? 16 : Math.max(insets.bottom, 24),
-                            transform: [{ translateY: sheetY }],
-                        },
-                    ]}
-                >
-                    <View style={styles.handle} />
+        <VerticalAnimatedOverlay visible={visible} onClose={onClose}>
+            {({ close }) => {
+                const handleSave = async () => {
+                    if (!name.trim() || !time) return;
+                    setSaving(true);
+                    try {
+                        const reminder: Reminder = {
+                            id: initial?.id ?? Math.random().toString(36).slice(2),
+                            title: name.trim(),
+                            details: details.trim() || undefined,
+                            date,
+                            time,
+                            repeat,
+                            notificationId: initial?.notificationId,
+                        };
+                        await onSave(reminder);
+                        close();
+                    } finally {
+                        setSaving(false);
+                    }
+                };
 
+                return (
                     <ScrollView
                         style={styles.scroll}
                         contentContainerStyle={styles.scrollContent}
@@ -191,7 +117,12 @@ export const ReminderFormSheet = ({
                     >
                         {/* Name */}
                         <View style={styles.fieldGroup}>
-                            <View style={styles.field}>
+                            <View
+                                style={[
+                                    styles.field,
+                                    focusedField === 'name' && styles.fieldActive,
+                                ]}
+                            >
                                 <TextInput
                                     style={styles.textInput}
                                     placeholder="Name"
@@ -199,6 +130,13 @@ export const ReminderFormSheet = ({
                                     value={name}
                                     onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
                                     maxLength={NAME_MAX}
+                                    onFocus={() => {
+                                        setFocusedField('name');
+                                        setShowDatePicker(false);
+                                        setShowTimePicker(false);
+                                        setShowRepeatPicker(false);
+                                    }}
+                                    onBlur={() => setFocusedField(null)}
                                 />
                             </View>
                             <Text style={styles.counter}>
@@ -214,6 +152,7 @@ export const ReminderFormSheet = ({
                                     setShowDatePicker((v) => !v);
                                     setShowTimePicker(false);
                                     setShowRepeatPicker(false);
+                                    setFocusedField(null);
                                 }}
                             >
                                 <View style={styles.pickerRow}>
@@ -237,7 +176,7 @@ export const ReminderFormSheet = ({
                             ) : null}
                         </View>
 
-                        {/* Time (optional) */}
+                        {/* Time */}
                         <View style={styles.fieldGroup}>
                             <Pressable
                                 style={[styles.field, showTimePicker && styles.fieldActive]}
@@ -245,6 +184,7 @@ export const ReminderFormSheet = ({
                                     setShowTimePicker((v) => !v);
                                     setShowDatePicker(false);
                                     setShowRepeatPicker(false);
+                                    setFocusedField(null);
                                 }}
                             >
                                 <View style={styles.pickerRow}>
@@ -254,7 +194,7 @@ export const ReminderFormSheet = ({
                                             !time && styles.placeholder,
                                         ]}
                                     >
-                                        {time ? formatTimeSlot(time) : 'Time (optional)'}
+                                        {time ? formatTimeSlot(time) : 'Time'}
                                     </Text>
                                     <PickerChevron />
                                 </View>
@@ -282,6 +222,7 @@ export const ReminderFormSheet = ({
                                     setShowRepeatPicker((v) => !v);
                                     setShowDatePicker(false);
                                     setShowTimePicker(false);
+                                    setFocusedField(null);
                                 }}
                             >
                                 <View style={styles.pickerRow}>
@@ -340,7 +281,12 @@ export const ReminderFormSheet = ({
 
                         {/* Details */}
                         <View style={styles.fieldGroup}>
-                            <View style={styles.field}>
+                            <View
+                                style={[
+                                    styles.field,
+                                    focusedField === 'details' && styles.fieldActive,
+                                ]}
+                            >
                                 <TextInput
                                     style={[styles.textInput, styles.textArea]}
                                     placeholder="Details (optional)"
@@ -350,6 +296,13 @@ export const ReminderFormSheet = ({
                                     maxLength={DETAILS_MAX}
                                     multiline
                                     textAlignVertical="top"
+                                    onFocus={() => {
+                                        setFocusedField('details');
+                                        setShowDatePicker(false);
+                                        setShowTimePicker(false);
+                                        setShowRepeatPicker(false);
+                                    }}
+                                    onBlur={() => setFocusedField(null)}
                                 />
                             </View>
                             <Text style={styles.counter}>
@@ -361,160 +314,19 @@ export const ReminderFormSheet = ({
                             <Button
                                 label="Save"
                                 onPress={handleSave}
-                                disabled={!name.trim() || saving}
+                                disabled={!name.trim() || !time || saving}
                                 style={styles.btn}
                             />
                             <Button
                                 label="Cancel"
                                 variant="secondary"
-                                onPress={handleClose}
+                                onPress={close}
                                 style={styles.btn}
                             />
                         </View>
                     </ScrollView>
-                </Animated.View>
-            </View>
-        </FormSheetOverlay>
+                );
+            }}
+        </VerticalAnimatedOverlay>
     );
 };
-
-const styles = StyleSheet.create({
-    sheetAvoider: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-    },
-    sheet: {
-        backgroundColor: lightColors.white,
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        paddingTop: 10,
-        width: '100%',
-        pointerEvents: 'auto',
-    },
-    handle: {
-        alignSelf: 'center',
-        width: 36,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: lightColors.gray,
-        marginBottom: 20,
-    },
-    scroll: {
-        flexGrow: 1,
-        flexShrink: 1,
-    },
-    scrollContent: {
-        paddingHorizontal: 24,
-        paddingBottom: 8,
-        gap: 20,
-    },
-    fieldGroup: {
-        position: 'relative',
-    },
-    field: {
-        borderWidth: 1.5,
-        borderColor: lightColors.primary,
-        borderRadius: 6,
-        backgroundColor: lightColors.white,
-        minHeight: 48,
-        justifyContent: 'center',
-        overflow: 'visible',
-    },
-    fieldActive: {
-        borderColor: lightColors.primaryDarker,
-    },
-    textInput: {
-        fontSize: fontSize.md,
-        // Avoid explicit lineHeight on TextInput — it clips descenders on iOS.
-        fontFamily: fontFamily.regular,
-        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        color: lightColors.black,
-        paddingHorizontal: 14,
-        paddingTop: 14,
-        paddingBottom: 14,
-        margin: 0,
-        includeFontPadding: false,
-    },
-    textArea: {
-        minHeight: 96,
-        paddingTop: 14,
-        paddingBottom: 14,
-    },
-    pickerRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 14,
-        paddingVertical: 14,
-        minHeight: 48,
-    },
-    fieldValue: {
-        flex: 1,
-        fontSize: fontSize.md,
-        lineHeight: lineHeight.md,
-        fontFamily: fontFamily.regular,
-        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-        color: lightColors.black,
-        paddingRight: 8,
-    },
-    placeholder: {
-        color: lightColors.disabledColor,
-    },
-    /** Sits in the gap below the field so it doesn't affect field-to-field spacing. */
-    counter: {
-        position: 'absolute',
-        right: 0,
-        top: '100%',
-        marginTop: 2,
-        fontSize: fontSize.xs,
-        lineHeight: lineHeight.xs,
-        fontFamily: fontFamily.regular,
-        color: lightColors.disabledColor,
-        textAlign: 'right',
-        zIndex: 1,
-    },
-    pickerPanel: {
-        marginTop: 8,
-        borderWidth: 1,
-        borderColor: lightColors.primaryLighter,
-        borderRadius: 6,
-        overflow: 'hidden',
-    },
-    dropdownList: {
-        marginTop: 8,
-        borderWidth: 1,
-        borderColor: lightColors.primary,
-        borderRadius: 6,
-        overflow: 'hidden',
-    },
-    dropdownItem: {
-        paddingHorizontal: 14,
-        paddingVertical: 12,
-        borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: lightColors.primaryLighter,
-    },
-    dropdownItemText: {
-        fontSize: fontSize.md,
-        fontFamily: fontFamily.regular,
-        color: lightColors.black,
-    },
-    dropdownItemSelected: {
-        color: lightColors.primary,
-        fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
-        fontFamily: fontFamily.semibold,
-    },
-    buttons: {
-        marginTop: 8,
-        gap: 12,
-        alignItems: 'center',
-    },
-    btn: {
-        // Same fixed width for Save and Cancel so both pills match.
-        width: 220,
-        margin: 0,
-        alignSelf: 'center',
-        paddingHorizontal: 24,
-    },
-});

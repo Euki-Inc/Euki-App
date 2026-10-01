@@ -9,11 +9,11 @@
 import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { styles } from '@/src/components/appointments/AppointmentFormSheet.styles';
 import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
-import { FormSheetOverlay } from '@/src/components/appointments/FormSheetOverlay';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
-import { useKeyboardHeight } from '@/src/hooks/useKeyboardHeight';
+import { VerticalAnimatedOverlay } from '@/src/components/Overlay/VerticalAnimatedOverlay';
 import { lightColors } from '@/src/theme/colors';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import { ALERT_OPTIONS } from '@/src/types/reminders';
 import {
@@ -22,19 +22,16 @@ import {
     isoToLocalTimeHm,
     localDateTimeToIso,
 } from '@/src/utils/datesHelper';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-    Animated,
     Pressable,
     ScrollView,
     Text,
     TextInput,
     View,
-    useWindowDimensions,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const SLIDE_DURATION_MS = 280;
+
 const NAME_MAX = 50;
 const DETAILS_MAX = 200;
 
@@ -60,17 +57,6 @@ export const AppointmentFormSheet = ({
     onClose,
     onSave,
 }: AppointmentFormSheetProps) => {
-    const insets = useSafeAreaInsets();
-    const { height: windowHeight } = useWindowDimensions();
-    const keyboardHeight = useKeyboardHeight();
-    const sheetMaxHeight =
-        keyboardHeight > 0
-            ? Math.max(windowHeight - keyboardHeight - insets.top, 240)
-            : windowHeight * 0.92;
-    const sheetY = useRef(new Animated.Value(windowHeight)).current;
-    const closingRef = useRef(false);
-    const [presented, setPresented] = useState(false);
-
     const [name, setName] = useState(initial?.title ?? '');
     const [location, setLocation] = useState(initial?.location ?? '');
     const [date, setDate] = useState(
@@ -86,6 +72,7 @@ export const AppointmentFormSheet = ({
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showAlertPicker, setShowAlertPicker] = useState(false);
+    const [focusedField, setFocusedField] = useState<'name' | 'location' | 'details' | null>(null);
 
     useEffect(() => {
         if (visible) {
@@ -98,98 +85,49 @@ export const AppointmentFormSheet = ({
             setShowDatePicker(false);
             setShowTimePicker(false);
             setShowAlertPicker(false);
+            setFocusedField(null);
         }
     }, [visible, initial]);
-
-    const animateIn = useCallback(() => {
-        closingRef.current = false;
-        sheetY.setValue(windowHeight);
-        Animated.timing(sheetY, {
-            toValue: 0,
-            duration: SLIDE_DURATION_MS,
-            useNativeDriver: true,
-        }).start();
-    }, [sheetY, windowHeight]);
-
-    const animateOut = useCallback(
-        (onFinished?: () => void) => {
-            if (closingRef.current) return;
-            closingRef.current = true;
-            Animated.timing(sheetY, {
-                toValue: windowHeight,
-                duration: SLIDE_DURATION_MS,
-                useNativeDriver: true,
-            }).start(({ finished }) => {
-                if (!finished) {
-                    closingRef.current = false;
-                    return;
-                }
-                onFinished?.();
-                setPresented(false);
-                closingRef.current = false;
-            });
-        },
-        [sheetY, windowHeight],
-    );
-
-    useEffect(() => {
-        if (visible) {
-            setPresented(true);
-            animateIn();
-            return;
-        }
-        if (presented && !closingRef.current) animateOut(onClose);
-    }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
-
-    const handleClose = useCallback(() => animateOut(onClose), [animateOut, onClose]);
-
-    const handleSave = useCallback(async () => {
-        if (!name.trim()) return;
-        setSaving(true);
-        try {
-            // Convert local date + wall-clock time → proper ISO UTC (not `T…Z` on raw HH:mm).
-            const isoDateTime = localDateTimeToIso(date, time);
-            const appointment: Appointment = {
-                id: initial?.id ?? Math.random().toString(36).slice(2),
-                title: name.trim(),
-                location: location.trim() || undefined,
-                details: details.trim() || undefined,
-                date: isoDateTime,
-                alertOption,
-                notificationId: initial?.notificationId,
-            };
-            await onSave(appointment);
-            animateOut(onClose);
-        } finally {
-            setSaving(false);
-        }
-    }, [name, location, details, date, time, alertOption, initial, onSave, animateOut, onClose]);
 
     const alertLabel =
         alertOption != null
             ? (ALERT_OPTIONS.find((o) => o.value === alertOption)?.label ?? '')
             : '';
 
-    return (
-        <FormSheetOverlay visible={presented} onRequestClose={handleClose}>
-            <View
-                style={[styles.sheetAvoider, { bottom: keyboardHeight }]}
-                pointerEvents="box-none"
-            >
-                <Animated.View
-                    style={[
-                        styles.sheet,
-                        {
-                            maxHeight: sheetMaxHeight,
-                            height: keyboardHeight > 0 ? sheetMaxHeight : undefined,
-                            paddingBottom:
-                                keyboardHeight > 0 ? 16 : Math.max(insets.bottom, 24),
-                            transform: [{ translateY: sheetY }],
-                        },
-                    ]}
-                >
-                    <View style={styles.handle} />
+    // Alerts only make sense for upcoming appointments — hide when date/time is past.
+    const appointmentIsPast = (() => {
+        const iso = localDateTimeToIso(date, time);
+        const t = new Date(iso).getTime();
+        return Number.isNaN(t) || t < Date.now();
+    })();
 
+    return (
+        <VerticalAnimatedOverlay visible={visible} onClose={onClose}>
+            {({ close }) => {
+                const handleSave = async () => {
+                    if (!name.trim() || !time) return;
+                    setSaving(true);
+                    try {
+                        // Convert local date + wall-clock time → proper ISO UTC (not `T…Z` on raw HH:mm).
+                        const isoDateTime = localDateTimeToIso(date, time);
+                        const isPast = new Date(isoDateTime).getTime() < Date.now();
+                        const appointment: Appointment = {
+                            id: initial?.id ?? Math.random().toString(36).slice(2),
+                            title: name.trim(),
+                            location: location.trim() || undefined,
+                            details: details.trim() || undefined,
+                            date: isoDateTime,
+                            alertOption: isPast ? undefined : alertOption,
+                            notificationId: initial?.notificationId,
+                        };
+                        await onSave(appointment);
+                        close();
+                    } finally {
+                        setSaving(false);
+                    }
+                };
+
+                return (
                     <ScrollView
                         style={styles.scroll}
                         contentContainerStyle={styles.scrollContent}
@@ -199,14 +137,26 @@ export const AppointmentFormSheet = ({
                     >
                         {/* Name */}
                         <View style={styles.fieldGroup}>
-                            <View style={styles.field}>
+                            <View
+                                style={[
+                                    styles.field,
+                                    focusedField === 'name' && styles.fieldActive,
+                                ]}
+                            >
                                 <TextInput
                                     style={styles.textInput}
-                                    placeholder="Name"
+                                    placeholder={getTranslation('Global-Appointments-Inputs_Name')}
                                     placeholderTextColor={lightColors.disabledColor}
                                     value={name}
                                     onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
                                     maxLength={NAME_MAX}
+                                    onFocus={() => {
+                                        setFocusedField('name');
+                                        setShowDatePicker(false);
+                                        setShowTimePicker(false);
+                                        setShowAlertPicker(false);
+                                    }}
+                                    onBlur={() => setFocusedField(null)}
                                 />
                             </View>
                             <Text style={styles.counter}>
@@ -216,13 +166,25 @@ export const AppointmentFormSheet = ({
 
                         {/* Location */}
                         <View style={styles.fieldGroup}>
-                            <View style={styles.field}>
+                            <View
+                                style={[
+                                    styles.field,
+                                    focusedField === 'location' && styles.fieldActive,
+                                ]}
+                            >
                                 <TextInput
                                     style={styles.textInput}
                                     placeholder="Location (optional)"
                                     placeholderTextColor={lightColors.disabledColor}
                                     value={location}
                                     onChangeText={setLocation}
+                                    onFocus={() => {
+                                        setFocusedField('location');
+                                        setShowDatePicker(false);
+                                        setShowTimePicker(false);
+                                        setShowAlertPicker(false);
+                                    }}
+                                    onBlur={() => setFocusedField(null)}
                                 />
                             </View>
                         </View>
@@ -235,6 +197,7 @@ export const AppointmentFormSheet = ({
                                     setShowDatePicker((v) => !v);
                                     setShowTimePicker(false);
                                     setShowAlertPicker(false);
+                                    setFocusedField(null);
                                 }}
                             >
                                 <View style={styles.pickerRow}>
@@ -264,6 +227,7 @@ export const AppointmentFormSheet = ({
                                     setShowTimePicker((v) => !v);
                                     setShowDatePicker(false);
                                     setShowAlertPicker(false);
+                                    setFocusedField(null);
                                 }}
                             >
                                 <View style={styles.pickerRow}>
@@ -273,7 +237,7 @@ export const AppointmentFormSheet = ({
                                             !time && styles.placeholder,
                                         ]}
                                     >
-                                        {time ? formatTimeSlot(time) : 'Time'}
+                                        {time ? formatTimeSlot(time) : getTranslation('Global-Reminders-Inputs_Time.2')}
                                     </Text>
                                     <PickerChevron />
                                 </View>
@@ -294,16 +258,28 @@ export const AppointmentFormSheet = ({
 
                         {/* Details */}
                         <View style={styles.fieldGroup}>
-                            <View style={styles.field}>
+                            <View
+                                style={[
+                                    styles.field,
+                                    focusedField === 'details' && styles.fieldActive,
+                                ]}
+                            >
                                 <TextInput
                                     style={[styles.textInput, styles.textArea]}
-                                    placeholder="Details (optional)"
+                                    placeholder={getTranslation('Global-Appointments-Inputs_Details')}
                                     placeholderTextColor={lightColors.disabledColor}
                                     value={details}
                                     onChangeText={(t) => setDetails(t.slice(0, DETAILS_MAX))}
                                     maxLength={DETAILS_MAX}
                                     multiline
                                     textAlignVertical="top"
+                                    onFocus={() => {
+                                        setFocusedField('details');
+                                        setShowDatePicker(false);
+                                        setShowTimePicker(false);
+                                        setShowAlertPicker(false);
+                                    }}
+                                    onBlur={() => setFocusedField(null)}
                                 />
                             </View>
                             <Text style={styles.counter}>
@@ -311,89 +287,93 @@ export const AppointmentFormSheet = ({
                             </Text>
                         </View>
 
-                        {/* Alert */}
-                        <View style={styles.fieldGroup}>
-                            <Pressable
-                                style={[styles.field, showAlertPicker && styles.fieldActive]}
-                                onPress={() => {
-                                    setShowAlertPicker((v) => !v);
-                                    setShowDatePicker(false);
-                                    setShowTimePicker(false);
-                                }}
-                            >
-                                <View style={styles.pickerRow}>
-                                    <Text
-                                        style={[
-                                            styles.fieldValue,
-                                            alertOption == null && styles.placeholder,
-                                        ]}
-                                    >
-                                        {alertOption != null
-                                            ? alertLabel
-                                            : 'Alert (optional & discreet)'}
-                                    </Text>
-                                    <PickerChevron />
-                                </View>
-                            </Pressable>
-                            {showAlertPicker ? (
-                                <View style={styles.dropdownList}>
-                                    <Pressable
-                                        style={styles.dropdownItem}
-                                        onPress={() => {
-                                            setAlertOption(undefined);
-                                            setShowAlertPicker(false);
-                                        }}
-                                    >
+                        {/* Alert — only for upcoming appointments */}
+                        {!appointmentIsPast ? (
+                            <View style={styles.fieldGroup}>
+                                <Pressable
+                                    style={[styles.field, showAlertPicker && styles.fieldActive]}
+                                    onPress={() => {
+                                        setShowAlertPicker((v) => !v);
+                                        setShowDatePicker(false);
+                                        setShowTimePicker(false);
+                                        setFocusedField(null);
+                                    }}
+                                >
+                                    <View style={styles.pickerRow}>
                                         <Text
                                             style={[
-                                                styles.dropdownItemText,
-                                                alertOption == null && styles.dropdownItemSelected,
+                                                styles.fieldValue,
+                                                alertOption == null && styles.placeholder,
                                             ]}
                                         >
-                                            None
+                                            {alertOption != null
+                                                ? alertLabel
+                                                : getTranslation('Global-Appointments-Inputs_Alert.19')}
                                         </Text>
-                                    </Pressable>
-                                    {ALERT_OPTIONS.map((opt) => (
+                                        <PickerChevron />
+                                    </View>
+                                </Pressable>
+                                {showAlertPicker ? (
+                                    <View style={styles.dropdownList}>
                                         <Pressable
-                                            key={opt.value}
                                             style={styles.dropdownItem}
                                             onPress={() => {
-                                                setAlertOption(opt.value);
+                                                setAlertOption(undefined);
                                                 setShowAlertPicker(false);
                                             }}
                                         >
                                             <Text
                                                 style={[
                                                     styles.dropdownItemText,
-                                                    alertOption === opt.value &&
+                                                    alertOption == null &&
                                                         styles.dropdownItemSelected,
                                                 ]}
                                             >
-                                                {opt.label}
+                                                None
                                             </Text>
                                         </Pressable>
-                                    ))}
-                                </View>
-                            ) : null}
-                        </View>
+                                        {ALERT_OPTIONS.map((opt) => (
+                                            <Pressable
+                                                key={opt.value}
+                                                style={styles.dropdownItem}
+                                                onPress={() => {
+                                                    setAlertOption(opt.value);
+                                                    setShowAlertPicker(false);
+                                                }}
+                                            >
+                                                <Text
+                                                    style={[
+                                                        styles.dropdownItemText,
+                                                        alertOption === opt.value &&
+                                                            styles.dropdownItemSelected,
+                                                    ]}
+                                                >
+                                                    {opt.label}
+                                                </Text>
+                                            </Pressable>
+                                        ))}
+                                    </View>
+                                ) : null}
+                            </View>
+                        ) : null}
 
                         <View style={styles.buttons}>
                             <Button
                                 label="Save"
                                 onPress={handleSave}
-                                disabled={!name.trim() || saving}
+                                disabled={!name.trim() || !time || saving}
                                 style={styles.btn}
                             />
                             <Button
                                 label="Cancel"
                                 variant="secondary"
-                                onPress={handleClose}
+                                onPress={close}
                                 style={styles.btn}
                             />
                         </View>
                     </ScrollView>
-                </Animated.View>
-            </View>
-        </FormSheetOverlay>
+                );
+            }}
+        </VerticalAnimatedOverlay>
     );
 };

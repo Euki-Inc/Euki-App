@@ -89,6 +89,7 @@ const styles = StyleSheet.create({
   root: {
     height: 40,
     width: 'auto',
+    minWidth: 220,
     paddingHorizontal: 80,
     borderRadius: 9999,
     justifyContent: 'center',

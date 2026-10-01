@@ -3,28 +3,6 @@ import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts'
 import { StyleSheet, TextStyle } from 'react-native';
 
 export const styles = StyleSheet.create({
-    sheetAvoider: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-    },
-    sheet: {
-        backgroundColor: lightColors.white,
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        paddingTop: 10,
-        width: '100%',
-        pointerEvents: 'auto',
-    },
-    handle: {
-        alignSelf: 'center',
-        width: 36,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: lightColors.gray,
-        marginBottom: 20,
-    },
     scroll: {
         flexGrow: 1,
         flexShrink: 1,
@@ -39,7 +17,7 @@ export const styles = StyleSheet.create({
     },
     field: {
         borderWidth: 1.5,
-        borderColor: lightColors.primary,
+        borderColor: lightColors.primaryLighter,
         borderRadius: 6,
         backgroundColor: lightColors.white,
         minHeight: 48,
@@ -47,7 +25,7 @@ export const styles = StyleSheet.create({
         overflow: 'visible',
     },
     fieldActive: {
-        borderColor: lightColors.primaryDarker,
+        borderColor: lightColors.primary,
     },
     textInput: {
         fontSize: fontSize.md,

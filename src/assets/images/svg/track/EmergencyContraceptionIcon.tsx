@@ -35,12 +35,6 @@ export const EmergencyContraceptionIcon = ({ size, width, height, number, select
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.4102 79.4853C40.1026 77.9707 32.082 74.1717 25.8589 67.0248C24.5721 65.5494 24.0171 63.971 23.0249 62.3681C22.1851 61.0054 21.0947 59.8142 20.2057 58.5005C17.023 53.7899 14.3019 47.1773 13.9385 41.4225C13.462 33.8737 17.1998 26.3788 20.7018 19.8986C21.6055 18.227 22.1801 17.5212 23.2951 16.0702C25.9032 12.6733 28.8059 5.84009 33.2706 4.36953C35.1223 3.7568 35.8295 3.42348 37.5633 2.63428C46.5123 -1.42934 58.3395 -0.174471 67.5831 2.26665C74.2777 4.03621 77.9417 7.56063 82.7355 12.1439C85.1864 14.4918 86.8612 16.5212 88.4477 19.5456C93.7817 29.7218 95.4222 40.653 92.377 51.8537C88.1432 67.4219 71.1932 78.6373 55.5399 79.7941C53.4911 80.268 51.4661 79.8205 49.4102 79.4853Z"
         fill="#5ED4FF"
@@ -102,6 +96,12 @@ export const EmergencyContraceptionIcon = ({ size, width, height, number, select
         fill="#1094C3"
       />
       <Path d={EMERGENCY_CONTRACEPTION_LABEL_PATH} fill="#45359D" />
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

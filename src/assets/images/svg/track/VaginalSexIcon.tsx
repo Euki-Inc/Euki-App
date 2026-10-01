@@ -46,12 +46,6 @@ export const VaginalSexIcon = ({ size, width, height, number, selected = false, 
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M52.2759 79.9853C42.9684 78.4707 34.9477 74.6717 28.7247 67.5248C27.4378 66.0494 26.8828 64.471 25.8907 62.8681C25.0508 61.5054 23.9604 60.3142 23.0714 59.0005C19.8887 54.2899 17.1676 47.6773 16.8042 41.9225C16.3278 34.3737 20.0655 26.8788 23.5675 20.3986C24.4712 18.727 25.0459 18.0212 26.1608 16.5702C28.7689 13.1733 31.6716 6.34009 36.1363 4.86953C37.988 4.2568 38.6953 3.92348 40.4291 3.13428C49.378 -0.929342 61.2052 0.325529 70.4489 2.76665C77.1434 4.53621 80.8075 8.06063 85.6012 12.6439C88.0521 14.9918 89.727 17.0212 91.3134 20.0456C96.6474 30.2219 98.2879 41.153 95.2427 52.3537C91.0089 67.9219 74.0589 79.1373 58.4056 80.2941C56.3568 80.768 54.3318 80.3205 52.2759 79.9853Z"
         fill="#777777"
@@ -169,6 +163,12 @@ export const VaginalSexIcon = ({ size, width, height, number, selected = false, 
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

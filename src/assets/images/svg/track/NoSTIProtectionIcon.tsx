@@ -40,12 +40,6 @@ export const NoSTIProtectionIcon = ({
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <G transform={`translate(${ART_OFFSET_X} 0)`}>
         <Path
           d="M35.5129 79.4853C26.2054 77.9707 18.1848 74.1717 11.9617 67.0248C10.6749 65.5494 10.1199 63.971 9.12773 62.3681C8.28784 61.0054 7.19746 59.8142 6.30846 58.5005C3.12573 53.7899 0.404698 47.1773 0.0412384 41.4225C-0.435189 33.8737 3.30255 26.3788 6.80454 19.8986C7.70827 18.227 8.28293 17.5212 9.39787 16.0702C12.0059 12.6733 14.9087 5.84009 19.3734 4.36953C21.225 3.7568 21.9323 3.42348 23.6661 2.63428C32.6151 -1.42934 44.4423 -0.174471 53.6859 2.26665C60.3805 4.03621 64.0445 7.56063 68.8383 12.1439C71.2892 14.4918 72.964 16.5212 74.5505 19.5456C79.8845 29.7219 81.525 40.653 78.4798 51.8537C74.246 67.4219 57.296 78.6373 41.6426 79.7941C39.5939 80.268 37.5689 79.8205 35.5129 79.4853Z"
@@ -84,6 +78,12 @@ export const NoSTIProtectionIcon = ({
           fill="black"
         />
       </G>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
 
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}

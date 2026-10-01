@@ -2,7 +2,8 @@ import useLocalStorage from '@/src/hooks/useLocalStorage';
 import {
     APPOINTMENT_NOTIFICATION_BODY,
     REMINDER_NOTIFICATION_BODY,
-    getScreenForNotificationType,
+    clearAppBadge,
+    getRouteForNotificationData,
     registerNotificationPresentation,
     setForegroundAlertPresenter,
     shouldOpenAppFromNotificationResponse,
@@ -45,10 +46,14 @@ export default function RootLayout() {
     // Foreground: native centered alert (same look as iOS UIAlertController).
     useEffect(() => {
         setForegroundAlertPresenter((notification) => {
-            const type = notification.request.content.data?.type as string | undefined;
+            const data = notification.request.content.data as
+                | { type?: string; id?: string }
+                | undefined;
             const message =
-                type === 'reminder' ? REMINDER_NOTIFICATION_BODY : APPOINTMENT_NOTIFICATION_BODY;
-            const screen = getScreenForNotificationType(type);
+                data?.type === 'reminder'
+                    ? REMINDER_NOTIFICATION_BODY
+                    : APPOINTMENT_NOTIFICATION_BODY;
+            const route = getRouteForNotificationData(data);
 
             Alert.alert(message, undefined, [
                 { text: 'Dismiss', style: 'cancel' },
@@ -56,7 +61,8 @@ export default function RootLayout() {
                     text: 'View',
                     style: 'default',
                     onPress: () => {
-                        router.navigate(screen);
+                        void clearAppBadge();
+                        router.navigate(route);
                     },
                 },
             ]);
@@ -76,11 +82,14 @@ export default function RootLayout() {
             if (handledKeys.has(key)) return;
             handledKeys.add(key);
 
-            const type = response.notification.request.content.data?.type as string | undefined;
-            const screen = getScreenForNotificationType(type);
+            const data = response.notification.request.content.data as
+                | { type?: string; id?: string }
+                | undefined;
+            const route = getRouteForNotificationData(data);
             // Wait for the root navigator so a killed-app launch can route.
             setTimeout(() => {
-                router.navigate(screen);
+                void clearAppBadge();
+                router.navigate(route);
                 void Notifications.clearLastNotificationResponseAsync();
             }, 400);
         };

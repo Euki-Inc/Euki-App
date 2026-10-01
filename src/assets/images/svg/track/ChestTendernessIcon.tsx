@@ -46,12 +46,6 @@ export const ChestTendernessIcon = ({ size, width, height, number, selected = fa
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5134 79.4855C40.2059 77.9708 32.1852 74.1719 25.9622 67.025C24.6754 65.5496 24.1204 63.9712 23.1282 62.3683C22.2883 61.0056 21.1979 59.8144 20.3089 58.5007C17.1262 53.7901 14.4052 47.1775 14.0417 41.4228C13.5653 33.8739 17.303 26.379 20.805 19.8988C21.7088 18.2273 22.2834 17.5214 23.3984 16.0705C26.0064 12.6735 28.9092 5.84033 33.3738 4.36977C35.2255 3.75705 35.9328 3.42372 37.6666 2.63453C46.6155 -1.4291 58.4427 -0.174226 67.6864 2.26689C74.3809 4.03645 78.045 7.56087 82.8387 12.1441C85.2896 14.4921 86.9645 16.5214 88.5509 19.5459C93.8849 29.7221 95.5254 40.6532 92.4802 51.8539C88.2464 67.4221 71.2964 78.6375 55.6431 79.7943C53.5943 80.2682 51.5693 79.8207 49.5134 79.4855Z"
         fill="#A16749"
@@ -194,6 +188,12 @@ export const ChestTendernessIcon = ({ size, width, height, number, selected = fa
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

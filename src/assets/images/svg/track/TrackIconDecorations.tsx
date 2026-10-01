@@ -49,7 +49,7 @@ export type TrackIconSelectedRingProps = {
   verticalAlign?: 'top' | 'center';
 };
 
-/** Renders behind icon artwork (first child of Svg). */
+/** Renders in front of icon artwork (after illustration paths, before badges). */
 export const TrackIconSelectedRing = ({
   viewBoxWidth,
   viewBoxHeight,

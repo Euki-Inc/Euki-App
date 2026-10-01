@@ -47,12 +47,6 @@ export const NegativeOvulationTestIcon = ({ size, width, height, number, selecte
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5125 79.4853C40.2049 77.9707 32.1843 74.1717 25.9612 67.0248C24.6744 65.5494 24.1194 63.971 23.1272 62.3681C22.2874 61.0054 21.197 59.8142 20.308 58.5005C17.1252 53.7899 14.4042 47.1773 14.0408 41.4225C13.5643 33.8737 17.3021 26.3788 20.804 19.8986C21.7078 18.227 22.2824 17.5212 23.3974 16.0702C26.0055 12.6733 28.9082 5.84009 33.3729 4.36953C35.2246 3.7568 35.9318 3.42348 37.6656 2.63428C46.6146 -1.42934 58.4418 -0.174471 67.6854 2.26665C74.38 4.03621 78.0441 7.56063 82.8378 12.1439C85.2887 14.4918 86.9635 16.5212 88.55 19.5456C93.884 29.7218 95.5245 40.653 92.4793 51.8537C88.2455 67.4219 71.2955 78.6373 55.6422 79.7941C53.5934 80.268 51.5684 79.8205 49.5125 79.4853Z"
         fill="#81CAAB"
@@ -161,6 +155,12 @@ export const NegativeOvulationTestIcon = ({ size, width, height, number, selecte
           />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

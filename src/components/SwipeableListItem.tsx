@@ -29,6 +29,12 @@ export type SwipeableListItemProps = {
     subtitle: string;
     /** When true a ↻ repeat icon is shown next to the title (used by reminders). */
     showRepeatIcon?: boolean;
+    /** Emphasize this row (e.g. opened from a notification). */
+    highlighted?: boolean;
+    /** Appointment location — shown only when highlighted. */
+    location?: string;
+    /** Appointment / reminder details — shown only when highlighted. */
+    details?: string;
     onEdit: () => void;
     onDelete: () => void;
 };
@@ -40,10 +46,15 @@ export const SwipeableListItem = ({
     title,
     subtitle,
     showRepeatIcon = false,
+    highlighted = false,
+    location,
+    details,
     onEdit,
     onDelete,
 }: SwipeableListItemProps) => {
     const swipeableRef = useRef<SwipeableMethods>(null);
+    const showExpandedMeta =
+        highlighted && (!!location?.trim() || !!details?.trim());
 
     useEffect(() => {
         return () => {
@@ -110,12 +121,20 @@ export const SwipeableListItem = ({
                 overshootRight={false}
                 friction={2}
                 rightThreshold={40}
-                childrenContainerStyle={styles.card}
+                childrenContainerStyle={StyleSheet.flatten([
+                    styles.card,
+                    highlighted ? styles.cardHighlighted : null,
+                ])}
                 onSwipeableOpenStartDrag={claimOpen}
                 onSwipeableWillOpen={claimOpen}
                 onSwipeableClose={releaseOpen}
             >
-                <View style={styles.cardInner}>
+                <Pressable
+                    style={styles.cardInner}
+                    onPress={handleEdit}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Edit ${title}`}
+                >
                     <View style={styles.titleRow}>
                         <Text style={styles.title} numberOfLines={1}>
                             {title}
@@ -131,7 +150,17 @@ export const SwipeableListItem = ({
                     <Text style={styles.subtitle} numberOfLines={1}>
                         {subtitle}
                     </Text>
-                </View>
+                    {showExpandedMeta ? (
+                        <View style={styles.expandedMeta}>
+                            {location?.trim() ? (
+                                <Text style={styles.metaText}>{location.trim()}</Text>
+                            ) : null}
+                            {details?.trim() ? (
+                                <Text style={styles.metaText}>{details.trim()}</Text>
+                            ) : null}
+                        </View>
+                    ) : null}
+                </Pressable>
             </Swipeable>
         </View>
     );
@@ -167,6 +196,10 @@ const styles = StyleSheet.create({
         borderColor: lightColors.primaryLighter,
         overflow: 'hidden',
     },
+    cardHighlighted: {
+        borderWidth: 2,
+        borderColor: lightColors.primary,
+    },
     cardInner: {
         paddingHorizontal: 16,
         paddingVertical: 14,
@@ -192,5 +225,16 @@ const styles = StyleSheet.create({
         lineHeight: lineHeight.sm,
         color: lightColors.gray2,
         marginTop: 2,
+    },
+    expandedMeta: {
+        marginTop: 8,
+        gap: 4,
+    },
+    metaText: {
+        fontSize: fontSize.sm,
+        fontFamily: fontFamily.regular,
+        fontWeight: fontWeight.regular as TextStyle['fontWeight'],
+        lineHeight: lineHeight.sm,
+        color: lightColors.black,
     },
 });

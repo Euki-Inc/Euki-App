@@ -45,12 +45,6 @@ export const StressedIcon = ({ size, width, height, number, selected = false, ..
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5129 79.4855C40.2054 77.9709 32.1848 74.1719 25.9617 67.025C24.6749 65.5496 24.1199 63.9712 23.1277 62.3683C22.2878 61.0056 21.1975 59.8144 20.3085 58.5007C17.1257 53.7901 14.4047 47.1775 14.0412 41.4227C13.5648 33.8739 17.3026 26.379 20.8045 19.8988C21.7083 18.2272 22.2829 17.5214 23.3979 16.0704C26.0059 12.6735 28.9087 5.84028 33.3734 4.36973C35.225 3.757 35.9323 3.42368 37.6661 2.63448C46.6151 -1.42914 58.4423 -0.174272 67.6859 2.26684C74.3805 4.03641 78.0445 7.56083 82.8383 12.1441C85.2892 14.492 86.964 16.5214 88.5505 19.5458C93.8845 29.722 95.525 40.6532 92.4798 51.8539C88.246 67.4221 71.296 78.6375 55.6426 79.7943C53.5939 80.2682 51.5689 79.8207 49.5129 79.4855Z"
         fill="#FFBF38"
@@ -256,6 +250,12 @@ export const StressedIcon = ({ size, width, height, number, selected = false, ..
           <FeGaussianBlur stdDeviation={3.33333} result="stressedIcon_blur0" />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

@@ -38,12 +38,6 @@ export const RingRemovedIcon = ({ size, width, height, number, selected = false,
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5129 79.6303C40.2054 78.1157 32.1848 74.3167 25.9617 67.1699C24.6749 65.6944 24.1199 64.116 23.1277 62.5131C22.2878 61.1504 21.1975 59.9593 20.3085 58.6456C17.1257 53.9349 14.4047 47.3223 14.0412 41.5676C13.5648 34.0187 17.3026 26.5238 20.8045 20.0436C21.7083 18.3721 22.2829 17.6662 23.3979 16.2152C26.0059 12.8183 28.9087 5.98511 33.3734 4.51455C35.225 3.90182 35.9323 3.5685 37.6661 2.7793C46.6151 -1.28432 58.4423 -0.029451 67.6859 2.41167C74.3805 4.18123 78.0445 7.70565 82.8383 12.2889C85.2892 14.6369 86.964 16.6662 88.5505 19.6907C93.8845 29.8669 95.525 40.798 92.4798 51.9987C88.246 67.5669 71.296 78.7823 55.6426 79.9391C53.5939 80.413 51.5689 79.9655 49.5129 79.6303Z"
         fill="#5ED4FF"
@@ -76,6 +70,12 @@ export const RingRemovedIcon = ({ size, width, height, number, selected = false,
         fill="none"
       />
       <Path d={RING_REMOVED_LABEL_PATH} fill="#45359D" />
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

@@ -1,4 +1,4 @@
-export type RepeatOption = 'none' | 'daily' | 'weekly' | 'monthly';
+export type RepeatOption = 'none' | 'daily' | 'weekly' | 'monthly' | 'yearly';
 
 export interface Reminder {
     id: string;
@@ -24,6 +24,7 @@ export const REPEAT_OPTIONS: { label: string; value: RepeatOption }[] = [
     { label: 'Daily', value: 'daily' },
     { label: 'Weekly', value: 'weekly' },
     { label: 'Monthly', value: 'monthly' },
+    { label: 'Yearly', value: 'yearly' },
 ];
 
 export const ALERT_OPTIONS: { label: string; value: number }[] = [

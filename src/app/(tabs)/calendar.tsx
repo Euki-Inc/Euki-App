@@ -145,6 +145,12 @@ export default function CalendarScreen() {
                 day={selectedDay}
                 onClose={handleDayViewClose}
                 onTrackNow={handleTrackNow}
+                onAppointmentPress={(appointmentId) =>
+                    router.push({
+                        pathname: '/appointments',
+                        params: { highlightId: appointmentId },
+                    })
+                }
             />
 
             {trackVisible ? (

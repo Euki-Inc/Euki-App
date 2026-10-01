@@ -36,12 +36,6 @@ export const PillTookIcon = ({ size, width, height, number, selected = false, ..
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.1199 79.4853C39.8124 77.9707 31.7917 74.1717 25.5687 67.0248C24.2818 65.5494 23.7268 63.971 22.7347 62.3681C21.8948 61.0054 20.8044 59.8142 19.9154 58.5005C16.7327 53.7899 14.0116 47.1773 13.6482 41.4225C13.1717 33.8737 16.9095 26.3788 20.4115 19.8986C21.3152 18.227 21.8899 17.5212 23.0048 16.0702C25.6129 12.6733 28.5156 5.84009 32.9803 4.36953C34.832 3.7568 35.5393 3.42348 37.2731 2.63428C46.222 -1.42934 58.0492 -0.174471 67.2929 2.26665C73.9874 4.03621 77.6515 7.56063 82.4452 12.1439C84.8961 14.4918 86.571 16.5212 88.1574 19.5456C93.4914 29.7218 95.1319 40.653 92.0867 51.8537C87.8529 67.4219 70.9029 78.6373 55.2496 79.7941C53.2008 80.268 51.1758 79.8205 49.1199 79.4853Z"
         fill="#5ED4FF"
@@ -71,6 +65,12 @@ export const PillTookIcon = ({ size, width, height, number, selected = false, ..
         fill="black"
       />
       <Path d={PILL_TOOK_LABEL_PATH} fill="#45359D" />
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

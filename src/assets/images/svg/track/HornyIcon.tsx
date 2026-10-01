@@ -47,12 +47,6 @@ export const HornyIcon = ({ size, width, height, number, selected = false, ...pr
       fill="none"
       {...props}
     >
-      <TrackIconSelectedRing
-        viewBoxWidth={VIEWBOX_W}
-        viewBoxHeight={VIEWBOX_H}
-        selected={selected}
-      />
-
       <Path
         d="M49.5132 79.4853C40.2057 77.9707 32.185 74.1717 25.962 67.0248C24.6751 65.5494 24.1201 63.971 23.128 62.3681C22.2881 61.0054 21.1977 59.8142 20.3087 58.5005C17.126 53.7899 14.4049 47.1773 14.0415 41.4225C13.5651 33.8737 17.3028 26.3788 20.8048 19.8986C21.7085 18.227 22.2832 17.5212 23.3981 16.0702C26.0062 12.6733 28.9089 5.84009 33.3736 4.36953C35.2253 3.7568 35.9326 3.42348 37.6664 2.63428C46.6153 -1.42934 58.4425 -0.174471 67.6862 2.26665C74.3807 4.03621 78.0448 7.56063 82.8385 12.1439C85.2894 14.4918 86.9643 16.5212 88.5507 19.5456C93.8847 29.7218 95.5252 40.653 92.48 51.8537C88.2462 67.4219 71.2962 78.6373 55.6429 79.7941C53.5941 80.268 51.5691 79.8205 49.5132 79.4853Z"
         fill="#FFBF38"
@@ -211,6 +205,12 @@ export const HornyIcon = ({ size, width, height, number, selected = false, ...pr
           <FeGaussianBlur stdDeviation={3.33333} result="effect1_foregroundBlur_2276_18571" />
         </Filter>
       </Defs>
+      <TrackIconSelectedRing
+        viewBoxWidth={VIEWBOX_W}
+        viewBoxHeight={VIEWBOX_H}
+        selected={selected}
+      />
+
       <TrackIconNumberBadge
         viewBoxWidth={VIEWBOX_W}
         viewBoxHeight={VIEWBOX_H}

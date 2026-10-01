@@ -3,50 +3,123 @@
  * Home and Calendar screens. Shows all saved reminders sorted by date,
  * with swipe-to-edit and swipe-to-delete per row.
  */
+import { getCalendarLocaleConfig } from '@/src/components/calendar/calendarTranslations';
 import { Button } from '@/src/components/design-system/Button';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { ReminderFormSheet } from '@/src/components/reminders/ReminderFormSheet';
 import { SwipeableListItem } from '@/src/components/SwipeableListItem';
 import { cancelNotification, scheduleReminderNotification } from '@/src/services/notificationService';
-import { deleteReminder, getAllReminders, upsertReminder, updateReminderNotificationId } from '@/src/storage/reminderQueries';
+import { deleteReminder, getAllReminders, upsertReminder } from '@/src/storage/reminderQueries';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { Reminder } from '@/src/types/reminders';
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextStyle, View } from 'react-native';
 
-/** Format reminder to subtitle string, e.g. "Daily  9:15am" or "Thu, Feb 12  10am". */
-const formatSubtitle = (reminder: Reminder): string => {
-    const timePart = reminder.time ? formatTime(reminder.time) : '';
-    if (reminder.repeat !== 'none') {
-        const label = reminder.repeat.charAt(0).toUpperCase() + reminder.repeat.slice(1);
-        return timePart ? `${label}  ${timePart}` : label;
-    }
-    const d = new Date(reminder.date + 'T12:00:00');
-    const datePart = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    return timePart ? `${datePart}  ${timePart}` : datePart;
+/** 1 → "1st", 2 → "2nd", 3 → "3rd", 4 → "4th", … */
+const formatOrdinal = (n: number): string => {
+    const j = n % 10;
+    const k = n % 100;
+    if (k >= 11 && k <= 13) return `${n}th`;
+    if (j === 1) return `${n}st`;
+    if (j === 2) return `${n}nd`;
+    if (j === 3) return `${n}rd`;
+    return `${n}th`;
 };
 
+/** `09:15` → `9:15am`, `14:00` → `2pm` */
 const formatTime = (slot: string): string => {
     const [hStr, mStr] = slot.split(':');
     const h = parseInt(hStr, 10);
+    const m = parseInt(mStr, 10);
     const period = h < 12 ? 'am' : 'pm';
     const displayH = h === 0 ? 12 : h > 12 ? h - 12 : h;
-    return `${displayH}:${mStr}${period}`;
+    return m === 0 ? `${displayH}${period}` : `${displayH}:${mStr}${period}`;
+};
+
+/**
+ * Reminder subtitle, matching list design:
+ * - Daily: "Daily, 9:15am"
+ * - Weekly: "Weekly, every Wed 2pm"
+ * - Monthly: "Monthly, every 1st 12pm"
+ * - Yearly: "Yearly, every Feb 12 10am"
+ * - One-time: "Thu, Feb 12 10am"
+ */
+const formatSubtitle = (reminder: Reminder): string => {
+    const timePart = reminder.time ? formatTime(reminder.time) : '';
+    const d = new Date(reminder.date + 'T12:00:00');
+    const { dayNamesShort, monthNamesShort } = getCalendarLocaleConfig();
+    const weekday = dayNamesShort[d.getDay()];
+    const monthName = monthNamesShort[d.getMonth()];
+    const dayNum = d.getDate();
+
+    if (reminder.repeat === 'daily') {
+        return timePart ? `Daily, ${timePart}` : 'Daily';
+    }
+    if (reminder.repeat === 'weekly') {
+        const every = `every ${weekday}`;
+        return timePart ? `Weekly, ${every} ${timePart}` : `Weekly, ${every}`;
+    }
+    if (reminder.repeat === 'monthly') {
+        const every = `every ${formatOrdinal(dayNum)}`;
+        return timePart ? `Monthly, ${every} ${timePart}` : `Monthly, ${every}`;
+    }
+    if (reminder.repeat === 'yearly') {
+        const every = `every ${monthName} ${dayNum}`;
+        return timePart ? `Yearly, ${every} ${timePart}` : `Yearly, ${every}`;
+    }
+
+    const datePart = `${weekday}, ${monthName} ${dayNum}`;
+    return timePart ? `${datePart} ${timePart}` : datePart;
 };
 
 export default function RemindersScreen() {
+    const { highlightId: highlightIdParam } = useLocalSearchParams<{ highlightId?: string }>();
+    const highlightIdRef = useRef(highlightIdParam);
+    highlightIdRef.current = highlightIdParam;
+
     const [reminders, setReminders] = useState<Reminder[]>([]);
     const [formVisible, setFormVisible] = useState(false);
     const [editTarget, setEditTarget] = useState<Reminder | undefined>(undefined);
+    const [highlightedId, setHighlightedId] = useState<string | undefined>(undefined);
 
     const load = useCallback(async () => {
         const all = await getAllReminders();
         setReminders(all);
     }, []);
 
-    useFocusEffect(useCallback(() => { void load(); }, [load]));
+    useFocusEffect(
+        useCallback(() => {
+            const raw = highlightIdRef.current;
+            const id = Array.isArray(raw)
+                ? raw[0]
+                : typeof raw === 'string' && raw.length > 0
+                  ? raw
+                  : undefined;
+            if (id) {
+                setHighlightedId(id);
+                router.setParams({ highlightId: '' });
+            }
+            void load();
+            return () => {
+                setHighlightedId(undefined);
+            };
+        }, [load]),
+    );
+
+    useEffect(() => {
+        const raw = highlightIdParam;
+        const id = Array.isArray(raw)
+            ? raw[0]
+            : typeof raw === 'string' && raw.length > 0
+              ? raw
+              : undefined;
+        if (!id) return;
+        setHighlightedId(id);
+        router.setParams({ highlightId: '' });
+    }, [highlightIdParam]);
 
     /** Save (create or update) a reminder. */
     const handleSave = useCallback(async (reminder: Reminder) => {
@@ -87,6 +160,7 @@ export default function RemindersScreen() {
                             title={item.title}
                             subtitle={formatSubtitle(item)}
                             showRepeatIcon={item.repeat !== 'none'}
+                            highlighted={item.id === highlightedId}
                             onEdit={() => { setEditTarget(item); setFormVisible(true); }}
                             onDelete={() => handleDelete(item)}
                         />
@@ -94,14 +168,14 @@ export default function RemindersScreen() {
                     ListEmptyComponent={
                         <View style={styles.empty}>
                             <Text style={styles.emptyText}>
-                                You have no reminders at{'\n'}this time.
+                                {getTranslation('Global-Reminders_NoReminders ')}
                             </Text>
                         </View>
                     }
                 />
                 <View style={styles.footer}>
                     <Button
-                        label="Add Reminder"
+                        label={getTranslation('Global-Reminders_AddReminderButton')}
                         onPress={() => { setEditTarget(undefined); setFormVisible(true); }}
                         style={styles.addBtn}
                     />
