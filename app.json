@@ -26,8 +26,8 @@
       "versionCode": 68,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
-        "foregroundImage": "./src/assets/images/euki-app-icon.png",
-        "monochromeImage": "./src/assets/images/euki-app-icon.png"
+        "foregroundImage": "./src/assets/images/euki-android-icon.png",
+        "monochromeImage": "./src/assets/images/euki-android-icon.png"
       },
       "predictiveBackGestureEnabled": false
     },
