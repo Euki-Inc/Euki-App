@@ -9,13 +9,16 @@
 import { UpDownArrowsIcon } from '@/src/assets/images/svg/UpDownArrowsIcon';
 import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalendar';
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
+import { getCalendarLocaleConfig } from '@/src/components/calendar/calendarTranslations';
 import { Button } from '@/src/components/design-system/Button';
 import { VerticalAnimatedOverlay } from '@/src/components/Overlay/VerticalAnimatedOverlay';
 import { styles } from '@/src/components/reminders/ReminderFormSheet.styles';
+import { NotificationPermissionDeniedError } from '@/src/services/notificationService';
 import { lightColors } from '@/src/theme/colors';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { Reminder } from '@/src/types/reminders';
 import { REPEAT_OPTIONS } from '@/src/types/reminders';
-import { getTodayIsoDate } from '@/src/utils/datesHelper';
+import { formatDayViewDate, getTodayIsoDate } from '@/src/utils/datesHelper';
 import { useEffect, useState } from 'react';
 import {
     Pressable,
@@ -28,13 +31,14 @@ import {
 const NAME_MAX = 50;
 const DETAILS_MAX = 200;
 
-/** Format "YYYY-MM-DD" to display string, showing "Today, Feb 13" when today. */
+/** Format "YYYY-MM-DD" using calendar locale strings; today → "Today, Feb 13" / "Hoy, Feb 13". */
 const formatDateDisplay = (iso: string): string => {
-    const today = getTodayIsoDate();
-    const d = new Date(iso + 'T12:00:00');
-    const formatted = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    if (iso === today) return `Today, ${formatted}`;
-    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    if (iso === getTodayIsoDate()) {
+        const { today, monthNamesShort } = getCalendarLocaleConfig();
+        const [, month, day] = iso.split('-').map(Number);
+        return `${today}, ${monthNamesShort[month - 1]} ${day}`;
+    }
+    return formatDayViewDate(iso);
 };
 
 const PickerChevron = () => <UpDownArrowsIcon size={22} color={lightColors.primary} />;
@@ -64,6 +68,7 @@ export const ReminderFormSheet = ({
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showRepeatPicker, setShowRepeatPicker] = useState(false);
     const [focusedField, setFocusedField] = useState<'name' | 'details' | null>(null);
+    const [timeError, setTimeError] = useState(false);
 
     useEffect(() => {
         if (visible) {
@@ -76,6 +81,7 @@ export const ReminderFormSheet = ({
             setShowTimePicker(false);
             setShowRepeatPicker(false);
             setFocusedField(null);
+            setTimeError(false);
         }
     }, [visible, initial]);
 
@@ -88,7 +94,12 @@ export const ReminderFormSheet = ({
         <VerticalAnimatedOverlay visible={visible} onClose={onClose}>
             {({ close }) => {
                 const handleSave = async () => {
-                    if (!name.trim() || !time) return;
+                    if (!name.trim()) return;
+                    if (!time) {
+                        setTimeError(true);
+                        return;
+                    }
+                    setTimeError(false);
                     setSaving(true);
                     try {
                         const reminder: Reminder = {
@@ -102,6 +113,16 @@ export const ReminderFormSheet = ({
                         };
                         await onSave(reminder);
                         close();
+                    } catch (error) {
+                        // Keep the sheet open so the user can try again after enabling notifications.
+                        if (
+                            error instanceof NotificationPermissionDeniedError ||
+                            (error instanceof Error &&
+                                error.name === 'NotificationPermissionDeniedError')
+                        ) {
+                            return;
+                        }
+                        throw error;
                     } finally {
                         setSaving(false);
                     }
@@ -125,7 +146,7 @@ export const ReminderFormSheet = ({
                             >
                                 <TextInput
                                     style={styles.textInput}
-                                    placeholder="Name"
+                                    placeholder={getTranslation('Global-Appointments-Inputs_Name')}
                                     placeholderTextColor={lightColors.disabledColor}
                                     value={name}
                                     onChangeText={(t) => setName(t.slice(0, NAME_MAX))}
@@ -179,7 +200,11 @@ export const ReminderFormSheet = ({
                         {/* Time */}
                         <View style={styles.fieldGroup}>
                             <Pressable
-                                style={[styles.field, showTimePicker && styles.fieldActive]}
+                                style={[
+                                    styles.field,
+                                    timeError && styles.fieldError,
+                                    showTimePicker && styles.fieldActive,
+                                ]}
                                 onPress={() => {
                                     setShowTimePicker((v) => !v);
                                     setShowDatePicker(false);
@@ -194,11 +219,16 @@ export const ReminderFormSheet = ({
                                             !time && styles.placeholder,
                                         ]}
                                     >
-                                        {time ? formatTimeSlot(time) : 'Time'}
+                                        {time ? formatTimeSlot(time) : getTranslation('Global-Appointments-Inputs_Time')}
                                     </Text>
                                     <PickerChevron />
                                 </View>
                             </Pressable>
+                            {timeError ? (
+                                <Text style={styles.errorText}>
+                                    {getTranslation('Global_InputError')}
+                                </Text>
+                            ) : null}
                             {showTimePicker ? (
                                 <View style={styles.pickerPanel}>
                                     <TimePicker
@@ -207,6 +237,7 @@ export const ReminderFormSheet = ({
                                         filterPastTimes
                                         onSelect={(t) => {
                                             setTime(t);
+                                            setTimeError(false);
                                             setShowTimePicker(false);
                                         }}
                                     />
@@ -232,7 +263,7 @@ export const ReminderFormSheet = ({
                                             repeat === 'none' && styles.placeholder,
                                         ]}
                                     >
-                                        {repeat !== 'none' ? repeatLabel : 'Repeat (optional)'}
+                                        {repeat !== 'none' ? repeatLabel : getTranslation('Global-Reminders-Inputs_Repeat.2')}
                                     </Text>
                                     <PickerChevron />
                                 </View>
@@ -289,7 +320,7 @@ export const ReminderFormSheet = ({
                             >
                                 <TextInput
                                     style={[styles.textInput, styles.textArea]}
-                                    placeholder="Details (optional)"
+                                    placeholder={getTranslation('Global-Appointments-Inputs_Details.96')}
                                     placeholderTextColor={lightColors.disabledColor}
                                     value={details}
                                     onChangeText={(t) => setDetails(t.slice(0, DETAILS_MAX))}
@@ -312,13 +343,13 @@ export const ReminderFormSheet = ({
 
                         <View style={styles.buttons}>
                             <Button
-                                label="Save"
+                                label={getTranslation('Home_SaveButton')}
                                 onPress={handleSave}
-                                disabled={!name.trim() || !time || saving}
+                                disabled={!name.trim() || saving}
                                 style={styles.btn}
                             />
                             <Button
-                                label="Cancel"
+                                label={getTranslation('Global_Cancel.86')}
                                 variant="secondary"
                                 onPress={close}
                                 style={styles.btn}

@@ -1,25 +1,17 @@
+import { getCalendarLocaleConfig } from '@/src/components/calendar/calendarTranslations';
 import type { SwipableTileData } from '@/src/components/SwipableTiles';
-import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
+import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
+import { formatDayViewDate } from '@/src/utils/datesHelper';
 
 function parseIsoDate(date: string): Date {
   const [year, month, day] = date.split('-').map(Number);
   return new Date(year, month - 1, day);
 }
 
-function formatDateWithWeekday(date: Date): string {
-  return new Intl.DateTimeFormat(getCurrentLocale(), {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(date);
-}
-
 function formatMonthDay(date: Date): string {
-  return new Intl.DateTimeFormat(getCurrentLocale(), {
-    month: 'short',
-    day: 'numeric',
-  }).format(date);
+  const { monthNamesShort } = getCalendarLocaleConfig();
+  return `${monthNamesShort[date.getMonth()]} ${date.getDate()}`;
 }
 
 function estimateNextPeriodDate(latest10Days: CalendarDay[]): string | undefined {
@@ -44,8 +36,8 @@ export function mapLatest10DaysToSwipableTileData(
 
   return latest10Days.map((day, index) => ({
     id: day.date,
-    cycleDayLabel: `${getTranslation('Global_CycleDayFormat') + (index + 1) }`,
-    date: formatDateWithWeekday(parseIsoDate(day.date)),
+    cycleDayLabel: `${getTranslation('Global_CycleDayFormat') + ' ' + (index + 1) }`,
+    date: formatDayViewDate(day.date),
     nextPeriodDate,
     isBleeding: day.isBleeding,
     isPredictedBleedingDay: day.isPredictedBleedingDay,

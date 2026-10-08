@@ -19,11 +19,11 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "26"
+      "buildNumber": "27"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 68,
+      "versionCode": 69,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/euki-android-icon.png",
@@ -43,7 +43,14 @@
           "image": "./src/assets/images/splash.png",
           "resizeMode": "cover",
           "enableFullScreenImage_legacy": true,
-          "backgroundColor": "#F5FAF6"
+          "backgroundColor": "#F5FAF6",
+          "android": {
+            "image": "./src/assets/images/euki-app-icon.png",
+            "backgroundColor": "#FFFFFF",
+            "imageWidth": 200,
+            "resizeMode": "contain"
+          }
+
         }
       ],
       [

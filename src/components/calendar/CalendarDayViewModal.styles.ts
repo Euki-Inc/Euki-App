@@ -69,36 +69,6 @@ export const styles = StyleSheet.create({
     lineHeight: lineHeight.sm,
     textAlign: 'center',
   },
-  sectionTitleRow: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 6,
-    marginTop: 16,
-    // Match NoteList title row inset (NoteList.row paddingHorizontal: 16)
-    // inside trackedContent's existing 16px padding.
-    paddingHorizontal: 16,
-  },
-  titleMarker: {
-    width: 12,
-    height: 24,
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-  },
-  titleDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: lightColors.black,
-  },
-  sectionTitle: {
-    flexShrink: 1,
-    color: lightColors.black,
-    fontSize: 20,
-    lineHeight: 24,
-    fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
-    fontFamily: fontFamily.semibold,
-  },
   appointmentList: {
     marginTop: 8,
   },
@@ -108,7 +78,7 @@ export const styles = StyleSheet.create({
     marginTop: 16,
   },
   footer: {
-    paddingHorizontal: 16,
+    // paddingHorizontal: 16,
     paddingTop: 12,
     alignItems: 'center',
   },

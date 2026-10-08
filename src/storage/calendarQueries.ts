@@ -1,7 +1,14 @@
-import type { CalendarDay } from '@/src/types/calendarItemTypes';
+import type { Appointment, CalendarDay } from '@/src/types/calendarItemTypes';
 import { normalizeCalendarDay, safeNormalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import { fillDateGaps } from '@/src/utils/calendarDayHelpers';
-import { CALENDAR_HISTORY_START, getFirstDayOfMonthYearsAgo, getIsoDateDaysAgo, getIsoDateMonthsAhead, getTodayIsoDate } from '@/src/utils/datesHelper';
+import {
+  CALENDAR_HISTORY_START,
+  getFirstDayOfMonthYearsAgo,
+  getIsoDateDaysAgo,
+  getIsoDateMonthsAhead,
+  getTodayIsoDate,
+  isoToLocalDateYmd,
+} from '@/src/utils/datesHelper';
 import * as SQLite from 'expo-sqlite';
 import type { RawCalendarDayRow } from './calendarTypes';
 
@@ -220,6 +227,47 @@ export const getAllAppointments = async () => {
     const da = a.date ?? '';
     const db2 = b.date ?? '';
     return da.localeCompare(db2);
+  });
+};
+
+/**
+ * Create or update an appointment on its calendar day.
+ * When `previousDate` is set and the local calendar day changed, removes the
+ * appointment from the old day so edits don't leave a duplicate behind.
+ */
+export const saveAppointment = async (
+  appointment: Appointment,
+  previousDate?: string,
+): Promise<void> => {
+  const newDayDate = isoToLocalDateYmd(appointment.date);
+
+  if (previousDate) {
+    const oldDayDate = isoToLocalDateYmd(previousDate);
+    if (oldDayDate !== newDayDate) {
+      const oldDay = await getCalendarDayByDate(oldDayDate);
+      if (oldDay) {
+        await upsertCalendarDay({
+          ...oldDay,
+          appointments: (oldDay.appointments ?? []).filter((a) => a.id !== appointment.id),
+        });
+      }
+    }
+  }
+
+  const day = await getCalendarDayByDate(newDayDate);
+  const existing = day?.appointments ?? [];
+  const filtered = existing.filter((a) => a.id !== appointment.id);
+  const base = day ?? {
+    date: newDayDate,
+    isBleeding: false,
+    isPredictedBleedingDay: false,
+    note: null,
+    appointments: [],
+  };
+
+  await upsertCalendarDay({
+    ...base,
+    appointments: [...filtered, appointment],
   });
 };
 

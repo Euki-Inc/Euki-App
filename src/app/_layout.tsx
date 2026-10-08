@@ -3,6 +3,7 @@ import {
     APPOINTMENT_NOTIFICATION_BODY,
     REMINDER_NOTIFICATION_BODY,
     clearAppBadge,
+    dismissAlertAndSyncBadge,
     getRouteForNotificationData,
     registerNotificationPresentation,
     setForegroundAlertPresenter,
@@ -56,7 +57,13 @@ export default function RootLayout() {
             const route = getRouteForNotificationData(data);
 
             Alert.alert(message, undefined, [
-                { text: 'Dismiss', style: 'cancel' },
+                {
+                    text: 'Dismiss',
+                    style: 'cancel',
+                    onPress: () => {
+                        void dismissAlertAndSyncBadge(notification.request.identifier);
+                    },
+                },
                 {
                     text: 'View',
                     style: 'default',
@@ -110,15 +117,14 @@ export default function RootLayout() {
                 }
             }
         })();
-    }, [dataStorage, removeStorage]);                                                                        
-
+    }, [dataStorage, removeStorage]);
 
     // When app is launched, check if data from older version is still in the sandbox and import.
     // The migration runs exactly once, guarded by the 'legacy-migration-complete' AsyncStorage flag.
     useEffect(() => {
         (async () => {
             const legacyMigrationComplete = await AsyncStorage.getItem('legacy-migration-complete');
-            if(true) {
+            if (true) {
             // if (!legacyMigrationComplete) {
                 try {
                     const count = await runLegacyCalendarDataMigration();

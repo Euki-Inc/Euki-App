@@ -1,5 +1,6 @@
 import { lightColors } from '@/src/theme/colors';
 import { spacing } from '@/src/theme/spacing';
+import { useGlobalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NavBarButton, TabRouteName } from './NavBarButton';
@@ -16,12 +17,16 @@ const MAIN_TAB_ROUTES: TabRouteName[] = ['index', 'calendar', 'insights', 'info'
 
 export const NavBar = ({ state, navigation }: any) => {
     const insets = useSafeAreaInsets();
+    const { fromTab: fromTabParam } = useGlobalSearchParams<{ fromTab?: string | string[] }>();
+    const fromTab = Array.isArray(fromTabParam) ? fromTabParam[0] : fromTabParam;
 
     const currentRouteName = state.routes[state.index]?.name as string | undefined;
-    // Design highlights Calendar while on appointments/reminders list screens.
+    // Highlight the tab that opened appointments/reminders (`fromTab` search param).
     const activeTabName: TabRouteName =
         currentRouteName === 'appointments' || currentRouteName === 'reminders'
-            ? 'calendar'
+            ? fromTab === 'calendar'
+                ? 'calendar'
+                : 'index'
             : MAIN_TAB_ROUTES.includes(currentRouteName as TabRouteName)
               ? (currentRouteName as TabRouteName)
               : 'index';

@@ -16,8 +16,20 @@
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import type { Reminder } from '@/src/types/reminders';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
-import { Alert, Linking, Platform } from 'react-native';
+import { Alert, AppState, Linking, Platform } from 'react-native';
+
+/** Persisted unopened Euki alert count — used when the tray API lags or app is killed. */
+const UNOPENED_ALERTS_KEY = 'euki.unopenedAlertCount';
+
+/** Thrown when a notification is required but the user has not granted permission. */
+export class NotificationPermissionDeniedError extends Error {
+    constructor() {
+        super('NotificationPermissionDenied');
+        this.name = 'NotificationPermissionDeniedError';
+    }
+}
 
 export const EUKI_NOTIFICATION_TITLE = 'Euki' as const;
 
@@ -46,12 +58,158 @@ export const setForegroundAlertPresenter = (
     foregroundAlertPresenter = presenter;
 };
 
+const isEukiNotificationContent = (content: {
+    data?: unknown;
+    categoryIdentifier?: string | null;
+}): boolean => {
+    const data = content.data as { type?: string } | undefined;
+    return (
+        content.categoryIdentifier === EUKI_ALERT_CATEGORY ||
+        data?.type === 'appointment' ||
+        data?.type === 'reminder'
+    );
+};
+
+/** Count of Euki alerts currently in the notification tray (= unopened). */
+const countPresentedEukiAlerts = async (): Promise<number> => {
+    const presented = await Notifications.getPresentedNotificationsAsync();
+    return presented.filter((n) => isEukiNotificationContent(n.request.content)).length;
+};
+
+const readStoredUnopened = async (): Promise<number> => {
+    try {
+        const raw = await AsyncStorage.getItem(UNOPENED_ALERTS_KEY);
+        const n = raw == null ? 0 : parseInt(raw, 10);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch {
+        return 0;
+    }
+};
+
+/** Persist and apply the icon badge — always the unopened count. */
+const writeUnopenedBadge = async (count: number): Promise<void> => {
+    const n = Math.max(0, Math.floor(count));
+    try {
+        await AsyncStorage.setItem(UNOPENED_ALERTS_KEY, String(n));
+    } catch {
+        // ignore storage failures
+    }
+    try {
+        await Notifications.setBadgeCountAsync(n);
+    } catch {
+        // ignore badge API failures
+    }
+};
+
+/**
+ * Set badge to the number of Euki alerts still in Notification Center.
+ * This is the source of truth whenever the tray is readable (e.g. app active).
+ */
+export const syncBadgeToUnopenedCount = async (): Promise<void> => {
+    try {
+        await writeUnopenedBadge(await countPresentedEukiAlerts());
+    } catch {
+        // ignore
+    }
+};
+
+/** Avoid double-counting the same delivery from handler + listener. */
+let lastDeliveredNotificationId: string | null = null;
+
+/**
+ * Record that an alert was delivered. Prefer the tray count; if the OS has not
+ * listed it yet, increment the persisted unopened count by one.
+ */
+export const recordAlertDelivered = async (
+    notification?: Notifications.Notification,
+): Promise<void> => {
+    try {
+        const requestId = notification?.request.identifier;
+        if (requestId && requestId === lastDeliveredNotificationId) return;
+        if (requestId) lastDeliveredNotificationId = requestId;
+
+        await new Promise((r) => setTimeout(r, 250));
+
+        const presented = await countPresentedEukiAlerts();
+        if (presented > 0) {
+            await writeUnopenedBadge(presented);
+            return;
+        }
+        await writeUnopenedBadge((await readStoredUnopened()) + 1);
+    } catch {
+        // ignore
+    }
+};
+
+/**
+ * User viewed alerts — remove them from the tray and set badge to 0
+ * so unopened count stays accurate.
+ */
+export const clearAppBadge = async (): Promise<void> => {
+    try {
+        const presented = await Notifications.getPresentedNotificationsAsync();
+        await Promise.all(
+            presented
+                .filter((n) => isEukiNotificationContent(n.request.content))
+                .map((n) =>
+                    Notifications.dismissNotificationAsync(n.request.identifier).catch(() => {}),
+                ),
+        );
+    } catch {
+        // ignore
+    }
+    await writeUnopenedBadge(0);
+};
+
+/** Dismiss one alert (e.g. foreground Dismiss) and refresh the badge. */
+export const dismissAlertAndSyncBadge = async (notificationId: string): Promise<void> => {
+    try {
+        await Notifications.dismissNotificationAsync(notificationId);
+    } catch {
+        // ignore
+    }
+    await syncBadgeToUnopenedCount();
+};
+
+/**
+ * Badge to stamp on a newly scheduled notification for killed-app delivery.
+ * = current unopened + already-scheduled Euki one-shots + 1 (this alert).
+ * Recurring schedules are excluded from the pending count to avoid inflation.
+ */
+const badgeCountForNewSchedule = async (): Promise<number> => {
+    try {
+        const presented = await countPresentedEukiAlerts();
+        const base = presented > 0 ? presented : await readStoredUnopened();
+        const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+        let pendingOneShots = 0;
+        for (const req of scheduled) {
+            if (!isEukiNotificationContent(req.content)) continue;
+            const trigger = req.trigger as { type?: string; repeats?: boolean } | null;
+            if (!trigger) continue;
+            if (
+                trigger.type === 'daily' ||
+                trigger.type === 'weekly' ||
+                trigger.type === 'monthly' ||
+                trigger.type === 'yearly'
+            ) {
+                continue;
+            }
+            if (trigger.repeats) continue;
+            pendingOneShots += 1;
+        }
+        return Math.max(1, base + pendingOneShots + 1);
+    } catch {
+        return 1;
+    }
+};
+
 // Foreground handling:
 // - iOS: suppress the system banner and show a native Alert (Dismiss / View).
 // - Android: show the system heads-up banner (Alert.alert is not the Android UX).
-// Badge: apply content.badge so the home-screen icon shows an unopened alert.
 Notifications.setNotificationHandler({
     handleNotification: async (notification) => {
+        void recordAlertDelivered(notification);
+
         if (Platform.OS === 'ios') {
             foregroundAlertPresenter?.(notification);
             return {
@@ -59,7 +217,7 @@ Notifications.setNotificationHandler({
                 shouldPlaySound: false,
                 shouldSetBadge: true,
                 shouldShowBanner: false,
-                shouldShowList: false,
+                shouldShowList: true,
             };
         }
 
@@ -74,9 +232,13 @@ Notifications.setNotificationHandler({
 });
 
 let presentationRegistered = false;
+let receivedBadgeSub: Notifications.EventSubscription | null = null;
+let dismissBadgeSub: Notifications.EventSubscription | null = null;
+let appStateBadgeSub: { remove: () => void } | null = null;
 
 /**
- * Register Dismiss / View actions and the Android heads-up channel.
+ * Register Dismiss / View actions, Android heads-up channel, and badge updates
+ * when a notification is delivered while the app is running (fg/bg).
  * Safe to call more than once.
  */
 export const registerNotificationPresentation = async (): Promise<void> => {
@@ -112,6 +274,32 @@ export const registerNotificationPresentation = async (): Promise<void> => {
         });
     }
 
+    if (!receivedBadgeSub) {
+        receivedBadgeSub = Notifications.addNotificationReceivedListener((notification) => {
+            void recordAlertDelivered(notification);
+        });
+    }
+
+    if (!dismissBadgeSub) {
+        dismissBadgeSub = Notifications.addNotificationResponseReceivedListener((response) => {
+            if (response.actionIdentifier === NOTIFICATION_ACTION_DISMISS) {
+                setTimeout(() => {
+                    void syncBadgeToUnopenedCount();
+                }, 300);
+            }
+        });
+    }
+
+    if (!appStateBadgeSub) {
+        appStateBadgeSub = AppState.addEventListener('change', (state) => {
+            if (state === 'active') {
+                // Tray is authoritative while the app is open.
+                void syncBadgeToUnopenedCount();
+            }
+        });
+    }
+
+    void syncBadgeToUnopenedCount();
     presentationRegistered = true;
 };
 
@@ -141,29 +329,18 @@ export const shouldOpenAppFromNotificationResponse = (
 const notificationContent = (
     type: EukiNotificationType,
     id: string,
+    badge: number,
 ): Notifications.NotificationContentInput => ({
     title: EUKI_NOTIFICATION_TITLE,
     body: type === 'reminder' ? REMINDER_NOTIFICATION_BODY : APPOINTMENT_NOTIFICATION_BODY,
     data: { type, id },
     categoryIdentifier: EUKI_ALERT_CATEGORY,
     sound: true,
-    // Absolute badge when delivered (background / killed). Shows that there is
-    // at least one unopened alert; cleared when the user opens View / taps it.
-    badge: 1,
+    // Absolute unopened count at delivery when the app is killed (JS cannot run).
+    badge,
     interruptionLevel: 'timeSensitive',
     priority: Notifications.AndroidNotificationPriority.HIGH,
 });
-
-/**
- * Clears the app-icon badge (user opened / viewed the alert).
- */
-export const clearAppBadge = async (): Promise<void> => {
-    try {
-        await Notifications.setBadgeCountAsync(0);
-    } catch {
-        // ignore
-    }
-};
 
 const withAlertChannel = (
     trigger: Notifications.SchedulableNotificationTriggerInput,
@@ -178,29 +355,58 @@ const withAlertChannel = (
  * Product copy from legacy en.json `no_notifications_enable_error`
  * (not yet in 2026 locale files).
  */
-const NOTIFICATIONS_DISABLED_MESSAGE =
-    'You must enable notifications on your phone settings to use this functionality';
+const NOTIFICATIONS_DISABLED_MESSAGE = getTranslation('Global_NotificationsSettings');
 
 /** Opens the OS settings page for this app so the user can enable notifications. */
 export const openAppNotificationSettings = async (): Promise<void> => {
     await Linking.openSettings();
 };
 
+/** Waits until the app leaves the foreground and returns to active (e.g. after Settings). */
+const waitForAppResume = (): Promise<void> =>
+    new Promise((resolve) => {
+        let leftActive = AppState.currentState !== 'active';
+        const sub = AppState.addEventListener('change', (state) => {
+            if (state !== 'active') {
+                leftActive = true;
+                return;
+            }
+            if (leftActive) {
+                sub.remove();
+                resolve();
+            }
+        });
+        // If Settings fails to open and we never leave active, don't hang forever.
+        setTimeout(() => {
+            if (AppState.currentState === 'active' && !leftActive) {
+                sub.remove();
+                resolve();
+            }
+        }, 1500);
+    });
+
 /**
  * When the OS will no longer show the permission dialog, offer a path to Settings.
+ * Resolves true only if the user returns from Settings with permission granted.
  */
-const promptEnableNotificationsInSettings = (): Promise<void> =>
+const promptEnableNotificationsInSettings = (): Promise<boolean> =>
     new Promise((resolve) => {
         Alert.alert(NOTIFICATIONS_DISABLED_MESSAGE, undefined, [
             {
                 text: getTranslation('Global_Cancel'),
                 style: 'cancel',
-                onPress: () => resolve(),
+                onPress: () => resolve(false),
             },
             {
                 text: getTranslation('More-Settings_GroupLabel'),
                 onPress: () => {
-                    void openAppNotificationSettings().finally(() => resolve());
+                    void (async () => {
+                        const resume = waitForAppResume();
+                        await openAppNotificationSettings().catch(() => {});
+                        await resume;
+                        const { status } = await Notifications.getPermissionsAsync();
+                        resolve(status === 'granted');
+                    })();
                 },
             },
         ]);
@@ -211,7 +417,8 @@ const promptEnableNotificationsInSettings = (): Promise<void> =>
  * Returns true if permissions were granted (or already granted).
  *
  * If the user previously denied notifications, the OS will not show its
- * permission dialog again — we show an alert that can open app Settings.
+ * permission dialog again — we show an alert that can open app Settings,
+ * then re-check after they return.
  */
 export const requestNotificationPermissions = async (): Promise<boolean> => {
     await registerNotificationPresentation().catch(() => {});
@@ -220,24 +427,20 @@ export const requestNotificationPermissions = async (): Promise<boolean> => {
     if (existing.status === 'granted') return true;
 
     // First ask / "Don't allow" not locked in yet — show the system prompt.
+    // Always request badge; without it iOS will deliver alerts but never badge the icon.
     if (existing.canAskAgain !== false) {
-        const { status } = await Notifications.requestPermissionsAsync(
-            Platform.OS === 'ios'
-                ? {
-                      ios: {
-                          allowAlert: true,
-                          allowBadge: true,
-                          allowSound: true,
-                      },
-                  }
-                : undefined,
-        );
+        const { status } = await Notifications.requestPermissionsAsync({
+            ios: {
+                allowAlert: true,
+                allowBadge: true,
+                allowSound: true,
+            },
+        });
         if (status === 'granted') return true;
     }
 
-    // Denied (or still not granted) — guide the user to Settings.
-    await promptEnableNotificationsInSettings();
-    return false;
+    // Denied (or still not granted) — guide the user to Settings and re-check on return.
+    return promptEnableNotificationsInSettings();
 };
 
 // ── Scheduling ────────────────────────────────────────────────────────────
@@ -258,10 +461,11 @@ export const scheduleAppointmentNotification = async (
     if (fireAt <= new Date()) return null; // already in the past
 
     const granted = await requestNotificationPermissions();
-    if (!granted) return null;
+    if (!granted) throw new NotificationPermissionDeniedError();
 
+    const badge = await badgeCountForNewSchedule();
     const id = await Notifications.scheduleNotificationAsync({
-        content: notificationContent('appointment', appointment.id),
+        content: notificationContent('appointment', appointment.id, badge),
         trigger: withAlertChannel({
             type: Notifications.SchedulableTriggerInputTypes.DATE,
             date: fireAt,
@@ -286,7 +490,7 @@ export const scheduleReminderNotification = async (
     const [year, month, day] = reminder.date.split('-').map(Number);
 
     const granted = await requestNotificationPermissions();
-    if (!granted) return null;
+    if (!granted) throw new NotificationPermissionDeniedError();
 
     let trigger: Notifications.SchedulableNotificationTriggerInput;
 
@@ -329,8 +533,9 @@ export const scheduleReminderNotification = async (
         };
     }
 
+    const badge = await badgeCountForNewSchedule();
     const id = await Notifications.scheduleNotificationAsync({
-        content: notificationContent('reminder', reminder.id),
+        content: notificationContent('reminder', reminder.id, badge),
         trigger: withAlertChannel(trigger),
     });
 

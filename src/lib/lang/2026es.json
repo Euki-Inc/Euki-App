@@ -1295,5 +1295,7 @@
     "Global-Appointments-Inputs_Alert.19": "Alerta (opcional y discreta)",
     "Global-Appointments-Inputs_Details.96": "Detalles (opcional)",
     "Global-Reminders-Notification_NotificationMessage": "Tienes un recordatorio de Euki.",
-    "Global-Reminders_NoReminders": ""
+    "Global-Reminders_NoReminders": "En este momento no tienes ningún recordatorio.",
+    "Global_NotificationsSettings": "Para poder utilizar esta función, debes activar las notificaciones en los ajustes de tu móvil.",
+    "Global_InputError": "Este campo es obligatorio."
 }

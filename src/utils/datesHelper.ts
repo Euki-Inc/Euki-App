@@ -1,5 +1,4 @@
 import { getCalendarLocaleConfig } from '@/src/components/calendar/calendarTranslations';
-import { getCurrentLocale } from '@/src/translations/getTranslation';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(customParseFormat);
@@ -149,6 +148,15 @@ export const formatDayViewDate = (isoDate: string): string => {
   return `${weekday}, ${monthName} ${day}`;
 };
 
+/** `Date` → `h:mmam` / `h:mmpm` (e.g. `9:30am`), matching TimePicker slots. */
+export function formatAmPmTime(d: Date): string {
+  const h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const period = h < 12 ? 'am' : 'pm';
+  const displayH = h === 0 ? 12 : h > 12 ? h - 12 : h;
+  return `${displayH}:${m}${period}`;
+}
+
 /** ISO 8601 UTC (e.g. `2026-04-14T15:00:00.000Z`) → localized date + time in local time. */
 export function formatAppointmentDateTime(isoUtc: string): string {
   const d = new Date(isoUtc);
@@ -156,26 +164,9 @@ export function formatAppointmentDateTime(isoUtc: string): string {
     return '';
   }
 
-  const locale = getCurrentLocale();
-  const datePart = new Intl.DateTimeFormat(locale, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(d);
-
-  const timeRaw = new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  }).format(d);
-
-  // English design uses lowercase am/pm; leave other locales as Intl formats them.
-  const timePart =
-    locale === 'en'
-      ? timeRaw.replace(/\s*(AM|PM)$/i, (_, ap: string) => ap.toLowerCase())
-      : timeRaw;
-
-  return `${datePart}  ${timePart}`;
+  const { dayNamesShort, monthNamesShort } = getCalendarLocaleConfig();
+  const datePart = `${dayNamesShort[d.getDay()]}, ${monthNamesShort[d.getMonth()]} ${d.getDate()}`;
+  return `${datePart}  ${formatAmPmTime(d)}`;
 }
 
 /**

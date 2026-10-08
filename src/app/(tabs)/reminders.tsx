@@ -14,6 +14,7 @@ import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { Reminder } from '@/src/types/reminders';
+import { formatAmPmTime } from '@/src/utils/datesHelper';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextStyle, View } from 'react-native';
@@ -29,14 +30,13 @@ const formatOrdinal = (n: number): string => {
     return `${n}th`;
 };
 
-/** `09:15` → `9:15am`, `14:00` → `2pm` */
+/** `09:15` → `9:15am`, `14:00` → `2:00pm` */
 const formatTime = (slot: string): string => {
     const [hStr, mStr] = slot.split(':');
     const h = parseInt(hStr, 10);
     const m = parseInt(mStr, 10);
-    const period = h < 12 ? 'am' : 'pm';
-    const displayH = h === 0 ? 12 : h > 12 ? h - 12 : h;
-    return m === 0 ? `${displayH}${period}` : `${displayH}:${mStr}${period}`;
+    if (Number.isNaN(h) || Number.isNaN(m)) return '';
+    return formatAmPmTime(new Date(2000, 0, 1, h, m));
 };
 
 /**
@@ -76,9 +76,13 @@ const formatSubtitle = (reminder: Reminder): string => {
 };
 
 export default function RemindersScreen() {
-    const { highlightId: highlightIdParam } = useLocalSearchParams<{ highlightId?: string }>();
+    const { highlightId: highlightIdParam, fromTab: fromTabParam } = useLocalSearchParams<{
+        highlightId?: string;
+        fromTab?: string;
+    }>();
     const highlightIdRef = useRef(highlightIdParam);
     highlightIdRef.current = highlightIdParam;
+    const fromTab = Array.isArray(fromTabParam) ? fromTabParam[0] : fromTabParam;
 
     const [reminders, setReminders] = useState<Reminder[]>([]);
     const [formVisible, setFormVisible] = useState(false);
@@ -123,16 +127,15 @@ export default function RemindersScreen() {
 
     /** Save (create or update) a reminder. */
     const handleSave = useCallback(async (reminder: Reminder) => {
-        // Cancel old notification if editing
-        if (editTarget?.notificationId) {
+        // Schedule first so a permission denial aborts before we mutate storage
+        // or cancel an existing notification.
+        const notificationId = (await scheduleReminderNotification(reminder)) ?? undefined;
+
+        if (editTarget?.notificationId && editTarget.notificationId !== notificationId) {
             await cancelNotification(editTarget.notificationId).catch(() => {});
         }
 
-        // Schedule new notification
-        const notificationId = await scheduleReminderNotification(reminder).catch(() => null);
-        const updated: Reminder = { ...reminder, notificationId: notificationId ?? undefined };
-
-        await upsertReminder(updated);
+        await upsertReminder({ ...reminder, notificationId });
         await load();
     }, [editTarget, load]);
 
@@ -146,7 +149,13 @@ export default function RemindersScreen() {
     }, [load]);
 
     return (
-        <HeaderLayout title="Reminders" backButton>
+        <HeaderLayout
+            title="Reminders"
+            backButton
+            onBackPress={() =>
+                router.navigate(fromTab === 'calendar' ? '/calendar' : '/')
+            }
+        >
             <View style={styles.body}>
                 <FlatList
                     data={reminders}
@@ -168,7 +177,7 @@ export default function RemindersScreen() {
                     ListEmptyComponent={
                         <View style={styles.empty}>
                             <Text style={styles.emptyText}>
-                                {getTranslation('Global-Reminders_NoReminders ')}
+                                {getTranslation('Global-Reminders_NoReminders')}
                             </Text>
                         </View>
                     }

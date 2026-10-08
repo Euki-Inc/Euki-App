@@ -1295,5 +1295,7 @@
     "Global-Appointments-Inputs_Alert.19": "Alert (optional & discreet)",
     "Global-Appointments-Inputs_Details.96": "Details (optional)",
     "Global-Reminders-Notification_NotificationMessage": "You have a reminder from Euki.",
-    "Global-Reminders_NoReminders": "You have no reminders at this time."
+    "Global-Reminders_NoReminders": "You have no reminders at this time.",
+    "Global_NotificationsSettings": "You must enable notifications on your phone settings to use this functionality.",
+    "Global_InputError": "This field is required."
 }

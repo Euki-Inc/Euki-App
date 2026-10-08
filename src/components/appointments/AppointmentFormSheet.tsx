@@ -12,11 +12,13 @@ import { FormMonthCalendar } from '@/src/components/appointments/FormMonthCalend
 import { TimePicker, formatTimeSlot } from '@/src/components/appointments/TimePicker';
 import { Button } from '@/src/components/design-system/Button';
 import { VerticalAnimatedOverlay } from '@/src/components/Overlay/VerticalAnimatedOverlay';
+import { NotificationPermissionDeniedError } from '@/src/services/notificationService';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import { ALERT_OPTIONS } from '@/src/types/reminders';
 import {
+    formatDayViewDate,
     getTodayIsoDate,
     isoToLocalDateYmd,
     isoToLocalTimeHm,
@@ -34,12 +36,6 @@ import {
 
 const NAME_MAX = 50;
 const DETAILS_MAX = 200;
-
-/** Format "YYYY-MM-DD" to "Fri, Feb 13" display string. */
-const formatDateDisplay = (iso: string): string => {
-    const d = new Date(iso + 'T12:00:00');
-    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-};
 
 const PickerChevron = () => <UpDownArrowsIcon size={22} color={lightColors.primary} />;
 
@@ -73,6 +69,7 @@ export const AppointmentFormSheet = ({
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showAlertPicker, setShowAlertPicker] = useState(false);
     const [focusedField, setFocusedField] = useState<'name' | 'location' | 'details' | null>(null);
+    const [timeError, setTimeError] = useState(false);
 
     useEffect(() => {
         if (visible) {
@@ -86,6 +83,7 @@ export const AppointmentFormSheet = ({
             setShowTimePicker(false);
             setShowAlertPicker(false);
             setFocusedField(null);
+            setTimeError(false);
         }
     }, [visible, initial]);
 
@@ -105,7 +103,12 @@ export const AppointmentFormSheet = ({
         <VerticalAnimatedOverlay visible={visible} onClose={onClose}>
             {({ close }) => {
                 const handleSave = async () => {
-                    if (!name.trim() || !time) return;
+                    if (!name.trim()) return;
+                    if (!time) {
+                        setTimeError(true);
+                        return;
+                    }
+                    setTimeError(false);
                     setSaving(true);
                     try {
                         // Convert local date + wall-clock time → proper ISO UTC (not `T…Z` on raw HH:mm).
@@ -122,6 +125,16 @@ export const AppointmentFormSheet = ({
                         };
                         await onSave(appointment);
                         close();
+                    } catch (error) {
+                        // Keep the sheet open so the user can change alert / try again.
+                        if (
+                            error instanceof NotificationPermissionDeniedError ||
+                            (error instanceof Error &&
+                                error.name === 'NotificationPermissionDeniedError')
+                        ) {
+                            return;
+                        }
+                        throw error;
                     } finally {
                         setSaving(false);
                     }
@@ -174,7 +187,7 @@ export const AppointmentFormSheet = ({
                             >
                                 <TextInput
                                     style={styles.textInput}
-                                    placeholder="Location (optional)"
+                                    placeholder={getTranslation('Global-Appointments-Inputs_Location')}
                                     placeholderTextColor={lightColors.disabledColor}
                                     value={location}
                                     onChangeText={setLocation}
@@ -201,7 +214,7 @@ export const AppointmentFormSheet = ({
                                 }}
                             >
                                 <View style={styles.pickerRow}>
-                                    <Text style={styles.fieldValue}>{formatDateDisplay(date)}</Text>
+                                    <Text style={styles.fieldValue}>{formatDayViewDate(date)}</Text>
                                     <PickerChevron />
                                 </View>
                             </Pressable>
@@ -222,7 +235,11 @@ export const AppointmentFormSheet = ({
                         {/* Time */}
                         <View style={styles.fieldGroup}>
                             <Pressable
-                                style={[styles.field, showTimePicker && styles.fieldActive]}
+                                style={[
+                                    styles.field,
+                                    timeError && styles.fieldError,
+                                    showTimePicker && styles.fieldActive,
+                                ]}
                                 onPress={() => {
                                     setShowTimePicker((v) => !v);
                                     setShowDatePicker(false);
@@ -237,11 +254,16 @@ export const AppointmentFormSheet = ({
                                             !time && styles.placeholder,
                                         ]}
                                     >
-                                        {time ? formatTimeSlot(time) : getTranslation('Global-Reminders-Inputs_Time.2')}
+                                        {time ? formatTimeSlot(time) : getTranslation('Global-Appointments-Inputs_Time')}
                                     </Text>
                                     <PickerChevron />
                                 </View>
                             </Pressable>
+                            {timeError ? (
+                                <Text style={styles.errorText}>
+                                    {getTranslation('Global_InputError')}
+                                </Text>
+                            ) : null}
                             {showTimePicker ? (
                                 <View style={styles.pickerPanel}>
                                     <TimePicker
@@ -249,6 +271,7 @@ export const AppointmentFormSheet = ({
                                         selectedTime={time}
                                         onSelect={(t) => {
                                             setTime(t);
+                                            setTimeError(false);
                                             setShowTimePicker(false);
                                         }}
                                     />
@@ -359,13 +382,13 @@ export const AppointmentFormSheet = ({
 
                         <View style={styles.buttons}>
                             <Button
-                                label="Save"
+                                label={getTranslation('Home_SaveButton')}
                                 onPress={handleSave}
-                                disabled={!name.trim() || !time || saving}
+                                disabled={!name.trim() || saving}
                                 style={styles.btn}
                             />
                             <Button
-                                label="Cancel"
+                                label={getTranslation('Global_Cancel.86')}
                                 variant="secondary"
                                 onPress={close}
                                 style={styles.btn}

@@ -12,18 +12,17 @@ import {
   scheduleAppointmentNotification,
 } from '@/src/services/notificationService';
 import {
-  getCalendarDayByDate,
   getLast30DaysWithGapsFilled,
-  upsertCalendarDay,
+  saveAppointment,
 } from '@/src/storage/calendarQueries';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment, CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
-import { getTodayIsoDate, isoToLocalDateYmd } from '@/src/utils/datesHelper';
+import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
-import { useFocusEffect, router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 
@@ -84,34 +83,18 @@ export default function HomeScreen() {
 
   const handleAppointmentSave = useCallback(
     async (appt: Appointment) => {
-      if (editTarget?.notificationId) {
-        await cancelNotification(editTarget.notificationId).catch(() => {});
-      }
-
-      const dayDate = isoToLocalDateYmd(appt.date);
-      const day = await getCalendarDayByDate(dayDate);
-      const existing = day?.appointments ?? [];
-      const filtered = existing.filter((a) => a.id !== appt.id);
-
+      // Schedule first so a permission denial aborts before we mutate storage
+      // or cancel an existing notification.
       let notificationId: string | undefined;
       if (appt.alertOption) {
         notificationId = (await scheduleAppointmentNotification(appt)) ?? undefined;
       }
 
-      const updated: Appointment = { ...appt, notificationId };
-      const base = day ?? {
-        date: dayDate,
-        isBleeding: false,
-        isPredictedBleedingDay: false,
-        note: null,
-        appointments: [],
-      };
+      if (editTarget?.notificationId && editTarget.notificationId !== notificationId) {
+        await cancelNotification(editTarget.notificationId).catch(() => {});
+      }
 
-      await upsertCalendarDay({
-        ...base,
-        appointments: [...filtered, updated],
-      });
-
+      await saveAppointment({ ...appt, notificationId }, editTarget?.date);
       await loadLatest30Days(centeredDateRef.current);
     },
     [editTarget, loadLatest30Days],
@@ -124,8 +107,12 @@ export default function HomeScreen() {
       title={getTranslation('Global-NavBar_HomeLabel')}
       reminderButton={true}
       appointmentButton={true}
-      onAppointmentPress={() => router.push('/appointments')}
-      onReminderPress={() => router.push('/reminders')}
+      onAppointmentPress={() =>
+        router.push({ pathname: '/appointments', params: { fromTab: 'index' } })
+      }
+      onReminderPress={() =>
+        router.push({ pathname: '/reminders', params: { fromTab: 'index' } })
+      }
     >
       <View style={styles.body}>
         <ScrollView
@@ -151,11 +138,12 @@ export default function HomeScreen() {
               {centeredDay?.appointments?.length ? (
                 <View>
                   <View style={styles.separator} />
-                  {centeredDay.appointments.map(appointment => (
+                  {centeredDay.appointments.map((appointment, index) => (
                     <AppointmentCard
                       key={appointment.id}
                       title={appointment.title}
                       dateTime={appointment.date}
+                      showSectionTitle={index === 0}
                       onPress={() => {
                         setEditTarget(appointment);
                         setFormVisible(true);

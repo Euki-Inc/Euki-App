@@ -964,7 +964,6 @@ export default function InfoScreen() {
                     </View>
                 </ScrollView>
 
-                {/* Clon de la tarjeta arrastrada */}
                 {clonedCard && draggingIndex !== null && (
                     <Animated.View
                         style={[
@@ -977,11 +976,6 @@ export default function InfoScreen() {
                                 height: clonedCard.size.height,
                                 backgroundColor: 'white',
                                 zIndex: 1000,
-                                elevation: 5,
-                                shadowColor: '#000',
-                                shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.25,
-                                shadowRadius: 3.84,
                                 margin: 0,
                                 padding: 20,
                             },
@@ -1092,6 +1086,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         borderWidth: 1,
         borderColor: lightColors.primaryLighter,
+        elevation: 0,
+        shadowColor: '#FFFFFF',
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0,
+        shadowRadius: 0,
     },
     icon: {
         width: 120,

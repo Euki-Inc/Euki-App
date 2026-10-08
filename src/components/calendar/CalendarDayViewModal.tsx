@@ -23,20 +23,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const SHEET_MIN_HEIGHT_PX = 276;
 const SHEET_SLIDE_DURATION_MS = 280;
 
-const AppointmentsSectionTitle = () => (
-  <View style={styles.sectionTitleRow}>
-    <View
-      style={styles.titleMarker}
-      accessibilityElementsHidden
-      importantForAccessibility="no">
-      <View style={styles.titleDot} />
-    </View>
-    <Text style={styles.sectionTitle}>
-      {getTranslation('Global-Appointments_PageHeader')}
-    </Text>
-  </View>
-);
-
 export interface CalendarDayViewModalProps {
   visible: boolean;
   date: string;
@@ -174,12 +160,12 @@ export const CalendarDayViewModal = ({
               {isFutureDate ? (
                 futureAppointments.length > 0 ? (
                   <View style={styles.trackedContent}>
-                    <AppointmentsSectionTitle />
-                    {futureAppointments.map((appointment) => (
+                    {futureAppointments.map((appointment, index) => (
                       <AppointmentCard
                         key={appointment.id ?? appointment.title}
                         title={appointment.title}
                         dateTime={appointment.date}
+                        showSectionTitle={index === 0}
                         onPress={() => handleAppointmentPress(appointment.id)}
                       />
                     ))}
@@ -197,12 +183,12 @@ export const CalendarDayViewModal = ({
                   {day?.appointments?.length ? (
                     <View style={styles.appointmentList}>
                       <View style={styles.separator} />
-                      <AppointmentsSectionTitle />
-                      {day.appointments.map((appointment) => (
+                      {day.appointments.map((appointment, index) => (
                         <AppointmentCard
                           key={appointment.id ?? appointment.title}
                           title={appointment.title}
                           dateTime={appointment.date}
+                          showSectionTitle={index === 0}
                           onPress={() => handleAppointmentPress(appointment.id)}
                         />
                       ))}

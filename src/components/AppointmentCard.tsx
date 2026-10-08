@@ -1,6 +1,8 @@
 import { lightColors } from '@/src/theme/colors';
+import { fontFamily, fontWeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { formatAppointmentDateTime } from '@/src/utils/datesHelper';
-import { Pressable, StyleSheet, View, type ViewProps } from 'react-native';
+import { Pressable, StyleSheet, View, type TextStyle, type ViewProps } from 'react-native';
 import { Text } from './CustomText';
 
 export type AppointmentCardProps = ViewProps & {
@@ -8,12 +10,15 @@ export type AppointmentCardProps = ViewProps & {
   /** ISO 8601 UTC, e.g. `2026-04-14T15:00:00.000Z` */
   dateTime: string;
   onPress?: () => void;
+  /** Renders the Appointments section header above the card. */
+  showSectionTitle?: boolean;
 };
 
 export const AppointmentCard = ({
   title,
   dateTime,
   onPress,
+  showSectionTitle = false,
   style,
   ...rest
 }: AppointmentCardProps) => {
@@ -34,27 +39,73 @@ export const AppointmentCard = ({
     </>
   );
 
-  if (onPress) {
-    return (
-      <Pressable
-        style={[styles.container, style]}
-        onPress={onPress}
-        accessibilityRole="button"
-        {...rest}
-      >
-        {content}
-      </Pressable>
-    );
+  const card = onPress ? (
+    <Pressable
+      style={[styles.container, style]}
+      onPress={onPress}
+      accessibilityRole="button"
+      {...rest}
+    >
+      {content}
+    </Pressable>
+  ) : (
+    <View style={[styles.container, style]} {...rest}>
+      {content}
+    </View>
+  );
+
+  if (!showSectionTitle) {
+    return card;
   }
 
   return (
-    <View style={[styles.container, style]} {...rest}>
-      {content}
+    <View>
+      <View style={styles.sectionTitleRow}>
+        <View
+          style={styles.titleMarker}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        >
+          <View style={styles.titleDot} />
+        </View>
+        <Text style={styles.sectionTitle}>
+          {getTranslation('Global-Appointments_PageHeader')}
+        </Text>
+      </View>
+      {card}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  sectionTitleRow: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 6,
+    marginTop: 16,
+    paddingHorizontal: 16,
+  },
+  titleMarker: {
+    width: 12,
+    height: 24,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+  },
+  titleDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: lightColors.black,
+  },
+  sectionTitle: {
+    flexShrink: 1,
+    color: lightColors.black,
+    fontSize: 20,
+    lineHeight: 24,
+    fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
+    fontFamily: fontFamily.semibold,
+  },
   container: {
     alignSelf: 'stretch',
     marginTop: 24,

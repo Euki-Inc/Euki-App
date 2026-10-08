@@ -27,6 +27,21 @@ export const styles = StyleSheet.create({
     fieldActive: {
         borderColor: lightColors.primary,
     },
+    fieldError: {
+        borderColor: lightColors.errorText,
+    },
+    /** Sits in the gap below the field (left); pairs with `counter` on the right. */
+    errorText: {
+        position: 'absolute',
+        left: 0,
+        top: '100%',
+        marginTop: 2,
+        fontSize: fontSize.xs,
+        lineHeight: lineHeight.xs,
+        fontFamily: fontFamily.regular,
+        color: lightColors.errorText,
+        zIndex: 1,
+    },
     textInput: {
         fontSize: fontSize.md,
         // Avoid explicit lineHeight on TextInput — it clips descenders on iOS.

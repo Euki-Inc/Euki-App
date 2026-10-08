@@ -129,8 +129,12 @@ export default function CalendarScreen() {
             title={getTranslation('Global-NavBar_CalendarLabel')}
             reminderButton={true}
             appointmentButton={true}
-            onAppointmentPress={() => router.push('/appointments')}
-            onReminderPress={() => router.push('/reminders')}
+            onAppointmentPress={() =>
+                router.push({ pathname: '/appointments', params: { fromTab: 'calendar' } })
+            }
+            onReminderPress={() =>
+                router.push({ pathname: '/reminders', params: { fromTab: 'calendar' } })
+            }
         >
             <CalendarList
                 calendarDays={days}
@@ -148,7 +152,7 @@ export default function CalendarScreen() {
                 onAppointmentPress={(appointmentId) =>
                     router.push({
                         pathname: '/appointments',
-                        params: { highlightId: appointmentId },
+                        params: { highlightId: appointmentId, fromTab: 'calendar' },
                     })
                 }
             />

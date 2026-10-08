@@ -1,7 +1,6 @@
 import { DAY_SIZE, DOT_ROW_HEIGHT } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
-import { spacing } from '@/src/theme/spacing';
 import type { CalendarMarkedDot } from '@/src/types/calendarItemTypes';
 import { StyleSheet, TextStyle } from 'react-native';
 
@@ -98,8 +97,9 @@ export const containerStyle = StyleSheet.create({
         bottom: 30,
     },
     trackButton: {
+        paddingHorizontal: 20,
+        minWidth:0,
         margin: 0,
         alignSelf: 'flex-start',
-        paddingHorizontal:  spacing['2xl'],
     },
 });

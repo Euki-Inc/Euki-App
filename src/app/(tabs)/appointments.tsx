@@ -9,7 +9,12 @@ import { TogglableTabs } from '@/src/components/design-system/TogglableTabs';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { SwipeableListItem } from '@/src/components/SwipeableListItem';
 import { cancelNotification, scheduleAppointmentNotification } from '@/src/services/notificationService';
-import { getAllAppointments, getCalendarDayByDate, upsertCalendarDay } from '@/src/storage/calendarQueries';
+import {
+    getAllAppointments,
+    getCalendarDayByDate,
+    saveAppointment,
+    upsertCalendarDay,
+} from '@/src/storage/calendarQueries';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment } from '@/src/types/calendarItemTypes';
 import { formatAppointmentDateTime, isoToLocalDateYmd } from '@/src/utils/datesHelper';
@@ -33,9 +38,13 @@ const appointmentTime = (appt: Appointment): number => {
 };
 
 export default function AppointmentsScreen() {
-    const { highlightId: highlightIdParam } = useLocalSearchParams<{ highlightId?: string }>();
+    const { highlightId: highlightIdParam, fromTab: fromTabParam } = useLocalSearchParams<{
+        highlightId?: string;
+        fromTab?: string;
+    }>();
     const highlightIdRef = useRef(highlightIdParam);
     highlightIdRef.current = highlightIdParam;
+    const fromTab = Array.isArray(fromTabParam) ? fromTabParam[0] : fromTabParam;
 
     const [allAppointments, setAllAppointments] = useState<Appointment[]>([]);
     const [tab, setTab] = useState<AppointmentsTab>('future');
@@ -119,34 +128,21 @@ export default function AppointmentsScreen() {
     /** Save (create or update) an appointment. */
     const handleSave = useCallback(
         async (appt: Appointment) => {
-            if (editTarget?.notificationId) {
-                await cancelNotification(editTarget.notificationId).catch(() => {});
-            }
-
-            const dayDate = isoToLocalDateYmd(appt.date);
-            const day = await getCalendarDayByDate(dayDate);
-            const existing = day?.appointments ?? [];
-            const filtered = existing.filter((a) => a.id !== appt.id);
-
+            // Schedule first so a permission denial aborts before we mutate storage
+            // or cancel an existing notification.
             let notificationId: string | undefined;
             if (appt.alertOption) {
                 notificationId = (await scheduleAppointmentNotification(appt)) ?? undefined;
             }
 
-            const updated: Appointment = { ...appt, notificationId };
+            if (editTarget?.notificationId && editTarget.notificationId !== notificationId) {
+                await cancelNotification(editTarget.notificationId).catch(() => {});
+            }
 
-            const base = day ?? {
-                date: dayDate,
-                isBleeding: false,
-                isPredictedBleedingDay: false,
-                note: null,
-                appointments: [],
-            };
-
-            await upsertCalendarDay({
-                ...base,
-                appointments: [...filtered, updated],
-            });
+            await saveAppointment(
+                { ...appt, notificationId },
+                editTarget?.date,
+            );
 
             await load();
         },
@@ -172,7 +168,13 @@ export default function AppointmentsScreen() {
     );
 
     return (
-        <HeaderLayout title={getTranslation('Global-Appointments_PageHeader')} backButton={true}>
+        <HeaderLayout
+            title={getTranslation('Global-Appointments_PageHeader')}
+            backButton={true}
+            onBackPress={() =>
+                router.navigate(fromTab === 'calendar' ? '/calendar' : '/')
+            }
+        >
             <View style={styles.body}>
                 <TogglableTabs
                     options={APPOINTMENT_TABS}
