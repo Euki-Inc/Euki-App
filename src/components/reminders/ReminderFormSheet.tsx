@@ -283,7 +283,7 @@ export const ReminderFormSheet = ({
                                                 repeat === 'none' && styles.dropdownItemSelected,
                                             ]}
                                         >
-                                            None
+                                            {getTranslation('Global-Appointments-Inputs_AlertOptionsNone')}
                                         </Text>
                                     </Pressable>
                                     {REPEAT_OPTIONS.map((opt) => (

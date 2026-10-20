@@ -150,7 +150,7 @@ export default function RemindersScreen() {
 
     return (
         <HeaderLayout
-            title="Reminders"
+            title={getTranslation('Global-Reminders_PageHeader')}
             backButton
             onBackPress={() =>
                 router.navigate(fromTab === 'calendar' ? '/calendar' : '/')

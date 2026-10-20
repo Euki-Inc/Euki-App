@@ -249,12 +249,12 @@ export const registerNotificationPresentation = async (): Promise<void> => {
         [
             {
                 identifier: NOTIFICATION_ACTION_DISMISS,
-                buttonTitle: 'Dismiss',
+                buttonTitle: getTranslation('dismiss'),
                 options: { opensAppToForeground: false },
             },
             {
                 identifier: NOTIFICATION_ACTION_VIEW,
-                buttonTitle: 'View',
+                buttonTitle: getTranslation('Global-Alert_View'),
                 options: { opensAppToForeground: true },
             },
         ],
@@ -351,12 +351,6 @@ const withAlertChannel = (
 
 // ── Permissions ───────────────────────────────────────────────────────────
 
-/**
- * Product copy from legacy en.json `no_notifications_enable_error`
- * (not yet in 2026 locale files).
- */
-const NOTIFICATIONS_DISABLED_MESSAGE = getTranslation('Global_NotificationsSettings');
-
 /** Opens the OS settings page for this app so the user can enable notifications. */
 export const openAppNotificationSettings = async (): Promise<void> => {
     await Linking.openSettings();
@@ -389,9 +383,9 @@ const waitForAppResume = (): Promise<void> =>
  * When the OS will no longer show the permission dialog, offer a path to Settings.
  * Resolves true only if the user returns from Settings with permission granted.
  */
-const promptEnableNotificationsInSettings = (): Promise<boolean> =>
+const promptEnableNotificationsInSettings = (messageKey: string): Promise<boolean> =>
     new Promise((resolve) => {
-        Alert.alert(NOTIFICATIONS_DISABLED_MESSAGE, undefined, [
+        Alert.alert(getTranslation(messageKey), undefined, [
             {
                 text: getTranslation('Global_Cancel'),
                 style: 'cancel',
@@ -420,7 +414,9 @@ const promptEnableNotificationsInSettings = (): Promise<boolean> =>
  * permission dialog again — we show an alert that can open app Settings,
  * then re-check after they return.
  */
-export const requestNotificationPermissions = async (): Promise<boolean> => {
+export const requestNotificationPermissions = async (
+    messageKey = 'Global_AlertSettings',
+): Promise<boolean> => {
     await registerNotificationPresentation().catch(() => {});
 
     const existing = await Notifications.getPermissionsAsync();
@@ -440,7 +436,7 @@ export const requestNotificationPermissions = async (): Promise<boolean> => {
     }
 
     // Denied (or still not granted) — guide the user to Settings and re-check on return.
-    return promptEnableNotificationsInSettings();
+    return promptEnableNotificationsInSettings(messageKey);
 };
 
 // ── Scheduling ────────────────────────────────────────────────────────────
@@ -460,7 +456,7 @@ export const scheduleAppointmentNotification = async (
 
     if (fireAt <= new Date()) return null; // already in the past
 
-    const granted = await requestNotificationPermissions();
+    const granted = await requestNotificationPermissions('Global_AlertSettings');
     if (!granted) throw new NotificationPermissionDeniedError();
 
     const badge = await badgeCountForNewSchedule();
@@ -489,7 +485,7 @@ export const scheduleReminderNotification = async (
     const [hours, minutes] = reminder.time.split(':').map(Number);
     const [year, month, day] = reminder.date.split('-').map(Number);
 
-    const granted = await requestNotificationPermissions();
+    const granted = await requestNotificationPermissions('Global_ReminderSettings');
     if (!granted) throw new NotificationPermissionDeniedError();
 
     let trigger: Notifications.SchedulableNotificationTriggerInput;

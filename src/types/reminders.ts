@@ -1,3 +1,5 @@
+import { getTranslation } from '@/src/translations/getTranslation';
+
 export type RepeatOption = 'none' | 'daily' | 'weekly' | 'monthly' | 'yearly';
 
 export interface Reminder {
@@ -21,14 +23,14 @@ export interface ReminderFormData {
 }
 
 export const REPEAT_OPTIONS: { label: string; value: RepeatOption }[] = [
-    { label: 'Daily', value: 'daily' },
-    { label: 'Weekly', value: 'weekly' },
-    { label: 'Monthly', value: 'monthly' },
-    { label: 'Yearly', value: 'yearly' },
+    { label: getTranslation('daily'), value: 'daily' },
+    { label: getTranslation('weekly'), value: 'weekly' },
+    { label: getTranslation('monthly'), value: 'monthly' },
+    { label: getTranslation('yearly'), value: 'yearly' },
 ];
 
 export const ALERT_OPTIONS: { label: string; value: number }[] = [
-    { label: '10 minutes before', value: 10 },
-    { label: '30 minutes before', value: 30 },
-    { label: '1 hour before', value: 60 },
+    { label: getTranslation('Global-Appointments-Inputs_AlertOptions10minutes'), value: 10 },
+    { label: getTranslation('Global-Appointments-Inputs_AlertOptions30minutes'), value: 30 },
+    { label: getTranslation('Global-Appointments-Inputs_AlertOptions1hour'), value: 60 },
 ];
