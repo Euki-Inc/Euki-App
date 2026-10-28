@@ -23,7 +23,7 @@
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 70,
+      "versionCode": 71,
       "permissions": [
         "android.permission.USE_EXACT_ALARM",
         "android.permission.SCHEDULE_EXACT_ALARM"
