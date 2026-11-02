@@ -1,12 +1,23 @@
-import { Path, Svg } from 'react-native-svg';
+import { lightColors } from '@/src/theme/colors';
+import Svg, { Path, SvgProps } from 'react-native-svg';
 
-export const PencilIcon = () => {
-    return (
-        <Svg  width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <Path d="M12.2001 4.20001L15.4 1L21 6.60001L17.8 9.79998M12.2001 4.20001L1.33137 15.0687C1.1192 15.2808 1 15.5686 1 15.8687V21H6.13138C6.43144 21 6.7192 20.8809 6.93138 20.6686L17.8 9.79998M12.2001 4.20001L15 6.99999L17.8 9.79998" fill="#D6B9FF"/>
-        <Path d="M12.2001 4.20001L15.4 1L21 6.60001L17.8 9.79998M12.2001 4.20001L1.33137 15.0687M12.2001 4.20001L15 6.99999L17.8 9.79998M17.8 9.79998L6.93138 20.6686M1.33137 15.0687C1.1192 15.2808 1 15.5686 1 15.8687V21H6.13138C6.43144 21 6.7192 20.8809 6.93138 20.6686M1.33137 15.0687C1.33137 15.0687 3.18054 14.9987 3.72727 15.5455C4.27401 16.0922 4.63636 17.3636 4.63636 17.3636C4.63636 17.3636 5.90781 17.726 6.45455 18.2727C7.00128 18.8195 6.93138 20.6686 6.93138 20.6686" stroke="#614FC2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        </Svg>
-    );
+export type PencilIconProps = SvgProps & {
+  size?: number;
+  color?: string;
 };
 
-
+export const PencilIcon = ({
+  size = 24,
+  color = lightColors.primary,
+  ...props
+}: PencilIconProps) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+    <Path
+      d="M13.2001 5.20001L16.4 2L22 7.60001L18.8 10.8M13.2001 5.20001L2.33137 16.0687M13.2001 5.20001L16 7.99999L18.8 10.8M18.8 10.8L7.93138 21.6686M2.33137 16.0687C2.1192 16.2808 2 16.5686 2 16.8687V22H7.13138C7.43144 22 7.7192 21.8809 7.93138 21.6686M2.33137 16.0687C2.33137 16.0687 4.18054 15.9987 4.72727 16.5455C5.27401 17.0922 5.63636 18.3636 5.63636 18.3636C5.63636 18.3636 6.90781 18.726 7.45455 19.2727C8.00128 19.8195 7.93138 21.6686 7.93138 21.6686"
+      stroke={color}
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </Svg>
+);

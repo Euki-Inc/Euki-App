@@ -5,9 +5,12 @@ import { Button } from '@/src/components/design-system/Button';
 import { IconList } from '@/src/components/IconList';
 import NoteList from '@/src/components/NoteList';
 import { NotYetTrackedEmptyState } from '@/src/components/NotYetTrackedEmptyState';
+import { getAllCycleData } from '@/src/storage/calendarQueries';
+import { getIsTrackPeriodAllowed } from '@/src/storage/cycleSettingsStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
+import { getCycleDayNumberForDate } from '@/src/utils/cycleDayHelpers';
 import { formatDayViewDate, getTodayIsoDate } from '@/src/utils/datesHelper';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -50,8 +53,42 @@ export const CalendarDayViewModal = ({
 
   /** Keep Modal mounted while the close animation runs. */
   const [presented, setPresented] = useState(false);
+  const [cycleDayLabel, setCycleDayLabel] = useState('');
   const sheetTranslateY = useRef(new Animated.Value(windowHeight)).current;
   const closingRef = useRef(false);
+
+  useEffect(() => {
+    if (!visible || !date) {
+      setCycleDayLabel('');
+      return;
+    }
+    let cancelled = false;
+    const loadCycleDay = async () => {
+      try {
+        const [trackPeriodAllowed, cycles] = await Promise.all([
+          getIsTrackPeriodAllowed(),
+          getAllCycleData(),
+        ]);
+        if (cancelled) return;
+        if (!trackPeriodAllowed) {
+          setCycleDayLabel('');
+          return;
+        }
+        const dayNumber = getCycleDayNumberForDate(cycles, date);
+        setCycleDayLabel(
+          dayNumber != null
+            ? `${getTranslation('Global_CycleDayFormat')} ${dayNumber}`
+            : '',
+        );
+      } catch {
+        if (!cancelled) setCycleDayLabel('');
+      }
+    };
+    void loadCycleDay();
+    return () => {
+      cancelled = true;
+    };
+  }, [visible, date]);
 
   const animateIn = useCallback(() => {
     closingRef.current = false;
@@ -149,9 +186,9 @@ export const CalendarDayViewModal = ({
             ]}
             pointerEvents="auto">
             <Text style={styles.dateText}>{formatDayViewDate(date)}</Text>
-            <Text style={styles.cycleDayText}>
-              {getTranslation('Global_CycleDayFormat')}
-            </Text>
+            {cycleDayLabel ? (
+              <Text style={styles.cycleDayText}>{cycleDayLabel}</Text>
+            ) : null}
 
             <ScrollView
               style={styles.scroll}

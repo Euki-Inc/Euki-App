@@ -1,4 +1,5 @@
 import type { Appointment, CalendarDay } from '@/src/types/calendarItemTypes';
+import type { CycleDataRow } from '@/src/types/insightsTypes';
 import { normalizeCalendarDay, safeNormalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import { fillDateGaps } from '@/src/utils/calendarDayHelpers';
 import {
@@ -49,6 +50,14 @@ const initCalendarSchema = async (db: SQLite.SQLiteDatabase): Promise<void> => {
       contraception           TEXT,
       tests                   TEXT,
       appointments            TEXT NOT NULL DEFAULT '[]'
+    );
+
+    CREATE TABLE IF NOT EXISTS CycleData (
+      startDate    TEXT PRIMARY KEY,
+      endDate      TEXT,
+      cycleLength  INTEGER,
+      periodLength INTEGER NOT NULL,
+      isCompleted  INTEGER NOT NULL DEFAULT 0
     );
   `);
 };
@@ -297,4 +306,81 @@ export const bulkUpsertCalendarDays = async (days: CalendarDay[]): Promise<void>
       );
     }
   });
+};
+
+// ── CycleData CRUD ────────────────────────────────────────────────────────────
+
+type RawCycleDataRow = {
+  startDate: string;
+  endDate: string | null;
+  cycleLength: number | null;
+  periodLength: number;
+  isCompleted: number;
+};
+
+const parseCycleRow = (row: RawCycleDataRow): CycleDataRow => ({
+  startDate: row.startDate,
+  endDate: row.endDate,
+  cycleLength: row.cycleLength,
+  periodLength: row.periodLength,
+  isCompleted: row.isCompleted === 1 ? 1 : 0,
+});
+
+/**
+ * Replace every row in CycleData with the freshly derived set.
+ * Runs as a single transaction: DELETE all + INSERT new rows.
+ */
+export const clearAndInsertCycleData = async (cycles: CycleDataRow[]): Promise<void> => {
+  const db = await openCalendarDb();
+  await db.withTransactionAsync(async () => {
+    await db.runAsync('DELETE FROM CycleData');
+    for (const cycle of cycles) {
+      await db.runAsync(
+        `INSERT INTO CycleData (startDate, endDate, cycleLength, periodLength, isCompleted)
+         VALUES (?, ?, ?, ?, ?)`,
+        [
+          cycle.startDate,
+          cycle.endDate ?? null,
+          cycle.cycleLength ?? null,
+          cycle.periodLength,
+          cycle.isCompleted,
+        ],
+      );
+    }
+  });
+};
+
+/**
+ * Returns completed cycles (isCompleted = 1), from most recent startDate first.
+ * Pass a limit to cap the result set (e.g. 6 for stats).
+ */
+export const getCompletedCycles = async (limit?: number): Promise<CycleDataRow[]> => {
+  const db = await openCalendarDb();
+  const sql = limit
+    ? 'SELECT * FROM CycleData WHERE isCompleted = 1 ORDER BY startDate DESC LIMIT ?'
+    : 'SELECT * FROM CycleData WHERE isCompleted = 1 ORDER BY startDate DESC';
+  const rows = await db.getAllAsync<RawCycleDataRow>(sql, limit ? [limit] : []);
+  return rows.map(parseCycleRow);
+};
+
+/**
+ * Returns the current (in-progress) cycle row, or null if none exists.
+ */
+export const getCurrentCycle = async (): Promise<CycleDataRow | null> => {
+  const db = await openCalendarDb();
+  const row = await db.getFirstAsync<RawCycleDataRow>(
+    'SELECT * FROM CycleData WHERE isCompleted = 0',
+  );
+  return row ? parseCycleRow(row) : null;
+};
+
+/**
+ * Returns all cycle rows from most recent startDate first.
+ */
+export const getAllCycleData = async (): Promise<CycleDataRow[]> => {
+  const db = await openCalendarDb();
+  const rows = await db.getAllAsync<RawCycleDataRow>(
+    'SELECT * FROM CycleData ORDER BY startDate DESC',
+  );
+  return rows.map(parseCycleRow);
 };

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { recalculateInsights } from '@/src/services/insightsCalculator';
 import { getCalendarDayByDate, upsertCalendarDay } from '@/src/storage/calendarQueries';
-import { getIsTrackPeriodOn } from '@/src/storage/cycleSettingsStorage';
+import { getIsTrackPeriodAllowed } from '@/src/storage/cycleSettingsStorage';
 import type {
   Appointment,
   BarrierAndDailyMethodKey,
@@ -41,14 +42,14 @@ const setKey = <T, K extends keyof T>(obj: T, key: K, value: T[K]): T => ({
 const resolvePeriodBleedingFlag = (
   bleeding: TrackFormDraft['bleeding'],
   prevIsBleeding: boolean,
-  isTrackPeriodOn: boolean,
+  isTrackPeriodAllowed: boolean,
   previousHadFlowOrClots: boolean,
 ): boolean => {
   const showCheckbox = hasBleedingFlowOrClots(bleeding);
   if (!showCheckbox) {
     return false;
   }
-  if (!isTrackPeriodOn) {
+  if (!isTrackPeriodAllowed) {
     return false;
   }
   // First time the checkbox appears → default checked.
@@ -63,7 +64,7 @@ export const useTrackForm = (date: string) => {
   const [formData, setFormData] = useState<TrackFormDraft>(() => expandCalendarDayForForm(date, null));
   const [loading, setLoading] = useState(true);
   const [userSubmit, setUserSubmit] = useState(false);
-  const [isTrackPeriodOn, setIsTrackPeriodOnState] = useState(true);
+  const [isTrackPeriodAllowed, setIsTrackPeriodAllowedState] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,15 +72,15 @@ export const useTrackForm = (date: string) => {
     const load = async () => {
       setLoading(true);
       try {
-        const [existing, trackPeriodOn] = await Promise.all([
+        const [existing, trackPeriodAllowed] = await Promise.all([
           getCalendarDayByDate(date),
-          getIsTrackPeriodOn(),
+          getIsTrackPeriodAllowed(),
         ]);
         if (!cancelled) {
-          setIsTrackPeriodOnState(trackPeriodOn);
+          setIsTrackPeriodAllowedState(trackPeriodAllowed);
           const draft = expandCalendarDayForForm(date, existing);
           // Track period off → period-bleeding flag cannot be on.
-          if (!trackPeriodOn) {
+          if (!trackPeriodAllowed) {
             draft.isBleeding = false;
           }
           setFormData(draft);
@@ -113,12 +114,12 @@ export const useTrackForm = (date: string) => {
 
   const setPeriodBleeding = useCallback((checked: boolean) => {
     setFormData((prev) => {
-      if (!isTrackPeriodOn) {
+      if (!isTrackPeriodAllowed) {
         return { ...prev, isBleeding: false };
       }
       return { ...prev, isBleeding: checked };
     });
-  }, [isTrackPeriodOn]);
+  }, [isTrackPeriodAllowed]);
 
   const setBleedingSize = useCallback((size: BleedingSize) => {
     setFormData((prev) => {
@@ -130,12 +131,12 @@ export const useTrackForm = (date: string) => {
         isBleeding: resolvePeriodBleedingFlag(
           bleeding,
           prev.isBleeding,
-          isTrackPeriodOn,
+          isTrackPeriodAllowed,
           previousHadFlowOrClots,
         ),
       };
     });
-  }, [isTrackPeriodOn]);
+  }, [isTrackPeriodAllowed]);
 
   const setPill = useCallback((pill: PillStatus | undefined) => {
     setFormData((prev) => ({
@@ -162,12 +163,12 @@ export const useTrackForm = (date: string) => {
         isBleeding: resolvePeriodBleedingFlag(
           bleeding,
           prev.isBleeding,
-          isTrackPeriodOn,
+          isTrackPeriodAllowed,
           previousHadFlowOrClots,
         ),
       };
     });
-  }, [isTrackPeriodOn]);
+  }, [isTrackPeriodAllowed]);
 
   const decrementBloodClot = useCallback((type: 'small' | 'large') => {
     setFormData((prev) => {
@@ -186,12 +187,12 @@ export const useTrackForm = (date: string) => {
         isBleeding: resolvePeriodBleedingFlag(
           bleeding,
           prev.isBleeding,
-          isTrackPeriodOn,
+          isTrackPeriodAllowed,
           previousHadFlowOrClots,
         ),
       };
     });
-  }, [isTrackPeriodOn]);
+  }, [isTrackPeriodAllowed]);
 
   const incrementProduct = useCallback((key: BleedingProductKey) => {
     setFormData((prev) => ({
@@ -442,6 +443,10 @@ export const useTrackForm = (date: string) => {
       const normalized = normalizeTrackFormDraft(formData);
       console.log('saving calendar day to database', normalized);
       await upsertCalendarDay(normalized);
+      // Recalculate insights metrics after calendar data changes (fire-and-forget).
+      recalculateInsights().catch((err) =>
+        console.warn('[useTrackForm] Insights recalc failed:', err),
+      );
       return normalized;
     } catch (err) {
       console.error('[useTrackForm] Failed to save calendar day:', err);
@@ -455,7 +460,7 @@ export const useTrackForm = (date: string) => {
     formData,
     loading,
     userSubmit,
-    isTrackPeriodOn,
+    isTrackPeriodAllowed,
     save,
     hasDataInCategory: categoryHasData,
     setNote,

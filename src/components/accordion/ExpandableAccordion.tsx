@@ -1,7 +1,7 @@
 import { CircleIcon } from '@/src/assets/images/svg/CircleIcon';
-import { Text } from '@/src/components/CustomText';
-import { Icon } from '@/src/components/Icons';
 import { InfoFillIcon } from '@/src/assets/images/svg/InfoFillIcon';
+import { InfoNoFillIcon } from '@/src/assets/images/svg/InfoNoFillIcon';
+import { Text } from '@/src/components/CustomText';
 import { CategoryTooltip } from '@/src/components/track/CategoryTooltip';
 import { lightColors } from '@/src/theme/colors';
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
@@ -196,12 +196,7 @@ const ExpandableAccordion = ({
                             {tooltipVisible ? (
                                 <InfoFillIcon size={20} />
                             ) : (
-                                <Icon
-                                    name="info"
-                                    size={20}
-                                    color={lightColors.primary}
-                                    fill="none"
-                                />
+                                <InfoNoFillIcon size={20} />
                             )}
                         </Pressable>
                     ) : null}

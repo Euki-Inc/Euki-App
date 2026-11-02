@@ -12,16 +12,25 @@ import {
   scheduleAppointmentNotification,
 } from '@/src/services/notificationService';
 import {
+  getAllCycleData,
   getLast30DaysWithGapsFilled,
   saveAppointment,
 } from '@/src/storage/calendarQueries';
+import {
+  getIsPeriodPredictionAllowed,
+  getIsTrackPeriodAllowed,
+} from '@/src/storage/cycleSettingsStorage';
+import { getInsightsMetrics } from '@/src/storage/insightsMetricsStorage';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { Appointment, CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
-import { getTodayIsoDate } from '@/src/utils/datesHelper';
-import { mapLatest10DaysToSwipableTileData } from '@/src/utils/swipableTilesHelper';
+import { diffIsoDaysLocal, getTodayIsoDate } from '@/src/utils/datesHelper';
+import {
+  mapLatest10DaysToSwipableTileData,
+  type CycleInsightsForTiles,
+} from '@/src/utils/swipableTilesHelper';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
@@ -31,13 +40,16 @@ const TRACK_NOW_FOOTER_HEIGHT = 94;
 
 export default function HomeScreen() {
   const [latest30Days, setLatest30Days] = useState<CalendarDay[]>([]);
+  const [cycleInsights, setCycleInsights] = useState<CycleInsightsForTiles | undefined>(
+    undefined,
+  );
   const [centeredIndex, setCenteredIndex] = useState(0);
   const [trackModalVisible, setTrackModalVisible] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
   const [editTarget, setEditTarget] = useState<Appointment | undefined>(undefined);
   const tiles: SwipableTileData[] = useMemo(
-    () => mapLatest10DaysToSwipableTileData(latest30Days),
-    [latest30Days],
+    () => mapLatest10DaysToSwipableTileData(latest30Days, cycleInsights),
+    [latest30Days, cycleInsights],
   );
 
   const centeredDay = useMemo(() => {
@@ -59,8 +71,30 @@ export default function HomeScreen() {
    * instead of snapping back to today.
    */
   const loadLatest30Days = useCallback(async (preserveDate?: string) => {
-    const days = await getLast30DaysWithGapsFilled();
+    const [days, metrics, cycles, trackPeriodAllowed, periodPredictionAllowed] =
+      await Promise.all([
+        getLast30DaysWithGapsFilled(),
+        getInsightsMetrics(),
+        getAllCycleData(),
+        getIsTrackPeriodAllowed(),
+        getIsPeriodPredictionAllowed(),
+      ]);
     setLatest30Days(days);
+
+    // Same cycle-day formula as Insights NextCycleBanner (local calendar days).
+    const currentCycle = cycles.find((c) => c.isCompleted === 0);
+    const today = getTodayIsoDate();
+    const cycleDayNumber = currentCycle
+      ? Math.max(1, diffIsoDaysLocal(currentCycle.startDate, today) + 1)
+      : metrics.cycleDayNumber;
+
+    setCycleInsights({
+      cycles,
+      nextCycleDay: metrics.nextCycleDay,
+      cycleDayNumber,
+      isTrackPeriodAllowed: trackPeriodAllowed,
+      isPeriodPredictionAllowed: periodPredictionAllowed,
+    });
     if (preserveDate) {
       const idx = days.findIndex(d => d.date === preserveDate);
       setCenteredIndex(idx >= 0 ? idx : Math.max(0, days.length - 1));

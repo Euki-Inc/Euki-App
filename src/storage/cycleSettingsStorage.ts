@@ -2,8 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /** Cycle / period tracking preferences (AsyncStorage). */
 export const CYCLE_SETTINGS_KEYS = {
-  isTrackPeriodOn: 'isTrackPeriodOn',
-  isPeriodPredictionOn: 'isPeriodPredictionOn',
+  isTrackPeriodAllowed: 'isTrackPeriodOn',
+  isPeriodPredictionAllowed: 'isPeriodPredictionOn',
 } as const;
 
 export type CycleSettingKey =
@@ -54,14 +54,14 @@ export const setCycleSetting = async (
   await AsyncStorage.setItem(key, value ? 'true' : 'false');
 };
 
-export const getIsTrackPeriodOn = (): Promise<boolean> =>
-  getCycleSetting(CYCLE_SETTINGS_KEYS.isTrackPeriodOn);
+export const getIsTrackPeriodAllowed = (): Promise<boolean> =>
+  getCycleSetting(CYCLE_SETTINGS_KEYS.isTrackPeriodAllowed);
 
-export const getIsPeriodPredictionOn = (): Promise<boolean> =>
-  getCycleSetting(CYCLE_SETTINGS_KEYS.isPeriodPredictionOn);
+export const getIsPeriodPredictionAllowed = (): Promise<boolean> =>
+  getCycleSetting(CYCLE_SETTINGS_KEYS.isPeriodPredictionAllowed);
 
-export const setIsTrackPeriodOn = (value: boolean): Promise<void> =>
-  setCycleSetting(CYCLE_SETTINGS_KEYS.isTrackPeriodOn, value);
+export const setIsTrackPeriodAllowed = (value: boolean): Promise<void> =>
+  setCycleSetting(CYCLE_SETTINGS_KEYS.isTrackPeriodAllowed, value);
 
-export const setIsPeriodPredictionOn = (value: boolean): Promise<void> =>
-  setCycleSetting(CYCLE_SETTINGS_KEYS.isPeriodPredictionOn, value);
+export const setIsPeriodPredictionAllowed = (value: boolean): Promise<void> =>
+  setCycleSetting(CYCLE_SETTINGS_KEYS.isPeriodPredictionAllowed, value);

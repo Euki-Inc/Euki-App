@@ -30,8 +30,8 @@ export type BleedingContentProps = {
   bleeding: TrackFormDraft['bleeding'];
   /** Persisted "Period bleeding" / include-in-cycle flag. */
   isPeriodBleeding: boolean;
-  /** From AsyncStorage `isTrackPeriodOn`. When false, checkbox is empty + disabled. */
-  isTrackPeriodOn: boolean;
+  /** From AsyncStorage `isTrackPeriodAllowed`. When false, checkbox is empty + disabled. */
+  isTrackPeriodAllowed: boolean;
   onPeriodBleedingChange: (checked: boolean) => void;
   onSizeChange: (size: BleedingSize) => void;
   onIncrementBloodClot: (type: 'small' | 'large') => void;
@@ -43,7 +43,7 @@ export type BleedingContentProps = {
 export const BleedingContent = ({
   bleeding,
   isPeriodBleeding,
-  isTrackPeriodOn,
+  isTrackPeriodAllowed,
   onPeriodBleedingChange,
   onSizeChange,
   onIncrementBloodClot,
@@ -52,8 +52,8 @@ export const BleedingContent = ({
   onDecrementProduct,
 }: BleedingContentProps) => {
   const showPeriodBleedingCheckbox = hasBleedingFlowOrClots(bleeding);
-  const checkboxDisabled = !isTrackPeriodOn;
-  const checkboxChecked = isTrackPeriodOn && isPeriodBleeding;
+  const checkboxDisabled = !isTrackPeriodAllowed;
+  const checkboxChecked = isTrackPeriodAllowed && isPeriodBleeding;
 
   const flowSizeItems = useMemo<BinaryIconGridItem[]>(
     () =>

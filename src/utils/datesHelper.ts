@@ -65,6 +65,26 @@ export function getDateFromIsoString(date: string): Date {
   return new Date(`${date}T00:00:00`);
 }
 
+/**
+ * Whole-day difference between two local ISO dates (`YYYY-MM-DD`).
+ * Uses local midnight so results match calendar days (avoids UTC off-by-one).
+ */
+export function diffIsoDaysLocal(startIso: string, endIso: string): number {
+  const start = getDateFromIsoString(startIso).getTime();
+  const end = getDateFromIsoString(endIso).getTime();
+  return Math.round((end - start) / (24 * 60 * 60 * 1000));
+}
+
+/** Add `days` to a local ISO date and return `YYYY-MM-DD`. */
+export function addIsoDaysLocal(isoDate: string, days: number): string {
+  const d = getDateFromIsoString(isoDate);
+  d.setDate(d.getDate() + days);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 /** Today's date in local time formatted as `YYYY-MM-DD`. */
 export function getTodayIsoDate(): string {
   const now = new Date();

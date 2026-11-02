@@ -1,6 +1,5 @@
 import { BloodIcon } from '@/src/assets/images/svg/BloodIcon';
 import { lightColors } from '@/src/theme/colors';
-import { fontFamily, fontSize, lineHeight } from '@/src/theme/fonts';
 import { getTodayIsoDate } from '@/src/utils/datesHelper';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -8,18 +7,17 @@ import {
   ListRenderItem,
   NativeScrollEvent,
   NativeSyntheticEvent,
-  StyleSheet,
   Text,
   useWindowDimensions,
   View,
 } from 'react-native';
 import { getTranslation } from '../translations/getTranslation';
-
-const CARD_WIDTH = 240;
-const CARD_HEIGHT = 220;
-const CARD_PADDING = 24;
-const TILE_GAP = 24;
-const TILE_STRIDE = CARD_WIDTH + TILE_GAP;
+import {
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  TILE_STRIDE,
+  swipableTilesStyles as styles,
+} from './SwipableTiles.styles';
 
 export type SwipableTileData = {
   id: string;
@@ -77,11 +75,13 @@ function TileCard({ item, isToday }: TileCardProps) {
     <View style={[styles.card, { borderColor }]}>
       <View style={styles.cardInner}>
         <View style={styles.topBlock}>
-          <View style={styles.cycleRow}>
-            <Text style={styles.cycleDayText}>{item.cycleDayLabel}</Text>
-          </View>
+          {item.cycleDayLabel ? (
+            <View style={styles.cycleRow}>
+              <Text style={styles.cycleDayText}>{item.cycleDayLabel}</Text>
+            </View>
+          ) : null}
           <Text style={styles.dateText}>{item.date}</Text>
-          {showNext && (
+          {showNext ? (
             <View style={styles.nextBlock}>
               <View style={styles.nextRow}>
                 <Text style={styles.nextText}>{getTranslation('Home_NextPeriodDate')}</Text>
@@ -89,7 +89,7 @@ function TileCard({ item, isToday }: TileCardProps) {
                 <Text style={styles.nextText}>{item.nextPeriodDate}</Text>
               </View>
             </View>
-          )}
+          ) : null}
         </View>
       </View>
     </View>
@@ -208,82 +208,3 @@ export function SwipableTiles({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  viewport: {
-    width: '100%',
-    marginTop: 16,
-    marginBottom: 16,
-    overflow: 'hidden',
-  },
-  listContent: {
-    alignItems: 'center',
-  },
-  tileSlot: {
-    width: TILE_STRIDE,
-    height: CARD_HEIGHT,
-    justifyContent: 'center',
-  },
-  card: {
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
-    padding: CARD_PADDING,
-    backgroundColor: lightColors.white,
-    borderRadius: 24,
-    borderWidth: 2,
-    overflow: 'hidden',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  cardInner: {
-    alignSelf: 'stretch',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  topBlock: {
-    alignSelf: 'stretch',
-    gap: 12,
-    alignItems: 'flex-start',
-  },
-  cycleRow: {
-    alignSelf: 'stretch',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  cycleDayText: {
-    alignSelf: 'stretch',
-    textAlign: 'center',
-    color: lightColors.black,
-    fontSize: fontSize.sm,
-    fontFamily: fontFamily.regular,
-    lineHeight: lineHeight.sm,
-  },
-  dateText: {
-    alignSelf: 'stretch',
-    textAlign: 'center',
-    color: lightColors.black,
-    fontSize: fontSize.xl,
-    fontFamily: fontFamily.medium,
-    lineHeight: lineHeight.xl,
-  },
-  nextBlock: {
-    alignSelf: 'stretch',
-    alignItems: 'center',
-    gap: 6,
-  },
-  nextRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  nextText: {
-    color: lightColors.black,
-    fontSize: fontSize.md,
-    fontFamily: fontFamily.regular,
-  },
-});

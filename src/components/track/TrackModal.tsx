@@ -62,7 +62,7 @@ export const TrackModal = ({
     formData,
     loading,
     userSubmit,
-    isTrackPeriodOn,
+    isTrackPeriodAllowed,
     save,
     hasDataInCategory,
     setNote,
@@ -231,7 +231,7 @@ export const TrackModal = ({
                     <BleedingContent
                       bleeding={formData.bleeding}
                       isPeriodBleeding={formData.isBleeding}
-                      isTrackPeriodOn={isTrackPeriodOn}
+                      isTrackPeriodAllowed={isTrackPeriodAllowed}
                       onPeriodBleedingChange={setPeriodBleeding}
                       onSizeChange={setBleedingSize}
                       onIncrementBloodClot={incrementBloodClot}
