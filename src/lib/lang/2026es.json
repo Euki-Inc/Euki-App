@@ -1307,5 +1307,6 @@
     "Global-Appointments-Inputs_AlertOptionsNone": "Ninguno",
     "Global-Alert_View": "Ver",
     "Global-Alert_Dismiss": "Descartar",
-    "Insights_TrackOff": "Podrás acceder a los datos de análisis una vez que actives la opción «Seguimiento del periodo» en la página «Más», dentro de la sección «Ajustes del ciclo»."
+    "Insights_TrackOff": "Podrás acceder a los datos de análisis una vez que actives la opción «Seguimiento del periodo» en la página «Más», dentro de la sección «Ajustes del ciclo».",
+    "Insights_LowercaseDays": "días"
 }

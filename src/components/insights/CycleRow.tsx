@@ -27,7 +27,7 @@ export const CycleRow = ({ cycle }: CycleRowProps) => {
     : getTranslation('Calendar_TodayButton');
   const dateRangeLabel = isCurrentCycle
     ? `${startLabel} – ${endLabel}`
-    : `${cycle.cycleLength ?? 0} ${getTranslation('days')}, ${startLabel}-${endLabel}`;
+    : `${cycle.cycleLength ?? 0} ${getTranslation('Insights_LowercaseDays')}, ${startLabel}-${endLabel}`;
 
   // Days elapsed: days so far for current; cycleLength for completed
   const daysElapsed = isCurrentCycle
@@ -61,7 +61,7 @@ export const CycleRow = ({ cycle }: CycleRowProps) => {
       </View>
 
       <Text size={12} color={lightColors.gray2} style={styles.periodLabel}>
-        {`${getTranslation('period')} - ${cycle.periodLength} ${getTranslation('days')}`}
+        {`${getTranslation('period')} - ${cycle.periodLength} ${getTranslation('Insights_LowercaseDays')}`}
       </Text>
     </View>
   );

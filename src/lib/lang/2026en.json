@@ -1307,5 +1307,6 @@
     "Global-Appointments-Inputs_AlertOptionsNone": "None",
     "Global-Alert_View": "View",
     "Global-Alert_Dismiss": "Dismiss",
-    "Insights_TrackOff": "You can access insights once you toggle on \"Track Period\" on the More page under Cycle Settings."
+    "Insights_TrackOff": "You can access insights once you toggle on \"Track Period\" on the More page under Cycle Settings.",
+    "Insights_LowercaseDays": "days"
 }

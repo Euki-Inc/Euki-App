@@ -36,7 +36,7 @@ export const InsightsStatCard = ({
   onTooltipPress,
   style,
 }: InsightsStatCardProps) => {
-  const displayValue = value !== null ? `${formatStatValue(value)} ${getTranslation('days')}` : null;
+  const displayValue = value !== null ? `${formatStatValue(value)} ${getTranslation('Insights_LowercaseDays')}` : null;
 
   return (
     <View style={[styles.card, style]}>
