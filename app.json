@@ -23,11 +23,7 @@
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 72,
-      "permissions": [
-        "android.permission.USE_EXACT_ALARM",
-        "android.permission.SCHEDULE_EXACT_ALARM"
-      ],
+      "versionCode": 73,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/euki-android-icon.png",

@@ -38,7 +38,6 @@ export const styles = StyleSheet.create({
     fontSize: fontSize.xl,
     lineHeight: 30,
     fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
-    fontFamily: 'SFProText-Medium',
   },
   cycleDayText: {
     textAlign: 'center',

@@ -42,7 +42,7 @@ export const InsightsStatCard = ({
     <View style={[styles.card, style]}>
       <View style={styles.topRow}>
         <View style={styles.labelRow}>
-          <Text size={14} color={lightColors.gray2}>
+          <Text size={16} weight="400" lineHeight={24} color={lightColors.gray2}>
             {label}
           </Text>
           <Pressable
@@ -67,7 +67,7 @@ export const InsightsStatCard = ({
         </View>
       ) : null}
 
-      <Text size={28} weight="700" color={lightColors.black} style={styles.valueText}>
+      <Text size={24} weight="700" lineHeight={30} color={lightColors.black} style={styles.valueText}>
         {displayValue ?? '-'}
       </Text>
     </View>
@@ -104,6 +104,5 @@ const styles = StyleSheet.create({
   },
   valueText: {
     marginTop: 2,
-    
   },
 });

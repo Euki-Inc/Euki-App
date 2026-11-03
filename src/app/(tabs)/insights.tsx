@@ -1,17 +1,16 @@
 import { CalendarRangeIcon } from '@/src/assets/images/svg/CalendarRangeIcon';
 import { PeriodDropIcon } from '@/src/assets/images/svg/PeriodDropIcon';
 import { PlusMinusIcon } from '@/src/assets/images/svg/PlusMinusIcon';
-import { Text } from '@/src/components/CustomText';
 import { CycleHistory } from '@/src/components/insights/CycleHistory';
 import { InsightsStatCard } from '@/src/components/insights/InsightsStatCard';
 import { NextCycleBanner } from '@/src/components/insights/NextCycleBanner';
 import { TrackPeriodOffBanner } from '@/src/components/insights/TrackPeriodOffBanner';
+import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { useInsightsData } from '@/src/hooks/useInsightsData';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 type InsightsTooltipId = 'avgCycleLength' | 'cycleVariation' | 'avgPeriodLength';
 
@@ -47,25 +46,20 @@ export default function InsightsScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.screen}>
+      <HeaderLayout title={getTranslation('Insights_PageHeader')}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={lightColors.primary} />
         </View>
-      </SafeAreaView>
+      </HeaderLayout>
     );
   }
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <HeaderLayout title={getTranslation('Insights_PageHeader')}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-
-        {/* Page title */}
-        <Text size={24} weight="700" color={lightColors.black} style={styles.title}>
-          {getTranslation('Insights_PageHeader')}
-        </Text>
 
         {/* Banners */}
         {!isTrackPeriodAllowed ? (
@@ -106,15 +100,11 @@ export default function InsightsScreen() {
         {/* Cycle history */}
         {showCycleHistory ? <CycleHistory cycleRows={cycleRows} /> : null}
       </ScrollView>
-    </SafeAreaView>
+    </HeaderLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: lightColors.white,
-  },
   loadingContainer: {
     flex: 1,
     alignItems: 'center',
@@ -124,11 +114,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingTop: 12,
     paddingBottom: 40,
-  },
-  title: {
-    textAlign: 'center',
-    marginBottom: 16,
   },
 });
