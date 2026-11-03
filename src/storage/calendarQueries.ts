@@ -16,6 +16,32 @@ import type { RawCalendarDayRow } from './calendarTypes';
 // ── Singleton connection ─────────────────────────────────────────────────────
 
 let _db: SQLite.SQLiteDatabase | null = null;
+/** In-flight open so concurrent callers share one native handle (Android NPE). */
+let _dbOpenPromise: Promise<SQLite.SQLiteDatabase> | null = null;
+
+const CALENDAR_DB_NAME = 'calendar.sqlite';
+
+const isDeadNativeDbError = (err: unknown): boolean => {
+  const msg = err instanceof Error ? err.message : String(err);
+  return (
+    msg.includes('NullPointerException') ||
+    msg.includes('NativeDatabase.prepareAsync') ||
+    msg.includes('shared object that was already released')
+  );
+};
+
+const createAndInitCalendarDb = async (
+  useNewConnection: boolean,
+): Promise<SQLite.SQLiteDatabase> => {
+  const db = await SQLite.openDatabaseAsync(
+    CALENDAR_DB_NAME,
+    useNewConnection ? { useNewConnection: true } : undefined,
+  );
+  await initCalendarSchema(db);
+  // prepareAsync-based ping — execAsync can silently "succeed" on a dead handle.
+  await db.getFirstAsync('SELECT 1 AS ok');
+  return db;
+};
 
 /**
  * Returns the shared calendar.sqlite connection. Opens and initialises the
@@ -23,15 +49,64 @@ let _db: SQLite.SQLiteDatabase | null = null;
  * Does NOT use SQLiteProvider / useSQLiteContext so it can be called from
  * anywhere — Home, Calendar, useTrackForm, and the migration script — without
  * competing with the info tab's zipcode.db provider.
+ *
+ * Concurrent first opens are coalesced. On Android, a poisoned cached native
+ * handle (expo-sqlite NPE) is recovered once via `useNewConnection: true`.
  */
 export const openCalendarDb = async (): Promise<SQLite.SQLiteDatabase> => {
   if (_db) {
     return _db;
   }
-  const db = await SQLite.openDatabaseAsync('calendar.sqlite');
-  await initCalendarSchema(db);
-  _db = db;
-  return db;
+  if (_dbOpenPromise) {
+    return _dbOpenPromise;
+  }
+
+  _dbOpenPromise = (async () => {
+    try {
+      let db: SQLite.SQLiteDatabase;
+      try {
+        db = await createAndInitCalendarDb(false);
+      } catch (err) {
+        if (!isDeadNativeDbError(err)) throw err;
+        console.warn(
+          '[calendarQueries] calendar.sqlite native handle dead; reopening with useNewConnection',
+        );
+        db = await createAndInitCalendarDb(true);
+      }
+      _db = db;
+      return db;
+    } catch (err) {
+      _dbOpenPromise = null;
+      throw err;
+    }
+  })();
+
+  return _dbOpenPromise;
+};
+
+/** Drop the JS singleton so the next open can recover a dead Android handle. */
+export const resetCalendarDb = (): void => {
+  _db = null;
+  _dbOpenPromise = null;
+};
+
+/**
+ * Run a calendar DB operation; on Android native-handle NPE, reset and retry once.
+ */
+export const withCalendarDb = async <T>(
+  fn: (db: SQLite.SQLiteDatabase) => Promise<T>,
+): Promise<T> => {
+  try {
+    return await fn(await openCalendarDb());
+  } catch (err) {
+    if (!isDeadNativeDbError(err)) throw err;
+    console.warn('[calendarQueries] Retrying after dead native DB handle');
+    resetCalendarDb();
+    const db = await createAndInitCalendarDb(true);
+    _db = db;
+    _dbOpenPromise = Promise.resolve(db);
+    return await fn(db);
+  }
 };
 
 // ── Schema ───────────────────────────────────────────────────────────────────
@@ -119,12 +194,13 @@ const serializeDay = (day: CalendarDay): SQLite.SQLiteBindParams => [
  * exists yet for that date.
  */
 export const getCalendarDayByDate = async (date: string): Promise<CalendarDay | null> => {
-  const db = await openCalendarDb();
-  const row = await db.getFirstAsync<RawCalendarDayRow>(
-    'SELECT * FROM CalendarDay WHERE date = ?',
-    [date],
-  );
-  return row ? parseRow(row) : null;
+  return withCalendarDb(async (db) => {
+    const row = await db.getFirstAsync<RawCalendarDayRow>(
+      'SELECT * FROM CalendarDay WHERE date = ?',
+      [date],
+    );
+    return row ? parseRow(row) : null;
+  });
 };
 
 /**
@@ -133,15 +209,16 @@ export const getCalendarDayByDate = async (date: string): Promise<CalendarDay | 
  * a genuinely invalid shape so bugs surface immediately at the save call site.
  */
 export const upsertCalendarDay = async (day: CalendarDay): Promise<void> => {
-  const db = await openCalendarDb();
   const normalized = normalizeCalendarDay(day);
-  await db.runAsync(
-    `INSERT OR REPLACE INTO CalendarDay
-       (date, note, isBleeding, isPredictedBleedingDay,
-        bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    serializeDay(normalized),
-  );
+  await withCalendarDb(async (db) => {
+    await db.runAsync(
+      `INSERT OR REPLACE INTO CalendarDay
+         (date, note, isBleeding, isPredictedBleedingDay,
+          bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      serializeDay(normalized),
+    );
+  });
 };
 
 /**
@@ -153,12 +230,13 @@ export const getCalendarDaysInRange = async (
   startDate: string,
   endDate: string,
 ): Promise<CalendarDay[]> => {
-  const db = await openCalendarDb();
-  const rows = await db.getAllAsync<RawCalendarDayRow>(
-    'SELECT * FROM CalendarDay WHERE date BETWEEN ? AND ? ORDER BY date ASC',
-    [startDate, endDate],
-  );
-  return rows.map(parseRow).filter((day): day is CalendarDay => day !== null);
+  return withCalendarDb(async (db) => {
+    const rows = await db.getAllAsync<RawCalendarDayRow>(
+      'SELECT * FROM CalendarDay WHERE date BETWEEN ? AND ? ORDER BY date ASC',
+      [startDate, endDate],
+    );
+    return rows.map(parseRow).filter((day): day is CalendarDay => day !== null);
+  });
 };
 
 /**
@@ -166,11 +244,12 @@ export const getCalendarDaysInRange = async (
  * Used by CalendarList to compute marked dates across all history.
  */
 export const getAllCalendarDays = async (): Promise<CalendarDay[]> => {
-  const db = await openCalendarDb();
-  const rows = await db.getAllAsync<RawCalendarDayRow>(
-    'SELECT * FROM CalendarDay ORDER BY date ASC',
-  );
-  return rows.map(parseRow).filter((day): day is CalendarDay => day !== null);
+  return withCalendarDb(async (db) => {
+    const rows = await db.getAllAsync<RawCalendarDayRow>(
+      'SELECT * FROM CalendarDay ORDER BY date ASC',
+    );
+    return rows.map(parseRow).filter((day): day is CalendarDay => day !== null);
+  });
 };
 
 /**
@@ -220,22 +299,23 @@ export const getLast30DaysWithGapsFilled = async (): Promise<CalendarDay[]> => {
  * Used by the Appointments list screen.
  */
 export const getAllAppointments = async () => {
-  const db = await openCalendarDb();
-  const rows = await db.getAllAsync<RawCalendarDayRow>(
-    "SELECT date, appointments FROM CalendarDay WHERE appointments != '[]' AND appointments IS NOT NULL ORDER BY date ASC",
-  );
-  const all = rows.flatMap((row) => {
-    try {
-      const appts = JSON.parse(row.appointments ?? '[]');
-      return Array.isArray(appts) ? appts : [];
-    } catch {
-      return [];
-    }
-  });
-  return all.sort((a: Record<string, string>, b: Record<string, string>) => {
-    const da = a.date ?? '';
-    const db2 = b.date ?? '';
-    return da.localeCompare(db2);
+  return withCalendarDb(async (db) => {
+    const rows = await db.getAllAsync<RawCalendarDayRow>(
+      "SELECT date, appointments FROM CalendarDay WHERE appointments != '[]' AND appointments IS NOT NULL ORDER BY date ASC",
+    );
+    const all = rows.flatMap((row) => {
+      try {
+        const appts = JSON.parse(row.appointments ?? '[]');
+        return Array.isArray(appts) ? appts : [];
+      } catch {
+        return [];
+      }
+    });
+    return all.sort((a: Record<string, string>, b: Record<string, string>) => {
+      const da = a.date ?? '';
+      const db2 = b.date ?? '';
+      return da.localeCompare(db2);
+    });
   });
 };
 
@@ -289,22 +369,23 @@ export const saveAppointment = async (
  */
 export const bulkUpsertCalendarDays = async (days: CalendarDay[]): Promise<void> => {
   if (days.length === 0) return;
-  const db = await openCalendarDb();
-  await db.withTransactionAsync(async () => {
-    for (const day of days) {
-      const result = safeNormalizeCalendarDay(day);
-      if (!result.success) {
-        console.warn(`[calendarQueries] Skipping malformed CalendarDay date=${day.date}:`, result.error.message);
-        continue;
+  await withCalendarDb(async (db) => {
+    await db.withTransactionAsync(async () => {
+      for (const day of days) {
+        const result = safeNormalizeCalendarDay(day);
+        if (!result.success) {
+          console.warn(`[calendarQueries] Skipping malformed CalendarDay date=${day.date}:`, result.error.message);
+          continue;
+        }
+        await db.runAsync(
+          `INSERT OR REPLACE INTO CalendarDay
+             (date, note, isBleeding, isPredictedBleedingDay,
+              bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          serializeDay(result.data),
+        );
       }
-      await db.runAsync(
-        `INSERT OR REPLACE INTO CalendarDay
-           (date, note, isBleeding, isPredictedBleedingDay,
-            bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        serializeDay(result.data),
-      );
-    }
+    });
   });
 };
 
@@ -331,22 +412,23 @@ const parseCycleRow = (row: RawCycleDataRow): CycleDataRow => ({
  * Runs as a single transaction: DELETE all + INSERT new rows.
  */
 export const clearAndInsertCycleData = async (cycles: CycleDataRow[]): Promise<void> => {
-  const db = await openCalendarDb();
-  await db.withTransactionAsync(async () => {
-    await db.runAsync('DELETE FROM CycleData');
-    for (const cycle of cycles) {
-      await db.runAsync(
-        `INSERT INTO CycleData (startDate, endDate, cycleLength, periodLength, isCompleted)
-         VALUES (?, ?, ?, ?, ?)`,
-        [
-          cycle.startDate,
-          cycle.endDate ?? null,
-          cycle.cycleLength ?? null,
-          cycle.periodLength,
-          cycle.isCompleted,
-        ],
-      );
-    }
+  await withCalendarDb(async (db) => {
+    await db.withTransactionAsync(async () => {
+      await db.runAsync('DELETE FROM CycleData');
+      for (const cycle of cycles) {
+        await db.runAsync(
+          `INSERT INTO CycleData (startDate, endDate, cycleLength, periodLength, isCompleted)
+           VALUES (?, ?, ?, ?, ?)`,
+          [
+            cycle.startDate,
+            cycle.endDate ?? null,
+            cycle.cycleLength ?? null,
+            cycle.periodLength,
+            cycle.isCompleted,
+          ],
+        );
+      }
+    });
   });
 };
 
@@ -355,32 +437,35 @@ export const clearAndInsertCycleData = async (cycles: CycleDataRow[]): Promise<v
  * Pass a limit to cap the result set (e.g. 6 for stats).
  */
 export const getCompletedCycles = async (limit?: number): Promise<CycleDataRow[]> => {
-  const db = await openCalendarDb();
-  const sql = limit
-    ? 'SELECT * FROM CycleData WHERE isCompleted = 1 ORDER BY startDate DESC LIMIT ?'
-    : 'SELECT * FROM CycleData WHERE isCompleted = 1 ORDER BY startDate DESC';
-  const rows = await db.getAllAsync<RawCycleDataRow>(sql, limit ? [limit] : []);
-  return rows.map(parseCycleRow);
+  return withCalendarDb(async (db) => {
+    const sql = limit
+      ? 'SELECT * FROM CycleData WHERE isCompleted = 1 ORDER BY startDate DESC LIMIT ?'
+      : 'SELECT * FROM CycleData WHERE isCompleted = 1 ORDER BY startDate DESC';
+    const rows = await db.getAllAsync<RawCycleDataRow>(sql, limit ? [limit] : []);
+    return rows.map(parseCycleRow);
+  });
 };
 
 /**
  * Returns the current (in-progress) cycle row, or null if none exists.
  */
 export const getCurrentCycle = async (): Promise<CycleDataRow | null> => {
-  const db = await openCalendarDb();
-  const row = await db.getFirstAsync<RawCycleDataRow>(
-    'SELECT * FROM CycleData WHERE isCompleted = 0',
-  );
-  return row ? parseCycleRow(row) : null;
+  return withCalendarDb(async (db) => {
+    const row = await db.getFirstAsync<RawCycleDataRow>(
+      'SELECT * FROM CycleData WHERE isCompleted = 0',
+    );
+    return row ? parseCycleRow(row) : null;
+  });
 };
 
 /**
  * Returns all cycle rows from most recent startDate first.
  */
 export const getAllCycleData = async (): Promise<CycleDataRow[]> => {
-  const db = await openCalendarDb();
-  const rows = await db.getAllAsync<RawCycleDataRow>(
-    'SELECT * FROM CycleData ORDER BY startDate DESC',
-  );
-  return rows.map(parseCycleRow);
+  return withCalendarDb(async (db) => {
+    const rows = await db.getAllAsync<RawCycleDataRow>(
+      'SELECT * FROM CycleData ORDER BY startDate DESC',
+    );
+    return rows.map(parseCycleRow);
+  });
 };
