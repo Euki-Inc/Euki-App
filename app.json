@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Euki",
+    "name": "Euki Beta",
     "slug": "euki",
     "version": "2.0.0",
     "orientation": "portrait",
@@ -19,11 +19,11 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "30"
+      "buildNumber": "31"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 74,
+      "versionCode": 75,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/euki-android-icon.png",
