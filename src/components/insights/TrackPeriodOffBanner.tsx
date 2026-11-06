@@ -1,7 +1,7 @@
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { StyleSheet, View } from 'react-native';
-
 /**
  * Shown in settings combination C (Track period OFF) instead of the next-cycle banner.
  *
@@ -13,8 +13,8 @@ import { StyleSheet, View } from 'react-native';
 export const TrackPeriodOffBanner = () => (
   <View style={styles.container}>
     <Text size={15} color={lightColors.black} style={styles.text}>
-      {/* TODO: Replace with getTranslation(<Lokalise key>) once CC creates the key. */}
-      {"You can access insights once you toggle on \"Track Period\" on the More page under Cycle Settings."}
+      {getTranslation("Insights_TrackOff")}
+      
     </Text>
   </View>
 );
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     borderColor: lightColors.bleedingPredictedColor,
     borderRadius: 8,
     padding: 16,
-    backgroundColor: lightColors.white,
+    backgroundColor: lightColors.lightRed,
     marginHorizontal: 16,
     marginBottom: 12,
   },

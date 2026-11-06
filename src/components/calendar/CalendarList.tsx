@@ -32,10 +32,16 @@ import type {
 import { hasBleedingActivity } from '@/src/utils/calendarDayHelpers';
 import {
     CALENDAR_PAST_SCROLL_RANGE,
+    diffIsoDaysLocal,
     getDateFromIsoString,
     getFirstDayOfCurrentMonthIso,
+    getIsoDateMonthsAhead,
     getTodayIsoDate,
 } from '@/src/utils/datesHelper';
+import {
+    eachIsoDateInclusive,
+    getPredictedPeriodRanges,
+} from '@/src/utils/predictedPeriodHelpers';
 import { useCallback, useMemo, useRef } from 'react';
 import { Dimensions, View } from 'react-native';
 
@@ -94,11 +100,11 @@ const DOT_DEFS: readonly {
         { dot: sexualActivityDot, include: (day) => hasSexualActivityLogged(day.sexualActivity) },
         { dot: contraceptionDot, include: (day) => hasContraceptionActivity(day.contraception) },
         { dot: testsDot, include: (day) => hasTestsLogged(day.tests) },
+        { dot: noteDot, include: (day) => hasNote(day.note) },
         {
             dot: appointmentsDot,
             include: (day) => !!day.appointments && day.appointments.length > 0,
         },
-        { dot: noteDot, include: (day) => hasNote(day.note) },
     ];
 
 function dotsForDay(day: CalendarDay, bleedingCycle: boolean, today: string): CalendarMarkedDot[] {
@@ -118,8 +124,6 @@ function dotsForDay(day: CalendarDay, bleedingCycle: boolean, today: string): Ca
     }
     return dots;
 }
-
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 function mergeMarkedDay(
     markedDates: Record<string, CalendarMarkedDay>,
@@ -145,17 +149,16 @@ function mergeMiddlePeriodStreak(
     };
 }
 
+/** True when neighbor is the previous/next calendar day (DST-safe via ISO day diff). */
 function neighborHasFlagOnConsecutiveDay(
     neighbor: CalendarDay | undefined,
-    neighborDate: Date | undefined,
-    currentDate: Date,
+    currentIsoDate: string,
     hasFlag: (day: CalendarDay) => boolean,
 ): boolean {
     return (
         !!neighbor &&
-        !!neighborDate &&
         hasFlag(neighbor) &&
-        Math.abs(neighborDate.getTime() - currentDate.getTime()) === ONE_DAY_MS
+        Math.abs(diffIsoDaysLocal(neighbor.date, currentIsoDate)) === 1
     );
 }
 
@@ -165,26 +168,21 @@ function applyPeriodStreakMarks(
     sortedCalendarData: CalendarDay[],
     index: number,
     day: CalendarDay,
-    currentDate: Date,
     periodColor: string,
     textColor: string,
     hasFlag: (d: CalendarDay) => boolean,
 ): void {
     const previousDay = index > 0 ? sortedCalendarData[index - 1] : undefined;
-    const previousDayDate = previousDay ? getDateFromIsoString(previousDay.date) : undefined;
     const nextDay = index < sortedCalendarData.length - 1 ? sortedCalendarData[index + 1] : undefined;
-    const nextDayDate = nextDay ? getDateFromIsoString(nextDay.date) : undefined;
 
     const previousIsConsecutive = neighborHasFlagOnConsecutiveDay(
         previousDay,
-        previousDayDate,
-        currentDate,
+        day.date,
         hasFlag,
     );
     const nextIsConsecutive = neighborHasFlagOnConsecutiveDay(
         nextDay,
-        nextDayDate,
-        currentDate,
+        day.date,
         hasFlag,
     );
 
@@ -217,24 +215,98 @@ function applyPeriodStreakMarks(
     }
 }
 
-const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
+/**
+ * Marks a contiguous inclusive date list as a predicted period streak.
+ * Skips days already marked as logged (actual) bleeding so red wins.
+ */
+function applyPredictedDateStreak(
+    markedDates: Record<string, CalendarMarkedDay>,
+    dates: string[],
+): void {
+    const n = dates.length;
+    if (n === 0) return;
+
+    for (let i = 0; i < n; i++) {
+        const date = dates[i];
+        if (markedDates[date]?.color === lightColors.bleedingColor) {
+            continue;
+        }
+        const isFirst = i === 0;
+        const isLast = i === n - 1;
+        if (isFirst && isLast) {
+            mergeMarkedDay(markedDates, date, {
+                startingDay: true,
+                endingDay: true,
+                color: lightColors.bleedingPredictedColor,
+                textColor: lightColors.black,
+            });
+        } else if (isFirst) {
+            mergeMarkedDay(markedDates, date, {
+                startingDay: true,
+                color: lightColors.bleedingPredictedColor,
+                textColor: lightColors.black,
+            });
+        } else if (isLast) {
+            mergeMarkedDay(markedDates, date, {
+                endingDay: true,
+                color: lightColors.bleedingPredictedColor,
+                textColor: lightColors.black,
+            });
+        } else {
+            mergeMiddlePeriodStreak(
+                markedDates,
+                date,
+                lightColors.bleedingPredictedColor,
+                lightColors.black,
+            );
+        }
+    }
+}
+
+export type CalendarPeriodPrediction = {
+    nextCycleDay: string;
+    avgCycleLength: number;
+    avgPeriodLength: number;
+};
+
+const mapMarkedDatesFromCalendarData = (
+    calendarData: CalendarDay[],
+    periodPrediction?: CalendarPeriodPrediction | null,
+) => {
     const today = getTodayIsoDate();
     const sortedCalendarData = [...calendarData].sort(
         (a, b) => getDateFromIsoString(a.date).getTime() - getDateFromIsoString(b.date).getTime(),
     );
 
+    const markedDates: Record<string, CalendarMarkedDay> = {};
+
+    // Predicted periods first; logged bleeding below overwrites the same days.
+    if (periodPrediction) {
+        const ranges = getPredictedPeriodRanges({
+            nextCycleDay: periodPrediction.nextCycleDay,
+            avgCycleLength: periodPrediction.avgCycleLength,
+            avgPeriodLength: periodPrediction.avgPeriodLength,
+            horizonEnd: getIsoDateMonthsAhead(CALENDAR_FUTURE_SCROLL_RANGE),
+        });
+        for (const range of ranges) {
+            applyPredictedDateStreak(
+                markedDates,
+                eachIsoDateInclusive(range.startDate, range.endDate),
+            );
+        }
+    }
+
     let bleedingCycle = false;
     let predictedBleedingCycle = false;
-    let previousDate: Date | undefined;
+    let previousIsoDate: string | undefined;
 
-    const markedDates = sortedCalendarData.reduce<Record<string, CalendarMarkedDay>>(
-        (markedDates, day, index) => {
-        const currentDate = getDateFromIsoString(day.date);
+    for (let index = 0; index < sortedCalendarData.length; index++) {
+        const day = sortedCalendarData[index];
         const isConsecutiveWithPrevious =
-            !!previousDate &&
-            Math.abs(currentDate.getTime() - previousDate.getTime()) === ONE_DAY_MS;
+            !!previousIsoDate &&
+            Math.abs(diffIsoDaysLocal(previousIsoDate, day.date)) === 1;
 
-        if (previousDate && !isConsecutiveWithPrevious) {
+        if (previousIsoDate && !isConsecutiveWithPrevious) {
             bleedingCycle = false;
             predictedBleedingCycle = false;
         }
@@ -257,7 +329,6 @@ const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
                 sortedCalendarData,
                 index,
                 day,
-                currentDate,
                 lightColors.bleedingPredictedColor,
                 lightColors.black,
                 (d) => d.isPredictedBleedingDay,
@@ -270,7 +341,6 @@ const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
                 sortedCalendarData,
                 index,
                 day,
-                currentDate,
                 lightColors.bleedingColor,
                 lightColors.white,
                 (d) => d.isBleeding,
@@ -282,11 +352,9 @@ const mapMarkedDatesFromCalendarData = (calendarData: CalendarDay[]) => {
             mergeMarkedDay(markedDates, day.date, { dots });
         }
 
-        previousDate = currentDate;
-        return markedDates;
-    },
-        {},
-    );
+        previousIsoDate = day.date;
+    }
+
     return markedDates;
 };
 
@@ -302,9 +370,20 @@ export interface CalendarListProps {
     onDayPress: (dateString: string) => void;
     /** Called whenever the topmost visible month changes (ISO `YYYY-MM-01`). */
     onVisibleMonthChange?: (monthIso: string) => void;
+    /**
+     * When set (period prediction ON + valid metrics), paints predicted
+     * bleeding ranges in `bleedingPredictedColor`.
+     */
+    periodPrediction?: CalendarPeriodPrediction | null;
 }
 
-const CalendarList = ({ calendarDays, selectedDate, onDayPress, onVisibleMonthChange }: CalendarListProps) => {
+const CalendarList = ({
+    calendarDays,
+    selectedDate,
+    onDayPress,
+    onVisibleMonthChange,
+    periodPrediction = null,
+}: CalendarListProps) => {
     const calendarWidth = useMemo(() => Dimensions.get('window').width, []);
     const calendarListRef = useRef<EukiCalendarListRef>(null);
     const visibleMonthRef = useRef(getFirstDayOfCurrentMonthIso());
@@ -331,8 +410,8 @@ const CalendarList = ({ calendarDays, selectedDate, onDayPress, onVisibleMonthCh
     }, []);
 
     const baseMarkedDates = useMemo(
-        () => mapMarkedDatesFromCalendarData(calendarDays),
-        [calendarDays],
+        () => mapMarkedDatesFromCalendarData(calendarDays, periodPrediction),
+        [calendarDays, periodPrediction],
     );
 
     const markedDates = useMemo(() => {

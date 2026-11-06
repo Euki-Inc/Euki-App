@@ -1,9 +1,16 @@
 import { CalendarDayViewModal } from '@/src/components/calendar/CalendarDayViewModal';
-import CalendarList from '@/src/components/calendar/CalendarList';
+import CalendarList, {
+    type CalendarPeriodPrediction,
+} from '@/src/components/calendar/CalendarList';
 import { CALENDAR_FUTURE_SCROLL_RANGE } from '@/src/components/calendar/CalendarList.styles';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import { TrackModal } from '@/src/components/track/TrackModal';
 import { getCalendarDaysInRange } from '@/src/storage/calendarQueries';
+import {
+    getIsPeriodPredictionAllowed,
+    getIsTrackPeriodAllowed,
+} from '@/src/storage/cycleSettingsStorage';
+import { getInsightsMetrics } from '@/src/storage/insightsMetricsStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import {
@@ -35,6 +42,9 @@ export default function CalendarScreen() {
     const [selectedDate, setSelectedDate] = useState<string | undefined>();
     const [dayViewVisible, setDayViewVisible] = useState(false);
     const [trackVisible, setTrackVisible] = useState(false);
+    const [periodPrediction, setPeriodPrediction] = useState<CalendarPeriodPrediction | null>(
+        null,
+    );
 
     /**
      * Oldest ISO date for which we have loaded DB data.
@@ -49,8 +59,33 @@ export default function CalendarScreen() {
     const loadDays = useCallback(async () => {
         try {
             const end = getIsoDateMonthsAhead(CALENDAR_FUTURE_SCROLL_RANGE);
-            const result = await getCalendarDaysInRange(loadedFromRef.current, end);
+            const [result, metrics, trackPeriodAllowed, periodPredictionAllowed] =
+                await Promise.all([
+                    getCalendarDaysInRange(loadedFromRef.current, end),
+                    getInsightsMetrics(),
+                    getIsTrackPeriodAllowed(),
+                    getIsPeriodPredictionAllowed(),
+                ]);
             setDays(result);
+
+            const canPredict =
+                trackPeriodAllowed &&
+                periodPredictionAllowed &&
+                metrics.nextCycleDay != null &&
+                metrics.avgCycleLength != null &&
+                metrics.avgPeriodLength != null &&
+                metrics.avgCycleLength >= 1 &&
+                metrics.avgPeriodLength >= 1;
+
+            setPeriodPrediction(
+                canPredict
+                    ? {
+                          nextCycleDay: metrics.nextCycleDay!,
+                          avgCycleLength: metrics.avgCycleLength!,
+                          avgPeriodLength: metrics.avgPeriodLength!,
+                      }
+                    : null,
+            );
         } catch (err) {
             console.error('[CalendarScreen] Failed to load calendar days:', err);
         }
@@ -141,6 +176,7 @@ export default function CalendarScreen() {
                 selectedDate={selectedDate}
                 onDayPress={handleDayPress}
                 onVisibleMonthChange={handleVisibleMonthChange}
+                periodPrediction={periodPrediction}
             />
 
             <CalendarDayViewModal

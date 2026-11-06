@@ -23,7 +23,6 @@ export const lightColors = {
     warningYellowLight: '#FFF6A5',
     warningYellow: '#ECC437',
     successGreenLight: '#E3FFE5',
-    appointmentColor: '#234AB8',
     ovulationFillColor: '#FFD8CF',
     ovulationColor: '#FFD8CF',
     bleedingPredictedColor: '#EDB2BE',

@@ -2,8 +2,7 @@ import { BloodIcon } from '@/src/assets/images/svg/BloodIcon';
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { getTodayIsoDate } from '@/src/utils/datesHelper';
-import { formatInsightsDate } from '@/src/utils/insightsFormatters';
+import { formatDayViewDate, getTodayIsoDate } from '@/src/utils/datesHelper';
 import { StyleSheet, View } from 'react-native';
 
 export interface NextCycleBannerProps {
@@ -16,14 +15,14 @@ export interface NextCycleBannerProps {
 export const NextCycleBanner = ({ nextCycleDay, cycleDayNumber }: NextCycleBannerProps) => {
   const today = getTodayIsoDate();
   const isLate = nextCycleDay < today;
-  const formattedDate = formatInsightsDate(nextCycleDay);
+  const formattedDate = formatDayViewDate(nextCycleDay);
 
   return (
     <View style={styles.container}>
       <BloodIcon size={20} color={lightColors.bleedingColor} />
       <View style={styles.textContainer}>
         <Text size={16}>
-          {getTranslation('Insights_NextCycleText') + ' ' + formattedDate}
+          {getTranslation('Insights_NextCycleText') + formattedDate}
         </Text>
         {isLate ? (
           <Text size={13} color={lightColors.bleedingColor} style={styles.subtext}>
@@ -32,7 +31,7 @@ export const NextCycleBanner = ({ nextCycleDay, cycleDayNumber }: NextCycleBanne
         ) : (
           <Text size={13} color={lightColors.gray2} style={styles.subtext}>
             {cycleDayNumber != null
-              ? getTranslation('Insights_NextCycleSubtext') + ' ' + cycleDayNumber
+              ? getTranslation('Insights_NextCycleSubtext', { day: cycleDayNumber })
               : null}
           </Text>
         )}

@@ -13,9 +13,10 @@ import { DeleteIcon } from '@/src/assets/images/svg/DeleteIcon';
 import { EditIcon } from '@/src/assets/images/svg/EditIcon';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useRef } from 'react';
-import { Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, TextStyle, View } from 'react-native';
 import Swipeable, {
     type SwipeableMethods,
 } from 'react-native-gesture-handler/ReanimatedSwipeable';
@@ -86,7 +87,20 @@ export const SwipeableListItem = ({
 
     const handleDelete = useCallback(() => {
         swipeableRef.current?.close();
-        onDelete();
+        Alert.alert(
+            getTranslation('Global_DeleteConfirmation'),
+            undefined,
+            [
+                {
+                    text: getTranslation('Global_Cancel'),
+                    style: 'cancel',
+                },
+                {
+                    text: getTranslation('Global_Ok'),
+                    onPress: onDelete,
+                },
+            ],
+        );
     }, [onDelete]);
 
     const renderRightActions = useCallback(
@@ -184,7 +198,7 @@ const styles = StyleSheet.create({
         borderRadius: 8,
     },
     editBtn: {
-        backgroundColor: lightColors.appointmentColor,
+        backgroundColor: lightColors.primary,
     },
     deleteBtn: {
         backgroundColor: lightColors.bleedingColor,

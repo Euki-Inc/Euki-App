@@ -172,18 +172,23 @@ export default function HomeScreen() {
               {centeredDay?.appointments?.length ? (
                 <View>
                   <View style={styles.separator} />
-                  {centeredDay.appointments.map((appointment, index) => (
-                    <AppointmentCard
-                      key={appointment.id}
-                      title={appointment.title}
-                      dateTime={appointment.date}
-                      showSectionTitle={index === 0}
-                      onPress={() => {
-                        setEditTarget(appointment);
-                        setFormVisible(true);
-                      }}
-                    />
-                  ))}
+                  {[...centeredDay.appointments]
+                    .sort(
+                      (a, b) =>
+                        new Date(a.date).getTime() - new Date(b.date).getTime(),
+                    )
+                    .map((appointment, index) => (
+                      <AppointmentCard
+                        key={appointment.id}
+                        title={appointment.title}
+                        dateTime={appointment.date}
+                        showSectionTitle={index === 0}
+                        onPress={() => {
+                          setEditTarget(appointment);
+                          setFormVisible(true);
+                        }}
+                      />
+                    ))}
                 </View>
               ) : null}
             </View>

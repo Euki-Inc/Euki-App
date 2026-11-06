@@ -21,12 +21,12 @@ export const CycleRow = ({ cycle }: CycleRowProps) => {
   // Date range label — completed cycles include cycle length (e.g. "30 days, Sep 1-Sep 30")
   const startLabel = formatShortDate(cycle.startDate);
   const endLabel = isCurrentCycle
-    ? getTranslation('Calendar_TodayButton')
+    ? getTranslation('Insights_LowercaseToday')
     : cycle.endDate
     ? formatShortDate(cycle.endDate)
-    : getTranslation('Calendar_TodayButton');
+    : getTranslation('Insights_LowercaseToday');
   const dateRangeLabel = isCurrentCycle
-    ? `${startLabel} – ${endLabel}`
+    ? `${startLabel}–${endLabel}`
     : `${cycle.cycleLength ?? 0} ${getTranslation('Insights_LowercaseDays')}, ${startLabel}-${endLabel}`;
 
   // Days elapsed: days so far for current; cycleLength for completed
@@ -61,7 +61,7 @@ export const CycleRow = ({ cycle }: CycleRowProps) => {
       </View>
 
       <Text size={12} color={lightColors.gray2} style={styles.periodLabel}>
-        {`${getTranslation('period')} - ${cycle.periodLength} ${getTranslation('Insights_LowercaseDays')}`}
+        {`${getTranslation('period')}: ${cycle.periodLength} ${getTranslation('Insights_LowercaseDays')}`}
       </Text>
     </View>
   );

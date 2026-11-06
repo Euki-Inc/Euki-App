@@ -16,11 +16,14 @@ export const getCurrentLocale = () => {
     return getLocales()?.[0]?.languageCode ?? 'en';
 };
 
-export const getTranslation = (key: string): string => {
+export const getTranslation = (
+    key: string,
+    options?: Record<string, string | number>,
+): string => {
     try {
         i18n.locale = getCurrentLocale();
-        return i18n.t(key);
+        return i18n.t(key, options);
     } catch {
         return key;
     }
-}
+};

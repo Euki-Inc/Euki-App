@@ -13,6 +13,7 @@ import { SexualActivityContent } from '@/src/components/track/SexualActivityCont
 import { TestsContent } from '@/src/components/track/TestsContent';
 import { TRACK_MODAL_ACCORDION_CONFIG } from '@/src/components/track/TrackModal.config';
 import { trackModalStyles } from '@/src/components/track/TrackModal.styles';
+import { useKeyboardHeight } from '@/src/hooks/useKeyboardHeight';
 import { useTrackForm } from '@/src/hooks/useTrackForm';
 import { getCalendarDayByDate } from '@/src/storage/calendarQueries';
 import { lightColors } from '@/src/theme/colors';
@@ -50,10 +51,14 @@ export const TrackModal = ({
   onSaved,
 }: TrackModalProps) => {
   const insets = useSafeAreaInsets();
+  const keyboardHeight = useKeyboardHeight();
   const scrollViewRef = useRef<ScrollView>(null);
   const scrollViewportRef = useRef<View>(null);
   const sectionRefs = useRef<Partial<Record<ExpandableAccordionTitle, View | null>>>({});
   const scrollOffsetRef = useRef(0);
+  /** Android Modals don't resize for the keyboard — lift content by keyboard height. */
+  const androidKeyboardInset =
+    Platform.OS === 'android' && keyboardHeight > 0 ? keyboardHeight : 0;
   /** Which body numeric field input is open (`basalTemperature` / `fever`). */
   const [numericInputKey, setNumericInputKey] = useState<BodySymptomNumericKey | null>(null);
   /** Only one category accordion open at a time; null = all collapsed. */
@@ -128,6 +133,20 @@ export const TrackModal = ({
     return () => clearTimeout(timer);
   }, [expandedTitle, scrollSectionTitleToTop]);
 
+  /** After Android keyboard lifts the modal, keep the note field scrolled into view. */
+  useEffect(() => {
+    if (Platform.OS !== 'android' || androidKeyboardInset === 0) {
+      return;
+    }
+    if (expandedTitle !== 'Notes') {
+      return;
+    }
+    const timer = setTimeout(() => {
+      scrollViewRef.current?.scrollToEnd({ animated: true });
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [androidKeyboardInset, expandedTitle]);
+
   const handleAccordionExpandedChange = useCallback(
     (title: ExpandableAccordionTitle, expanded: boolean) => {
       setExpandedTitle(expanded ? title : null);
@@ -170,7 +189,15 @@ export const TrackModal = ({
         style={trackModalStyles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         enabled={Platform.OS === 'ios'}>
-        <View style={[trackModalStyles.container, { paddingTop: insets.top }]}>
+        <View
+          style={[
+            trackModalStyles.container,
+            {
+              paddingTop: insets.top,
+              // RN Modal on Android does not adjustResize; lift content above keyboard.
+              paddingBottom: androidKeyboardInset,
+            },
+          ]}>
         <View style={trackModalStyles.header}>
           <View style={trackModalStyles.headerSpacer} />
           <Text
@@ -204,6 +231,7 @@ export const TrackModal = ({
             style={trackModalStyles.scroll}
             contentContainerStyle={trackModalStyles.scrollContent}
             keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
             scrollEventThrottle={16}
             onScroll={(e) => {
               scrollOffsetRef.current = e.nativeEvent.contentOffset.y;
@@ -289,9 +317,11 @@ export const TrackModal = ({
                         focusedBorderColor={lightColors.primary}
                         blurredBorderColor={lightColors.primaryLighter}
                         onFocus={() => {
+                          // Wait for Android keyboard inset to apply, then reveal the note field.
+                          const delay = Platform.OS === 'android' ? 350 : 100;
                           setTimeout(
                             () => scrollViewRef.current?.scrollToEnd({ animated: true }),
-                            100,
+                            delay,
                           );
                         }}
                       />

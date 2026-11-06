@@ -42,7 +42,7 @@ export const InsightsStatCard = ({
     <View style={[styles.card, style]}>
       <View style={styles.topRow}>
         <View style={styles.labelRow}>
-          <Text size={16} weight="400" lineHeight={24} color={lightColors.gray2}>
+          <Text size={16}>
             {label}
           </Text>
           <Pressable

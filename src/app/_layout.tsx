@@ -18,6 +18,7 @@ import { getAllCalendarDays } from '@/src/storage/calendarQueries';
 import { loadCycleSettings } from '@/src/storage/cycleSettingsStorage';
 import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
 import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
+import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
@@ -58,14 +59,14 @@ export default function RootLayout() {
 
             Alert.alert(message, undefined, [
                 {
-                    text: 'Dismiss',
+                    text: getTranslation('dismiss'),
                     style: 'cancel',
                     onPress: () => {
                         void dismissAlertAndSyncBadge(notification.request.identifier);
                     },
                 },
                 {
-                    text: 'View',
+                    text: getTranslation('Global-Alert_View'),
                     style: 'default',
                     onPress: () => {
                         void clearAppBadge();

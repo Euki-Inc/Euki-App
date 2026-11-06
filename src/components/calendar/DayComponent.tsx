@@ -3,11 +3,11 @@ import {
     CUSTOM_SELECTED,
     CUSTOM_TODAY,
     customBleedingDay,
+    dayComponentStyles,
     DOT_GRID_COLUMNS,
     DOT_GRID_MAX_DOTS,
     DOT_GRID_MAX_ROWS,
     DOT_GRID_ROW_GAP,
-    dayComponentStyles,
 } from '@/src/components/calendar/DayComponent.styles';
 import { lightColors } from '@/src/theme/colors';
 import { memo } from 'react';
