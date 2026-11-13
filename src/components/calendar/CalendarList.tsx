@@ -35,7 +35,6 @@ import {
     diffIsoDaysLocal,
     getDateFromIsoString,
     getFirstDayOfCurrentMonthIso,
-    getIsoDateMonthsAhead,
     getTodayIsoDate,
 } from '@/src/utils/datesHelper';
 import {
@@ -286,7 +285,8 @@ const mapMarkedDatesFromCalendarData = (
             nextCycleDay: periodPrediction.nextCycleDay,
             avgCycleLength: periodPrediction.avgCycleLength,
             avgPeriodLength: periodPrediction.avgPeriodLength,
-            horizonEnd: getIsoDateMonthsAhead(CALENDAR_FUTURE_SCROLL_RANGE),
+            // Next 4 cycles only (not the full future scroll horizon).
+            maxCycles: 4,
         });
         for (const range of ranges) {
             applyPredictedDateStreak(

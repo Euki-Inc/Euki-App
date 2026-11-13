@@ -270,22 +270,6 @@ export const ReminderFormSheet = ({
                             </Pressable>
                             {showRepeatPicker ? (
                                 <View style={styles.dropdownList}>
-                                    <Pressable
-                                        style={styles.dropdownItem}
-                                        onPress={() => {
-                                            setRepeat('none');
-                                            setShowRepeatPicker(false);
-                                        }}
-                                    >
-                                        <Text
-                                            style={[
-                                                styles.dropdownItemText,
-                                                repeat === 'none' && styles.dropdownItemSelected,
-                                            ]}
-                                        >
-                                            {getTranslation('Global-Appointments-Inputs_AlertOptionsNone')}
-                                        </Text>
-                                    </Pressable>
                                     {REPEAT_OPTIONS.map((opt) => (
                                         <Pressable
                                             key={opt.value}

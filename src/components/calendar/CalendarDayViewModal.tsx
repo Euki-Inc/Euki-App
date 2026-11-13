@@ -6,11 +6,15 @@ import { IconList } from '@/src/components/IconList';
 import NoteList from '@/src/components/NoteList';
 import { NotYetTrackedEmptyState } from '@/src/components/NotYetTrackedEmptyState';
 import { getAllCycleData } from '@/src/storage/calendarQueries';
-import { getIsTrackPeriodAllowed } from '@/src/storage/cycleSettingsStorage';
+import {
+  getIsPeriodPredictionAllowed,
+  getIsTrackPeriodAllowed,
+} from '@/src/storage/cycleSettingsStorage';
+import { getInsightsMetrics } from '@/src/storage/insightsMetricsStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import type { CalendarDay } from '@/src/types/calendarItemTypes';
 import { isCalendarDayUntracked } from '@/src/utils/calendarDayHelpers';
-import { getCycleDayNumberForDate } from '@/src/utils/cycleDayHelpers';
+import { getCycleDayNumberForCalendarDate } from '@/src/utils/cycleDayHelpers';
 import { formatDayViewDate, getTodayIsoDate } from '@/src/utils/datesHelper';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -63,18 +67,43 @@ export const CalendarDayViewModal = ({
       return;
     }
     let cancelled = false;
+    setCycleDayLabel('');
     const loadCycleDay = async () => {
       try {
-        const [trackPeriodAllowed, cycles] = await Promise.all([
-          getIsTrackPeriodAllowed(),
-          getAllCycleData(),
-        ]);
+        const [trackPeriodAllowed, periodPredictionAllowed, cycles, metrics] =
+          await Promise.all([
+            getIsTrackPeriodAllowed(),
+            getIsPeriodPredictionAllowed(),
+            getAllCycleData(),
+            getInsightsMetrics(),
+          ]);
         if (cancelled) return;
         if (!trackPeriodAllowed) {
           setCycleDayLabel('');
           return;
         }
-        const dayNumber = getCycleDayNumberForDate(cycles, date);
+
+        const prediction =
+          periodPredictionAllowed &&
+          metrics.nextCycleDay != null &&
+          metrics.avgCycleLength != null &&
+          metrics.avgPeriodLength != null &&
+          metrics.avgCycleLength >= 1 &&
+          metrics.avgPeriodLength >= 1
+            ? {
+                nextCycleDay: metrics.nextCycleDay,
+                avgCycleLength: metrics.avgCycleLength,
+                avgPeriodLength: metrics.avgPeriodLength,
+              }
+            : null;
+
+        // Cap at the 4th predicted cycle — no label beyond that horizon.
+        const dayNumber = getCycleDayNumberForCalendarDate(
+          cycles,
+          date,
+          prediction,
+        );
+        if (cancelled) return;
         setCycleDayLabel(
           dayNumber != null
             ? `${getTranslation('Global_CycleDayFormat')} ${dayNumber}`

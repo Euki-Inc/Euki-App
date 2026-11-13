@@ -338,36 +338,21 @@ export const AppointmentFormSheet = ({
                                 </Pressable>
                                 {showAlertPicker ? (
                                     <View style={styles.dropdownList}>
-                                        <Pressable
-                                            style={styles.dropdownItem}
-                                            onPress={() => {
-                                                setAlertOption(undefined);
-                                                setShowAlertPicker(false);
-                                            }}
-                                        >
-                                            <Text
-                                                style={[
-                                                    styles.dropdownItemText,
-                                                    alertOption == null &&
-                                                        styles.dropdownItemSelected,
-                                                ]}
-                                            >
-                                                None
-                                            </Text>
-                                        </Pressable>
                                         {ALERT_OPTIONS.map((opt) => (
                                             <Pressable
-                                                key={opt.value}
+                                                key={opt.value ?? 'none'}
                                                 style={styles.dropdownItem}
                                                 onPress={() => {
-                                                    setAlertOption(opt.value);
+                                                    setAlertOption(opt.value ?? undefined);
                                                     setShowAlertPicker(false);
                                                 }}
                                             >
                                                 <Text
                                                     style={[
                                                         styles.dropdownItemText,
-                                                        alertOption === opt.value &&
+                                                        (opt.value == null
+                                                            ? alertOption == null
+                                                            : alertOption === opt.value) &&
                                                             styles.dropdownItemSelected,
                                                     ]}
                                                 >

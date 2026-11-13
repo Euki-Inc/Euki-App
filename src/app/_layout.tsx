@@ -19,11 +19,19 @@ import { loadCycleSettings } from '@/src/storage/cycleSettingsStorage';
 import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
 import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
 import { getTranslation } from '@/src/translations/getTranslation';
+import {
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    useFonts,
+} from '@expo-google-fonts/inter';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
 import * as Notifications from 'expo-notifications';
 import { Stack, router } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Alert, StyleSheet } from 'react-native';
@@ -37,7 +45,22 @@ export const unstable_settings = {
 
 const queryClient = new QueryClient();
 
+void SplashScreen.preventAutoHideAsync();
+
 export default function RootLayout() {
+    const [fontsLoaded] = useFonts({
+        Inter_400Regular,
+        Inter_500Medium,
+        Inter_600SemiBold,
+        Inter_700Bold,
+    });
+
+    useEffect(() => {
+        if (fontsLoaded) {
+            void SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded]);
+
     const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
 
     // Register Dismiss / View actions on the system notification (background).
@@ -199,6 +222,10 @@ export default function RootLayout() {
 
         loadInitialData();
     }, [getByKey, saveWithKey]);
+
+    if (!fontsLoaded) {
+        return null;
+    }
 
     return (
         <GestureHandlerRootView style={styles.root}>

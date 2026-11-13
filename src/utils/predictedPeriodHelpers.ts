@@ -1,5 +1,8 @@
 import { addIsoDaysLocal } from '@/src/utils/datesHelper';
 
+/** How many upcoming predicted periods to show on the calendar. */
+export const MAX_PREDICTED_PERIOD_CYCLES = 4;
+
 export type PredictedPeriodRange = {
   /** Inclusive first predicted bleeding day (`YYYY-MM-DD`). */
   startDate: string;
@@ -15,8 +18,8 @@ export type PredictedPeriodInput = {
   nextCycleDay: string;
   avgCycleLength: number;
   avgPeriodLength: number;
-  /** Inclusive ISO date; stop projecting once start exceeds this. */
-  horizonEnd: string;
+  /** Cap on how many upcoming periods to project (default: 4). */
+  maxCycles?: number;
 };
 
 /**
@@ -25,23 +28,22 @@ export type PredictedPeriodInput = {
  * - Start of first range: `nextCycleDay`
  * - Length: `floor(avgPeriodLength)` inclusive days
  *   (end = start + periodLength - 1)
- * - Further ranges every `floor(avgCycleLength)` days until past `horizonEnd`
+ * - Further ranges every `floor(avgCycleLength)` days, up to `maxCycles` (default 4)
  */
 export function getPredictedPeriodRanges(
   input: PredictedPeriodInput,
 ): PredictedPeriodRange[] {
   const cycleLen = Math.floor(input.avgCycleLength);
   const periodLen = Math.floor(input.avgPeriodLength);
-  if (cycleLen < 1 || periodLen < 1) {
+  const maxCycles = input.maxCycles ?? MAX_PREDICTED_PERIOD_CYCLES;
+  if (cycleLen < 1 || periodLen < 1 || maxCycles < 1) {
     return [];
   }
 
   const ranges: PredictedPeriodRange[] = [];
   let startDate = input.nextCycleDay;
-  let guard = 0;
 
-  while (startDate <= input.horizonEnd && guard < 120) {
-    guard += 1;
+  for (let i = 0; i < maxCycles; i++) {
     const endDate = addIsoDaysLocal(startDate, periodLen - 1);
     ranges.push({ startDate, endDate });
     startDate = addIsoDaysLocal(startDate, cycleLen);

@@ -56,19 +56,19 @@ const formatSubtitle = (reminder: Reminder): string => {
     const dayNum = d.getDate();
 
     if (reminder.repeat === 'daily') {
-        return timePart ? `Daily, ${timePart}` : 'Daily';
+        return timePart ? `${getTranslation('daily')}, ${timePart}` : getTranslation('daily');
     }
     if (reminder.repeat === 'weekly') {
-        const every = `every ${weekday}`;
-        return timePart ? `Weekly, ${every} ${timePart}` : `Weekly, ${every}`;
+        const every = `${getTranslation('Global-Reminders_EveryLowercase')} ${weekday}`;
+        return timePart ? `${getTranslation('weekly')}, ${every} ${timePart}` : `${getTranslation('weekly')}, ${every}`;
     }
     if (reminder.repeat === 'monthly') {
-        const every = `every ${formatOrdinal(dayNum)}`;
-        return timePart ? `Monthly, ${every} ${timePart}` : `Monthly, ${every}`;
+        const every = `${getTranslation('Global-Reminders_EveryLowercase')} ${formatOrdinal(dayNum)}`;
+        return timePart ? `${getTranslation('monthly')}, ${every} ${timePart}` : `${getTranslation('monthly')}, ${every}`;
     }
     if (reminder.repeat === 'yearly') {
-        const every = `every ${monthName} ${dayNum}`;
-        return timePart ? `Yearly, ${every} ${timePart}` : `Yearly, ${every}`;
+        const every = `${getTranslation('Global-Reminders_EveryLowercase')} ${monthName} ${dayNum}`;
+        return timePart ? `${getTranslation('yearly')}, ${every} ${timePart}` : `${getTranslation('yearly')}, ${every}`;
     }
 
     const datePart = `${weekday}, ${monthName} ${dayNum}`;

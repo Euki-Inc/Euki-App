@@ -385,7 +385,7 @@ const waitForAppResume = (): Promise<void> =>
  */
 const promptEnableNotificationsInSettings = (messageKey: string): Promise<boolean> =>
     new Promise((resolve) => {
-        Alert.alert(getTranslation(messageKey), undefined, [
+        Alert.alert('', getTranslation(messageKey), [
             {
                 text: getTranslation('Global_Cancel'),
                 style: 'cancel',

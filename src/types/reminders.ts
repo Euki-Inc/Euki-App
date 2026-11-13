@@ -23,13 +23,15 @@ export interface ReminderFormData {
 }
 
 export const REPEAT_OPTIONS: { label: string; value: RepeatOption }[] = [
+    { label: getTranslation('Global-Appointments-Inputs_AlertOptionsNone'), value: 'none' },
     { label: getTranslation('daily'), value: 'daily' },
     { label: getTranslation('weekly'), value: 'weekly' },
     { label: getTranslation('monthly'), value: 'monthly' },
     { label: getTranslation('yearly'), value: 'yearly' },
 ];
 
-export const ALERT_OPTIONS: { label: string; value: number }[] = [
+export const ALERT_OPTIONS: { label: string; value: number | null }[] = [
+    { label: getTranslation('Global-Appointments-Inputs_AlertOptionsNone'), value: null },
     { label: getTranslation('Global-Appointments-Inputs_AlertOptions10minutes'), value: 10 },
     { label: getTranslation('Global-Appointments-Inputs_AlertOptions30minutes'), value: 30 },
     { label: getTranslation('Global-Appointments-Inputs_AlertOptions1hour'), value: 60 },

@@ -26,7 +26,7 @@ export const CycleRow = ({ cycle }: CycleRowProps) => {
     ? formatShortDate(cycle.endDate)
     : getTranslation('Insights_LowercaseToday');
   const dateRangeLabel = isCurrentCycle
-    ? `${startLabel}–${endLabel}`
+    ? `${startLabel}-${endLabel}`
     : `${cycle.cycleLength ?? 0} ${getTranslation('Insights_LowercaseDays')}, ${startLabel}-${endLabel}`;
 
   // Days elapsed: days so far for current; cycleLength for completed

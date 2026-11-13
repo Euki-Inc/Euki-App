@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.euki.rn",
+      "bundleIdentifier": "com.euki",
       "infoPlist": {
         "CFBundleLocalizations": [
           "en",
@@ -19,7 +19,7 @@
         ],
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "31"
+      "buildNumber": "32"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
