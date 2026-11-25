@@ -3,6 +3,7 @@ import { BackButtonIcon } from '@/src/assets/images/svg/BackButtonIcon';
 import { ReminderIcon } from '@/src/assets/images/svg/ReminderIcon';
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
+import { lineHeight } from '@/src/theme/fonts';
 import { router } from 'expo-router';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -21,7 +22,6 @@ export type HeaderLayoutProps = {
 
 /** Matches title `lineHeight` so side icons share the same vertical band. */
 const TITLE_LINE_HEIGHT = 30;
-const ICON_SIZE = 24;
 
 /**
  * Screen shell with a top bar: optional back (left), centered title, reminder + appointment (right).
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         left: 16,
         top: 0,
-        height: TITLE_LINE_HEIGHT,
+        height: lineHeight.xlTight,
         justifyContent: 'center',
         alignItems: 'flex-start',
         zIndex: 1,
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         height: TITLE_LINE_HEIGHT,
-        gap: 12,
+        gap: 16,
     },
     content: {
         flex: 1,

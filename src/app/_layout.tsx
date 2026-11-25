@@ -1,4 +1,8 @@
+import FakeErrorScreen from '@/src/components/more/FakeErrorScreen';
+import PinLockScreen from '@/src/components/more/PinLockScreen';
+import SplashPrivacyOverlay from '@/src/components/more/SplashPrivacyOverlay';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
+import { recalculateInsights } from '@/src/services/insightsCalculator';
 import {
     APPOINTMENT_NOTIFICATION_BODY,
     REMINDER_NOTIFICATION_BODY,
@@ -14,11 +18,17 @@ import {
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
-import { getAllCalendarDays } from '@/src/storage/calendarQueries';
+import { deleteCalendarDaysBefore, getAllCalendarDays } from '@/src/storage/calendarQueries';
 import { loadCycleSettings } from '@/src/storage/cycleSettingsStorage';
+import {
+    getAutoDeletionPeriod,
+    periodToCutoffDate,
+} from '@/src/storage/dataDeletionStorage';
 import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
 import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
+import { getPinCode, getSafetyPin } from '@/src/storage/pinStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
+import { exitApp } from '@/src/utils/exitApp';
 import {
     Inter_400Regular,
     Inter_500Medium,
@@ -33,8 +43,8 @@ import * as Notifications from 'expo-notifications';
 import { Stack, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import { Alert, StyleSheet } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, AppState, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -55,13 +65,125 @@ export default function RootLayout() {
         Inter_700Bold,
     });
 
+    const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
+
+    // ── PIN lock screen state ────────────────────────────────────────
+    const [lockVisible, setLockVisible] = useState(false);
+    const [fakeErrorVisible, setFakeErrorVisible] = useState(false);
+    const [pinError, setPinError] = useState<string | undefined>(undefined);
+    const [showSplashOverlay, setShowSplashOverlay] = useState(false);
+    /** False until the initial AsyncStorage PIN read finishes — avoids painting the app unlocked. */
+    const [pinCheckReady, setPinCheckReady] = useState(false);
+    const storedPinRef = useRef<string | null>(null);
+    const isFreshStartRef = useRef(true);
+    /** Set when leaving active (app switcher / background); cleared after lock is shown on resume. */
+    const shouldLockOnResumeRef = useRef(false);
+
+    // On mount: check if PIN exists → show lock screen before first app paint
     useEffect(() => {
-        if (fontsLoaded) {
+        (async () => {
+            const pin = await getPinCode();
+            storedPinRef.current = pin;
+            if (pin) {
+                console.log('pin exists, showing lock screen');
+                setLockVisible(true);
+            }
+            setPinCheckReady(true);
+        })();
+    }, []);
+
+    useEffect(() => {
+        // Keep native splash until fonts are loaded AND the PIN gate has resolved,
+        // so the lock Modal can present on the first real frame when a PIN exists.
+        if (fontsLoaded && pinCheckReady) {
             void SplashScreen.hideAsync();
         }
-    }, [fontsLoaded]);
+    }, [fontsLoaded, pinCheckReady]);
 
-    const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
+    // AppState tracking:
+    // - inactive (app switcher / Control Center): splash overlay to hide content
+    // - resume to active after leaving: require PIN again (including app switcher)
+    // Splash uses Modal (covers in-app Modals in app switcher). Lock/fake-error use
+    // absolute Views so they paint reliably on cold start after splash hide.
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', async (nextState) => {
+            if (nextState === 'inactive' || nextState === 'background') {
+                shouldLockOnResumeRef.current = true;
+                const pin = await getPinCode();
+                if (pin) {
+                    setShowSplashOverlay(true);
+                }
+            } else if (nextState === 'active') {
+                if (shouldLockOnResumeRef.current) {
+                    shouldLockOnResumeRef.current = false;
+                    const pin = await getPinCode();
+                    storedPinRef.current = pin;
+                    if (pin) {
+                        isFreshStartRef.current = false;
+                        setPinError(undefined);
+                        setFakeErrorVisible(false);
+                        // Show lock before removing splash so the app never flashes unlocked.
+                        setLockVisible(true);
+                        setShowSplashOverlay(false);
+                    } else {
+                        setLockVisible(false);
+                        setShowSplashOverlay(false);
+                    }
+                } else {
+                    setShowSplashOverlay(false);
+                }
+            }
+        });
+        return () => subscription.remove();
+    }, []);
+
+    // Auto-delete on app open
+    useEffect(() => {
+        (async () => {
+            try {
+                const period = await getAutoDeletionPeriod();
+                if (period) {
+                    const cutoff = periodToCutoffDate(period);
+                    await deleteCalendarDaysBefore(cutoff);
+                    await recalculateInsights();
+                }
+            } catch (err) {
+                console.error('[App] Auto-delete failed:', err);
+            }
+        })();
+    }, []);
+
+    const handlePinSubmit = useCallback(async (enteredPin: string) => {
+        // Always read the latest PIN so a newly set/changed PIN (e.g. 1111) is
+        // not compared against a stale ref (which would treat 1111 as the safety PIN).
+        const storedPin = (await getPinCode()) ?? storedPinRef.current;
+        storedPinRef.current = storedPin;
+        if (!storedPin) return;
+
+        const safetyPin = getSafetyPin(storedPin);
+
+        if (enteredPin === storedPin) {
+            // Real PIN (1111 when that is the user's PIN) → unlock
+            setFakeErrorVisible(false);
+            setLockVisible(false);
+            setPinError(undefined);
+            if (isFreshStartRef.current) {
+                isFreshStartRef.current = false;
+            }
+        } else if (enteredPin === safetyPin) {
+            // Safety PIN (2222 when user PIN is 1111; otherwise 1111) → fake error
+            setLockVisible(false);
+            setPinError(undefined);
+            setFakeErrorVisible(true);
+        } else {
+            setPinError(getTranslation('Global-PIN_IncorrectError'));
+        }
+    }, []);
+
+    const handleFakeErrorDismiss = useCallback(() => {
+        setFakeErrorVisible(false);
+        exitApp();
+    }, []);
 
     // Register Dismiss / View actions on the system notification (background).
     useEffect(() => {
@@ -148,8 +270,7 @@ export default function RootLayout() {
     useEffect(() => {
         (async () => {
             const legacyMigrationComplete = await AsyncStorage.getItem('legacy-migration-complete');
-            if (true) {
-            // if (!legacyMigrationComplete) {
+            if (!legacyMigrationComplete) {
                 try {
                     const count = await runLegacyCalendarDataMigration();
                     console.log(`[App] Legacy migration complete — ${count} rows migrated`);
@@ -162,7 +283,8 @@ export default function RootLayout() {
                         console.log(`[App] SQLite row date=${day.date}`, day);
                     }
 
-                    //Finds decrypted user data (pincode, latest bleeding tracking date) and migrate to AsyncStorage.
+                    // Finds decrypted user data (pincode, latest bleeding tracking date) and migrate to AsyncStorage.
+                    // Must run only once — re-running overwrites a user-changed pinCode with the legacy native PIN.
                     await findEukiDataFile();
                 } catch (err) {
                     console.error('[App] Legacy migration failed:', err);
@@ -223,7 +345,10 @@ export default function RootLayout() {
         loadInitialData();
     }, [getByKey, saveWithKey]);
 
-    if (!fontsLoaded) {
+    // Keep the native splash up until fonts + PIN check are ready. Otherwise the tabs
+    // can paint unlocked, and a Modal flipped to visible on a later frame often fails
+    // to present on iOS.
+    if (!fontsLoaded || !pinCheckReady) {
         return null;
     }
 
@@ -242,6 +367,25 @@ export default function RootLayout() {
                     </QueryClientProvider>
                 {/* </SQLiteProvider> */}
             </SafeAreaProvider>
+
+            {/*
+              PIN overlays sit on the root (sibling of SafeAreaProvider) so they always
+              cover the navigator. Absolute Views — not RN Modal — so they paint reliably
+              on cold start and above in-app overlays that aren't native Modals.
+            */}
+            {showSplashOverlay ? <SplashPrivacyOverlay /> : null}
+
+            {lockVisible ? (
+                <PinLockScreen
+                    errorMessage={pinError}
+                    onSubmit={handlePinSubmit}
+                    onDismissError={() => setPinError(undefined)}
+                />
+            ) : null}
+
+            {fakeErrorVisible ? (
+                <FakeErrorScreen onDismiss={handleFakeErrorDismiss} />
+            ) : null}
         </GestureHandlerRootView>
     );
 }

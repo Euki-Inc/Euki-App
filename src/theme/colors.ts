@@ -27,6 +27,7 @@ export const lightColors = {
     ovulationColor: '#FFD8CF',
     bleedingPredictedColor: '#EDB2BE',
     gray: '#BDBDBD',
+    darkGray: '#606060',
     lightRed: '#FFF8F8'
   };
 

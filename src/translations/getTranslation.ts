@@ -22,8 +22,16 @@ export const getTranslation = (
 ): string => {
     try {
         i18n.locale = getCurrentLocale();
-        return i18n.t(key, options);
+        const value = i18n.t(key, options);
+        // Empty locale strings (common in incomplete ES packs) should fall back to English.
+        if (typeof value === 'string' && value.trim().length > 0 && value !== key) {
+            return value;
+        }
+        i18n.locale = 'en';
+        const fallback = i18n.t(key, options);
+        return typeof fallback === 'string' && fallback.trim().length > 0 ? fallback : key;
     } catch {
+        console.error(`Translation not found for key: ${key}`);
         return key;
     }
 };

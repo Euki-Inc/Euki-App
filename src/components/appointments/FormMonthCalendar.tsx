@@ -17,24 +17,28 @@ export type FormMonthCalendarProps = {
     onSelectDate: (dateString: string) => void;
     /** When true, past months and days can be selected (appointments). */
     allowPastDates?: boolean;
+    /** When true, days after today cannot be selected. */
+    disableFutureDates?: boolean;
 };
 
 export const FormMonthCalendar = ({
     selectedDate,
     onSelectDate,
     allowPastDates = false,
+    disableFutureDates = false,
 }: FormMonthCalendarProps) => {
     const today = getTodayIsoDate();
     const todayMonth = toYearMonth(today);
 
     const [visibleYm, setVisibleYm] = useState(() => toYearMonth(selectedDate));
-    /** `current` + key only update when clamping a swipe into a blocked past month. */
+    /** `current` + key only update when clamping a swipe into a blocked month. */
     const [calendarCurrent, setCalendarCurrent] = useState(
         () => `${toYearMonth(selectedDate)}-01`,
     );
     const [clampKey, setClampKey] = useState(0);
 
     const canGoBack = allowPastDates || visibleYm > todayMonth;
+    const canGoForward = !disableFutureDates || visibleYm < todayMonth;
 
     const handleMonthChange = useCallback(
         (month: DateData) => {
@@ -45,9 +49,15 @@ export const FormMonthCalendar = ({
                 setClampKey((k) => k + 1);
                 return;
             }
+            if (disableFutureDates && ym > todayMonth) {
+                setVisibleYm(todayMonth);
+                setCalendarCurrent(`${todayMonth}-01`);
+                setClampKey((k) => k + 1);
+                return;
+            }
             setVisibleYm(ym);
         },
-        [allowPastDates, todayMonth],
+        [allowPastDates, disableFutureDates, todayMonth],
     );
 
     const renderArrow = useCallback(
@@ -60,9 +70,14 @@ export const FormMonthCalendar = ({
                     />
                 );
             }
-            return <RightArrowIcon size={24} color={lightColors.primaryDarker} />;
+            return (
+                <RightArrowIcon
+                    size={24}
+                    color={canGoForward ? lightColors.primaryDarker : lightColors.disabledColor}
+                />
+            );
         },
-        [canGoBack],
+        [canGoBack, canGoForward],
     );
 
     return (
@@ -70,7 +85,9 @@ export const FormMonthCalendar = ({
             key={clampKey}
             current={calendarCurrent}
             minDate={allowPastDates ? undefined : today}
+            maxDate={disableFutureDates ? today : undefined}
             disableArrowLeft={!canGoBack}
+            disableArrowRight={!canGoForward}
             enableSwipeMonths
             onMonthChange={handleMonthChange}
             renderArrow={renderArrow}

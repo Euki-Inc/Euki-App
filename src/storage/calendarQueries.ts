@@ -469,3 +469,26 @@ export const getAllCycleData = async (): Promise<CycleDataRow[]> => {
     return rows.map(parseCycleRow);
   });
 };
+
+/**
+ * Delete all CalendarDay rows with a date strictly before the given cutoff
+ * (ISO YYYY-MM-DD). Used by auto-delete to purge old tracked data.
+ */
+export const deleteCalendarDaysBefore = async (cutoffDate: string): Promise<void> => {
+  await withCalendarDb(async (db) => {
+    await db.runAsync('DELETE FROM CalendarDay WHERE date < ?', [cutoffDate]);
+  });
+};
+
+/**
+ * Delete ALL rows from CalendarDay and CycleData tables.
+ * Used by "Delete all data now" to wipe everything.
+ */
+export const deleteAllCalendarData = async (): Promise<void> => {
+  await withCalendarDb(async (db) => {
+    await db.withTransactionAsync(async () => {
+      await db.runAsync('DELETE FROM CalendarDay');
+      await db.runAsync('DELETE FROM CycleData');
+    });
+  });
+};

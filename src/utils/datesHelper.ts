@@ -41,23 +41,16 @@ export const isValidDate = (date: string): boolean => {
 export const calculateGestationalAge = (
   dateString: string,
 ): GestationalAge | undefined => {
-  if (isValidDate(dateString)) {
-    const inputDate = new Date(dateString);
-    const currentDate = new Date();
-
-    const diffInMilliseconds = currentDate.getTime() - inputDate.getTime();
-    const diffInDays = Math.floor(diffInMilliseconds / (1000 * 60 * 60 * 24));
-
-    const weeks = Math.floor(diffInDays / 7);
-    const days = diffInDays % 7;
-
-    return {
-      weeks: weeks,
-      days: days,
-    };
-  } else {
+  if (!isValidDate(dateString)) {
     return undefined;
   }
+
+  // Local calendar-day math so a chosen YYYY-MM-DD matches the picker date.
+  const diffInDays = Math.max(0, diffIsoDaysLocal(dateString, getTodayIsoDate()));
+  return {
+    weeks: Math.floor(diffInDays / 7),
+    days: diffInDays % 7,
+  };
 };
 
 /** `YYYY-MM-DD` → local `Date` at midnight (avoids UTC shift when comparing calendar days). */
