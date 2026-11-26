@@ -3,7 +3,8 @@ import { BackButtonIcon } from '@/src/assets/images/svg/BackButtonIcon';
 import { ReminderIcon } from '@/src/assets/images/svg/ReminderIcon';
 import { Text } from '@/src/components/CustomText';
 import { lightColors } from '@/src/theme/colors';
-import { lineHeight } from '@/src/theme/fonts';
+import { fontSize, lineHeight } from '@/src/theme/fonts';
+import { spacing } from '@/src/theme/spacing';
 import { router } from 'expo-router';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -20,8 +21,8 @@ export type HeaderLayoutProps = {
     onAppointmentPress?: () => void;
 };
 
-/** Matches title `lineHeight` so side icons share the same vertical band. */
-const TITLE_LINE_HEIGHT = 30;
+/** Taller than the title line box so Inter glyphs aren’t clipped on small devices. */
+const HEADER_BAR_HEIGHT = spacing['4xl'];
 
 /**
  * Screen shell with a top bar: optional back (left), centered title, reminder + appointment (right).
@@ -48,7 +49,7 @@ export const HeaderLayout = ({
     return (
         <View style={[styles.root, { paddingTop: insets.top }]}>
             <View style={styles.inner}>
-                <View style={[styles.headerBar]}>
+                <View style={styles.headerBar}>
                     <View style={styles.leftAnchor}>
                         {backButton ? (
                             <Pressable onPress={handleBack} hitSlop={8} accessibilityRole="button">
@@ -59,8 +60,8 @@ export const HeaderLayout = ({
 
                     <View style={styles.titleLayer} pointerEvents="none">
                         <Text
-                            size={24}
-                            lineHeight={30}
+                            size={fontSize.xl}
+                            lineHeight={lineHeight.xlTight}
                             weight="600"
                             fontVariant="medium"
                             color={lightColors.black}
@@ -111,21 +112,22 @@ const styles = StyleSheet.create({
     },
     inner: {
         flex: 1,
-        gap: 10,
+        gap: spacing.md - 2,
     },
     headerBar: {
         position: 'relative',
-        height: TITLE_LINE_HEIGHT,
+        height: HEADER_BAR_HEIGHT,
         justifyContent: 'center',
         alignSelf: 'stretch',
-        marginBottom: 16,
+        marginBottom: spacing.lg,
         backgroundColor: lightColors.white,
+        overflow: 'visible',
     },
     leftAnchor: {
         position: 'absolute',
-        left: 16,
+        left: spacing.lg,
         top: 0,
-        height: lineHeight.xlTight,
+        bottom: 0,
         justifyContent: 'center',
         alignItems: 'flex-start',
         zIndex: 1,
@@ -135,10 +137,11 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         top: 0,
-        height: TITLE_LINE_HEIGHT,
+        bottom: 0,
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 56,
+        paddingHorizontal: spacing['4xl'] + spacing.lg,
+        overflow: 'visible',
     },
     title: {
         textAlign: 'center',
@@ -148,9 +151,9 @@ const styles = StyleSheet.create({
     },
     rightAnchor: {
         position: 'absolute',
-        right: 16,
+        right: spacing.lg,
         top: 0,
-        height: TITLE_LINE_HEIGHT,
+        bottom: 0,
         justifyContent: 'center',
         alignItems: 'flex-end',
         zIndex: 1,
@@ -158,8 +161,7 @@ const styles = StyleSheet.create({
     rightActions: {
         flexDirection: 'row',
         alignItems: 'center',
-        height: TITLE_LINE_HEIGHT,
-        gap: 16,
+        gap: spacing.lg,
     },
     content: {
         flex: 1,

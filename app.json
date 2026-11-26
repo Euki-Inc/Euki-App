@@ -20,11 +20,11 @@
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationQueriesSchemes": ["mailto"]
       },
-      "buildNumber": "33"
+      "buildNumber": "34"
     },
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 76,
+      "versionCode": 77,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/euki-android-icon.png",

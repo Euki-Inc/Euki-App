@@ -15,12 +15,11 @@ import { Modal, ScrollView, View } from 'react-native';
 
 type PinFlowStep =
   | 'idle'
-  | 'enter-current'       // Change/Remove: Enter current PIN
-  | 'set-new'             // Set/Change: Set a new PIN
-  | 'confirm-new'         // Set/Change: Re-enter new PIN
-  | 'all-set'             // Success: Your PIN is all set!
-  | 'safety-screen'       // Show safety PIN
-  | 'remove-confirm';     // Remove PIN popup
+  | 'enter-current'
+  | 'set-new'
+  | 'confirm-new'
+  | 'all-set'
+  | 'safety-screen';
 
 const PinSettingsScreen = () => {
   const [hasPin, setHasPin] = useState(false);
@@ -66,16 +65,19 @@ const PinSettingsScreen = () => {
   const startRemovePin = useCallback(() => {
     flowTypeRef.current = 'remove';
     setError(undefined);
-    setFlowStep('enter-current');
+    setRemovePopupVisible(true);
   }, []);
 
   // ── Step handlers ──
-  const handleEnterCurrentSubmit = useCallback((pin: string) => {
+  const handleEnterCurrentSubmit = useCallback(async (pin: string) => {
     if (pin === currentPinRef.current) {
       setError(undefined);
       if (flowTypeRef.current === 'remove') {
+        await removePinCode();
+        currentPinRef.current = null;
+        setHasPin(false);
+        setSafetyPin('1111');
         setFlowStep('idle');
-        setRemovePopupVisible(true);
       } else {
         setFlowStep('set-new');
       }
@@ -113,13 +115,9 @@ const PinSettingsScreen = () => {
     }
   }, []);
 
-  const handleRemoveConfirm = useCallback(async () => {
-    await removePinCode();
-    currentPinRef.current = null;
-    setHasPin(false);
-    setSafetyPin('1111');
+  const handleRemoveContinue = useCallback(() => {
     setRemovePopupVisible(false);
-    setFlowStep('idle');
+    setFlowStep('enter-current');
   }, []);
 
   const handleRemoveCancel = useCallback(() => {
@@ -202,6 +200,7 @@ const PinSettingsScreen = () => {
             onSubmit={handleSetNewSubmit}
             onDismissError={() => setError(undefined)}
             showLastDigit={true}
+            onClose={handleCloseFlow}
           />
         ) : flowStep === 'confirm-new' ? (
           <PinKeypadView
@@ -220,14 +219,14 @@ const PinSettingsScreen = () => {
         ) : null}
       </Modal>
 
-      {/* Remove PIN popup */}
+      {/* Remove PIN confirmation — Continue opens Enter current PIN */}
       <CustomPopup
         visible={removePopupVisible}
         title={getTranslation('More-Settings-PIN-Remove_PopupTitle')}
         body={getTranslation('More-Settings-PIN-Remove_PopupBody')}
         buttons={[
           { label: getTranslation('Global_Cancel'), onPress: handleRemoveCancel },
-          { label: getTranslation('More-Settings-PIN_RemoveButton'), onPress: handleRemoveConfirm },
+          { label: getTranslation('continue'), onPress: handleRemoveContinue },
         ]}
       />
     </HeaderLayout>
