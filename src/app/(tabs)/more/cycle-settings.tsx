@@ -1,3 +1,5 @@
+import { ToggleOffIcon } from '@/src/assets/images/svg/ToggleOffIcon';
+import { ToggleOnIcon } from '@/src/assets/images/svg/ToggleOnIcon';
 import { Text } from '@/src/components/CustomText';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import {
@@ -12,10 +14,7 @@ import { spacing } from '@/src/theme/spacing';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { StyleSheet, Switch, View } from 'react-native';
-
-/** Off-track gray matching Figma / native iOS switch. */
-const SWITCH_TRACK_OFF = lightColors.disabledColor;
+import { Pressable, StyleSheet, View } from 'react-native';
 
 const CycleSettingsScreen = () => {
   const [trackPeriodAllowed, setTrackPeriodAllowed] = useState(true);
@@ -64,13 +63,14 @@ const CycleSettingsScreen = () => {
         <View style={styles.settingBlock}>
           <View style={styles.settingHeader}>
             <Text style={styles.settingLabel}>{getTranslation('More-Settings-CycleSettings_TrackPeriodLabel')}</Text>
-            <Switch
-              value={trackPeriodAllowed}
-              onValueChange={onTrackPeriodChange}
-              trackColor={{ false: SWITCH_TRACK_OFF, true: lightColors.primaryLighter }}
-              thumbColor={lightColors.white}
-              ios_backgroundColor={SWITCH_TRACK_OFF}
-            />
+            <Pressable
+              onPress={() => onTrackPeriodChange(!trackPeriodAllowed)}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: trackPeriodAllowed }}
+              hitSlop={spacing.sm}
+            >
+              {trackPeriodAllowed ? <ToggleOnIcon /> : <ToggleOffIcon />}
+            </Pressable>
           </View>
           <Text style={styles.settingDescription}>
             {getTranslation('More-Settings-CycleSettings-Tooltips_TrackPeriod')}
@@ -84,17 +84,17 @@ const CycleSettingsScreen = () => {
         <View style={styles.settingBlock}>
           <View style={styles.settingHeader}>
             <Text style={styles.settingLabel}>{getTranslation('More-Settings-CycleSettings_PeriodPredictionLabel')}</Text>
-            <Switch
-              value={periodPredictionAllowed}
-              onValueChange={onPeriodPredictionChange}
-              trackColor={{ false: SWITCH_TRACK_OFF, true: lightColors.primaryLighter }}
-              thumbColor={lightColors.white}
-              ios_backgroundColor={SWITCH_TRACK_OFF}
+            <Pressable
+              onPress={() => onPeriodPredictionChange(!periodPredictionAllowed)}
+              accessibilityRole="switch"
               accessibilityState={{
                 disabled: !trackPeriodAllowed,
                 checked: periodPredictionAllowed,
               }}
-            />
+              hitSlop={spacing.sm}
+            >
+              {periodPredictionAllowed ? <ToggleOnIcon /> : <ToggleOffIcon />}
+            </Pressable>
           </View>
           <Text style={styles.settingDescription}>
             {getTranslation('More-Settings-CycleSettings-Tooltips_PeriodPrediction')}
@@ -123,8 +123,9 @@ const styles = StyleSheet.create({
   },
   settingLabel: {
     flex: 1,
-    fontSize: fontSize.md,
-    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    lineHeight: lineHeight.md,
+    fontFamily: fontFamily.medium,
     color: lightColors.black,
   },
   settingDescription: {

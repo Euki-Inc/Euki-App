@@ -402,12 +402,10 @@ const CalendarList = ({
 
     const scrollToCurrentMonth = useCallback(() => {
         const todayMonth = getFirstDayOfCurrentMonthIso();
-        if (visibleMonthRef.current === todayMonth) {
-            return;
-        }
         visibleMonthRef.current = todayMonth;
         calendarListRef.current?.scrollToMonth(todayMonth);
-    }, []);
+        onVisibleMonthChange?.(todayMonth);
+    }, [onVisibleMonthChange]);
 
     const baseMarkedDates = useMemo(
         () => mapMarkedDatesFromCalendarData(calendarDays, periodPrediction),

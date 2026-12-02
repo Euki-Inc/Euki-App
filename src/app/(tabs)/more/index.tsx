@@ -120,16 +120,16 @@ const MoreScreen = () => {
 
       <CustomPopup
         visible={emailPopupVisible}
-        title="Email us"
+        title={getTranslation('More-Support-EmailUs_Label')}
         body={`Send your message to\n${EMAIL_ADDRESS}`}
         buttonLayout="vertical"
         buttons={[
           {
-            label: emailCopied ? 'Copied!' : 'Copy email',
+            label: emailCopied ? getTranslation('More-Support-EmailUs-Popup_CopiedButton') : getTranslation('More-Support-EmailUs-Popup_CopyButton'),
             onPress: handleCopyEmail,
           },
           {
-            label: 'Close',
+            label: getTranslation('More-Support-EmailUs-Popup_CloseButton'),
             onPress: () => setEmailPopupVisible(false),
           },
         ]}

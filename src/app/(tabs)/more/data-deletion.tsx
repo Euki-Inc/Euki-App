@@ -1,3 +1,5 @@
+import { ToggleOffIcon } from '@/src/assets/images/svg/ToggleOffIcon';
+import { ToggleOnIcon } from '@/src/assets/images/svg/ToggleOnIcon';
 import { Text } from '@/src/components/CustomText';
 import { DropdownComponent, type DropdownSchema } from '@/src/components/Dropdown';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
@@ -26,7 +28,7 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, TextStyle, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextStyle, View } from 'react-native';
 
 const DataDeletionScreen = () => {
   const [autoDeleteEnabled, setAutoDeleteEnabled] = useState(false);
@@ -132,12 +134,14 @@ const DataDeletionScreen = () => {
         {/* Auto-delete section */}
         <View style={styles.toggleRow}>
           <Text style={styles.toggleLabel}>{getTranslation('More-Settings-DataDeletion_Recurring')}</Text>
-          <Switch
-            value={autoDeleteEnabled}
-            onValueChange={handleToggle}
-            trackColor={{ false: lightColors.darkGray, true: lightColors.primaryLighter }}
-            thumbColor={autoDeleteEnabled ? lightColors.primary : lightColors.white}
-          />
+          <Pressable
+            onPress={() => handleToggle(!autoDeleteEnabled)}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: autoDeleteEnabled }}
+            hitSlop={spacing.sm}
+          >
+            {autoDeleteEnabled ? <ToggleOnIcon /> : <ToggleOffIcon />}
+          </Pressable>
         </View>
         <Text style={styles.description}>
           {getTranslation('More-Settings-DataDeletion_RecurringDescription.42')}
@@ -160,9 +164,17 @@ const DataDeletionScreen = () => {
         <Text style={styles.description}>
           {getTranslation('More-Settings-DataDeletion_NowDescription')}
         </Text>
-        <Pressable onPress={() => setDeleteAllPopupVisible(true)} accessibilityRole="button">
-          <Text style={styles.deleteLink}>{getTranslation('More-Settings-DataDeletion_NowButton')}</Text>
+        <Pressable
+          onPress={() => setDeleteAllPopupVisible(true)}
+          accessibilityRole="button"
+          style={styles.deleteLinkPressable}
+        >
+          <Text style={styles.deleteLink}>
+            {getTranslation('More-Settings-DataDeletion_NowButton')}
+          </Text>
         </Pressable>
+
+        <View style={styles.divider} />
       </ScrollView>
 
       {/* Turn on auto-delete popup */}
@@ -174,7 +186,11 @@ const DataDeletionScreen = () => {
         })}
         buttons={[
           { label: getTranslation('Global_Cancel'), onPress: handleTurnOnCancel },
-          { label: getTranslation('More-Settings-DataDeletion-AutoDelete_TurnOnButton'), onPress: handleTurnOnConfirm },
+          {
+            label: getTranslation('More-Settings-DataDeletion-AutoDelete_TurnOnButton'),
+            onPress: handleTurnOnConfirm,
+            bold: true,
+          },
         ]}
       />
 
@@ -187,7 +203,11 @@ const DataDeletionScreen = () => {
         })}
         buttons={[
           { label: getTranslation('Global_Cancel'), onPress: handleChangeCancel },
-          { label: getTranslation('More-Settings-DataDeletion-AutoDelete_UpdateButton'), onPress: handleChangeConfirm },
+          {
+            label: getTranslation('More-Settings-DataDeletion-AutoDelete_UpdateButton'),
+            onPress: handleChangeConfirm,
+            bold: true,
+          },
         ]}
       />
 
@@ -198,7 +218,11 @@ const DataDeletionScreen = () => {
         body={getTranslation('More-Settings-DataDeletion_Alert-Body')}
         buttons={[
           { label: getTranslation('Global_Cancel'), onPress: () => setDeleteAllPopupVisible(false) },
-          { label: getTranslation('Global-Keypad_DeleteLabel'), onPress: handleDeleteAll },
+          {
+            label: getTranslation('Global-Keypad_DeleteLabel'),
+            onPress: handleDeleteAll,
+            bold: true,
+          },
         ]}
       />
     </HeaderLayout>
@@ -217,9 +241,10 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.lg,
   },
   toggleLabel: {
-    fontSize: fontSize.md,
+    fontSize: fontSize.lg,
+    lineHeight: lineHeight.md,
     fontFamily: fontFamily.semibold,
-    fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
+    fontWeight: fontWeight.medium as TextStyle['fontWeight'],
     color: lightColors.black,
     flex: 1,
     marginRight: spacing.md,
@@ -227,7 +252,7 @@ const styles = StyleSheet.create({
   description: {
     fontSize: fontSize.sm,
     fontFamily: fontFamily.regular,
-    color: lightColors.gray2,
+    color: lightColors.black,
     lineHeight: lineHeight.sm,
     marginBottom: spacing.md,
   },
@@ -247,14 +272,21 @@ const styles = StyleSheet.create({
     color: lightColors.black,
     marginBottom: spacing.sm,
   },
-  deleteLink: {
-    fontSize: fontSize.md,
-    fontFamily: fontFamily.medium,
-    fontWeight: fontWeight.medium as TextStyle['fontWeight'],
-    color: lightColors.primary,
-    textDecorationLine: 'underline',
+  deleteLinkPressable: {
+    alignSelf: 'center',
     marginTop: spacing.xs,
   },
+  deleteLink: {
+    fontSize: fontSize.md,
+    fontFamily: fontFamily.semibold,
+    fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
+    fontStyle: 'normal',
+    lineHeight: lineHeight.sm,
+    color: lightColors.primary,
+    textAlign: 'center',
+    textDecorationLine: 'none',
+  },
 });
+
 
 export default DataDeletionScreen;

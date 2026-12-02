@@ -1,35 +1,40 @@
-import { Circle, Path, Svg, type SvgProps } from 'react-native-svg';
+import { Image, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-export interface PrivacyQuestionsIllustrationProps extends SvgProps {
+export interface PrivacyQuestionsIllustrationProps {
+  /** Width of the illustration frame (matches asset aspect 750×500). */
   size?: number;
+  style?: StyleProp<ViewStyle>;
 }
 
+const FRAME_WIDTH = 750;
+const FRAME_HEIGHT = 500;
 
-export const PrivacyQuestionsIllustration = ({ size = 200, ...props }: PrivacyQuestionsIllustrationProps) => {
-  const height = Math.round((size * 200) / 200);
+export const PrivacyQuestionsIllustration = ({
+  size = FRAME_WIDTH,
+  style,
+}: PrivacyQuestionsIllustrationProps) => {
+  const width = size;
+  const height = Math.round((size * FRAME_HEIGHT) / FRAME_WIDTH);
+
   return (
-    <Svg
-      width={size}
-      height={height}
-      viewBox="0 0 200 200"
-      fill="none"
+    <View
+      style={[styles.frame, { width, height }, style]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      {...props}
     >
-      {/* Background circle */}
-      <Circle cx="100" cy="100" r="90" fill="#FFF3C4" />
-      <Circle cx="100" cy="100" r="70" fill="#FFEAA7" opacity={0.5} />
-      {/* Shield */}
-      <Path
-        d="M100 45L60 65V100C60 125 78 148 100 155C122 148 140 125 140 100V65L100 45Z"
-        fill="#E8B830"
-        stroke="#D4A520"
-        strokeWidth="2"
+      <Image
+        source={require('../privacy-questions-illustration.png')}
+        style={{ width, height }}
+        resizeMode="contain"
       />
-      {/* Keyhole in shield */}
-      <Circle cx="100" cy="95" r="10" fill="#FFEAA7" />
-      <Path d="M96 95L100 120L104 95" fill="#FFEAA7" />
-    </Svg>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  frame: {
+    overflow: 'visible',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

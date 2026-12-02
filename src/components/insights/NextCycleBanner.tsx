@@ -22,19 +22,13 @@ export const NextCycleBanner = ({ nextCycleDay, cycleDayNumber }: NextCycleBanne
       <BloodIcon size={20} color={lightColors.bleedingColor} />
       <View style={styles.textContainer}>
         <Text size={16}>
-          {getTranslation('Insights_NextCycleText') + formattedDate}
+          {getTranslation('Insights_NextCycleText') + " " + formattedDate}
         </Text>
-        {isLate ? (
-          <Text size={13} color={lightColors.bleedingColor} style={styles.subtext}>
-            {getTranslation('Insights_LateText')}
-          </Text>
-        ) : (
           <Text size={13} color={lightColors.gray2} style={styles.subtext}>
             {cycleDayNumber != null
               ? getTranslation('Insights_NextCycleSubtext', { day: cycleDayNumber })
               : null}
           </Text>
-        )}
       </View>
     </View>
   );

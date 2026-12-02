@@ -185,7 +185,11 @@ const PinSettingsScreen = () => {
             key="enter-current"
             title={getTranslation('More-Settings-PIN_EnterCurrentHeader')}
             errorMessage={error}
-            buttonLabel={getTranslation('More-Settings-PIN-Current_NextButton')}
+            buttonLabel={
+              flowTypeRef.current !== 'remove'
+                ? getTranslation('More-Settings-PIN-Current_NextButton')
+                : getTranslation('More-Settings-PIN_RemoveButton')
+            }
             onSubmit={handleEnterCurrentSubmit}
             onDismissError={() => setError(undefined)}
             showLastDigit={false}
@@ -226,7 +230,12 @@ const PinSettingsScreen = () => {
         body={getTranslation('More-Settings-PIN-Remove_PopupBody')}
         buttons={[
           { label: getTranslation('Global_Cancel'), onPress: handleRemoveCancel },
-          { label: getTranslation('continue'), onPress: handleRemoveContinue },
+          {
+            label: getTranslation('continue'),
+            onPress: handleRemoveContinue,
+            destructive: true,
+            bold: true,
+          },
         ]}
       />
     </HeaderLayout>

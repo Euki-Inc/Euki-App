@@ -64,8 +64,8 @@ const SimpleAccordionSection = ({
 
 const styles = StyleSheet.create({
   container: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: lightColors.gray,
+    borderBottomWidth: 1,
+    borderBottomColor: lightColors.primaryLighter,
   },
   header: {
     flexDirection: 'row',

@@ -1,5 +1,5 @@
-import { Icon } from '@/src/components/Icons';
-import { IconPaths } from '@/src/constants/iconPaths';
+import { NextIcon } from '@/src/assets/images/svg/NextIcon';
+import { lightColors } from '@/src/theme/colors';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
 
@@ -20,11 +20,7 @@ const NavigableItem = ({ title, onPress }: NavigableItemProps) => {
             {title}
           </Text>
         </View>
-        <Icon 
-          path={IconPaths.next}
-          size={20} 
-          color="#4A3880"
-        />
+        <NextIcon size={16} color={lightColors.primary} />
       </Pressable>
     </View>
   );
@@ -37,10 +33,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 16,
     minHeight: 80,
-    borderBottomWidth: 0.4,
-    borderBottomColor: '#000000',
-    borderTopWidth: 0.4,
-    borderTopColor: '#000000',
+    borderTopWidth: 1,
+    borderTopColor: lightColors.primaryLighter,
     backgroundColor: '#fff',
   },
   itemContent: {

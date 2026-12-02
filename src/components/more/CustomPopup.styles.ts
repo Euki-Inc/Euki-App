@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     fontSize: fontSize.lg,
     fontFamily: fontFamily.semibold,
     fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
-    lineHeight: lineHeight.md,
+    lineHeight: lineHeight.lg,
     color: lightColors.black,
     textAlign: 'center',
     paddingHorizontal: spacing.lg,
@@ -91,7 +91,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   btn: {
-    flex: 1,
     paddingVertical: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
@@ -99,14 +98,26 @@ export const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: lightColors.gray,
   },
+  btnHorizontal: {
+    flex: 1,
+  },
   btnText: {
     fontSize: fontSize.lg,
     fontFamily: fontFamily.regular,
     fontWeight: fontWeight.regular as TextStyle['fontWeight'],
-    lineHeight: lineHeight.md,
+    lineHeight: lineHeight.lg,
     color: lightColors.primary,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
   btnTextTemporary: {
     color: lightColors.secondary,
+  },
+  btnTextDestructive: {
+    color: lightColors.errorText,
+  },
+  btnTextBold: {
+    fontFamily: fontFamily.semibold,
+    fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
   },
 });

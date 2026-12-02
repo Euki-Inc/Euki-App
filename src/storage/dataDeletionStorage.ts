@@ -1,6 +1,6 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getTranslation } from '@/src/translations/getTranslation';
-import { getTodayIsoDate, addIsoDaysLocal } from '@/src/utils/datesHelper';
+import { addIsoDaysLocal, getTodayIsoDate } from '@/src/utils/datesHelper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AUTO_DELETION_KEY = 'autoDeletionPeriod';
 
@@ -17,11 +17,11 @@ export const DELETION_PERIOD_OPTIONS: DeletionPeriod[] = [
 ];
 
 const DELETION_PERIOD_TRANSLATION_KEYS: Record<DeletionPeriod, string> = {
-  '1 year': 'More-Settings-DataDeletion-AutoDelete_Period1Year',
-  '9 months': 'More-Settings-DataDeletion-AutoDelete_Period9Months',
-  '6 months': 'More-Settings-DataDeletion-AutoDelete_Period6Months',
-  '3 months': 'More-Settings-DataDeletion-AutoDelete_Period3Months',
-  '1 month': 'More-Settings-DataDeletion-AutoDelete_Period1Month',
+  '1 year': 'More-Settings-DataDeletion_RecurringInput1Year',
+  '9 months': 'More-Settings-DataDeletion_RecurringInput9Months',
+  '6 months': 'More-Settings-DataDeletion_RecurringInput6Months',
+  '3 months': 'More-Settings-DataDeletion_RecurringInput3Months',
+  '1 month': 'More-Settings-DataDeletion_RecurringInput1Month',
 };
 
 /** Localized label for a stored deletion period. */

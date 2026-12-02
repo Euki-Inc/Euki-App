@@ -1,5 +1,6 @@
 import { Text } from '@/src/components/CustomText';
 import { styles } from '@/src/components/more/CustomPopup.styles';
+import { fontSize, lineHeight } from '@/src/theme/fonts';
 import { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 
@@ -7,8 +8,10 @@ export interface PopupButton {
   label: string;
   onPress: () => void;
   temporaryLabel?: string;
-  /** Duration in ms for the temporary label; defaults to 2000. */
   temporaryDuration?: number;
+  /** Red label text (e.g. Continue on Remove PIN). */
+  destructive?: boolean;
+  bold?: boolean;
 }
 
 export interface CustomPopupProps {
@@ -81,7 +84,11 @@ const CustomPopup = ({
           {buttonLayout === 'vertical' ? (
             <View style={styles.verticalButtons}>
               {buttons.map((btn, i) => (
-                <PopupButtonView key={i} button={btn} isLast={i === buttons.length - 1} />
+                <PopupButtonView
+                  key={i}
+                  button={btn}
+                  isLast={i === buttons.length - 1}
+                />
               ))}
             </View>
           ) : (
@@ -89,7 +96,7 @@ const CustomPopup = ({
               {buttons.map((btn, i) => (
                 <View key={i} style={styles.horizontalButtonWrapper}>
                   {i > 0 ? <View style={styles.btnDividerVertical} /> : null}
-                  <PopupButtonView button={btn} />
+                  <PopupButtonView button={btn} horizontal />
                 </View>
               ))}
             </View>
@@ -103,9 +110,10 @@ const CustomPopup = ({
 interface PopupButtonViewProps {
   button: PopupButton;
   isLast?: boolean;
+  horizontal?: boolean;
 }
 
-const PopupButtonView = ({ button }: PopupButtonViewProps) => {
+const PopupButtonView = ({ button, isLast, horizontal }: PopupButtonViewProps) => {
   const [showTemp, setShowTemp] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -131,15 +139,25 @@ const PopupButtonView = ({ button }: PopupButtonViewProps) => {
 
   return (
     <Pressable
-      style={styles.btn}
+      style={[
+        styles.btn,
+        horizontal && styles.btnHorizontal,
+        isLast && { borderBottomWidth: 0 },
+      ]}
       onPress={handlePress}
       accessibilityRole="button"
     >
       <Text
         style={[
           styles.btnText,
+          button.destructive && styles.btnTextDestructive,
+          button.bold && styles.btnTextBold,
           showTemp && styles.btnTextTemporary,
         ]}
+        weight={button.bold ? '600' : undefined}
+        fontVariant={button.bold ? 'semibold' : undefined}
+        lineHeight={lineHeight.lg}
+        size={fontSize.lg}
       >
         {displayLabel}
       </Text>

@@ -13,7 +13,7 @@ const PrivacyQuestionsScreen = () => {
     <HeaderLayout title="Privacy questions" backButton>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.illustrationContainer}>
-          <PrivacyQuestionsIllustration size={160} />
+          <PrivacyQuestionsIllustration size={343} />
         </View>
 
         <View style={styles.accordionContainer}>
