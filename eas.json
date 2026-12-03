@@ -34,8 +34,8 @@
   "submit": {
     "production": {
       "ios": {
-        "ascAppId": "6667120905" // FOR COM.EUKI.RN
-        // "ascAppId": "1469213846" // FOR COM.EUKI
+        // "ascAppId": "6667120905" // FOR COM.EUKI.RN
+        "ascAppId": "1469213846" // FOR COM.EUKI
       }
     }
   }

@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.euki.rn",
+      "bundleIdentifier": "com.euki",
       "deploymentTarget": "16.4",
       "infoPlist": {
         "CFBundleLocalizations": [
@@ -21,7 +21,7 @@
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationQueriesSchemes": ["mailto"]
       },
-      "buildNumber": "35"
+      "buildNumber": "36"
     },
 
     "android": {
