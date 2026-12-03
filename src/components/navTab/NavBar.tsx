@@ -8,14 +8,26 @@ import { NavBarButton, TabRouteName } from './NavBarButton';
 type RouteType = {
     key: string;
     name: string;
-    params: any;
-    path: string;
+    params?: object;
+};
+
+/** Expo Router 58 tab bar API — `navigation` was replaced by `emitter` + `navigateToTab`. */
+type NavBarProps = {
+    state: { index: number; routes: RouteType[] };
+    emitter: {
+        emit: (event: {
+            type: 'tabPress';
+            target: string;
+            canPreventDefault: true;
+        }) => { defaultPrevented: boolean };
+    };
+    navigateToTab: (routeKey: string) => void;
 };
 
 /** Main tab icons only — appointments/reminders stay in the tabs navigator but are not tab buttons. */
 const MAIN_TAB_ROUTES: TabRouteName[] = ['index', 'calendar', 'insights', 'info', 'more'];
 
-export const NavBar = ({ state, navigation }: any) => {
+export const NavBar = ({ state, emitter, navigateToTab }: NavBarProps) => {
     const insets = useSafeAreaInsets();
     const { fromTab: fromTabParam } = useGlobalSearchParams<{ fromTab?: string | string[] }>();
     const fromTab = Array.isArray(fromTabParam) ? fromTabParam[0] : fromTabParam;
@@ -32,14 +44,14 @@ export const NavBar = ({ state, navigation }: any) => {
               : 'index';
 
     const handleTabPress = (name: string, key: string, index: number, isActive: boolean) => {
-        const event = navigation.emit({
+        const event = emitter.emit({
             type: 'tabPress',
             target: key,
             canPreventDefault: true,
         });
 
         if (!isActive && !event.defaultPrevented) {
-            navigation.navigate(name);
+            navigateToTab(key);
         }
     };
 
