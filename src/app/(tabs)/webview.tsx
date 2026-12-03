@@ -1,13 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
-    ActivityIndicator,
-    Linking,
-    Platform,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Linking,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     marginTop: 60,
-    marginBottom: 60,
+    // marginBottom: 60,
   },
   header: {
     height: 60,

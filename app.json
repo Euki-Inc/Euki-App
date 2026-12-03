@@ -10,6 +10,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.euki.rn",
+      "deploymentTarget": "16.4",
       "infoPlist": {
         "CFBundleLocalizations": [
           "en",
@@ -22,6 +23,7 @@
       },
       "buildNumber": "35"
     },
+
     "android": {
       "package": "com.kollectivemobile.euki",
       "versionCode": 78,
