@@ -1,4 +1,5 @@
-import { API_URL, HEADERS } from '@/src/constants/envConstants';
+import { API_URL } from '@/src/constants/envConstants';
+import { getApiHeaders } from '@/src/storage/secureSecrets';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';
 
 import {
@@ -22,13 +23,12 @@ export function useGetSupportBySlug(slug: string, payload: KeyValueType) {
 export async function GetSupportBySlug(
   context: QueryFunctionContext<['getSupportBySlug', string, KeyValueType]>,
 ): Promise<SupportOrgSchema> {
-  console.log("INSIDE GET SUPPORT BY SLUG")
   const [, slug, queryParams] = context.queryKey;
   const queryString = convertToQuery(queryParams);
   const url: string = `${API_URL}/support-org/${slug}${queryString}`;
   const response = await fetch(url, {
     method: 'GET',
-    headers: HEADERS,
+    headers: await getApiHeaders(),
   });
 
   const jsonResponse = (await response.json()) as {
@@ -78,7 +78,7 @@ export async function FetchAllSupports(): Promise<SupportsFormatedList> {
 
         const response = await fetch(url, {
           method: 'GET',
-          headers: HEADERS,
+          headers: await getApiHeaders(),
         });
 
         if (!response.ok) {

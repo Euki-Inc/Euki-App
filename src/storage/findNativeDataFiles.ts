@@ -5,9 +5,9 @@ import * as SQLite from 'expo-sqlite';
 import { Platform } from 'react-native';
 import crypto from 'react-native-quick-crypto';
 
+import { getLegacyEncKey } from '@/src/storage/secureSecrets';
+
 const DB_NAME = 'calendar.sqlite';
-// Expo only inlines EXPO_PUBLIC_* into the client bundle.
-const ENCRYPTION_KEY = process.env.EXPO_PUBLIC_EUKI_IOS_USERDATA_ENC_KEY || '';
 
 /** Platform-specific keys used only when reading legacy native storage. */
 const IOS_PIN_KEY = 'PinCodeKey';
@@ -105,9 +105,10 @@ export async function findCoreDataFiles() {
   } 
 
 // Decrypting euki.data file inside Documents directory
+const ENCRYPTION_KEY = await getLegacyEncKey();
 if (ENCRYPTION_KEY.length !== 16) {
   throw new Error(
-    `EXPO_PUBLIC_EUKI_IOS_USERDATA_ENC_KEY missing or invalid (expected 16 chars, got ${ENCRYPTION_KEY.length}). Restart Expo after changing .env.`,
+    `Legacy userdata enc key missing or invalid (expected 16 chars, got ${ENCRYPTION_KEY.length}). Set EXPO_PUBLIC_EUKI_IOS_USERDATA_ENC_KEY and restart Expo.`,
   );
 }
 

@@ -1,4 +1,5 @@
-import { API_URL, HEADERS } from '@/src/constants/envConstants';
+import { API_URL } from '@/src/constants/envConstants';
+import { getApiHeaders } from '@/src/storage/secureSecrets';
 import { KeyValueType } from '@/src/types/supportTypes';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -56,7 +57,7 @@ export async function GetProviderBySlug(
   const url: string = `${API_URL}/provider/${slug}${queryString}`;
   const response = await fetch(url, {
     method: 'GET',
-    headers: HEADERS,
+    headers: await getApiHeaders(),
   });
 
   if (!response.ok) {
@@ -87,7 +88,7 @@ export async function GetTeleProviderBySlug(
   const url: string = `${API_URL}/telehealth-provider/${slug}${queryString}`;
   const response = await fetch(url, {
     method: 'GET',
-    headers: HEADERS,
+    headers: await getApiHeaders(),
   });
 
   if (!response.ok) {
@@ -133,7 +134,7 @@ export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormate
 
       const response = await fetch(url, {
         method: 'GET',
-        headers: HEADERS,
+        headers: await getApiHeaders(),
       });
 
       if (!response.ok) {

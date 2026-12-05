@@ -121,7 +121,7 @@ const MoreScreen = () => {
       <CustomPopup
         visible={emailPopupVisible}
         title={getTranslation('More-Support-EmailUs_Label')}
-        body={`Send your message to\n${EMAIL_ADDRESS}`}
+        body={getTranslation('More-Support-EmailUs-Popup_Body')}
         buttonLayout="vertical"
         buttons={[
           {

@@ -10,7 +10,7 @@ const PrivacyStatementScreen = () => {
   const statementText = getTranslation('More-AboutEuki-Privacy_StatementBody');
 
   return (
-    <HeaderLayout title="Privacy statement" backButton>
+    <HeaderLayout title={getTranslation('More-AboutEuki-Privacy_StatementHeader')} backButton>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.body}>{statementText}</Text>
       </ScrollView>
