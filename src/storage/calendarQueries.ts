@@ -11,6 +11,7 @@ import {
   isoToLocalDateYmd,
 } from '@/src/utils/datesHelper';
 import * as SQLite from 'expo-sqlite';
+import { getCalendarDbKey } from '@/src/storage/secureSecrets';
 import type { RawCalendarDayRow } from './calendarTypes';
 
 // ── Singleton connection ─────────────────────────────────────────────────────
@@ -18,6 +19,8 @@ import type { RawCalendarDayRow } from './calendarTypes';
 let _db: SQLite.SQLiteDatabase | null = null;
 /** In-flight open so concurrent callers share one native handle (Android NPE). */
 let _dbOpenPromise: Promise<SQLite.SQLiteDatabase> | null = null;
+/** Ensure plaintext → SQLCipher migration runs at most once per JS session. */
+let _plaintextMigrationAttempted = false;
 
 const CALENDAR_DB_NAME = 'calendar.sqlite';
 
@@ -30,17 +33,237 @@ const isDeadNativeDbError = (err: unknown): boolean => {
   );
 };
 
-const createAndInitCalendarDb = async (
+const isLikelyPlaintextOrKeyError = (err: unknown): boolean => {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    msg.includes('file is not a database') ||
+    msg.includes('not a database') ||
+    msg.includes('file is encrypted') ||
+    msg.includes('sqlite_notadb') ||
+    msg.includes('error code 26')
+  );
+};
+
+const deleteCalendarDbFiles = async (): Promise<void> => {
+  try {
+    await SQLite.deleteDatabaseAsync(CALENDAR_DB_NAME);
+    console.log(`[calendarQueries] Deleted ${CALENDAR_DB_NAME}`);
+  } catch (err) {
+    console.warn(`[calendarQueries] Failed deleting ${CALENDAR_DB_NAME}`, err);
+  }
+};
+
+/**
+ * Apply SQLCipher key immediately after open, before any other SQL.
+ * Verifies the binary actually includes SQLCipher.
+ */
+const applyCalendarDbKey = async (db: SQLite.SQLiteDatabase): Promise<string> => {
+  const cipher = await db.getFirstAsync<{ cipher_version: string }>(
+    'PRAGMA cipher_version',
+  );
+  if (cipher == null) {
+    throw new Error(
+      'SQLCipher is not available in this build. Set useSQLCipher in the expo-sqlite plugin and rebuild the native app.',
+    );
+  }
+  console.log('[calendarQueries] SQLCipher version:', cipher.cipher_version);
+
+  const key = await getCalendarDbKey();
+  console.log('[calendarQueries] Applying PRAGMA key:', key);
+  await db.execAsync(`PRAGMA key = '${key}'`);
+  return key;
+};
+
+type PlaintextDump = {
+  calendarDays: Record<string, unknown>[];
+  cycleData: Record<string, unknown>[];
+  reminders: Record<string, unknown>[];
+};
+
+/**
+ * If an older plaintext calendar.sqlite exists, copy its rows into a new
+ * encrypted DB (same filename) using the per-device SecureStore key.
+ */
+const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
+  if (_plaintextMigrationAttempted) return;
+  _plaintextMigrationAttempted = true;
+
+  let plain: SQLite.SQLiteDatabase | null = null;
+  try {
+    plain = await SQLite.openDatabaseAsync(CALENDAR_DB_NAME, {
+      useNewConnection: true,
+    });
+    // Readable without a key ⇒ plaintext (or empty new file).
+    await plain.getFirstAsync('SELECT 1 AS ok');
+  } catch {
+    if (plain) {
+      try {
+        await plain.closeAsync();
+      } catch {
+        /* ignore */
+      }
+    }
+    console.log(
+      '[calendarQueries] Existing DB is not plaintext (likely already encrypted); skip migration',
+    );
+    return;
+  }
+
+  try {
+    const tables = await plain.getAllAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type='table'",
+    );
+    const tableNames = new Set(tables.map((t) => t.name));
+    console.log('[calendarQueries] Plaintext tables:', [...tableNames]);
+
+    if (
+      !tableNames.has('CalendarDay') &&
+      !tableNames.has('CycleData') &&
+      !tableNames.has('Reminder')
+    ) {
+      console.log(
+        '[calendarQueries] Plaintext DB has no calendar tables; will recreate encrypted',
+      );
+      await plain.closeAsync();
+      plain = null;
+      await deleteCalendarDbFiles();
+      return;
+    }
+
+    const dump: PlaintextDump = {
+      calendarDays: tableNames.has('CalendarDay')
+        ? await plain.getAllAsync('SELECT * FROM CalendarDay')
+        : [],
+      cycleData: tableNames.has('CycleData')
+        ? await plain.getAllAsync('SELECT * FROM CycleData')
+        : [],
+      reminders: tableNames.has('Reminder')
+        ? await plain.getAllAsync('SELECT * FROM Reminder')
+        : [],
+    };
+    console.log(
+      `[calendarQueries] Migrating plaintext → encrypted: days=${dump.calendarDays.length} cycles=${dump.cycleData.length} reminders=${dump.reminders.length}`,
+    );
+
+    await plain.closeAsync();
+    plain = null;
+    await deleteCalendarDbFiles();
+
+    const encrypted = await SQLite.openDatabaseAsync(CALENDAR_DB_NAME, {
+      useNewConnection: true,
+    });
+    await applyCalendarDbKey(encrypted);
+    await initCalendarSchema(encrypted);
+    await encrypted.execAsync(`
+      CREATE TABLE IF NOT EXISTS Reminder (
+        id           TEXT PRIMARY KEY,
+        title        TEXT NOT NULL,
+        details      TEXT,
+        date         TEXT NOT NULL,
+        time         TEXT,
+        repeat       TEXT NOT NULL DEFAULT 'none',
+        notificationId TEXT
+      );
+    `);
+
+    await encrypted.withTransactionAsync(async () => {
+      for (const row of dump.calendarDays) {
+        await encrypted.runAsync(
+          `INSERT OR REPLACE INTO CalendarDay (
+            date, note, isBleeding, isPredictedBleedingDay, bleeding, emotions,
+            body, sexualActivity, contraception, tests, appointments
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            row.date as string,
+            (row.note as string | null) ?? null,
+            Number(row.isBleeding ?? 0),
+            Number(row.isPredictedBleedingDay ?? 0),
+            (row.bleeding as string | null) ?? null,
+            (row.emotions as string | null) ?? null,
+            (row.body as string | null) ?? null,
+            (row.sexualActivity as string | null) ?? null,
+            (row.contraception as string | null) ?? null,
+            (row.tests as string | null) ?? null,
+            (row.appointments as string | null) ?? '[]',
+          ],
+        );
+      }
+      for (const row of dump.cycleData) {
+        await encrypted.runAsync(
+          `INSERT OR REPLACE INTO CycleData (
+            startDate, endDate, cycleLength, periodLength, isCompleted
+          ) VALUES (?, ?, ?, ?, ?)`,
+          [
+            row.startDate as string,
+            (row.endDate as string | null) ?? null,
+            (row.cycleLength as number | null) ?? null,
+            Number(row.periodLength),
+            Number(row.isCompleted ?? 0),
+          ],
+        );
+      }
+      for (const row of dump.reminders) {
+        await encrypted.runAsync(
+          `INSERT OR REPLACE INTO Reminder (
+            id, title, details, date, time, repeat, notificationId
+          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            row.id as string,
+            row.title as string,
+            (row.details as string | null) ?? null,
+            row.date as string,
+            (row.time as string | null) ?? null,
+            (row.repeat as string | null) ?? 'none',
+            (row.notificationId as string | null) ?? null,
+          ],
+        );
+      }
+    });
+
+    await encrypted.getFirstAsync('SELECT 1 AS ok');
+    await encrypted.closeAsync();
+    console.log('[calendarQueries] Plaintext → encrypted migration complete');
+  } catch (err) {
+    if (plain) {
+      try {
+        await plain.closeAsync();
+      } catch {
+        /* ignore */
+      }
+    }
+    console.error('[calendarQueries] Plaintext migration failed', err);
+    throw err;
+  }
+};
+
+const openEncryptedCalendarDb = async (
   useNewConnection: boolean,
 ): Promise<SQLite.SQLiteDatabase> => {
   const db = await SQLite.openDatabaseAsync(
     CALENDAR_DB_NAME,
     useNewConnection ? { useNewConnection: true } : undefined,
   );
+  await applyCalendarDbKey(db);
   await initCalendarSchema(db);
   // prepareAsync-based ping — execAsync can silently "succeed" on a dead handle.
   await db.getFirstAsync('SELECT 1 AS ok');
   return db;
+};
+
+const createAndInitCalendarDb = async (
+  useNewConnection: boolean,
+): Promise<SQLite.SQLiteDatabase> => {
+  try {
+    return await openEncryptedCalendarDb(useNewConnection);
+  } catch (err) {
+    if (!isLikelyPlaintextOrKeyError(err)) throw err;
+    console.warn(
+      '[calendarQueries] Encrypted open failed; attempting plaintext migration',
+      err,
+    );
+    await migratePlaintextCalendarDbIfNeeded();
+    return openEncryptedCalendarDb(true);
+  }
 };
 
 /**
