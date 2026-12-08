@@ -7,6 +7,7 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import { isBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface ExpandableItemProps {
     title: string;
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     itemTitle: {
-        fontFamily: 'SFProText-Medium',
+        fontFamily: fontFamily.medium,
         fontWeight: '500',
         fontSize: 16,
         lineHeight: 24,

@@ -14,6 +14,7 @@ import {
   View
 } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { fontFamily } from '@/src/theme/fonts';
 
 
 interface ProductType {
@@ -693,7 +694,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   introText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontSize: 16,
     fontWeight: '500',
     color: '#000000',

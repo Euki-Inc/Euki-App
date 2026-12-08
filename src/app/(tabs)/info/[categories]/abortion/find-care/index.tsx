@@ -164,10 +164,7 @@ const WelcomePage = () => {
 
   return (
     <>
-      <StatusBar 
-        // backgroundColor={lightColors.black}
-        // barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
-      />
+      <StatusBar />
       <ScrollView>
         <AppHeader
           navLink="backToNative"

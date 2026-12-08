@@ -6,6 +6,7 @@ import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslat
 import { useGlobalSearchParams } from 'expo-router';
 import React, { useRef } from 'react';
 import { Image, Platform, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -62,8 +63,7 @@ const STIDetailPage= ({ data }: { data: any }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+      <StatusBar
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
 
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 30,
     color: '#000000',
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   sourceText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

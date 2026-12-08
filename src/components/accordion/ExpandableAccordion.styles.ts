@@ -1,5 +1,6 @@
 import { lightColors } from '@/src/theme/colors';
 import { StyleSheet } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 export const expandableAccordionStyles = StyleSheet.create({
     root: {
@@ -38,7 +39,7 @@ export const expandableAccordionStyles = StyleSheet.create({
         justifyContent: 'center',
     },
     titleText: {
-        fontFamily: 'SFProText-Medium',
+        fontFamily: fontFamily.medium,
         flexShrink: 1,
     },
     infoButton: {

@@ -6,6 +6,7 @@ import { menstruationData } from '@/src/data/menstruation-data';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const BACKGROUND_COLOR = '#f3f6f6';
 
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 20,
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '400',
         lineHeight: 30,
         color: '#000000',
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
     },
     introText: {
         fontSize: 16,
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         lineHeight: 24,
         fontWeight: '400',
         color: '#000',
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
     },
     subheader: {
         fontSize: 16,
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         lineHeight: 24,
         fontWeight: '400',
         color: '#000',
@@ -262,7 +263,7 @@ const styles = StyleSheet.create({
         borderBottomWidth: 0,
     },
     sectionTitle: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '500',
         fontSize: 16,
         lineHeight: 24,

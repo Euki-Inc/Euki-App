@@ -14,8 +14,7 @@ const WelcomeFormPage = () => {
       };
   return (
     <>
-      <StatusBar 
-        backgroundColor={lightColors.black}
+      <StatusBar
         barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
       />
       <View style={stylesWelcomeFormPage.container}>

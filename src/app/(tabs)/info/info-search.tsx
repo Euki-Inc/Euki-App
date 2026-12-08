@@ -4,8 +4,9 @@ import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslat
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, FlatList, InteractionManager, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { fontFamily } from '@/src/theme/fonts';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -50,12 +51,29 @@ export default function InfoSearchScreen() {
     const locale = getCurrentLocale();
 
     // Build search index once on mount and when locale changes (no getTranslation in search loop).
+    // InteractionManager was removed in RN 0.88 — defer with requestIdleCallback (setTimeout fallback).
     useEffect(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        const index = buildSearchIndex();
-        setSearchIndex(index);
-      });
-      return () => task.cancel();
+      let cancelled = false;
+      const run = () => {
+        if (cancelled) return;
+        setSearchIndex(buildSearchIndex());
+      };
+
+      let idleHandle: number | ReturnType<typeof setTimeout> | undefined;
+      if (typeof requestIdleCallback === 'function') {
+        idleHandle = requestIdleCallback(run);
+      } else {
+        idleHandle = setTimeout(run, 0);
+      }
+
+      return () => {
+        cancelled = true;
+        if (typeof cancelIdleCallback === 'function' && typeof idleHandle === 'number') {
+          cancelIdleCallback(idleHandle);
+        } else if (idleHandle != null) {
+          clearTimeout(idleHandle);
+        }
+      };
     }, [locale]);
 
     // Function to clean text removing HTML tags and content between <>
@@ -239,7 +257,7 @@ const styles = StyleSheet.create({
       backgroundColor: '#f1f7f6',
     },
     doneText: {
-      fontFamily: 'SFProText-Regular',
+      fontFamily: fontFamily.regular,
       color: '#4A3880',
       fontWeight: '500',
       fontSize: 14,
@@ -290,7 +308,7 @@ const styles = StyleSheet.create({
       flexDirection: 'column',
     },
     resultTitle: {
-      fontFamily: 'SFProText-Regular',
+      fontFamily: fontFamily.regular,
       color: '#4A3880',
       fontWeight: '500',
       fontSize: 16,
@@ -299,7 +317,7 @@ const styles = StyleSheet.create({
       alignSelf: 'stretch',
     },
     resultDescription: {
-      fontFamily: 'SFProText-Regular',
+      fontFamily: fontFamily.regular,
       fontWeight: '400',
       color: '#333',
       fontSize: 14,

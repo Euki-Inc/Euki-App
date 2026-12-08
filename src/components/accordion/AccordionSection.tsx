@@ -6,6 +6,7 @@ import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslat
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/src/utils/bookmarksHelpers';
 import { useEffect, useState } from 'react';
 import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 const { width: screenWidth } = Dimensions.get('window');
 
 
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
   
   title: {
     fontSize: 16,
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontWeight: '500',
     lineHeight: 24,
     color: '#45359D',

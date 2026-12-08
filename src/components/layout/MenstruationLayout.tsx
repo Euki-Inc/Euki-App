@@ -14,6 +14,7 @@ import {
     View,
 } from 'react-native';
 import { lightColors } from '@/src/theme/colors';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface BookmarkParams {
     headerTitle?: string;
@@ -113,8 +114,6 @@ const MenstruationLayout = ({
     return (
         <View style={styles.container}>
             <StatusBar
-                // backgroundColor={'#FF0000'}
-                backgroundColor={Platform.OS === 'android' ? 'black' : lightColors.gray1}
                 barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
             />
             <HeaderWithBookmark
@@ -185,7 +184,7 @@ const styles = StyleSheet.create({
         paddingTop: 16,
         paddingHorizontal: 16,
         fontSize: 20,
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '400',
         lineHeight: 30,
         color: '#000',
@@ -199,7 +198,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
     },
     source: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '400',
         lineHeight: 24,
         paddingHorizontal: 16,
@@ -208,7 +207,7 @@ const styles = StyleSheet.create({
         marginBottom: 16,
     },
     description: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '400',
         paddingHorizontal: 16,
         fontSize: 16,

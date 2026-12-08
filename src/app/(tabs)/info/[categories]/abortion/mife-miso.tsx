@@ -4,6 +4,7 @@ import { mifeMisoData } from '@/src/data/abortion-data';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const MifeMisoPage = () => {
   const { title, text1, text2, text3, text4, text5, text6, text7, source, image1, image2, image3, image4, image5, image6, buttonText } = mifeMisoData;
@@ -153,14 +154,14 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   title: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontSize: 20,
     fontWeight: 'bold',
     color: '#000000',
     marginBottom: 12,
   },
   description: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
     height: 200,
   },
   stepText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

@@ -2,6 +2,7 @@ import { NextIcon } from '@/src/assets/images/svg/NextIcon';
 import { lightColors } from '@/src/theme/colors';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface NavigableItemProps {
   title: string;
@@ -42,7 +43,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTitle: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontWeight: '500',
     fontSize: 16,
     lineHeight: 24,

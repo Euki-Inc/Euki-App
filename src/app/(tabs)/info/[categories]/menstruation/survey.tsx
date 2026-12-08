@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface ProductType {
   id: string;
@@ -568,7 +569,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   introText: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontSize: 16,
     fontWeight: '500',
     color: '#000000',
@@ -716,7 +717,7 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
   resultsText: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontSize: 16,
     fontWeight: '500',
     textAlign: 'left',

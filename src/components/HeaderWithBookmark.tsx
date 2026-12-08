@@ -7,6 +7,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './CustomText';
+import { fontFamily } from '@/src/theme/fonts';
 
 // const BACKGROUND_COLOR = Platform.OS === 'ios' ? '#ffffff' : 'black';
 const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
         fontWeight: '500',
     },
     titleText: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '500',
         lineHeight: 24,
         fontSize: 16,
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
         bottom: 0,
     },
     titleTextCentered: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '500',
         lineHeight: 24,
         fontSize: 16,

@@ -12,6 +12,7 @@ import {
     TextStyle,
     View,
 } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface ContraceptionLayoutProps {
   title: string;
@@ -43,8 +44,7 @@ const ContraceptionLayout = ({
 }: ContraceptionLayoutProps) => {
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+      <StatusBar
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 30,
     color: '#000',

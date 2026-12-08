@@ -5,6 +5,7 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 
 const AbortionSectionPage = () => {
@@ -102,7 +103,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 30,
     color: '#000000',

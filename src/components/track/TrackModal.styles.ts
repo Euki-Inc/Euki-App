@@ -1,5 +1,6 @@
 import { lightColors } from '@/src/theme/colors';
 import { StyleSheet } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 export const trackModalStyles = StyleSheet.create({
   keyboardAvoidingView: {
@@ -24,7 +25,7 @@ export const trackModalStyles = StyleSheet.create({
   dateText: {
     flex: 1,
     textAlign: 'center',
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
   },
   headerSpacer: {
     width: 40,

@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
         lineHeight: 24,
     },
     bulletText: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         flex: 1,
         fontSize: 16,
         color: '#333333',
@@ -448,7 +448,7 @@ const styles = StyleSheet.create({
         marginBottom: 4,
     },
     paragraphText: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: '400',
         fontSize: 16,
         lineHeight: 24,
@@ -461,13 +461,13 @@ const styles = StyleSheet.create({
         fontWeight: '700',
     },
     link: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         color: '#f18285',
         fontSize: 16,
         lineHeight: 24,
     },
     infoSymbol: {
-        fontFamily: 'SFProText-Regular',
+        fontFamily: fontFamily.regular,
         fontWeight: 'bold',
         fontSize: 16,
         lineHeight: 24,

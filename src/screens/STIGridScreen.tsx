@@ -3,6 +3,7 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
 import { Dimensions, Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const BACKGROUND_COLOR = '#ffffff';
 const windowWidth = Dimensions.get('window').width;
@@ -364,8 +365,7 @@ const STIGridPage = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+      <StatusBar
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
 
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 25,
     color: '#000000', 
@@ -537,7 +537,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   cardTitle: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontSize: 16,
     fontWeight: '500',
     color: '#45359D',

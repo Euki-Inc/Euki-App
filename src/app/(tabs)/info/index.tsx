@@ -23,6 +23,7 @@ import {
     UIManager,
     View,
 } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const MENU_ITEMS_KEY = 'euky-menu-items';
 
@@ -1101,7 +1102,7 @@ const styles = StyleSheet.create({
     },
     itemTitle: {
         fontSize: 16,
-        fontFamily: 'SFProText-Medium',
+        fontFamily: fontFamily.medium,
         fontWeight: '500',
         lineHeight: 20,
         textAlign: 'center',
@@ -1128,7 +1129,7 @@ const styles = StyleSheet.create({
         marginRight: 8,
     },
     favoritesText: {
-        fontFamily: 'SFProText-Medium',
+        fontFamily: fontFamily.medium,
         fontWeight: '500',
         lineHeight: 20,
         fontSize: 16,

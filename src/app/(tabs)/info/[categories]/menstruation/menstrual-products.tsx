@@ -4,6 +4,7 @@ import { menstruationData, MenstruationKeys } from '@/src/data/menstruation-data
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 
 interface BookmarkParams {
@@ -148,7 +149,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 30,
     color: '#000',
@@ -192,7 +193,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   productTitle: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontSize: 16,
     lineHeight: 20,
     color: '#45359D',

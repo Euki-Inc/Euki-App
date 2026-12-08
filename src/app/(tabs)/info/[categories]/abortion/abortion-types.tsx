@@ -2,6 +2,7 @@ import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 
 const AbortionTypesPage = () => {
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   title: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     lineHeight: 30,
     fontSize: 20,
     fontWeight: '500',
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   description: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

@@ -7,6 +7,7 @@ import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslat
 import { router, useGlobalSearchParams } from 'expo-router';
 import React, { JSX, useRef } from 'react';
 import { Image, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 
 interface ItemType {
@@ -493,7 +494,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     lineHeight: 30,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     color: '#000000',
     marginBottom: 20,
@@ -515,7 +516,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   sourceText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontSize: 16,
     lineHeight: 30,
     fontWeight: '400',
@@ -549,7 +550,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

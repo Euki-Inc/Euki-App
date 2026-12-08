@@ -5,6 +5,7 @@ import { getTranslation } from '@/src/translations/getTranslation';
 import { getImageRequire } from '@/src/utils/imageMapper';
 import { router } from 'expo-router';
 import { Dimensions, Image, Pressable, StyleSheet, View } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const MARGIN = 12;
 const CARDS_PER_ROW = 2;
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   methodTitle: {
-    fontFamily: 'SFProText-Medium',
+    fontFamily: fontFamily.medium,
     fontSize: 16,
     fontWeight: '500',
     lineHeight: 20,

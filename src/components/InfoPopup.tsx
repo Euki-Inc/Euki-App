@@ -8,6 +8,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface InfoPopupProps {
     visible: boolean;
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
         paddingVertical: 24,
     },
     infoText: {
-        fontFamily: 'SFProText-Medium',
+        fontFamily: fontFamily.medium,
         fontSize: 16,
         lineHeight: 24,
         color: '#333',
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     okButtonText: {
-        fontFamily: 'SFProText-Medium',
+        fontFamily: fontFamily.medium,
         fontSize: 16,
         color: lightColors.primary,
         fontWeight: '600',

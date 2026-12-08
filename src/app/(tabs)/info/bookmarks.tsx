@@ -13,6 +13,7 @@ import {
   Text,
   View
 } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
 const SWIPE_THRESHOLD = 80;
@@ -251,7 +252,7 @@ const styles = StyleSheet.create({
       backgroundColor: '#F3F6F6',
     },
     headerTitle: {
-      fontFamily: 'SFProText-Regular',
+      fontFamily: fontFamily.regular,
       fontWeight: '400',
       lineHeight: 24,
       marginLeft: 16,
@@ -275,7 +276,7 @@ const styles = StyleSheet.create({
       alignSelf: 'center',
     },
     emptyText: {
-      fontFamily: 'SFProText-Regular',
+      fontFamily: fontFamily.regular,
       fontWeight: '500',
       lineHeight: 24,
       textAlign: 'center',
@@ -285,7 +286,7 @@ const styles = StyleSheet.create({
       paddingHorizontal: 16,
     },
     emptyContentText: {
-      fontFamily: 'SFProText-Regular',
+      fontFamily: fontFamily.regular,
       fontSize: 14,
       fontWeight: '400',
       lineHeight: 24,
@@ -317,7 +318,7 @@ const styles = StyleSheet.create({
     deleteButtonText: {
       fontSize: 16,
       fontWeight: '500',
-      fontFamily: 'SFProText-Medium',
+      fontFamily: fontFamily.medium,
       color: '#614FC2',
       textTransform: 'uppercase',
     },
@@ -343,14 +344,14 @@ const styles = StyleSheet.create({
     bookmarkTitle: {
       fontSize: 16,
       fontWeight: '500',
-      fontFamily: 'SFProText-Medium',
+      fontFamily: fontFamily.medium,
       color: '#4A3880',
       marginBottom: 8,
     },
     bookmarkDescription: {
       fontSize: 14,
       fontWeight: '400',
-      fontFamily: 'SFProText-Medium',
+      fontFamily: fontFamily.medium,
       color: '#000000',
       lineHeight: 20,
     },

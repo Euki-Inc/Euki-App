@@ -3,7 +3,7 @@ import { Text } from '@/src/components/CustomText';
 import { HeaderWithBookmark } from '@/src/components/HeaderWithBookmark';
 import { HtmlRender } from '@/src/components/HtmlReader';
 import NavigableItemList from '@/src/components/NavigatableItemList';
-import { lightColors } from '@/src/theme/colors';
+import { fontFamily } from '@/src/theme/fonts';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { ContraceptionKeys } from '@/src/types/contraceptionTypes';
 import React from 'react';
@@ -100,12 +100,11 @@ const SectionDetailScreen = ({data}: { data: any}) => {
     }
     return `Unknown type: ${typeof image}`;
   };
-  console.log("SECTION DETAILS BOOKMARK ", data)
+
 
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={Platform.OS === 'android' ? 'black' : lightColors.gray1}
+      <StatusBar
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 
@@ -164,7 +163,7 @@ const SectionDetailScreen = ({data}: { data: any}) => {
                 sections={sections || []} 
                 formatContent={formatTextWithBullets}
                 bookmarkData={{
-                  title: sectionData.title,
+                  title: getTranslation(sectionData.title),
                   description: sectionData.description || '',
                   route: data.route,
                   params: {
@@ -220,7 +219,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 30,
     color: '#000',
@@ -239,7 +238,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   descriptionText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,
@@ -265,7 +264,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

@@ -15,6 +15,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { fontFamily } from '@/src/theme/fonts';
 
 interface SubSection {
   id: number;
@@ -102,7 +103,6 @@ const ContraceptionPage = () => {
     
     <View style={styles.container}>
       <StatusBar
-        backgroundColor={Platform.OS === 'android' ? BACKGROUND_COLOR : 'white'}
         barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '400',
     lineHeight: 30,
     color: '#000000',
@@ -245,14 +245,14 @@ const styles = StyleSheet.create({
   },
   introText: {
     fontSize: 16,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     lineHeight: 24,
     color: '#333',
     marginBottom: 16,
   },
   subheader: {
     fontSize: 15,
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     lineHeight: 20,
     color: '#333',
     marginBottom: 24,
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#000000',
   },
   sectionTitle: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: fontFamily.regular,
     fontWeight: '500',
     fontSize: 16,
     lineHeight: 24,
