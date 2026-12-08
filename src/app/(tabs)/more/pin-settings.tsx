@@ -149,7 +149,7 @@ const PinSettingsScreen = () => {
     <HeaderLayout title={getTranslation('More-Settings-PIN_PageHeader')} backButton>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.illustrationContainer}>
-          <KeyIllustration size={243} />
+          <KeyIllustration size={375} />
         </View>
 
         <Text style={styles.heading}>{getTranslation('More-Settings-PIN_SectionHeader')}</Text>

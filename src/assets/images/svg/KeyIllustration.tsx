@@ -5,8 +5,8 @@ export interface KeyIllustrationProps {
   style?: StyleProp<ViewStyle>;
 }
 
-const FRAME_WIDTH = 374;
-const FRAME_HEIGHT = 220;
+const FRAME_WIDTH = 375;
+const FRAME_HEIGHT = 269;
 
 
 export const KeyIllustration = ({ size = FRAME_WIDTH, style }: KeyIllustrationProps) => {

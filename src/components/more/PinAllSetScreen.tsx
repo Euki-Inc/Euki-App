@@ -10,23 +10,35 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export interface PinAllSetScreenProps {
   onNext: () => void;
+  /** Override copy (e.g. onboarding Lokalise keys). Defaults to More PIN settings strings. */
+  title?: string;
+  body?: string;
+  buttonLabel?: string;
 }
 
 
-const PinAllSetScreen = ({ onNext }: PinAllSetScreenProps) => {
+const PinAllSetScreen = ({
+  onNext,
+  title,
+  body,
+  buttonLabel,
+}: PinAllSetScreenProps) => {
   return (
     <SafeAreaView style={styles.fullScreen} edges={['top', 'bottom']}>
       <View style={styles.centeredContent}>
-        <LockIllustration size={180} />
+        <LockIllustration size={375} />
         <Text style={styles.title}>
-          {getTranslation('More-Settings-PIN_SectionHeaderAllSet')}
+          {title ?? getTranslation('More-Settings-PIN_SectionHeaderAllSet')}
         </Text>
         <Text style={styles.body}>
-          {getTranslation('More-Settings-PIN_SectionTextAllSet')}
+          {body ?? getTranslation('More-Settings-PIN_SectionTextAllSet')}
         </Text>
       </View>
       <View style={styles.bottomButton}>
-        <Button label={getTranslation('next')} onPress={onNext} />
+        <Button
+          label={buttonLabel ?? getTranslation('next')}
+          onPress={onNext}
+        />
       </View>
     </SafeAreaView>
   );
@@ -44,20 +56,20 @@ const styles = StyleSheet.create({
   },
   centeredContent: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.lg,
     paddingHorizontal: spacing.lg,
   },
   title: {
     marginTop: 89,
-    fontSize: 20,
-    lineHeight: lineHeight.xl,
+    fontSize: fontSize.lgPlus,
+    lineHeight: lineHeight.md,
     fontFamily: fontFamily.semibold,
     fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
     color: lightColors.black,
     alignSelf: 'stretch',
-    textAlign: 'center',
+    textAlign: 'left',
+    paddingHorizontal: spacing.lg,
   },
   body: {
     fontSize: fontSize.md,
@@ -65,6 +77,7 @@ const styles = StyleSheet.create({
     color: lightColors.black,
     textAlign: 'left',
     lineHeight: lineHeight.md,
+    paddingHorizontal: spacing.lg,
   },
   bottomButton: {
     width: '100%',

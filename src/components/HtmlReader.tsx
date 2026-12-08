@@ -1,6 +1,7 @@
 import { InfoPopup } from '@/src/components/InfoPopup';
 import { findInfoTextForContext } from '@/src/constants/infoSymbols';
 import { INTERNAL_LINKS } from '@/src/constants/internalLinks';
+import { fontFamily } from '@/src/theme/fonts';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
@@ -167,7 +168,7 @@ export const HtmlRender = ({ htmlText, style }: HtmlRenderProps) => {
         }
         if (node.name === 'b') {
             return (
-                <Text style={[styles.paragraphText, { fontWeight: 'bold' }]} key={index}>
+                <Text style={[styles.paragraphText, styles.boldText]} key={index}>
                     {defaultRenderer(node.children, parent)}
                 </Text>
             );
@@ -320,6 +321,11 @@ export const HtmlRender = ({ htmlText, style }: HtmlRenderProps) => {
             );
         }
         if (node.name === 'br') {
+            // Prefer Text newline when nested under text tags — View inside Text is invalid in RN.
+            const textParents = new Set(['b', 'strong', 'p', 'u', 'a', 'span', 'i', 'em']);
+            if (parent?.name && textParents.has(parent.name)) {
+                return <Text key={index}>{'\n'}</Text>;
+            }
             return <View key={index} style={{ height: 16 }} />;
         }
         // ✅ Handle information symbols
@@ -449,6 +455,10 @@ const styles = StyleSheet.create({
         letterSpacing: 0,
         color: '#000000',
         flexWrap: 'wrap',
+    },
+    boldText: {
+        fontFamily: fontFamily.bold,
+        fontWeight: '700',
     },
     link: {
         fontFamily: 'SFProText-Regular',

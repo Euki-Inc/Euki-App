@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   heading: {
-    fontSize: 20,
+    fontSize: fontSize.lgPlus,
     lineHeight: lineHeight.lg,
     fontFamily: fontFamily.semibold,
     fontWeight: fontWeight.semibold as TextStyle['fontWeight'],
@@ -34,6 +34,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'stretch',
     lineHeight: lineHeight.md,
     marginBottom: spacing.lg,
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.md,
   },
 });

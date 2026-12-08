@@ -20,6 +20,8 @@ import {
   type DeletionPeriod,
 } from '@/src/storage/dataDeletionStorage';
 import { clearInsightsMetrics } from '@/src/storage/insightsMetricsStorage';
+import { LEGACY_MIGRATION_COMPLETE_KEY } from '@/src/storage/findNativeDataFiles';
+import { notifyOnboardingRequired } from '@/src/storage/onboardingStorage';
 import { removePinCode } from '@/src/storage/pinStorage';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
@@ -121,7 +123,10 @@ const DataDeletionScreen = () => {
     await clearInsightsMetrics();
     await removePinCode();
     await AsyncStorage.clear();
-    // TODO: Navigate to onboarding after full data deletion
+    // Keep migration complete so relaunch does not re-import the old native PIN.
+    await AsyncStorage.setItem(LEGACY_MIGRATION_COMPLETE_KEY, 'true');
+    // AsyncStorage.clear() removes agreedToToS / path / step; notify root to show Path A.
+    notifyOnboardingRequired();
   }, []);
 
   const currentDefault = periodDropdownOptions.find(

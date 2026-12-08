@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     borderRadius: spacing.md,
     overflow: 'hidden',
     width: '100%',
-    maxWidth: 270,
+    maxWidth: 320,
   },
   title: {
     fontSize: fontSize.lg,
@@ -92,6 +92,7 @@ export const styles = StyleSheet.create({
   },
   btn: {
     paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: spacing['4xl'] + spacing.xs,
@@ -106,7 +107,7 @@ export const styles = StyleSheet.create({
     fontFamily: fontFamily.regular,
     fontWeight: fontWeight.regular as TextStyle['fontWeight'],
     lineHeight: lineHeight.lg,
-    color: lightColors.primary,
+    color: '#007AFF',
     includeFontPadding: false,
     textAlignVertical: 'center',
   },

@@ -11,17 +11,27 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export interface PinSafetyScreenProps {
   safetyPin: string;
   onDismiss: () => void;
+  /** Override copy (e.g. onboarding Lokalise keys). Defaults to More PIN settings strings. */
+  title?: string;
+  body?: string;
+  buttonLabel?: string;
 }
 
 
-const PinSafetyScreen = ({ safetyPin, onDismiss }: PinSafetyScreenProps) => {
+const PinSafetyScreen = ({
+  safetyPin,
+  onDismiss,
+  title,
+  body,
+  buttonLabel,
+}: PinSafetyScreenProps) => {
   return (
     <SafeAreaView style={styles.fullScreen} edges={['top', 'bottom']}>
       <View style={styles.centeredContent}>
         <SadFaceIllustration size={375} />
 
         <Text style={styles.title}>
-          {getTranslation('More-Settings-PIN_SafetyScreenSectionHeader')}
+          {title ?? getTranslation('More-Settings-PIN_SafetyScreenSectionHeader')}
         </Text>
 
         <View style={styles.safetyPinRow}>
@@ -33,11 +43,14 @@ const PinSafetyScreen = ({ safetyPin, onDismiss }: PinSafetyScreenProps) => {
         </View>
 
         <Text style={styles.body}>
-          {getTranslation('More-Settings-PIN_SafetyScreenSectionText')}
+          {body ?? getTranslation('More-Settings-PIN_SafetyScreenSectionText')}
         </Text>
       </View>
       <View style={styles.bottomButton}>
-        <Button label={getTranslation('got_it_button')} onPress={onDismiss} />
+        <Button
+          label={buttonLabel ?? getTranslation('got_it_button')}
+          onPress={onDismiss}
+        />
       </View>
     </SafeAreaView>
   );

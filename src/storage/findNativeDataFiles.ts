@@ -9,6 +9,9 @@ import { getLegacyEncKey } from '@/src/storage/secureSecrets';
 
 const DB_NAME = 'calendar.sqlite';
 
+/** Survives intentional AsyncStorage wipes after delete-all so native PIN isn't re-imported. */
+export const LEGACY_MIGRATION_COMPLETE_KEY = 'legacy-migration-complete';
+
 /** Platform-specific keys used only when reading legacy native storage. */
 const IOS_PIN_KEY = 'PinCodeKey';
 const ANDROID_PIN_KEY = 'pin_code';

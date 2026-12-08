@@ -1,6 +1,7 @@
 import FakeErrorScreen from '@/src/components/more/FakeErrorScreen';
 import PinLockScreen from '@/src/components/more/PinLockScreen';
 import SplashPrivacyOverlay from '@/src/components/more/SplashPrivacyOverlay';
+import OnboardingOverlay from '@/src/components/onboarding/OnboardingOverlay';
 import useLocalStorage from '@/src/hooks/useLocalStorage';
 import { recalculateInsights } from '@/src/services/insightsCalculator';
 import {
@@ -24,8 +25,15 @@ import {
     getAutoDeletionPeriod,
     periodToCutoffDate,
 } from '@/src/storage/dataDeletionStorage';
-import { findEukiDataFile } from '@/src/storage/findNativeDataFiles';
+import {
+    findEukiDataFile,
+    LEGACY_MIGRATION_COMPLETE_KEY,
+} from '@/src/storage/findNativeDataFiles';
 import { runLegacyCalendarDataMigration } from '@/src/storage/legacyMigration';
+import {
+    getAgreedToToS,
+    ONBOARDING_REQUIRED_EVENT,
+} from '@/src/storage/onboardingStorage';
 import { getPinCode, getSafetyPin } from '@/src/storage/pinStorage';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { exitApp } from '@/src/utils/exitApp';
@@ -44,7 +52,7 @@ import { Stack, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, AppState, StyleSheet } from 'react-native';
+import { Alert, AppState, DeviceEventEmitter, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -74,45 +82,75 @@ export default function RootLayout() {
     const [showSplashOverlay, setShowSplashOverlay] = useState(false);
     /** False until the initial AsyncStorage PIN read finishes — avoids painting the app unlocked. */
     const [pinCheckReady, setPinCheckReady] = useState(false);
+    /** False until agreedToToS is read — avoids painting tabs before onboarding. */
+    const [tosCheckReady, setTosCheckReady] = useState(false);
+    const [needsOnboarding, setNeedsOnboarding] = useState(false);
     const storedPinRef = useRef<string | null>(null);
     const isFreshStartRef = useRef(true);
     /** Set when leaving active (app switcher / background); cleared after lock is shown on resume. */
     const shouldLockOnResumeRef = useRef(false);
 
-    // On mount: check if PIN exists → show lock screen before first app paint
+    // On mount: migrate legacy PIN first, then check PIN + ToS before first app paint.
+    // Path B depends on pinCode already being in AsyncStorage when onboarding starts.
     useEffect(() => {
         (async () => {
-            const pin = await getPinCode();
+            const legacyMigrationComplete = await AsyncStorage.getItem(LEGACY_MIGRATION_COMPLETE_KEY);
+            if (!legacyMigrationComplete) {
+                try {
+                    const count = await runLegacyCalendarDataMigration();
+                    console.log(`[App] Legacy migration complete — ${count} rows migrated`);
+                    // Writes migrated native PIN to AsyncStorage `pinCode` before path/lock gates.
+                    await findEukiDataFile();
+                } catch (err) {
+                    console.error('[App] Legacy migration failed:', err);
+                } finally {
+                    await AsyncStorage.setItem(LEGACY_MIGRATION_COMPLETE_KEY, 'true');
+                }
+            }
+
+            const [pin, agreed] = await Promise.all([getPinCode(), getAgreedToToS()]);
             storedPinRef.current = pin;
             if (pin) {
                 console.log('pin exists, showing lock screen');
                 setLockVisible(true);
             }
+            setNeedsOnboarding(!agreed);
             setPinCheckReady(true);
+            setTosCheckReady(true);
         })();
     }, []);
 
     useEffect(() => {
-        // Keep native splash until fonts are loaded AND the PIN gate has resolved,
-        // so the lock Modal can present on the first real frame when a PIN exists.
-        if (fontsLoaded && pinCheckReady) {
+        // Keep native splash until fonts + PIN + ToS gates resolve.
+        if (fontsLoaded && pinCheckReady && tosCheckReady) {
             void SplashScreen.hideAsync();
         }
-    }, [fontsLoaded, pinCheckReady]);
+    }, [fontsLoaded, pinCheckReady, tosCheckReady]);
+
+    // After "Delete all data", storage is wiped — remount onboarding (Path A).
+    useEffect(() => {
+        const sub = DeviceEventEmitter.addListener(ONBOARDING_REQUIRED_EVENT, () => {
+            storedPinRef.current = null;
+            setLockVisible(false);
+            setFakeErrorVisible(false);
+            setPinError(undefined);
+            // Remount overlay even if it was already visible.
+            setNeedsOnboarding(false);
+            requestAnimationFrame(() => setNeedsOnboarding(true));
+        });
+        return () => sub.remove();
+    }, []);
 
     // AppState tracking:
-    // - inactive (app switcher / Control Center): splash overlay to hide content
-    // - resume to active after leaving: require PIN again (including app switcher)
+    // - inactive/background (app switcher / Control Center): splash for all users
+    // - resume to active: require PIN again only if pinCode exists
     // Splash uses Modal (covers in-app Modals in app switcher). Lock/fake-error use
     // absolute Views so they paint reliably on cold start after splash hide.
     useEffect(() => {
         const subscription = AppState.addEventListener('change', async (nextState) => {
             if (nextState === 'inactive' || nextState === 'background') {
                 shouldLockOnResumeRef.current = true;
-                const pin = await getPinCode();
-                if (pin) {
-                    setShowSplashOverlay(true);
-                }
+                setShowSplashOverlay(true);
             } else if (nextState === 'active') {
                 if (shouldLockOnResumeRef.current) {
                     shouldLockOnResumeRef.current = false;
@@ -265,35 +303,9 @@ export default function RootLayout() {
         })();
     }, [dataStorage, removeStorage]);
 
-    // When app is launched, check if data from older version is still in the sandbox and import.
-    // The migration runs exactly once, guarded by the 'legacy-migration-complete' AsyncStorage flag.
+    // Calendar/policy bootstrap. Legacy PIN migration runs in the mount gate above
+    // (before onboarding path / lock decisions) and is guarded by the same flag.
     useEffect(() => {
-        (async () => {
-            const legacyMigrationComplete = await AsyncStorage.getItem('legacy-migration-complete');
-            if (!legacyMigrationComplete) {
-                try {
-                    const count = await runLegacyCalendarDataMigration();
-                    console.log(`[App] Legacy migration complete — ${count} rows migrated`);
-
-                    const savedDays = await getAllCalendarDays();
-                    console.log(
-                        `[App] SQLite verification — ${savedDays.length} row(s) in calendar.sqlite`,
-                    );
-                    for (const day of savedDays) {
-                        console.log(`[App] SQLite row date=${day.date}`, day);
-                    }
-
-                    // Finds decrypted user data (pincode, latest bleeding tracking date) and migrate to AsyncStorage.
-                    // Must run only once — re-running overwrites a user-changed pinCode with the legacy native PIN.
-                    await findEukiDataFile();
-                } catch (err) {
-                    console.error('[App] Legacy migration failed:', err);
-                } finally {
-                    await AsyncStorage.setItem('legacy-migration-complete', 'true');
-                }
-            }
-        })();
-
         const loadInitialData = async () => { 
             try {
                 console.log('loading initial data');
@@ -345,10 +357,9 @@ export default function RootLayout() {
         loadInitialData();
     }, [getByKey, saveWithKey]);
 
-    // Keep the native splash up until fonts + PIN check are ready. Otherwise the tabs
-    // can paint unlocked, and a Modal flipped to visible on a later frame often fails
-    // to present on iOS.
-    if (!fontsLoaded || !pinCheckReady) {
+    // Keep the native splash up until fonts + PIN + ToS checks are ready. Otherwise
+    // the tabs can paint before lock/onboarding overlays.
+    if (!fontsLoaded || !pinCheckReady || !tosCheckReady) {
         return null;
     }
 
@@ -369,11 +380,16 @@ export default function RootLayout() {
             </SafeAreaProvider>
 
             {/*
-              PIN overlays sit on the root (sibling of SafeAreaProvider) so they always
-              cover the navigator. Absolute Views — not RN Modal — so they paint reliably
-              on cold start and above in-app overlays that aren't native Modals.
+              PIN / onboarding overlays sit on the root (sibling of SafeAreaProvider) so
+              they always cover the navigator. Absolute Views — not RN Modal — so they
+              paint reliably on cold start. Keep onboarding mounted under the lock so
+              step state survives brief background → PIN unlock (spec 4.7).
             */}
             {showSplashOverlay ? <SplashPrivacyOverlay /> : null}
+
+            {needsOnboarding ? (
+                <OnboardingOverlay onComplete={() => setNeedsOnboarding(false)} />
+            ) : null}
 
             {lockVisible ? (
                 <PinLockScreen
