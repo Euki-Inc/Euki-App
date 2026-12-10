@@ -112,9 +112,10 @@ export async function findCoreDataFiles() {
 
   const ENCRYPTION_KEY = await getLegacyEncKey();
   if (ENCRYPTION_KEY.length !== 16) {
-    throw new Error(
-      `Legacy userdata enc key missing or invalid (expected 16 chars, got ${ENCRYPTION_KEY.length}). Set EXPO_PUBLIC_EUKI_IOS_USERDATA_ENC_KEY and restart Expo.`,
+    console.error(
+      `[findNativeDataFiles] Legacy userdata enc key missing or invalid (expected 16 chars, got ${ENCRYPTION_KEY.length}). Skipping euki.data PIN migration.`,
     );
+    return;
   }
 
   const userData = eukiDataFile.textSync();

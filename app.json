@@ -21,7 +21,7 @@
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationQueriesSchemes": ["mailto"]
       },
-      "buildNumber": "38"
+      "buildNumber": "39"
     },
 
     "android": {

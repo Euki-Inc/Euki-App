@@ -98,13 +98,6 @@ export default function RootLayout() {
             if(true) {
             // if (!legacyMigrationComplete) {
                 try {
-                    // PIN / euki.data migration — independent of calendar migration success.
-                    await findEukiDataFile();
-                } catch (err) {
-                    console.error('[App] findEukiDataFile failed:', err);
-                }
-
-                try {
                     const count = await runLegacyCalendarDataMigration();
                     console.log(`[App] Legacy migration complete — ${count} rows migrated`);
                 } catch (err) {
@@ -112,6 +105,24 @@ export default function RootLayout() {
                 } finally {
                     await AsyncStorage.setItem(LEGACY_MIGRATION_COMPLETE_KEY, 'true');
                     await loadCycleSettings();
+                }
+
+                // PIN / euki.data migration — retry transient failures (I/O, decrypt).
+                {
+                    const maxAttempts = 3;
+                    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                        try {
+                            await findEukiDataFile();
+                            break;
+                        } catch (err) {
+                            console.error(
+                                `[App] findEukiDataFile failed (attempt ${attempt}/${maxAttempts}):`,
+                                err,
+                            );
+                            if (attempt === maxAttempts) break;
+                            await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+                        }
+                    }
                 }
             }
 
