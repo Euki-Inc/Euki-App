@@ -65,8 +65,6 @@ const OverlayReadMore = ({
   const renderLinkText = (text: string) => {
     const parts = text.split(/(Use|Usa)/);
 
-    console.log('parts', parts);
-
     return (
       <Text>
         {parts.map((part, index) => {

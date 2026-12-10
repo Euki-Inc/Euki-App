@@ -68,7 +68,7 @@ export const useExternalLink = () => {
         }}
         buttons={[
           { label: getTranslation('Global_Cancel'), onPress: handleCancel },
-          { label: getTranslation('Global-Links_Alert-Button'), onPress: handleOk },
+          { label: getTranslation('Global-Links_Alert-Button'), onPress: handleOk, bold: true },
         ]}
       />
     ),

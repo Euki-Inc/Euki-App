@@ -49,11 +49,7 @@ const CustomPopup = ({
     >
       <View style={styles.backdrop}>
         <View style={styles.dialog}>
-          <Text
-            style={styles.title}
-            weight="600"
-            fontVariant="semibold"
-          >
+          <Text style={styles.title}>
             {title}
           </Text>
           <Text style={styles.body}>{body}</Text>

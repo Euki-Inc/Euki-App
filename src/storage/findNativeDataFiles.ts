@@ -89,66 +89,68 @@ export async function findCoreDataFiles() {
   const calendarFile = new File(coreDataFilePath); //dont change this. should be a file.
   console.log("CALENDAR sqlite data found ? :", calendarFile.info());
 
-  if(calendarFile.exists) {
+  if (calendarFile.exists) {
     try {
-      console.log("COPYING CALENDAR FILE");
-      const oldFile = new File(docPath + DB_NAME);
-      // const oldFile = new File(docPath + 'Euki.sqlite');
-      console.log("OLD FILE INFO", oldFile.info());
-      // if(oldFile.exists) {
-      //   console.log("DELETING OLD FILE")
-      //   oldFile.delete();
-      // }
-      
+      // Remove legacy Application Support copy after migration attempt.
+      // calendarFile.delete();
+      console.log('[findNativeDataFiles] Deleted legacy calendarFile successfully:', !calendarFile.exists);
+      const test = new File(coreDataFilePath);
+      console.log("TEST FILE EXISTS", test.info());
     } catch (error) {
-      console.error("ERROR COPYING CALENDAR FILE", error);
-    }
+      console.error('ERROR COPYING CALENDAR FILE', error);
+    } 
   } else {
-    console.log("CALENDAR DATA DOES NOT EXIST inside Application Support directory");
+    console.log('CALENDAR DATA DOES NOT EXIST inside Application Support directory');
   } 
 
-// Decrypting euki.data file inside Documents directory
-const ENCRYPTION_KEY = await getLegacyEncKey();
-if (ENCRYPTION_KEY.length !== 16) {
-  throw new Error(
-    `Legacy userdata enc key missing or invalid (expected 16 chars, got ${ENCRYPTION_KEY.length}). Set EXPO_PUBLIC_EUKI_IOS_USERDATA_ENC_KEY and restart Expo.`,
+  // Decrypting euki.data file inside Documents directory (legacy installs only).
+  const eukiDataFile = new File(docPath, 'euki.data');
+  if (!eukiDataFile.exists) {
+    console.log('[findNativeDataFiles] euki.data not found — skipping decrypt / PIN migration');
+    return;
+  }
+
+  const ENCRYPTION_KEY = await getLegacyEncKey();
+  if (ENCRYPTION_KEY.length !== 16) {
+    throw new Error(
+      `Legacy userdata enc key missing or invalid (expected 16 chars, got ${ENCRYPTION_KEY.length}). Set EXPO_PUBLIC_EUKI_IOS_USERDATA_ENC_KEY and restart Expo.`,
+    );
+  }
+
+  const userData = eukiDataFile.textSync();
+  const key = Buffer.from(ENCRYPTION_KEY, 'utf8');
+  const keyArrayBuffer = key.buffer.slice(
+    key.byteOffset,
+    key.byteOffset + key.byteLength,
   );
-}
 
-const userData = new File(docPath, "euki.data").textSync();
-const key = Buffer.from(ENCRYPTION_KEY, 'utf8');
-const keyArrayBuffer = key.buffer.slice(
-  key.byteOffset,
-  key.byteOffset + key.byteLength
-);
+  const iv = new Uint8Array(0);
+  console.log('READ HERE', docDir.list());
 
-const iv = new Uint8Array(0);
-console.log("READ HERE", docDir.list());
+  const decipher = crypto.createDecipheriv('aes-128-ecb', keyArrayBuffer, iv);
+  decipher.setAutoPadding(true);
 
-const decipher =  crypto.createDecipheriv('aes-128-ecb', keyArrayBuffer, iv);
-decipher.setAutoPadding(true); 
+  const decrypted = Buffer.concat([
+    decipher.update(userData, 'base64'),
+    decipher.final(),
+  ]);
 
-const decrypted = Buffer.concat([
-  decipher.update(userData, 'base64'),
-  decipher.final(),
-]);
+  const decryptedData = decrypted.toString('utf8');
+  console.log('DECRYPTED DATA :', decryptedData);
 
-const decryptedData = decrypted.toString('utf8');
-console.log("DECRYPTED DATA :", decryptedData);
+  // Migrate PinCodeKey from decrypted euki.data JSON → AsyncStorage.
+  try {
+    const parsed = JSON.parse(decryptedData) as Record<string, unknown>;
+    console.log('[findNativeDataFiles] Decrypted JSON keys:', Object.keys(parsed));
+    console.log(
+      `[findNativeDataFiles] Has ${IOS_PIN_KEY}?`,
+      Object.prototype.hasOwnProperty.call(parsed, IOS_PIN_KEY),
+    );
+    console.log(`[findNativeDataFiles] Read iOS key ${IOS_PIN_KEY}:`, parsed[IOS_PIN_KEY]);
+    await savePinToAsyncStorage(parsed[IOS_PIN_KEY]);
+  } catch (error) {
+    console.error('[findNativeDataFiles] Failed to parse decrypted euki.data JSON:', error);
+  }
 
-// Migrate PinCodeKey from decrypted euki.data JSON → AsyncStorage.
-try {
-  const parsed = JSON.parse(decryptedData) as Record<string, unknown>;
-  console.log('[findNativeDataFiles] Decrypted JSON keys:', Object.keys(parsed));
-  console.log(
-    `[findNativeDataFiles] Has ${IOS_PIN_KEY}?`,
-    Object.prototype.hasOwnProperty.call(parsed, IOS_PIN_KEY),
-  );
-  console.log(`[findNativeDataFiles] Read iOS key ${IOS_PIN_KEY}:`, parsed[IOS_PIN_KEY]);
-  await savePinToAsyncStorage(parsed[IOS_PIN_KEY]);
-} catch (error) {
-  console.error('[findNativeDataFiles] Failed to parse decrypted euki.data JSON:', error);
-}
-
-//TODO: Move decrypted data (LatestBleedingTrackingKey) to AsyncStorage.
+  // TODO: Move decrypted data (LatestBleedingTrackingKey) to AsyncStorage.
 }

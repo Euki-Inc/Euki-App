@@ -17,8 +17,9 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 const CycleSettingsScreen = () => {
-  const [trackPeriodAllowed, setTrackPeriodAllowed] = useState(true);
-  const [periodPredictionAllowed, setPeriodPredictionAllowed] = useState(true);
+  // null until values are read from AsyncStorage — do not assume true.
+  const [trackPeriodAllowed, setTrackPeriodAllowed] = useState<boolean | null>(null);
+  const [periodPredictionAllowed, setPeriodPredictionAllowed] = useState<boolean | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -56,52 +57,62 @@ const CycleSettingsScreen = () => {
     await setIsPeriodPredictionAllowed(value);
   };
 
+  const ready = trackPeriodAllowed !== null && periodPredictionAllowed !== null;
+
   return (
     <HeaderLayout title={getTranslation('More-Settings-CycleSettings_Label')} backButton>
       <View style={styles.content}>
-        {/* Track period */}
-        <View style={styles.settingBlock}>
-          <View style={styles.settingHeader}>
-            <Text style={styles.settingLabel}>{getTranslation('More-Settings-CycleSettings_TrackPeriodLabel')}</Text>
-            <Pressable
-              onPress={() => onTrackPeriodChange(!trackPeriodAllowed)}
-              accessibilityRole="switch"
-              accessibilityState={{ checked: trackPeriodAllowed }}
-              hitSlop={spacing.sm}
-            >
-              {trackPeriodAllowed ? <ToggleOnIcon /> : <ToggleOffIcon />}
-            </Pressable>
-          </View>
-          <Text style={styles.settingDescription}>
-            {getTranslation('More-Settings-CycleSettings-Tooltips_TrackPeriod')}
-          </Text>
-        </View>
+        {ready ? (
+          <>
+            {/* Track period */}
+            <View style={styles.settingBlock}>
+              <View style={styles.settingHeader}>
+                <Text style={styles.settingLabel}>
+                  {getTranslation('More-Settings-CycleSettings_TrackPeriodLabel')}
+                </Text>
+                <Pressable
+                  onPress={() => onTrackPeriodChange(!trackPeriodAllowed)}
+                  accessibilityRole="switch"
+                  accessibilityState={{ checked: trackPeriodAllowed }}
+                  hitSlop={spacing.sm}
+                >
+                  {trackPeriodAllowed ? <ToggleOnIcon /> : <ToggleOffIcon />}
+                </Pressable>
+              </View>
+              <Text style={styles.settingDescription}>
+                {getTranslation('More-Settings-CycleSettings-Tooltips_TrackPeriod')}
+              </Text>
+            </View>
 
-        <View style={styles.divider} />
+            <View style={styles.divider} />
 
-        {/* Period prediction — visually identical when Track period is off (spec 4.2);
-            block interaction in onValueChange and expose disabled to screen readers only. */}
-        <View style={styles.settingBlock}>
-          <View style={styles.settingHeader}>
-            <Text style={styles.settingLabel}>{getTranslation('More-Settings-CycleSettings_PeriodPredictionLabel')}</Text>
-            <Pressable
-              onPress={() => onPeriodPredictionChange(!periodPredictionAllowed)}
-              accessibilityRole="switch"
-              accessibilityState={{
-                disabled: !trackPeriodAllowed,
-                checked: periodPredictionAllowed,
-              }}
-              hitSlop={spacing.sm}
-            >
-              {periodPredictionAllowed ? <ToggleOnIcon /> : <ToggleOffIcon />}
-            </Pressable>
-          </View>
-          <Text style={styles.settingDescription}>
-            {getTranslation('More-Settings-CycleSettings-Tooltips_PeriodPrediction')}
-          </Text>
-        </View>
+            {/* Period prediction — visually identical when Track period is off (spec 4.2);
+                block interaction in onValueChange and expose disabled to screen readers only. */}
+            <View style={styles.settingBlock}>
+              <View style={styles.settingHeader}>
+                <Text style={styles.settingLabel}>
+                  {getTranslation('More-Settings-CycleSettings_PeriodPredictionLabel')}
+                </Text>
+                <Pressable
+                  onPress={() => onPeriodPredictionChange(!periodPredictionAllowed)}
+                  accessibilityRole="switch"
+                  accessibilityState={{
+                    disabled: !trackPeriodAllowed,
+                    checked: periodPredictionAllowed,
+                  }}
+                  hitSlop={spacing.sm}
+                >
+                  {periodPredictionAllowed ? <ToggleOnIcon /> : <ToggleOffIcon />}
+                </Pressable>
+              </View>
+              <Text style={styles.settingDescription}>
+                {getTranslation('More-Settings-CycleSettings-Tooltips_PeriodPrediction')}
+              </Text>
+            </View>
 
-        <View style={styles.divider} />
+            <View style={styles.divider} />
+          </>
+        ) : null}
       </View>
     </HeaderLayout>
   );

@@ -4,6 +4,11 @@ import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import CustomPopup from '@/src/components/more/CustomPopup';
 import { useExternalLink } from '@/src/components/more/ExternalLinkConfirmation';
 import { IconPaths } from '@/src/constants/iconPaths';
+import {
+  BUG_REPORT_URL,
+  EMAIL_ADDRESS,
+  FEEDBACK_URL,
+} from './constants';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
@@ -19,12 +24,6 @@ import {
   TextStyle,
   View,
 } from 'react-native';
-
-
-// TODO: Store URLs in a separate file
-const FEEDBACK_URL = 'https://blocksurvey.io/user-experience-survey-2026-YUbfYYU8RSeE.5QKG.EoMw';
-const BUG_REPORT_URL = 'https://blocksurvey.io/bug-report-kJ.Zll8jRci5rj0jKKXLKg';
-const EMAIL_ADDRESS = 'eukiapp@protonmail.com';
 
 interface RowItem {
   label: string;

@@ -6,11 +6,11 @@ import useLocalStorage from '@/src/hooks/useLocalStorage';
 import { recalculateInsights } from '@/src/services/insightsCalculator';
 import {
     APPOINTMENT_NOTIFICATION_BODY,
-    REMINDER_NOTIFICATION_BODY,
     clearAppBadge,
     dismissAlertAndSyncBadge,
     getRouteForNotificationData,
     registerNotificationPresentation,
+    REMINDER_NOTIFICATION_BODY,
     setForegroundAlertPresenter,
     shouldOpenAppFromNotificationResponse,
 } from '@/src/services/notificationService';
@@ -19,7 +19,7 @@ import {
     getPolicyMinors,
     getWaitingPeriods,
 } from '@/src/services/policyService';
-import { deleteCalendarDaysBefore, getAllCalendarDays } from '@/src/storage/calendarQueries';
+import { deleteCalendarDaysBefore } from '@/src/storage/calendarQueries';
 import { loadCycleSettings } from '@/src/storage/cycleSettingsStorage';
 import {
     getAutoDeletionPeriod,
@@ -48,7 +48,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dayjs from 'dayjs'; //TODO: dayjs has known timezone issues, might need to use a different library
 import * as Notifications from 'expo-notifications';
-import { Stack, router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -95,23 +95,29 @@ export default function RootLayout() {
     useEffect(() => {
         (async () => {
             const legacyMigrationComplete = await AsyncStorage.getItem(LEGACY_MIGRATION_COMPLETE_KEY);
-            if (!legacyMigrationComplete) {
+            if(true) {
+            // if (!legacyMigrationComplete) {
+                try {
+                    // PIN / euki.data migration — independent of calendar migration success.
+                    await findEukiDataFile();
+                } catch (err) {
+                    console.error('[App] findEukiDataFile failed:', err);
+                }
+
                 try {
                     const count = await runLegacyCalendarDataMigration();
                     console.log(`[App] Legacy migration complete — ${count} rows migrated`);
-                    // Writes migrated native PIN to AsyncStorage `pinCode` before path/lock gates.
-                    await findEukiDataFile();
                 } catch (err) {
-                    console.error('[App] Legacy migration failed:', err);
+                    console.error('[App] Legacy calendar migration failed:', err);
                 } finally {
                     await AsyncStorage.setItem(LEGACY_MIGRATION_COMPLETE_KEY, 'true');
+                    await loadCycleSettings();
                 }
             }
 
             const [pin, agreed] = await Promise.all([getPinCode(), getAgreedToToS()]);
             storedPinRef.current = pin;
             if (pin) {
-                console.log('pin exists, showing lock screen');
                 setLockVisible(true);
             }
             setNeedsOnboarding(!agreed);
@@ -127,7 +133,6 @@ export default function RootLayout() {
         }
     }, [fontsLoaded, pinCheckReady, tosCheckReady]);
 
-    // After "Delete all data", storage is wiped — remount onboarding (Path A).
     useEffect(() => {
         const sub = DeviceEventEmitter.addListener(ONBOARDING_REQUIRED_EVENT, () => {
             storedPinRef.current = null;
@@ -141,11 +146,6 @@ export default function RootLayout() {
         return () => sub.remove();
     }, []);
 
-    // AppState tracking:
-    // - inactive/background (app switcher / Control Center): splash for all users
-    // - resume to active: require PIN again only if pinCode exists
-    // Splash uses Modal (covers in-app Modals in app switcher). Lock/fake-error use
-    // absolute Views so they paint reliably on cold start after splash hide.
     useEffect(() => {
         const subscription = AppState.addEventListener('change', async (nextState) => {
             if (nextState === 'inactive' || nextState === 'background') {
@@ -192,8 +192,6 @@ export default function RootLayout() {
     }, []);
 
     const handlePinSubmit = useCallback(async (enteredPin: string) => {
-        // Always read the latest PIN so a newly set/changed PIN (e.g. 1111) is
-        // not compared against a stale ref (which would treat 1111 as the safety PIN).
         const storedPin = (await getPinCode()) ?? storedPinRef.current;
         storedPinRef.current = storedPin;
         if (!storedPin) return;
@@ -309,8 +307,6 @@ export default function RootLayout() {
         const loadInitialData = async () => { 
             try {
                 console.log('loading initial data');
-                // Default cycle prefs to true on first launch only (never overwrite false).
-                await loadCycleSettings();
 
                 // ✅ Perform all queries in parallel to reduce loading time
                 const [waitingPeriods, policyMinors, gestationalLimits] = await Promise.all([
@@ -366,8 +362,6 @@ export default function RootLayout() {
     return (
         <GestureHandlerRootView style={styles.root}>
             <SafeAreaProvider>
-                {/* <SQLiteProvider databaseName='calendar.db' directory={docPath}> */}
-                {/* <SQLiteProvider databaseName="zipcode.db" assetSource={{ assetId: require('@/src/storage/zipcode.db')}}> */}
                     <QueryClientProvider client={queryClient}>
                         <Stack>
                             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -376,15 +370,8 @@ export default function RootLayout() {
                             style="dark"
                         />
                     </QueryClientProvider>
-                {/* </SQLiteProvider> */}
             </SafeAreaProvider>
 
-            {/*
-              PIN / onboarding overlays sit on the root (sibling of SafeAreaProvider) so
-              they always cover the navigator. Absolute Views — not RN Modal — so they
-              paint reliably on cold start. Keep onboarding mounted under the lock so
-              step state survives brief background → PIN unlock (spec 4.7).
-            */}
             {showSplashOverlay ? <SplashPrivacyOverlay /> : null}
 
             {needsOnboarding ? (

@@ -283,10 +283,13 @@ export const iosBodyBlobToBodyCounts = (blob: unknown): BodySymptomCounts | unde
     }
   }
   if (activeKeys.size === 0) return undefined;
-  return BODY_BOOL_KEYS.reduce((acc, key) => {
+  const counts = BODY_BOOL_KEYS.reduce((acc, key) => {
     acc[key] = activeKeys.has(key);
     return acc;
   }, {} as BodySymptomCounts);
+  // Legacy fever was on/off only — Expo stores a number; use 1 as placeholder temp.
+  if (activeKeys.has('fever')) counts.fever = 1;
+  return counts;
 };
 
 // ── Android body JSON array of indices → BodySymptomCounts ───────────────────
@@ -302,7 +305,12 @@ export const androidBodyJsonToBodyCounts = (json: unknown): BodySymptomCounts | 
       }, {} as BodySymptomCounts);
       for (const i of parsed) {
         const key = BODY_SYMPTOM_KEYS[Number(i)];
-        if (key && key !== 'basalTemperature' && key !== 'fever') base[key] = true;
+        if (key === 'fever') {
+          // Legacy fever was on/off only — Expo stores a number; use 1 as placeholder temp.
+          base.fever = 1;
+        } else if (key && key !== 'basalTemperature') {
+          base[key] = true;
+        }
       }
       return base;
     }
@@ -646,7 +654,14 @@ export const decodedArrayToBodyCounts = (decoded: unknown): BodySymptomCounts | 
     } else {
       key = BODY_SYMPTOM_KEYS[Number(val)];
     }
-    if (key && key !== 'basalTemperature' && key !== 'fever') { base[key] = true; hasData = true; }
+    if (key === 'fever') {
+      // Legacy fever was on/off only — Expo stores a number; use 1 as placeholder temp.
+      base.fever = 1;
+      hasData = true;
+    } else if (key && key !== 'basalTemperature') {
+      base[key] = true;
+      hasData = true;
+    }
   }
   return hasData ? base : undefined;
 };

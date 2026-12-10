@@ -65,10 +65,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
       howFarCanTravel: storageNotes.userResponse?.howFarCanTravel,
       weeksPregnant: storageNotes.userResponse?.weeksPregnant,
   }
-    console.log("storageNotes ", storageNotes)
   
     const clinics: ProvidersItemSchema[] = telehealthProviders.map(clinic => {
-      console.log("LOOP")
       const [urlSlug] = clinic.url.split('/').slice(-1);
       const note = storageNotes[clinic.id] as string;
       return {

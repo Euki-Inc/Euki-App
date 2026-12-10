@@ -19,8 +19,8 @@ import {
   setAutoDeletionPeriod,
   type DeletionPeriod,
 } from '@/src/storage/dataDeletionStorage';
-import { clearInsightsMetrics } from '@/src/storage/insightsMetricsStorage';
 import { LEGACY_MIGRATION_COMPLETE_KEY } from '@/src/storage/findNativeDataFiles';
+import { clearInsightsMetrics } from '@/src/storage/insightsMetricsStorage';
 import { notifyOnboardingRequired } from '@/src/storage/onboardingStorage';
 import { removePinCode } from '@/src/storage/pinStorage';
 import { lightColors } from '@/src/theme/colors';

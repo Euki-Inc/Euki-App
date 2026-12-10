@@ -190,31 +190,27 @@ export const migrateIosLegacyData = async (): Promise<number> => {
   console.log(`[Migration] iOS found ${rows.length} row(s) in ZEUKCALENDARITEM`);
 
   const days: CalendarDay[] = [];
-  for (const row of rows) {
-    //Check rows
-    console.log(`[Migration] iOS converting row Z_PK=${row.Z_PK} ZDATE=${row.ZDATE}`, {
-      ...row,
-      ZEMOTIONS:                          decodeBplist(row.ZEMOTIONS),
-      ZBODY:                              decodeBplist(row.ZBODY),
-      ZBLEEDINGCLOTSCOUNTER:              decodeBplist(row.ZBLEEDINGCLOTSCOUNTER),
-      ZBLEEDINGPRODUCTSCOUNTER:           decodeBplist(row.ZBLEEDINGPRODUCTSCOUNTER),
-      ZCONTRACEPTIONDAILYOTHER:           decodeBplist(row.ZCONTRACEPTIONDAILYOTHER),
-      ZSEXUALOTHERCOUNTER:                decodeBplist(row.ZSEXUALOTHERCOUNTER),
-      ZSEXUALPROTECTIONPREGNANCYCOUNTER:  decodeBplist(row.ZSEXUALPROTECTIONPREGNANCYCOUNTER),
-      ZSEXUALPROTECTIONSTICOUNTER:        decodeBplist(row.ZSEXUALPROTECTIONSTICOUNTER),
-      ZAPPOINTMENTS:                      decodeBplist(row.ZAPPOINTMENTS),
-    });
+  let skipped = 0;
+  const logEvery = Math.max(1, Math.floor(rows.length / 10));
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
     try {
-      const day = convertIosRow(row);
-      console.log(`[Migration] iOS converted  Z_PK=${row.Z_PK}`, day);
-      days.push(day);
+      days.push(convertIosRow(row));
     } catch (err) {
+      skipped += 1;
       console.warn(`[Migration] Skipping iOS row Z_PK=${row.Z_PK}:`, err);
+    }
+    // Avoid logging every row — full blob dumps OOM / stall large migrations.
+    if (i === 0 || (i + 1) % logEvery === 0 || i === rows.length - 1) {
+      console.log(`[Migration] iOS convert progress ${i + 1}/${rows.length}`);
     }
   }
 
   await bulkUpsertCalendarDays(days);
-  console.log(`[Migration] iOS: migrated ${days.length} of ${rows.length} rows`);
+  console.log(
+    `[Migration] iOS: migrated ${days.length} of ${rows.length} rows (skipped ${skipped})`,
+  );
   return days.length;
 };
 

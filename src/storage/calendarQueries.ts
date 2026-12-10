@@ -590,25 +590,39 @@ export const saveAppointment = async (
  * legacy row that decoded to an unexpected shape) is logged and skipped
  * rather than aborting the whole migration transaction.
  */
+/** Keep transactions bounded so multi-year migrations don't stall / fail as one giant write. */
+const BULK_UPSERT_BATCH_SIZE = 100;
+
 export const bulkUpsertCalendarDays = async (days: CalendarDay[]): Promise<void> => {
   if (days.length === 0) return;
   await withCalendarDb(async (db) => {
-    await db.withTransactionAsync(async () => {
-      for (const day of days) {
-        const result = safeNormalizeCalendarDay(day);
-        if (!result.success) {
-          console.warn(`[calendarQueries] Skipping malformed CalendarDay date=${day.date}:`, result.error.message);
-          continue;
+    for (let offset = 0; offset < days.length; offset += BULK_UPSERT_BATCH_SIZE) {
+      const chunk = days.slice(offset, offset + BULK_UPSERT_BATCH_SIZE);
+      await db.withTransactionAsync(async () => {
+        for (const day of chunk) {
+          const result = safeNormalizeCalendarDay(day);
+          if (!result.success) {
+            console.warn(
+              `[calendarQueries] Skipping malformed CalendarDay date=${day.date}:`,
+              result.error.message,
+            );
+            continue;
+          }
+          await db.runAsync(
+            `INSERT OR REPLACE INTO CalendarDay
+               (date, note, isBleeding, isPredictedBleedingDay,
+                bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            serializeDay(result.data),
+          );
         }
-        await db.runAsync(
-          `INSERT OR REPLACE INTO CalendarDay
-             (date, note, isBleeding, isPredictedBleedingDay,
-              bleeding, emotions, body, sexualActivity, contraception, tests, appointments)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          serializeDay(result.data),
+      });
+      if (days.length > BULK_UPSERT_BATCH_SIZE) {
+        console.log(
+          `[calendarQueries] bulkUpsert progress ${Math.min(offset + chunk.length, days.length)}/${days.length}`,
         );
       }
-    });
+    }
   });
 };
 
