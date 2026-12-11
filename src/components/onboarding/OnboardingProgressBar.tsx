@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     width: '100%',
-    paddingHorizontal: spacing['3xl'],
+    paddingHorizontal: spacing['xl'],
   },
   segment: {
     flex: 1,

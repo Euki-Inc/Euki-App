@@ -5,7 +5,7 @@ import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
 import { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type TextStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export interface OnboardingInfoScreenProps {
@@ -16,6 +16,7 @@ export interface OnboardingInfoScreenProps {
   /** When set (1–4), shows the 4-segment progress bar. */
   progressStep?: number;
   illustration?: ReactNode;
+  illustrationStyle?: ViewStyle;
 }
 
 /**
@@ -28,6 +29,7 @@ export const OnboardingInfoScreen = ({
   onNext,
   progressStep,
   illustration,
+  illustrationStyle,
 }: OnboardingInfoScreenProps) => {
   const paragraphs = body
     .split('\n')
@@ -50,7 +52,7 @@ export const OnboardingInfoScreen = ({
         showsVerticalScrollIndicator={false}
       >
         {illustration ? (
-          <View style={styles.illustration}>{illustration}</View>
+          <View style={[styles.illustration, illustrationStyle]}>{illustration}</View>
         ) : null}
         <View style={styles.headerContainer}>
           <Text style={styles.header}>{header}</Text>
@@ -77,6 +79,7 @@ const styles = StyleSheet.create({
   progressWrap: {
     paddingTop: spacing.md,
     paddingBottom: 64,
+    marginHorizontal: 16,
   },
   progressSpacer: {
     height: spacing['2xl'],

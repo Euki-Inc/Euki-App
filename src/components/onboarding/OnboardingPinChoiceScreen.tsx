@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   progressWrap: {
     paddingTop: spacing.md,
     paddingBottom: spacing.lg,
-    marginHorizontal: 22,
+    marginHorizontal: 16,
   },
   scroll: {
     flex: 1,

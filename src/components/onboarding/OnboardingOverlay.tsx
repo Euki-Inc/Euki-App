@@ -21,6 +21,7 @@ import {
 } from '@/src/storage/onboardingStorage';
 import { getPinCode, getSafetyPin, setPinCode } from '@/src/storage/pinStorage';
 import { lightColors } from '@/src/theme/colors';
+import { spacing } from '@/src/theme/spacing';
 import { getTranslation } from '@/src/translations/getTranslation';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, BackHandler, StyleSheet, View } from 'react-native';
@@ -208,6 +209,7 @@ const OnboardingOverlay = ({ onComplete }: OnboardingOverlayProps) => {
         buttonLabel={getTranslation('Global_Next')}
         onNext={() => void goTo('2')}
         illustration={<OnboardingScreen1 size={375} />}
+        illustrationStyle={{ marginBottom: spacing.md }}
       />
     );
   } else if (uiStep === '2') {
