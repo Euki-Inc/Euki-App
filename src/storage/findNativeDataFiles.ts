@@ -47,17 +47,12 @@ export async function findEukiDataFile() {
 }
 
 
+const ANDROID_LEGACY_DB_DIR = '/data/user/0/com.kollectivemobile.euki/databases';
+const ANDROID_LEGACY_DB_NAME = 'euki';
+
 export async function findAndroidDataFile() {
   console.log("Finding Android data file");
-  const db = await SQLite.openDatabaseAsync('euki', {}, '/data/user/0/com.kollectivemobile.euki/databases');
-  console.log('Resolved DB path:', db.databasePath);
-
-  const tables = await db.getAllAsync(
-    "SELECT name FROM sqlite_master WHERE type='table';"
-  );
-  console.log("Tables:", tables);
-  const rows = await db.getAllAsync('SELECT * FROM CalendarItem;');
-  // console.log('CalendarItem rows:', rows);
+  const db = await SQLite.openDatabaseAsync(ANDROID_LEGACY_DB_NAME, {}, ANDROID_LEGACY_DB_DIR);
 
   const appSettingsRows = await db.getAllAsync<{ pin_code?: string | null }>(
     'SELECT * FROM AppSettings;',
@@ -68,9 +63,6 @@ export async function findAndroidDataFile() {
   const pinFromSettings = appSettingsRows[0]?.[ANDROID_PIN_KEY];
   console.log(`[findNativeDataFiles] Read Android key ${ANDROID_PIN_KEY}:`, pinFromSettings);
   await savePinToAsyncStorage(pinFromSettings);
-
-  const remindersRows = await db.getAllAsync('SELECT * FROM ReminderItem;');
-  console.log('reminder rows:', remindersRows);
 }
 
 
@@ -79,33 +71,10 @@ export async function findCoreDataFiles() {
   const docPath = Paths.document.uri;
   const docDir = new Directory(docPath);
 
-  const coreDataDir = docPath.replace('/Documents/', '/Library/Application Support/');
-  const coreDataFilePath = new Directory(coreDataDir + "Euki.sqlite");
-  const appSupportDir = new Directory(coreDataDir);
-
-
-  // Searching for Euki.sqlite file that stores user's calendar data from previous app version and moving to Documents directory
-  console.log("Looking for Euki.sqlite in Application Support directory...", appSupportDir.list());
-  const calendarFile = new File(coreDataFilePath); //dont change this. should be a file.
-  console.log("CALENDAR sqlite data found ? :", calendarFile.info());
-
-  if (calendarFile.exists) {
-    try {
-      // Remove legacy Application Support copy after migration attempt.
-      // calendarFile.delete();
-      console.log('[findNativeDataFiles] Deleted legacy calendarFile successfully:', !calendarFile.exists);
-      const test = new File(coreDataFilePath);
-      console.log("TEST FILE EXISTS", test.info());
-    } catch (error) {
-      console.error('ERROR COPYING CALENDAR FILE', error);
-    } 
-  } else {
-    console.log('CALENDAR DATA DOES NOT EXIST inside Application Support directory');
-  } 
-
-  // Decrypting euki.data file inside Documents directory (legacy installs only).
   const eukiDataFile = new File(docPath, 'euki.data');
-  if (!eukiDataFile.exists) {
+  console.log('EUKI DATA FILE EXISTS', eukiDataFile.exists);
+
+if (!eukiDataFile.exists) {
     console.log('[findNativeDataFiles] euki.data not found — skipping decrypt / PIN migration');
     return;
   }
@@ -126,8 +95,6 @@ export async function findCoreDataFiles() {
   );
 
   const iv = new Uint8Array(0);
-  console.log('READ HERE', docDir.list());
-
   const decipher = crypto.createDecipheriv('aes-128-ecb', keyArrayBuffer, iv);
   decipher.setAutoPadding(true);
 
@@ -142,16 +109,41 @@ export async function findCoreDataFiles() {
   // Migrate PinCodeKey from decrypted euki.data JSON → AsyncStorage.
   try {
     const parsed = JSON.parse(decryptedData) as Record<string, unknown>;
-    console.log('[findNativeDataFiles] Decrypted JSON keys:', Object.keys(parsed));
-    console.log(
-      `[findNativeDataFiles] Has ${IOS_PIN_KEY}?`,
-      Object.prototype.hasOwnProperty.call(parsed, IOS_PIN_KEY),
-    );
     console.log(`[findNativeDataFiles] Read iOS key ${IOS_PIN_KEY}:`, parsed[IOS_PIN_KEY]);
     await savePinToAsyncStorage(parsed[IOS_PIN_KEY]);
   } catch (error) {
     console.error('[findNativeDataFiles] Failed to parse decrypted euki.data JSON:', error);
   }
+}
 
-  // TODO: Move decrypted data (LatestBleedingTrackingKey) to AsyncStorage.
+
+export async function deleteLegacyData() {
+  const isIOS = Platform.OS === 'ios';
+
+  if(isIOS) {
+    await deleteCoreDataFiles();
+  } else {
+    await deleteAndroidDataFile();
+  }
+}
+
+
+export async function deleteCoreDataFiles() {
+  const docPath = Paths.document.uri;
+  const coreDataDir = docPath.replace('/Documents/', '/Library/Application Support/');
+  const coreDataFilePath = new Directory(coreDataDir + "Euki.sqlite");
+  const calendarFile = new File(coreDataFilePath); // stores calendar data
+  const eukiDataFile = new File(docPath, 'euki.data'); // stores PIN code
+  console.log('CALENDAR FILE EXISTS', calendarFile.exists, 'EUKI DATA FILE EXISTS', eukiDataFile.exists);
+
+  calendarFile.exists && calendarFile.delete();
+  eukiDataFile.exists && eukiDataFile.delete();
+
+  console.log('[findNativeDataFiles] Deleted legacy data files successfully:', !calendarFile.exists && !eukiDataFile.exists);
+}
+
+export async function deleteAndroidDataFile() {
+  const db = await SQLite.openDatabaseAsync(ANDROID_LEGACY_DB_NAME, {}, ANDROID_LEGACY_DB_DIR);
+  await db.closeAsync();
+  await SQLite.deleteDatabaseAsync(ANDROID_LEGACY_DB_NAME, ANDROID_LEGACY_DB_DIR);
 }

@@ -26,6 +26,7 @@ import {
     periodToCutoffDate,
 } from '@/src/storage/dataDeletionStorage';
 import {
+    deleteLegacyData,
     findEukiDataFile,
     LEGACY_MIGRATION_COMPLETE_KEY,
 } from '@/src/storage/findNativeDataFiles';
@@ -90,39 +91,32 @@ export default function RootLayout() {
     /** Set when leaving active (app switcher / background); cleared after lock is shown on resume. */
     const shouldLockOnResumeRef = useRef(false);
 
-    // On mount: migrate legacy PIN first, then check PIN + ToS before first app paint.
-    // Path B depends on pinCode already being in AsyncStorage when onboarding starts.
+
     useEffect(() => {
         (async () => {
             const legacyMigrationComplete = await AsyncStorage.getItem(LEGACY_MIGRATION_COMPLETE_KEY);
-            if(true) {
-            // if (!legacyMigrationComplete) {
+            if (!legacyMigrationComplete) {
                 try {
-                    const count = await runLegacyCalendarDataMigration();
-                    console.log(`[App] Legacy migration complete — ${count} rows migrated`);
+                    try {
+                        const count = await runLegacyCalendarDataMigration();
+                        console.log(`[App] Legacy migration complete — ${count} rows migrated`);
+                    } catch (err) {
+                        console.error('[App] Legacy calendar migration failed:', err);
+                    } 
+                    // PIN migration.
+                    try {
+                        await findEukiDataFile();
+                    } catch (err) {
+                        console.error(
+                        `[App] PIN migration failed with error: ${err}):`, err)
+                    } 
                 } catch (err) {
-                    console.error('[App] Legacy calendar migration failed:', err);
+                    console.error('[App] Migration failed');
                 } finally {
+                    await deleteLegacyData();
                     await AsyncStorage.setItem(LEGACY_MIGRATION_COMPLETE_KEY, 'true');
                     await loadCycleSettings();
-                }
-
-                // PIN / euki.data migration — retry transient failures (I/O, decrypt).
-                {
-                    const maxAttempts = 3;
-                    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-                        try {
-                            await findEukiDataFile();
-                            break;
-                        } catch (err) {
-                            console.error(
-                                `[App] findEukiDataFile failed (attempt ${attempt}/${maxAttempts}):`,
-                                err,
-                            );
-                            if (attempt === maxAttempts) break;
-                            await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
-                        }
-                    }
+                    console.log('[App] Migration complete');
                 }
             }
 
