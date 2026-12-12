@@ -1,12 +1,12 @@
 import { SearchIcon } from '@/src/assets/images/svg/SearchIcon';
 import { INFO_SECTION_SEARCH_DATA } from '@/src/data/info-search-data';
+import { fontFamily } from '@/src/theme/fonts';
 import { getCurrentLocale, getTranslation } from '@/src/translations/getTranslation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { fontFamily } from '@/src/theme/fonts';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -208,7 +208,7 @@ export default function InfoSearchScreen() {
 
         <View style={styles.header}>
           <TouchableOpacity onPress={() => router.back()}>
-            <Text style={styles.doneText}>{getTranslation('done').toUpperCase()}</Text>
+            <Text style={styles.doneText}>{getTranslation('Global_Done').toUpperCase()}</Text>
           </TouchableOpacity>
           
         </View>

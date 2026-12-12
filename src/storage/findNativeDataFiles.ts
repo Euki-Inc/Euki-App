@@ -52,17 +52,35 @@ const ANDROID_LEGACY_DB_NAME = 'euki';
 
 export async function findAndroidDataFile() {
   console.log("Finding Android data file");
-  const db = await SQLite.openDatabaseAsync(ANDROID_LEGACY_DB_NAME, {}, ANDROID_LEGACY_DB_DIR);
+  let db: SQLite.SQLiteDatabase;
+  try {
+    db = await SQLite.openDatabaseAsync(ANDROID_LEGACY_DB_NAME, {}, ANDROID_LEGACY_DB_DIR);
+  } catch (error) {
+    console.log('[findNativeDataFiles] Android legacy DB not found — skipping PIN migration', error);
+    return;
+  }
 
-  const appSettingsRows = await db.getAllAsync<{ pin_code?: string | null }>(
-    'SELECT * FROM AppSettings;',
-  );
-  console.log('app setting rows:', appSettingsRows);
-  console.log(`[findNativeDataFiles] Android AppSettings count: ${appSettingsRows.length}`);
+  try {
+    const tables = await db.getAllAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type='table'",
+    );
+    if (!tables.some((t) => t.name === 'AppSettings')) {
+      console.log('[findNativeDataFiles] AppSettings table not found — skipping Android PIN migration');
+      return;
+    }
 
-  const pinFromSettings = appSettingsRows[0]?.[ANDROID_PIN_KEY];
-  console.log(`[findNativeDataFiles] Read Android key ${ANDROID_PIN_KEY}:`, pinFromSettings);
-  await savePinToAsyncStorage(pinFromSettings);
+    const appSettingsRows = await db.getAllAsync<{ pin_code?: string | null }>(
+      'SELECT * FROM AppSettings;',
+    );
+    console.log('app setting rows:', appSettingsRows);
+    console.log(`[findNativeDataFiles] Android AppSettings count: ${appSettingsRows.length}`);
+
+    const pinFromSettings = appSettingsRows[0]?.[ANDROID_PIN_KEY];
+    console.log(`[findNativeDataFiles] Read Android key ${ANDROID_PIN_KEY}:`, pinFromSettings);
+    await savePinToAsyncStorage(pinFromSettings);
+  } finally {
+    await db.closeAsync().catch(() => {});
+  }
 }
 
 
@@ -143,7 +161,11 @@ export async function deleteCoreDataFiles() {
 }
 
 export async function deleteAndroidDataFile() {
-  const db = await SQLite.openDatabaseAsync(ANDROID_LEGACY_DB_NAME, {}, ANDROID_LEGACY_DB_DIR);
-  await db.closeAsync();
-  await SQLite.deleteDatabaseAsync(ANDROID_LEGACY_DB_NAME, ANDROID_LEGACY_DB_DIR);
+  // Do not open the DB here — an open handle blocks deletion.
+  try {
+    await SQLite.deleteDatabaseAsync(ANDROID_LEGACY_DB_NAME, ANDROID_LEGACY_DB_DIR);
+    console.log('[findNativeDataFiles] Deleted legacy Android euki database');
+  } catch (error) {
+    console.error('[findNativeDataFiles] Failed to delete legacy Android euki database:', error);
+  }
 }

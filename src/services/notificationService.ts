@@ -267,7 +267,7 @@ export const registerNotificationPresentation = async (): Promise<void> => {
             importance: Notifications.AndroidImportance.MAX,
             vibrationPattern: [0, 250, 250, 250],
             enableVibrate: true,
-            sound: 'default',
+            // Omit sound — Android treats string values as custom files in the plugin sounds array.
             lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
             bypassDnd: false,
             showBadge: true,

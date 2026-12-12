@@ -227,30 +227,34 @@ export const migrateAndroidLegacyData = async (): Promise<number> => {
     return 0;
   }
 
-  const tables = await legacyDb.getAllAsync<{ name: string }>(
-    "SELECT name FROM sqlite_master WHERE type='table'",
-  );
-  if (!tables.some((t) => t.name === 'CalendarItem')) {
-    console.log('[Migration] CalendarItem table not found in Android DB');
-    return 0;
-  }
-
-  const rows = await legacyDb.getAllAsync<AndroidLegacyRow>('SELECT * FROM CalendarItem');
-
-  const days: CalendarDay[] = [];
-  for (const row of rows) {
-    try {
-      const day = convertAndroidRow(row);
-      console.log(`[Migration] Android converted  date=${row.date}`, day);
-      days.push(day);
-    } catch (err) {
-      console.warn(`[Migration] Skipping Android row date=${row.date}:`, err);
+  try {
+    const tables = await legacyDb.getAllAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type='table'",
+    );
+    if (!tables.some((t) => t.name === 'CalendarItem')) {
+      console.log('[Migration] CalendarItem table not found in Android DB');
+      return 0;
     }
-  }
 
-  await bulkUpsertCalendarDays(days);
-  console.log(`[Migration] Android: migrated ${days.length} of ${rows.length} rows`);
-  return days.length;
+    const rows = await legacyDb.getAllAsync<AndroidLegacyRow>('SELECT * FROM CalendarItem');
+
+    const days: CalendarDay[] = [];
+    for (const row of rows) {
+      try {
+        const day = convertAndroidRow(row);
+        console.log(`[Migration] Android converted  date=${row.date}`, day);
+        days.push(day);
+      } catch (err) {
+        console.warn(`[Migration] Skipping Android row date=${row.date}:`, err);
+      }
+    }
+
+    await bulkUpsertCalendarDays(days);
+    console.log(`[Migration] Android: migrated ${days.length} of ${rows.length} rows`);
+    return days.length;
+  } finally {
+    await legacyDb.closeAsync().catch(() => {});
+  }
 };
 
 /**
