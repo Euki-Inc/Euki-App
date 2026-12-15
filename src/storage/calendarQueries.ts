@@ -1,6 +1,7 @@
+import { normalizeCalendarDay, safeNormalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
+import { getCalendarDbKey } from '@/src/storage/secureSecrets';
 import type { Appointment, CalendarDay } from '@/src/types/calendarItemTypes';
 import type { CycleDataRow } from '@/src/types/insightsTypes';
-import { normalizeCalendarDay, safeNormalizeCalendarDay } from '@/src/schemas/calendarDaySchema';
 import { fillDateGaps } from '@/src/utils/calendarDayHelpers';
 import {
   CALENDAR_HISTORY_START,
@@ -10,8 +11,9 @@ import {
   getTodayIsoDate,
   isoToLocalDateYmd,
 } from '@/src/utils/datesHelper';
+import { File, Paths } from 'expo-file-system';
 import * as SQLite from 'expo-sqlite';
-import { getCalendarDbKey } from '@/src/storage/secureSecrets';
+import { Alert } from 'react-native';
 import type { RawCalendarDayRow } from './calendarTypes';
 
 // ── Singleton connection ─────────────────────────────────────────────────────
@@ -22,7 +24,17 @@ let _dbOpenPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 /** Ensure plaintext → SQLCipher migration runs at most once per JS session. */
 let _plaintextMigrationAttempted = false;
 
+/** TEMP DEBUG — remove after TestFlight encryption-migration validation. */
+const alertCipherMigrationError = (stage: string, err: unknown): void => {
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(`[calendarQueries] ${stage}`, err);
+  Alert.alert(`[DEBUG] Calendar DB encryption: ${stage}`, message);
+};
+
 const CALENDAR_DB_NAME = 'calendar.sqlite';
+/** Side file used while building the encrypted copy; plaintext is kept until swap. */
+const CALENDAR_DB_MIGRATING_NAME = 'calendar.migrating.sqlite';
+const PLAINTEXT_MIGRATION_BACKUP_NAME = 'calendar-plaintext-migration-backup.json';
 
 const isDeadNativeDbError = (err: unknown): boolean => {
   const msg = err instanceof Error ? err.message : String(err);
@@ -44,12 +56,12 @@ const isLikelyPlaintextOrKeyError = (err: unknown): boolean => {
   );
 };
 
-const deleteCalendarDbFiles = async (): Promise<void> => {
+const deleteCalendarDbFiles = async (databaseName = CALENDAR_DB_NAME): Promise<void> => {
   try {
-    await SQLite.deleteDatabaseAsync(CALENDAR_DB_NAME);
-    console.log(`[calendarQueries] Deleted ${CALENDAR_DB_NAME}`);
+    await SQLite.deleteDatabaseAsync(databaseName);
+    console.log(`[calendarQueries] Deleted ${databaseName}`);
   } catch (err) {
-    console.warn(`[calendarQueries] Failed deleting ${CALENDAR_DB_NAME}`, err);
+    console.warn(`[calendarQueries] Failed deleting ${databaseName}`, err);
   }
 };
 
@@ -69,7 +81,7 @@ const applyCalendarDbKey = async (db: SQLite.SQLiteDatabase): Promise<string> =>
   console.log('[calendarQueries] SQLCipher version:', cipher.cipher_version);
 
   const key = await getCalendarDbKey();
-  console.log('[calendarQueries] Applying PRAGMA key:', key);
+  console.log('[calendarQueries] Applying PRAGMA key (length):', key.length);
   await db.execAsync(`PRAGMA key = '${key}'`);
   return key;
 };
@@ -80,13 +92,266 @@ type PlaintextDump = {
   reminders: Record<string, unknown>[];
 };
 
+const migrationBackupFile = () =>
+  new File(Paths.document, PLAINTEXT_MIGRATION_BACKUP_NAME);
+
+const writeMigrationBackup = async (dump: PlaintextDump): Promise<void> => {
+  const file = migrationBackupFile();
+  if (file.exists) {
+    file.delete();
+  }
+  file.create();
+  await file.write(JSON.stringify(dump));
+  console.log(
+    `[calendarQueries] Wrote plaintext migration backup days=${dump.calendarDays.length} cycles=${dump.cycleData.length} reminders=${dump.reminders.length}`,
+  );
+};
+
+const readMigrationBackup = (): PlaintextDump | null => {
+  const file = migrationBackupFile();
+  if (!file.exists) return null;
+  try {
+    const parsed = JSON.parse(file.textSync()) as Partial<PlaintextDump>;
+    if (!Array.isArray(parsed.calendarDays) || !Array.isArray(parsed.cycleData)) {
+      return null;
+    }
+    return {
+      calendarDays: parsed.calendarDays,
+      cycleData: parsed.cycleData,
+      reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
+    };
+  } catch (err) {
+    console.warn('[calendarQueries] Failed reading plaintext migration backup', err);
+    return null;
+  }
+};
+
+const clearMigrationBackup = (): void => {
+  const file = migrationBackupFile();
+  if (file.exists) {
+    file.delete();
+    console.log('[calendarQueries] Cleared plaintext migration backup');
+  }
+};
+
+const toFiniteInt = (value: unknown, fallback: number): number => {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+};
+
+/** Insert dump rows; skips invalid PKs / NOT NULL fields instead of aborting the whole migration. */
+const insertDumpIntoEncryptedDb = async (
+  db: SQLite.SQLiteDatabase,
+  dump: PlaintextDump,
+): Promise<{ days: number; cycles: number; reminders: number }> => {
+  await initCalendarSchema(db);
+  let days = 0;
+  let cycles = 0;
+  let reminders = 0;
+
+  await db.withTransactionAsync(async () => {
+    for (const row of dump.calendarDays) {
+      if (row.date == null || row.date === '') {
+        console.warn('[calendarQueries] Skipping CalendarDay with empty date during cipher migration');
+        continue;
+      }
+      await db.runAsync(
+        `INSERT OR REPLACE INTO CalendarDay (
+          date, note, isBleeding, isPredictedBleedingDay, bleeding, emotions,
+          body, sexualActivity, contraception, tests, appointments
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          String(row.date),
+          (row.note as string | null) ?? null,
+          toFiniteInt(row.isBleeding, 0),
+          toFiniteInt(row.isPredictedBleedingDay, 0),
+          (row.bleeding as string | null) ?? null,
+          (row.emotions as string | null) ?? null,
+          (row.body as string | null) ?? null,
+          (row.sexualActivity as string | null) ?? null,
+          (row.contraception as string | null) ?? null,
+          (row.tests as string | null) ?? null,
+          (row.appointments as string | null) ?? '[]',
+        ],
+      );
+      days += 1;
+    }
+
+    for (const row of dump.cycleData) {
+      if (row.startDate == null || row.startDate === '') {
+        console.warn('[calendarQueries] Skipping CycleData with empty startDate during cipher migration');
+        continue;
+      }
+      await db.runAsync(
+        `INSERT OR REPLACE INTO CycleData (
+          startDate, endDate, cycleLength, periodLength, isCompleted
+        ) VALUES (?, ?, ?, ?, ?)`,
+        [
+          String(row.startDate),
+          (row.endDate as string | null) ?? null,
+          row.cycleLength == null ? null : toFiniteInt(row.cycleLength, 0),
+          toFiniteInt(row.periodLength, 0),
+          toFiniteInt(row.isCompleted, 0),
+        ],
+      );
+      cycles += 1;
+    }
+
+    for (const row of dump.reminders ?? []) {
+      if (row.id == null || row.id === '') {
+        console.warn('[calendarQueries] Skipping Reminder with empty id during cipher migration');
+        continue;
+      }
+      if (row.title == null || row.title === '') {
+        console.warn(
+          `[calendarQueries] Skipping Reminder id=${String(row.id)} with empty title during cipher migration`,
+        );
+        continue;
+      }
+      if (row.date == null || row.date === '') {
+        console.warn(
+          `[calendarQueries] Skipping Reminder id=${String(row.id)} with empty date during cipher migration`,
+        );
+        continue;
+      }
+      await db.runAsync(
+        `INSERT OR REPLACE INTO Reminder (
+          id, title, details, date, time, repeat, notificationId
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [
+          String(row.id),
+          String(row.title),
+          (row.details as string | null) ?? null,
+          String(row.date),
+          (row.time as string | null) ?? null,
+          (row.repeat as string | null) ?? 'none',
+          (row.notificationId as string | null) ?? null,
+        ],
+      );
+      reminders += 1;
+    }
+  });
+
+  const dayCount = await db.getFirstAsync<{ c: number }>('SELECT COUNT(*) AS c FROM CalendarDay');
+  const cycleCount = await db.getFirstAsync<{ c: number }>('SELECT COUNT(*) AS c FROM CycleData');
+  const reminderCount = await db.getFirstAsync<{ c: number }>('SELECT COUNT(*) AS c FROM Reminder');
+  if (
+    (dayCount?.c ?? 0) < days ||
+    (cycleCount?.c ?? 0) < cycles ||
+    (reminderCount?.c ?? 0) < reminders
+  ) {
+    throw new Error(
+      `[calendarQueries] Encrypted DB verify failed (expected days>=${days} cycles>=${cycles} reminders>=${reminders}, got days=${dayCount?.c} cycles=${cycleCount?.c} reminders=${reminderCount?.c})`,
+    );
+  }
+
+  return { days, cycles, reminders };
+};
+
+const buildEncryptedMigratingDb = async (dump: PlaintextDump): Promise<void> => {
+  await deleteCalendarDbFiles(CALENDAR_DB_MIGRATING_NAME);
+
+  const encrypted = await SQLite.openDatabaseAsync(CALENDAR_DB_MIGRATING_NAME, {
+    useNewConnection: true,
+  });
+  try {
+    await applyCalendarDbKey(encrypted);
+    const inserted = await insertDumpIntoEncryptedDb(encrypted, dump);
+    await encrypted.execAsync('PRAGMA wal_checkpoint(FULL)');
+    console.log(
+      `[calendarQueries] Encrypted migrating DB ready days=${inserted.days} cycles=${inserted.cycles} reminders=${inserted.reminders}`,
+    );
+  } finally {
+    await encrypted.closeAsync().catch(() => {});
+  }
+};
+
+/** Replace plaintext calendar.sqlite with the verified migrating encrypted file. */
+const swapMigratingDbIntoPlace = async (): Promise<void> => {
+  const dbDir = SQLite.defaultDatabaseDirectory;
+  if (dbDir == null || dbDir === '') {
+    throw new Error('[calendarQueries] defaultDatabaseDirectory unavailable for DB swap');
+  }
+
+  const migrating = new File(dbDir, CALENDAR_DB_MIGRATING_NAME);
+  const main = new File(dbDir, CALENDAR_DB_NAME);
+  if (!migrating.exists) {
+    throw new Error('[calendarQueries] Migrating encrypted DB file missing before swap');
+  }
+
+  const bytes = migrating.bytesSync();
+  if (main.exists) {
+    main.delete();
+  }
+  // Remove leftover WAL/SHM from the old plaintext handle if present.
+  for (const suffix of ['-wal', '-shm']) {
+    const side = new File(dbDir, `${CALENDAR_DB_NAME}${suffix}`);
+    if (side.exists) side.delete();
+  }
+
+  main.create();
+  await main.write(bytes);
+
+  migrating.delete();
+  for (const suffix of ['-wal', '-shm']) {
+    const side = new File(dbDir, `${CALENDAR_DB_MIGRATING_NAME}${suffix}`);
+    if (side.exists) side.delete();
+  }
+};
+
+/**
+ * If a previous cipher migration died after deleting plaintext, re-import from
+ * the durable JSON backup into calendar.sqlite.
+ */
+const restoreFromMigrationBackupIfNeeded = async (): Promise<boolean> => {
+  const dump = readMigrationBackup();
+  if (!dump) return false;
+  if (
+    dump.calendarDays.length === 0 &&
+    dump.cycleData.length === 0 &&
+    dump.reminders.length === 0
+  ) {
+    clearMigrationBackup();
+    return false;
+  }
+
+  console.warn(
+    `[calendarQueries] Restoring calendar from plaintext migration backup days=${dump.calendarDays.length} cycles=${dump.cycleData.length} reminders=${dump.reminders.length}`,
+  );
+
+  await deleteCalendarDbFiles(CALENDAR_DB_NAME);
+  const encrypted = await SQLite.openDatabaseAsync(CALENDAR_DB_NAME, {
+    useNewConnection: true,
+  });
+  try {
+    await applyCalendarDbKey(encrypted);
+    await insertDumpIntoEncryptedDb(encrypted, dump);
+  } finally {
+    await encrypted.closeAsync().catch(() => {});
+  }
+  clearMigrationBackup();
+  return true;
+};
+
 /**
  * If an older plaintext calendar.sqlite exists, copy its rows into a new
  * encrypted DB (same filename) using the per-device SecureStore key.
+ *
+ * Safety: plaintext is not removed until a verified encrypted side-file exists.
+ * A JSON backup is also written first for crash recovery.
  */
 const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
   if (_plaintextMigrationAttempted) return;
   _plaintextMigrationAttempted = true;
+
+  // Recover from a previous interrupted migration before touching plaintext.
+  try {
+    if (await restoreFromMigrationBackupIfNeeded()) {
+      return;
+    }
+  } catch (err) {
+    alertCipherMigrationError('Backup restore failed', err);
+  }
 
   let plain: SQLite.SQLiteDatabase | null = null;
   try {
@@ -116,11 +381,7 @@ const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
     const tableNames = new Set(tables.map((t) => t.name));
     console.log('[calendarQueries] Plaintext tables:', [...tableNames]);
 
-    if (
-      !tableNames.has('CalendarDay') &&
-      !tableNames.has('CycleData') &&
-      !tableNames.has('Reminder')
-    ) {
+    if (!tableNames.has('CalendarDay') && !tableNames.has('CycleData') && !tableNames.has('Reminder')) {
       console.log(
         '[calendarQueries] Plaintext DB has no calendar tables; will recreate encrypted',
       );
@@ -137,7 +398,7 @@ const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
       cycleData: tableNames.has('CycleData')
         ? await plain.getAllAsync('SELECT * FROM CycleData')
         : [],
-      reminders: tableNames.has('Reminder')
+        reminders: tableNames.has('Reminder')
         ? await plain.getAllAsync('SELECT * FROM Reminder')
         : [],
     };
@@ -145,83 +406,18 @@ const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
       `[calendarQueries] Migrating plaintext → encrypted: days=${dump.calendarDays.length} cycles=${dump.cycleData.length} reminders=${dump.reminders.length}`,
     );
 
+    // Durable backup BEFORE any destructive sqlite work.
+    await writeMigrationBackup(dump);
+
     await plain.closeAsync();
     plain = null;
-    await deleteCalendarDbFiles();
 
-    const encrypted = await SQLite.openDatabaseAsync(CALENDAR_DB_NAME, {
-      useNewConnection: true,
-    });
-    await applyCalendarDbKey(encrypted);
-    await initCalendarSchema(encrypted);
-    await encrypted.execAsync(`
-      CREATE TABLE IF NOT EXISTS Reminder (
-        id           TEXT PRIMARY KEY,
-        title        TEXT NOT NULL,
-        details      TEXT,
-        date         TEXT NOT NULL,
-        time         TEXT,
-        repeat       TEXT NOT NULL DEFAULT 'none',
-        notificationId TEXT
-      );
-    `);
+    // Build encrypted copy beside the plaintext file (plaintext still on disk).
+    await buildEncryptedMigratingDb(dump);
 
-    await encrypted.withTransactionAsync(async () => {
-      for (const row of dump.calendarDays) {
-        await encrypted.runAsync(
-          `INSERT OR REPLACE INTO CalendarDay (
-            date, note, isBleeding, isPredictedBleedingDay, bleeding, emotions,
-            body, sexualActivity, contraception, tests, appointments
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            row.date as string,
-            (row.note as string | null) ?? null,
-            Number(row.isBleeding ?? 0),
-            Number(row.isPredictedBleedingDay ?? 0),
-            (row.bleeding as string | null) ?? null,
-            (row.emotions as string | null) ?? null,
-            (row.body as string | null) ?? null,
-            (row.sexualActivity as string | null) ?? null,
-            (row.contraception as string | null) ?? null,
-            (row.tests as string | null) ?? null,
-            (row.appointments as string | null) ?? '[]',
-          ],
-        );
-      }
-      for (const row of dump.cycleData) {
-        await encrypted.runAsync(
-          `INSERT OR REPLACE INTO CycleData (
-            startDate, endDate, cycleLength, periodLength, isCompleted
-          ) VALUES (?, ?, ?, ?, ?)`,
-          [
-            row.startDate as string,
-            (row.endDate as string | null) ?? null,
-            (row.cycleLength as number | null) ?? null,
-            Number(row.periodLength),
-            Number(row.isCompleted ?? 0),
-          ],
-        );
-      }
-      for (const row of dump.reminders) {
-        await encrypted.runAsync(
-          `INSERT OR REPLACE INTO Reminder (
-            id, title, details, date, time, repeat, notificationId
-          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [
-            row.id as string,
-            row.title as string,
-            (row.details as string | null) ?? null,
-            row.date as string,
-            (row.time as string | null) ?? null,
-            (row.repeat as string | null) ?? 'none',
-            (row.notificationId as string | null) ?? null,
-          ],
-        );
-      }
-    });
-
-    await encrypted.getFirstAsync('SELECT 1 AS ok');
-    await encrypted.closeAsync();
+    // Only now replace plaintext with the verified encrypted bytes.
+    await swapMigratingDbIntoPlace();
+    clearMigrationBackup();
     console.log('[calendarQueries] Plaintext → encrypted migration complete');
   } catch (err) {
     if (plain) {
@@ -231,7 +427,8 @@ const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
         /* ignore */
       }
     }
-    console.error('[calendarQueries] Plaintext migration failed', err);
+    await deleteCalendarDbFiles(CALENDAR_DB_MIGRATING_NAME).catch(() => {});
+    alertCipherMigrationError('Plaintext → encrypted migration failed', err);
     throw err;
   }
 };
@@ -356,6 +553,16 @@ const initCalendarSchema = async (db: SQLite.SQLiteDatabase): Promise<void> => {
       cycleLength  INTEGER,
       periodLength INTEGER NOT NULL,
       isCompleted  INTEGER NOT NULL DEFAULT 0
+    );
+
+    CREATE TABLE IF NOT EXISTS Reminder (
+      id             TEXT PRIMARY KEY,
+      title          TEXT NOT NULL,
+      details        TEXT,
+      date           TEXT NOT NULL,
+      time           TEXT,
+      repeat         TEXT NOT NULL DEFAULT 'none',
+      notificationId TEXT
     );
   `);
 };
@@ -718,14 +925,15 @@ export const deleteCalendarDaysBefore = async (cutoffDate: string): Promise<void
 };
 
 /**
- * Delete ALL rows from CalendarDay and CycleData tables.
- * Used by "Delete all data now" to wipe everything.
+ * Delete ALL calendar SQLite data: days (incl. embedded appointments),
+ * cycle rows, and reminders. Used by "Delete all data now".
  */
 export const deleteAllCalendarData = async (): Promise<void> => {
   await withCalendarDb(async (db) => {
     await db.withTransactionAsync(async () => {
       await db.runAsync('DELETE FROM CalendarDay');
       await db.runAsync('DELETE FROM CycleData');
+      await db.runAsync('DELETE FROM Reminder');
     });
   });
 };

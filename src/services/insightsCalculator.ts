@@ -99,8 +99,10 @@ function deriveCycles(periods: Period[]): CycleDataRow[] {
 
     if (next) {
       // Completed cycle: ends the day before the next period starts.
+      // Length matches legacy iOS: daysDiff(start, endDate) — not start→nextStart
+      // (which is 1 day longer). Avg cycle / next-period prediction use this value.
       const endDate = subtractDays(next.startDate, 1);
-      const cycleLength = diffDays(current.startDate, next.startDate); // days from start to next start
+      const cycleLength = diffDays(current.startDate, endDate);
       cycles.push({
         startDate: current.startDate,
         endDate,

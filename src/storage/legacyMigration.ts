@@ -59,6 +59,13 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
 
   const appointments = LegacyParsers.parseIosAppointments(row.ZAPPOINTMENTS);
 
+  // Legacy "period" = includeCycleSummary + bleeding/clots (CalendarItem.hasPeriod).
+  // Spotting alone with the cycle checkbox off must not become isPeriodBleeding.
+  const includeCycleSummary = row.ZINCLUDECYCLESUMMARY > 0;
+  const hasClots = bloodClots.small > 0 || bloodClots.large > 0;
+  const isPeriodBleeding =
+    includeCycleSummary && (bleedingSize !== 'none' || hasClots);
+
   // normalizeCalendarDay() decides which sections/nested fields have no
   // meaningful data and strips them — no manual "hasBleedingData" /
   // "hasOther" / "hasDailyOther" checks needed here.
@@ -66,7 +73,7 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
     date: LegacyParsers.coreDataDateToIso(row.ZDATE),
     note: row.ZNOTE ?? null,
     isPredictedBleedingDay: false,
-    bleeding: { size: bleedingSize, bloodClots, productsUsed, isPeriodBleeding: bleedingSize !== 'none' },
+    bleeding: { size: bleedingSize, bloodClots, productsUsed, isPeriodBleeding },
     emotions,
     body,
     sexualActivity: {
@@ -82,7 +89,7 @@ const convertIosRow = (row: IosLegacyRow): CalendarDay => {
       ...(patch !== undefined ? { patch } : {}),
       ...(ring !== undefined ? { ring } : {}),
       shot,
-      includeCycleSummary: row.ZINCLUDECYCLESUMMARY > 0,
+      includeCycleSummary,
     },
     tests: { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) },
     appointments,
@@ -126,6 +133,12 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
 
   const appointments = LegacyParsers.parseAndroidAppointments(row.appointments);
 
+  // Same as iOS hasPeriod(): cycle checkbox + bleeding/clots, not "any size".
+  const includeCycleSummary = Boolean(row.include_cycle_summary);
+  const hasClots = bloodClots.small > 0 || bloodClots.large > 0;
+  const isPeriodBleeding =
+    includeCycleSummary && (bleedingSize !== 'none' || hasClots);
+
   // normalizeCalendarDay() decides which sections/nested fields have no
   // meaningful data and strips them — no manual "hasBleedingData" /
   // "hasOther" / "hasDailyOther" checks needed here.
@@ -133,7 +146,7 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
     date: toISODate(row.date),
     note: row.note ?? null,
     isPredictedBleedingDay: false,
-    bleeding: { size: bleedingSize, bloodClots, productsUsed, isPeriodBleeding: bleedingSize !== 'none' },
+    bleeding: { size: bleedingSize, bloodClots, productsUsed, isPeriodBleeding },
     emotions,
     body,
     sexualActivity: {
@@ -149,7 +162,7 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
       ...(patch !== undefined ? { patch } : {}),
       ...(ring !== undefined ? { ring } : {}),
       shot,
-      includeCycleSummary: Boolean(row.include_cycle_summary),
+      includeCycleSummary,
     },
     tests: { ...(pregnancy ? { pregnancy } : {}), ...(sti ? { sti } : {}) },
     appointments,

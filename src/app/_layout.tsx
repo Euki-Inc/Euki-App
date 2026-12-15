@@ -20,7 +20,11 @@ import {
     getWaitingPeriods,
 } from '@/src/services/policyService';
 import { deleteCalendarDaysBefore } from '@/src/storage/calendarQueries';
-import { loadCycleSettings } from '@/src/storage/cycleSettingsStorage';
+import {
+    getIsPeriodPredictionAllowed,
+    getIsTrackPeriodAllowed,
+    loadCycleSettings,
+} from '@/src/storage/cycleSettingsStorage';
 import {
     getAutoDeletionPeriod,
     periodToCutoffDate,
@@ -116,6 +120,20 @@ export default function RootLayout() {
                     await deleteLegacyData();
                     await AsyncStorage.setItem(LEGACY_MIGRATION_COMPLETE_KEY, 'true');
                     await loadCycleSettings();
+                    // Rebuild CycleData + insights metrics from migrated period bleeding
+                    // so Insights can show stats when tracking + prediction are on.
+                    try {
+                        const [trackPeriodAllowed, periodPredictionAllowed] = await Promise.all([
+                            getIsTrackPeriodAllowed(),
+                            getIsPeriodPredictionAllowed(),
+                        ]);
+                        if (trackPeriodAllowed && periodPredictionAllowed) {
+                            await recalculateInsights();
+                            console.log('[App] Insights recalculated after legacy migration');
+                        }
+                    } catch (err) {
+                        console.error('[App] Insights recalculation after migration failed:', err);
+                    }
                     console.log('[App] Migration complete');
                 }
             }

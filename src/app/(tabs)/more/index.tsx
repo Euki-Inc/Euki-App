@@ -4,26 +4,28 @@ import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
 import CustomPopup from '@/src/components/more/CustomPopup';
 import { useExternalLink } from '@/src/components/more/ExternalLinkConfirmation';
 import { IconPaths } from '@/src/constants/iconPaths';
-import {
-  BUG_REPORT_URL,
-  EMAIL_ADDRESS,
-  FEEDBACK_URL,
-} from './constants';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, fontWeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
 import { getTranslation } from '@/src/translations/getTranslation';
 import * as Clipboard from 'expo-clipboard';
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   TextStyle,
   View,
 } from 'react-native';
+import {
+  BUG_REPORT_URL,
+  EMAIL_ADDRESS,
+  FEEDBACK_URL,
+} from './constants';
 
 interface RowItem {
   label: string;
@@ -31,10 +33,38 @@ interface RowItem {
   onPress: () => void;
 }
 
+/** iOS buildNumber / Android versionCode from the running native binary or app config. */
+const resolveBuildNumber = (): string | null => {
+  const build =
+    Constants.nativeBuildVersion ??
+    (Platform.OS === 'ios'
+      ? Constants.expoConfig?.ios?.buildNumber
+      : Constants.expoConfig?.android?.versionCode);
+  return build != null && String(build).length > 0 ? String(build) : null;
+};
+
 const MoreScreen = () => {
   const { openUrl, ExternalLinkPopup } = useExternalLink();
   const [emailPopupVisible, setEmailPopupVisible] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [scrollViewportHeight, setScrollViewportHeight] = useState(0);
+  const [mainContentHeight, setMainContentHeight] = useState(0);
+
+  const buildLabel = useMemo(() => {
+    const version =
+      Constants.nativeApplicationVersion ?? Constants.expoConfig?.version ?? null;
+    const build = resolveBuildNumber();
+    if (version && build) return `${version} (${build})`;
+    if (version) return String(version);
+    if (build) return `Build ${build}`;
+    return null;
+  }, []);
+
+  // Just enough empty space that the label starts below the initial viewport.
+  const belowFoldSpacerHeight =
+    scrollViewportHeight > 0 && mainContentHeight > 0
+      ? Math.max(0, scrollViewportHeight - mainContentHeight + spacing.xl)
+      : 0;
 
   const handleEmailUs = useCallback(async () => {
     const mailtoUrl = `mailto:${EMAIL_ADDRESS}`;
@@ -91,28 +121,43 @@ const MoreScreen = () => {
 
   return (
     <HeaderLayout title={getTranslation('Global-NavBar_MoreLabel')}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        {/* Settings section */}
-        <Text style={styles.sectionHeader}>{getTranslation('More-Settings_GroupLabel')}</Text>
-        <View style={styles.section}>
-          {settingsRows.map((row, i) => renderRow(row, i, i === settingsRows.length - 1))}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        onLayout={(e) => setScrollViewportHeight(e.nativeEvent.layout.height)}
+      >
+        <View onLayout={(e) => setMainContentHeight(e.nativeEvent.layout.height)}>
+          {/* Settings section */}
+          <Text style={styles.sectionHeader}>{getTranslation('More-Settings_GroupLabel')}</Text>
+          <View style={styles.section}>
+            {settingsRows.map((row, i) => renderRow(row, i, i === settingsRows.length - 1))}
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* Support section */}
+          <Text style={styles.sectionHeader}>{getTranslation('More-Support_GroupLabel')}</Text>
+          <View style={styles.section}>
+            {supportRows.map((row, i) => renderRow(row, i, i === supportRows.length - 1))}
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* About Euki section */}
+          <Text style={styles.sectionHeader}>{getTranslation('More-AboutEuki_GroupLabel')}</Text>
+          <View style={styles.section}>
+            {aboutRows.map((row, i) => renderRow(row, i, i === aboutRows.length - 1))}
+          </View>
         </View>
 
-        <View style={styles.divider} />
-
-        {/* Support section */}
-        <Text style={styles.sectionHeader}>{getTranslation('More-Support_GroupLabel')}</Text>
-        <View style={styles.section}>
-          {supportRows.map((row, i) => renderRow(row, i, i === supportRows.length - 1))}
-        </View>
-
-        <View style={styles.divider} />
-
-        {/* About Euki section */}
-        <Text style={styles.sectionHeader}>{getTranslation('More-AboutEuki_GroupLabel')}</Text>
-        <View style={styles.section}>
-          {aboutRows.map((row, i) => renderRow(row, i, i === aboutRows.length - 1))}
-        </View>
+        {buildLabel ? (
+          <>
+            <View style={{ height: belowFoldSpacerHeight }} />
+            <Text style={styles.buildLabel} accessibilityLabel={buildLabel}>
+              {buildLabel}
+            </Text>
+          </>
+        ) : null}
       </ScrollView>
 
       <ExternalLinkPopup />
@@ -177,6 +222,14 @@ const styles = StyleSheet.create({
     height: StyleSheet.hairlineWidth,
     backgroundColor: lightColors.gray,
     marginTop: spacing.lg,
+  },
+  buildLabel: {
+    fontSize: fontSize.sm,
+    fontFamily: fontFamily.regular,
+    color: lightColors.primaryDarker,
+    textAlign: 'center',
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
   },
 });
 
