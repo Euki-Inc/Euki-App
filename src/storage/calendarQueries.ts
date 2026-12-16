@@ -13,7 +13,6 @@ import {
 } from '@/src/utils/datesHelper';
 import { File, Paths } from 'expo-file-system';
 import * as SQLite from 'expo-sqlite';
-import { Alert } from 'react-native';
 import type { RawCalendarDayRow } from './calendarTypes';
 
 // ── Singleton connection ─────────────────────────────────────────────────────
@@ -24,12 +23,6 @@ let _dbOpenPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 /** Ensure plaintext → SQLCipher migration runs at most once per JS session. */
 let _plaintextMigrationAttempted = false;
 
-/** TEMP DEBUG — remove after TestFlight encryption-migration validation. */
-const alertCipherMigrationError = (stage: string, err: unknown): void => {
-  const message = err instanceof Error ? err.message : String(err);
-  console.error(`[calendarQueries] ${stage}`, err);
-  Alert.alert(`[DEBUG] Calendar DB encryption: ${stage}`, message);
-};
 
 const CALENDAR_DB_NAME = 'calendar.sqlite';
 /** Side file used while building the encrypted copy; plaintext is kept until swap. */
@@ -266,6 +259,19 @@ const buildEncryptedMigratingDb = async (dump: PlaintextDump): Promise<void> => 
   }
 };
 
+/**
+ * expo-sqlite returns a filesystem path on Android/iOS (e.g. …/files/SQLite).
+ * expo-file-system File requires an absolute file:// URI — plain paths throw
+ * "URI is not absolute" on Android.
+ */
+const toFileUri = (pathOrUri: string): string => {
+  if (pathOrUri.startsWith('file:')) {
+    return pathOrUri;
+  }
+  const absolute = pathOrUri.startsWith('/') ? pathOrUri : `/${pathOrUri}`;
+  return `file://${absolute}`;
+};
+
 /** Replace plaintext calendar.sqlite with the verified migrating encrypted file. */
 const swapMigratingDbIntoPlace = async (): Promise<void> => {
   const dbDir = SQLite.defaultDatabaseDirectory;
@@ -273,8 +279,9 @@ const swapMigratingDbIntoPlace = async (): Promise<void> => {
     throw new Error('[calendarQueries] defaultDatabaseDirectory unavailable for DB swap');
   }
 
-  const migrating = new File(dbDir, CALENDAR_DB_MIGRATING_NAME);
-  const main = new File(dbDir, CALENDAR_DB_NAME);
+  const dbDirUri = toFileUri(dbDir);
+  const migrating = new File(dbDirUri, CALENDAR_DB_MIGRATING_NAME);
+  const main = new File(dbDirUri, CALENDAR_DB_NAME);
   if (!migrating.exists) {
     throw new Error('[calendarQueries] Migrating encrypted DB file missing before swap');
   }
@@ -285,7 +292,7 @@ const swapMigratingDbIntoPlace = async (): Promise<void> => {
   }
   // Remove leftover WAL/SHM from the old plaintext handle if present.
   for (const suffix of ['-wal', '-shm']) {
-    const side = new File(dbDir, `${CALENDAR_DB_NAME}${suffix}`);
+    const side = new File(dbDirUri, `${CALENDAR_DB_NAME}${suffix}`);
     if (side.exists) side.delete();
   }
 
@@ -294,7 +301,7 @@ const swapMigratingDbIntoPlace = async (): Promise<void> => {
 
   migrating.delete();
   for (const suffix of ['-wal', '-shm']) {
-    const side = new File(dbDir, `${CALENDAR_DB_MIGRATING_NAME}${suffix}`);
+    const side = new File(dbDirUri, `${CALENDAR_DB_MIGRATING_NAME}${suffix}`);
     if (side.exists) side.delete();
   }
 };
@@ -350,7 +357,7 @@ const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
       return;
     }
   } catch (err) {
-    alertCipherMigrationError('Backup restore failed', err);
+    console.error(`[calendarQueries] Backup restore failed`, err);
   }
 
   let plain: SQLite.SQLiteDatabase | null = null;
@@ -428,7 +435,7 @@ const migratePlaintextCalendarDbIfNeeded = async (): Promise<void> => {
       }
     }
     await deleteCalendarDbFiles(CALENDAR_DB_MIGRATING_NAME).catch(() => {});
-    alertCipherMigrationError('Plaintext → encrypted migration failed', err);
+    console.error(`[calendarQueries] Plaintext → encrypted migration failed`, err);
     throw err;
   }
 };
