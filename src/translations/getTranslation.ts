@@ -8,12 +8,17 @@ import { I18n } from "i18n-js";
 // have a valid this.i18n reference. Creating new I18n() on every call can
 // lead to "Property 'i18n' doesn't exist" in Hermes when helpers run.
 const i18n = new I18n({ en, es });
+i18n.defaultLocale = 'en';
+i18n.enableFallback = true;
 // Locale files are flat; some keys contain "." (e.g. contraception_uid_2_list.57).
 // Use a separator that never appears in keys so dotted names resolve as single keys.
 i18n.defaultSeparator = '\u0001';
 
-export const getCurrentLocale = () => {
-    return getLocales()?.[0]?.languageCode ?? 'en';
+export type SupportedLocale = 'en' | 'es';
+
+export const getCurrentLocale = (): SupportedLocale => {
+    const code = getLocales()?.[0]?.languageCode?.toLowerCase();
+    return code === 'es' ? 'es' : 'en';
 };
 
 export const getTranslation = (

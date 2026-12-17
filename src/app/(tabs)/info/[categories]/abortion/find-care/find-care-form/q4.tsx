@@ -5,11 +5,8 @@ import { Button } from '@/src/components/button';
 import { Text } from '@/src/components/CustomText';
 import { DropdownComponent, DropdownSchema } from '@/src/components/Dropdown';
 import RadioButtons from '@/src/components/RadioButtons';
-import en from '@/src/lib/lang/2026en.json';
-import es from '@/src/lib/lang/2026es.json';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { KeyValueType } from '@/src/types/supportTypes';
-import { getLocales } from 'expo-localization';
-import { I18n } from 'i18n-js';
 
 type InitialFormQ4Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -18,9 +15,6 @@ type InitialFormQ4Props = {
 const InitialFormQ4 = ({
   onNextPage,
 }: InitialFormQ4Props) => {
-  const i18n = new I18n({ en, es });
-  i18n.locale = getLocales()[0].languageCode || 'en';
-
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
   const [finalValue, setFinalValue] = useState<string | DropdownSchema>();
 
@@ -56,19 +50,19 @@ const InitialFormQ4 = ({
   };
 
   const optionsSelect = useMemo(() => [
-    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option2Within25'), value: '25' },
-    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option2Within50'), value: '50' },
-    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option2Within100'), value: '100' },
-    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option2Within250'), value: '250' },
-    { label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option2Within500'), value: '500' },
-  ], [i18n]);
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within25'), value: '25' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within50'), value: '50' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within100'), value: '100' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within250'), value: '250' },
+    { label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2Within500'), value: '500' },
+  ], []);
 
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>{i18n.t('Info-Abortion-CareNav-Quiz_Question4')}</Text>
+        <Text size={20}>{getTranslation('Info-Abortion-CareNav-Quiz_Question4')}</Text>
         <Text className="mt-3">
-          {i18n.t('Info-Abortion-CareNav-Quiz_Question4Description')}
+          {getTranslation('Info-Abortion-CareNav-Quiz_Question4Description')}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
@@ -82,7 +76,7 @@ const InitialFormQ4 = ({
             options={[
               {
                 key: 'anywhereWithinUS',
-                label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option1'),
+                label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option1'),
                 value: 'anywhereWithinUS',
               },
             ]}
@@ -95,14 +89,14 @@ const InitialFormQ4 = ({
             options={[
               {
                 key: 'certainDistance',
-                label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option2'),
+                label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option2'),
                 value: 'certainDistance',
               },
             ]}
           />
           {selectedRadioItem === 'certainDistance' && (
             <DropdownComponent
-              placeholder={i18n.t('select_distance_dropdown')}
+              placeholder={getTranslation('select_distance_dropdown')}
               onChange={handleOnChangeSelect}
               options={optionsSelect}
             />
@@ -118,7 +112,7 @@ const InitialFormQ4 = ({
             options={[
               {
                 key: 'canNottAll',
-                label: i18n.t('Info-Abortion-CareNav-Quiz_Question4Option3'),
+                label: getTranslation('Info-Abortion-CareNav-Quiz_Question4Option3'),
                 value: 'canNottAll',
               },
             ]}
@@ -127,7 +121,7 @@ const InitialFormQ4 = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!finalValue} onPress={handleNextClick}>
-          <Text color={'white'}>{i18n.t('next').toUpperCase()}</Text>
+          <Text color={'white'}>{getTranslation('next').toUpperCase()}</Text>
         </Button>
       </View>
     </View>
