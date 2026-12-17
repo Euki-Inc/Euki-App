@@ -21,12 +21,12 @@
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationQueriesSchemes": ["mailto"]
       },
-      "buildNumber": "49"
+      "buildNumber": "51"
     },
 
     "android": {
       "package": "com.kollectivemobile.euki",
-      "versionCode": 88,
+      "versionCode": 90,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/assets/images/euki-android-icon.png",
@@ -77,7 +77,7 @@
       [
         "expo-sqlite",
         {
-          "useSQLCipher": false
+          "useSQLCipher": true
         }
       ],
       "expo-secure-store",
