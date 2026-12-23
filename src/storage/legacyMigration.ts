@@ -143,6 +143,7 @@ const convertAndroidRow = (row: AndroidLegacyRow): CalendarDay => {
   // meaningful data and strips them — no manual "hasBleedingData" /
   // "hasOther" / "hasDailyOther" checks needed here.
   return normalizeCalendarDay({
+    // Local calendar day — native Android dates are local-midnight Unix ms.
     date: toISODate(row.date),
     note: row.note ?? null,
     isPredictedBleedingDay: false,

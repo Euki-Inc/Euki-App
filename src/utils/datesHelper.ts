@@ -126,26 +126,44 @@ export function getMonthsSince(isoDate: string): number {
  */
 export const CALENDAR_PAST_SCROLL_RANGE = Math.max(getMonthsSince(CALENDAR_HISTORY_START) + 1, 24);
 
+/** `Date` → local calendar `YYYY-MM-DD` (never UTC via `toISOString`). */
+const dateToLocalIsoYmd = (d: Date): string => {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 /**
- * Normalises any legacy date value to an ISO 8601 string ("YYYY-MM-DD").
+ * Normalises any legacy Android date value to a local calendar day ("YYYY-MM-DD").
  *
- * Legacy sources produce two formats:
- *  - iOS Core Data / Android SQLite: Unix timestamp in milliseconds, e.g. 1772352000000
- *  - Some intermediate representations: human-readable strings like "Sat Mar 21 2026"
+ * Native Android Room stores `CalendarItem.date` as `Date.getTime()` (Unix ms).
+ * Calendar days are local midnights, so the ISO key must use local Y/M/D —
+ * `toISOString()` would shift the day for timezones east of UTC (e.g. Bulgaria).
  *
  * Only "YYYY-MM-DD" is lexicographically sortable in SQLite, which is required
  * for BETWEEN and ORDER BY queries in calendarQueries.ts to work correctly.
  */
 export const toISODate = (raw: string | number): string => {
-  const asNumber = typeof raw === 'number' ? raw : Number(raw);
-
-  if (!isNaN(asNumber) && asNumber > 1_000_000_000) {
-    return new Date(asNumber).toISOString().slice(0, 10);
+  const asString = String(raw).trim();
+  // Date-only strings are calendar days, not UTC instants.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(asString)) {
+    return asString;
   }
 
-  const parsed = new Date(String(raw));
+  const asNumber = typeof raw === 'number' ? raw : Number(raw);
+  if (!isNaN(asNumber) && asNumber > 1_000_000_000) {
+    const d = new Date(asNumber);
+    if (!isNaN(d.getTime())) {
+      return dateToLocalIsoYmd(d);
+    }
+  }
+
+
+  const parsed = new Date(String(raw));  
+  // const parsed = new Date(asString);
   if (!isNaN(parsed.getTime())) {
-    return parsed.toISOString().slice(0, 10);
+    return dateToLocalIsoYmd(parsed);
   }
 
   throw new Error(`toISODate: cannot parse date value "${raw}"`);

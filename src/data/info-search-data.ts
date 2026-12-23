@@ -466,7 +466,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
       "sections": [
         {
           "id": 1,
-          "title": "Info-Menstruation-Accordions-Products_ResuablePad",
+          "title": "Info-Menstruation-Accordions-Products_ReusablePad",
           "content": ""
         },
         {
@@ -505,7 +505,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "24",
-    "titleKey": "Info-Menstruation-Accordions-Products_ResuablePad",
+    "titleKey": "Info-Menstruation-Accordions-Products_ReusablePad",
     "descriptionKey": "",
     "route": "/(tabs)/info/[categories]/menstruation/products/1",
     "params": {

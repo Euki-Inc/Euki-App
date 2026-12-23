@@ -4,7 +4,7 @@ export interface CycleDataRow {
   startDate: string;
   /** ISO date string — day before the next period starts. null for current (in-progress) cycle. */
   endDate: string | null;
-  /** Days from period start to cycle endDate (legacy daysDiff). null for current cycle. */
+  /** Inclusive days from period start through cycle endDate. null for current cycle. */
   cycleLength: number | null;
   /** Length of the period that started this cycle (first to last bleeding day inclusive). */
   periodLength: number;

@@ -73,7 +73,7 @@ export type MenstruationKeys =
     | 'what_is_it_p'
     | 'symptoms_bold_1'
     | 'mental_health_impacts'
-    | 'Info-Menstruation-Accordions-Products_ResuablePad'
+    | 'Info-Menstruation-Accordions-Products_ReusablePad'
     | 'Info-Menstruation-Accordions-Products_DisposablePad'
     | 'Info-Menstruation-Accordions-Products_Tampon'
     | 'Info-Menstruation-Accordions-Products_MenstrualCup'
@@ -435,7 +435,7 @@ export const menstruationData: SectionDataTypes = {
                     {
                         id: 1,
                         image: require('@/src/assets/images/menstraution_product1.png'),
-                        title: 'Info-Menstruation-Accordions-Products_ResuablePad',
+                        title: 'Info-Menstruation-Accordions-Products_ReusablePad',
                         details: {
                             subSections: [
                                 {

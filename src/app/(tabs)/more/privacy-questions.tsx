@@ -1,16 +1,16 @@
+import { PrivacyQuestionsIllustration } from '@/src/assets/images/svg/PrivacyQuestionsIllustration';
 import { Text } from '@/src/components/CustomText';
 import { HeaderLayout } from '@/src/components/layout/HeaderLayout';
-import { PrivacyQuestionsIllustration } from '@/src/assets/images/svg/PrivacyQuestionsIllustration';
 import SimpleAccordionSection from '@/src/components/more/SimpleAccordionSection';
-import { getTranslation } from '@/src/translations/getTranslation';
 import { lightColors } from '@/src/theme/colors';
 import { fontFamily, fontSize, lineHeight } from '@/src/theme/fonts';
 import { spacing } from '@/src/theme/spacing';
+import { getTranslation } from '@/src/translations/getTranslation';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 const PrivacyQuestionsScreen = () => {
   return (
-    <HeaderLayout title="Privacy questions" backButton>
+    <HeaderLayout title={getTranslation('More-AboutEuki-Privacy_FAQs')} backButton>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.illustrationContainer}>
           <PrivacyQuestionsIllustration size={343} />
